@@ -1,0 +1,829 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Vecteurs gaussiens}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Dans ce chapitre, toutes les variables aléatoires sont définies sur le même espace probabilisé $\OFP$. On note $<\cdot,\cdot>$ le produit scalaire sur $\bbR^d$, et on considère la norme $\|\cdot\|$ euclidienne sur $\bbR^d$.\\
+
+On rappelle que la loi normale sur $\bbR$ de paramètres $m$ et $\sigma^2$ a pour densité 
+%------------------- 
+\begin{equation*}
+f(x)=\frac{1}{\sigma\sqrt{2\pi}}\exp\Big(-\frac{(x-m)^2}{2\sigma^2}\Big)
+\end{equation*} 
+%------------------- 
+et pour fonction caractéristique
+%------------------- 
+\begin{equation*}
+\Phi(t)=\exp(itm)\exp\Big(-\frac{t^2\sigma^2}{2}\Big).
+\end{equation*} 
+%------------------- 
+Elle a pour espérance $m$ et pour variance $\sigma^2$. Elle admet des moments à tout ordre. On considère également les mesures de Dirac comme des lois normales dégénérées de variance nulle.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Définition et propriétés}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%=========================
+\begin{defi}
+Un vecteur aléatoire $X=(X_1,\ldots,X_d)$ à valeurs dans $\bbR^d$ est un vecteur gaussien si pour tout vecteur $u=(u_1,\ldots,u_d)\in\bbR^d$, la variable aléatoire réelle $<X,u>=\sum_{i=1}^du_iX_i$ suit une loi normale (est gaussienne).
+\end{defi}
+%=========================
+
+%=========================
+\cex
+En particulier, en prenant pour $u$ les vecteurs de base, toutes les coordonnées de $X$ suivent une loi normale. La réciproque est fausse, il ne suffit pas d'avoir des marginales normales. Soit $X$ de loi $\cN(0,1)$ et $Y=X\1_{|X|\leq a}-X\1_{|X|>a}$ pour $a>0$ fixé. Alors $Y$ suit encore la loi $\cN(0,1)$.
+En effet, en utilisant la symétrie de la loi $\cN(0,1)$, on a
+%------------------- 
+\begin{eqnarray*}
+\Phi_Y(t)
+&=&\Espe[e^{it(X\1_{|X|\leq a}-X\1_{|X|>a})}]\\
+&=&\Espe[e^{it(X\1_{|X|\leq a}-X\1_{|X|>a})}(\1_{|X|\leq a}+\1_{|X|>a})]\\
+&=&\Espe[e^{itX}\1_{|X|\leq a}]+\Espe[e^{-itX}\1_{|X|>a}]\\
+&=&\Espe[e^{itX}\1_{|X|\leq a}]+\Espe[e^{itX}\1_{|X|>a}]\\
+&=&\Espe[e^{itX}].
+\end{eqnarray*} 
+%------------------- 
+Or $(X,Y)$ n'est pas un vecteur gaussien. En effet, $\Proba(X+Y=0)=\Proba(|X|>a)\in]0,1[$ donc la combinaison linéaire $X+Y$ ne suit pas une loi normale.
+\fincex\\
+%=========================
+
+Cette définition n'étant pas très pratique à vérifier concrètement, on commence par établir des propriétés plus explicites des vecteurs gaussiens.
+
+%=========================
+\begin{prop}
+Soit $X$ un vecteur gaussien. Alors $\|X\|$ est de carré intégrable, donc $X$ admet une espérance $m$ et une matrice de variance-covariance $\Sigma$ (symétrique semi-définie positive).
+\end{prop}
+%=========================
+
+%=========================
+\demo
+Par définition, $\|X\|^2=\sum_{k=1}^dX_k^2=\sum_{k=1}^d<X,e_k>^2$ où $(e_1,\ldots,e_k)$ est la base canonique de $\bbR^d$. Donc $\Espe[\|X\|^2]=\sum_{k=1}^d\Espe[<X,e_k>^2]<\infty$ car les lois gaussiennes sont de carré intégrable.
+\findemo
+%=========================
+
+%=========================
+\begin{prop}
+Soit $X$ un vecteur aléatoire. Alors $X$ est un vecteur gaussien si et seulement si il existe un vecteur $m\in\bbR^d$ et une matrice $\Sigma$ symétrique semi-définie positive telles que la fonction caractéristique de $X$ s'écrive
+%------------------- 
+\begin{equation*}
+\Phi_X(t)=\exp(i<t,m>)\exp\Big(-\frac{1}{2}<\Sigma t,t>\Big).
+\end{equation*} 
+%------------------- 
+Dans ce cas, $m=\Espe[X]$ et $\Sigma=\Var(X)$. La loi d'un vecteur gaussien est donc entièrement caractérisée par son espérance et sa matrice de variance-covariance. On l'appelle loi gaussienne multidimensionnelle de paramètres $(m,\Sigma)$.
+\end{prop}
+%=========================
+
+%=========================
+\demo
+Par définition de la fonction caractéristique d'un vecteur, pour tous $t\in\bbR^d$ et $a\in\bbR$ on a
+%------------------- 
+\begin{equation*}
+\Phi_X(at)=\Espe[\exp(ia<t,X>)]=\Phi_{<t,X>}(a).
+\end{equation*}
+%------------------- 
+Or $<X,t>$ suit une loi gaussienne, $\Espe[<X,t>]=<\Espe[X],t>=<m,t>$ et 
+%------------------- 
+\begin{eqnarray*}
+\Var(<X,t>)
+&=&\Espe[(\sum_{k=1}^dt_kX_k-\sum_{k=1}^dt_km_k)^2]\\
+&=&\Espe[(\sum_{k=1}^dt_k(X_k-m_k))^2]\\
+&=&\sum_{i=1}^d\sum_{j=1}^dt_i\Espe[(X_i-m_i)(X_j-m_j)]t_j\\
+&=&\sum_{i=1}^d\sum_{j=1}^dt_i\Sigma_{ij}t_j\\
+&=&<\Sigma t,t>.
+\end{eqnarray*}
+%------------------- 
+On a donc l'expression de la fonction caractéristique en prenant $\alpha=1$.\\
+Réciproquement, si $\Phi_X$ est donnée par la formule, on a pour tous $t\in\bbR^d$ et $a\in\bbR$
+%------------------- 
+\begin{equation*}
+\Phi_{<t,X>}(a)=\Espe[\exp(ia<t,X>)]=\Phi_X(at)=\exp(ia<t,m>)\exp\Big(-\frac{1}{2}a^2<\Sigma t,t>\Big),
+\end{equation*}
+%------------------- 
+donc $<X,t>$ suit une loi gaussienne d'espérance $<m,t>$ et de variance $<\Sigma t,t>$. On a alors 
+%------------------- 
+\begin{equation*}
+\Espe[X]=\sum_{k=1}^d\Espe[<e_k,X_k>e_k]=\sum_{k=1}^dm_ke_k=m,
+\end{equation*}
+%------------------- 
+et
+%------------------- 
+\begin{eqnarray*}
+(\Var(X))_{ij}&=&\Espe[(X-m)^t(X-m)]_{ij}\\
+&=&\Espe[(X_i-m_i)(X_j-m_j)]\\
+&=&\Espe[(<e_i,X>-m_i)(<e_j,X>-m_j)]\\
+&=&\Sigma_{ij}.
+\end{eqnarray*}
+%------------------- 
+\findemo\\
+%=========================
+
+%=========================
+\exe
+L'expression de la fonction caractéristique permet d'identifier l'espérance et la matrice de variance-covariance. Soit $X$ de fonction caractéristique
+%------------------- 
+\begin{equation*}
+\Phi_X(s,t)=\exp(2is+3it-s^2/2+st-t^2).
+\end{equation*}
+%------------------- 
+Alors $X$ est un vecteur gaussien d'espérance $m=(2,3)$ et de matrice de variance-covariance $\Sigma=\left(\begin{array}{cc}1&-1\\-1&2\end{array}\right)$.
+\finexe
+%=========================
+
+
+%=========================
+\begin{prop}
+Soit $X$ un vecteur gaussien d'espérance $m$ et de matrice de variance-covariance $\Sigma$, $A$ une application linéaire de $\bbR^d$ dans $\bbR^q$ et $b\in\bbR^q$. Alors $AX+b$ est un vecteur gaussien à valeurs dans $\bbR^q$ d'espérance $Am+b$ et de matrice de variance-covariance $A\Sigma A^t$.
+\end{prop}
+%=========================
+
+%=========================
+\demo
+La fonction caractéristique de $Y=AX+b$ est, pour $t\in\bbR^q$, et en utilisant les propriétés du produit scalaire
+%------------------- 
+\begin{eqnarray*}
+\Phi_Y(t)&=&\Espe[\exp(i<t,Y>)]\\
+&=&\Espe[\exp(i<t,AX+b>)]\\
+&=&\Espe[\exp(i<t,b>)\exp(i<A^tt,X>)]\\
+&=&\exp(i<t,b>)\Phi_X(A^tt)\\
+&=&\exp(i<t,b>)\exp(i<A^tt,m>)\exp\Big(-\frac{1}{2}<\Sigma A^tt,A^tt>\Big)\\
+&=&\exp(i<t,Am+b>)\exp\Big(-\frac{1}{2}<A\Sigma A^tt,t>\Big),
+\end{eqnarray*}
+%------------------- 
+et on conclut avec la proposition précédente.
+\findemo\\
+%=========================
+
+%=========================
+\exe
+Si $X$ est un vecteur gaussien non dégénéré d'espérance $m$ et de matrice de variance-covariance $\Sigma$, alors $\Sigma^{-1/2}(X-m)$ est un vecteur gaussien standard (ie centré réduit).
+\finexe
+%=========================
+
+%=========================
+\begin{prop}
+Soit $X$ un vecteur gaussien d'espérance $m$ et de matrice de variance-covariance $\Sigma$. Si $\Sigma$ est définie positive, alors $X$ a pour densité
+%------------------- 
+\begin{equation*}
+f(x)=\frac{1}{(2\pi)^{d/2}(\det\Sigma)^{1/2}}\exp\big(-\frac{1}{2}<\Sigma^{-1}(x-m),x-m>\big).
+\end{equation*}
+%------------------- 
+Si $\Sigma$ n'est pas définie positive, la loi de $X$ n'admet pas de densité par rapport à la mesure de Lebesgue sur $\bbR^d$.
+\end{prop}
+%=========================
+
+%=========================
+\demo
+Si $\Sigma$ est définie positive, elle est inversible et son déterminant est non nul. 
+Calculons la fonction caractéristique de la densité donnée. On fait le changement de variable $y=\Sigma^{-1/2}(x-m)$ de jacobien $\det(\Sigma)^{1/2}$
+%------------------- 
+\begin{eqnarray*}
+\lefteqn{\int_{\bbR^d}\frac{1}{(2\pi)^{d/2}(\det\Sigma)^{1/2}}\exp\big(-\frac{1}{2}<\Sigma^{-1}(x-m),x-m>\big)\exp(i<t,x>)dx}\\
+&=&\int_{\bbR^d}\frac{1}{(2\pi)^{d/2}(\det\Sigma)^{1/2}}\exp\big(-\frac{1}{2}<\Sigma^{-1/2}(x-m),\Sigma^{-1/2}(x-m)>\big)\exp(i<t,x>)dx\\
+&=&\int_{\bbR^d}\frac{1}{(2\pi)^{d/2}}\exp\big(-\frac{1}{2}<y,y>\big)\exp(i<t,\Sigma^{1/2}y+m>)dy\\
+&=&\exp(i<t,m>)\int_{\bbR^d}\frac{1}{(2\pi)^{d/2}}\exp\big(-\frac{1}{2}<y,y>\big)\exp(i<\Sigma^{1/2}t,y>)dy\\
+&=&\exp(i<t,m>)\prod_{k=1}^d\int_{\bbR}\frac{1}{(2\pi)^{d/2}}\exp(y_k^2/2)\exp(i(\Sigma^{1/2}t)_ky_k)dy_k\\
+&=&\exp(i<t,m>)\prod_{k=1}^d\Phi((\Sigma^{1/2}t)_k)\\
+&=&\exp(i<t,m>)\prod_{k=1}^d\exp(-(\Sigma^{1/2}t)_k^2/2)\\
+&=&\exp(i<t,m>)\exp\Big(-\frac{1}{2}\sum_{k=1}^d(\Sigma^{1/2}t)_k^2\Big)\\
+&=&\exp(i<t,m>)\exp\big(-\frac{1}{2}<\Sigma^{1/2}t,\Sigma^{1/2}t>\big)\\
+&=&\exp(i<t,m>)\exp\big(-\frac{1}{2}<\Sigma^t,t>\big),
+\end{eqnarray*}
+%------------------- 
+où $\Phi$ est la fonction caractéristique de la loi normale centrée réduite. On reconnaît bien la fonction caractéristique de $X$.\\
+
+Si $\Sigma$ n'est pas définie positive, soit $E=Ker(\Sigma)$. On a $dim(E)\geq1$. 
+\rappel{Si $\Sigma$ est symétrique semi-définie positive, alors\\ 
+$\Sigma x=0\Leftrightarrow x^t\Sigma x=0$.}
+De plus, comme $\Sigma$ est symétrique et positive, on a 
+%------------------- 
+\begin{eqnarray*}
+x\in E
+&\Leftrightarrow& <\Sigma x,x>=0\\
+&\Leftrightarrow& <\Espe[(X-m)(X-m)^t]x,x>=0\\
+&&=\Espe[<(X-m)^tx,(X-m)^tx>]=\Espe[\|(X-m)^tx\|^2]\\
+&\Leftrightarrow& \|(X-m)^tx\|^2=0=<X-m,x>^2,\quad \Proba-ps.
+\end{eqnarray*}
+%------------------- 
+En prenant pour $x$ les vecteurs d'une base de $E$, on obtient que $X-m\in Ker(\Sigma)^{\perp}$ qui est de dimension $<d$, donc de mesure nulle pour la mesure de Lebesgue sur $\bbR^d$.
+\rappel{une mesure $\mu$ a une densité par rapport à $\nu$ si pour tout $A\in\Tribu$, $\nu(A)=0\Rightarrow \mu(A)=0$.}
+On a donc $\lambda(X\in\bbR^d)=\lambda(m+Ker(\Sigma)^{\perp})=0$, mais $\Proba(X\in\bbR^d)=1$. Il n'y a donc pas de densité. On dit que c'est une loi gaussienne dégénérée.
+\findemo\\
+%=========================
+
+%=========================
+\exe
+Soit $Y$ une variable aléatoire réelle de loi $\cN(0,1)$, et $X=(Y,Y,\ldots,Y)\in\bbR^d$. Alors $X$ est bien un vecteur gaussien car $<X,u>=\big(\sum_{k=1}^du_i\big)Y$ suit une loi normale. C'est un vecteur gaussien dégénéré car il prend ses valeurs dans un sous-espace vectoriel de dimension $1$.
+\finexe
+%=========================
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Indépendance}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Les marginales des vecteurs gaussiens ont des propriétés spécifiques vis-à-vis de l'indépendance.
+
+%=========================
+\begin{prop}
+Soit $X=(X_1,\ldots,X_d)$ un vecteur gaussien d'espérance $m$ et de matrice de variance-covariance $\Sigma$, alors la marginale $X_k$ suit la loi normale de paramètres $(m_k,\Sigma_{kk})$.
+\end{prop}
+%=========================
+
+%=========================
+\demo
+Soit $(e_k)_{1\leq k\leq d}$ la base canonique de $\bbR^d$. On a $X_k=<X,e_k>$, donc
+%------------------- 
+\begin{eqnarray*}
+\Phi_{X_k}(t)&=&\Espe[\exp(it X_k)]\\
+&=&\Espe[\exp it<X_k,te_k>]\\
+&=&\Phi_X(te_k)\\
+&=&\exp(i<te_k,m>)\exp\Big(-\frac{1}{2}<\Sigma te_k,te_k>\Big)\\
+&=&\exp(itm_k)\exp\big(-t^2\Sigma_{kk}/2\big),
+\end{eqnarray*}
+%------------------- 
+et on reconnaît la fonction caractéristique de la loi voulue.
+\findemo
+%=========================
+
+%=========================
+\begin{prop}
+Soit $X=(X_1,\ldots,X_d)$ un vecteur gaussien d'espérance $m$ et de matrice de variance-covariance $\Sigma$, alors les marginales $(X_k)_{1\leq k\leq d}$ sont indépendantes si et seulement si elles sont non corrélées deux à deux.
+\end{prop}
+%=========================
+
+%=========================
+\demo
+Si elles sont indépendantes, alors elles sont non corrélées deux à deux, c'est toujours vrai.\\
+Réciproquement, si les variables sont non corrélées deux à deux, alors la matrice $\Sigma$ est diagonale et
+%------------------- 
+\begin{eqnarray*}
+\Phi_{X}(t)
+&=&\exp(i<t,m>)\exp\Big(-\frac{1}{2}<\Sigma t,t>\Big)\\
+&=&\exp\Big(i\sum_{k=1}^dm_kt_k-\frac{1}{2}\Sigma_{kk}t-k^2\Big)\\
+&=&\prod_{k=1}^d\exp\Big(im_kt_k-\frac{1}{2}\Sigma_{kk}t-k^2\Big)\\
+&=&\prod_{k=1}^d\Phi_{X_k}(t_k),
+\end{eqnarray*}
+%------------------- 
+d'où l'indépendance.
+\findemo\\
+%=========================
+
+On peut généraliser ce résultat à des sous-vecteurs de $X$ de taille quelconque et disjoints, y compris dans d'autres bases que la base canonique. On commence par généraliser la notion de covariance à des vecteurs.
+
+%=========================
+\begin{defi}
+Soit $X$ une variable aléatoire à valeurs dans $\bbR^p$ et $Y$ une variable aléatoire à valeurs dans $\bbR^q$. La matrice d'inter-covariance de $X$ et $Y$ est définie par
+%------------------- 
+\begin{equation*}
+(\Lambda_{X,Y})_{ij}=\Espe[(X_i-\Espe[X_i])(Y_j-\Espe[Y_j])],
+\end{equation*}
+%------------------- 
+pour $1\leq i\leq p$, $1\leq j\leq q$. On dit que les vecteurs $X$ et $Y$ sont non corrélés si $\Lambda_{XY}=0$.
+\end{defi}
+%=========================
+
+%=========================
+\exe
+Si $p=q=1$, on reconnaît la définition de covariance. Si $p=q$, $\Lambda_{X,X}$ est la matrice de variance-covariance de $X$.
+\finexe
+%=========================
+
+%=========================
+\begin{prop}
+Soit $X$ un vecteur gaussien de $\bbR^d$ et $E_1,\ldots E_n$ des sous-espaces vectoriels de $\bbR^d$ en somme directe (tout vecteur de $\bbR^d$ se décompose de façon unique en une somme de vecteurs de chacun des $E_k$). Soit $X=\sum_{k=1}^nY^{(k)}$ la décomposition de $X$ dans cette somme directe. Alors, les $Y^{(k)}$ sont des vecteurs gaussiens et ils sont indépendants si et seulement si ils sont non corrélés deux à deux.
+\end{prop}
+%=========================
+
+%=========================
+\demo
+Soit $P_k$ la projection sur l'espace $E_k$ (identifiée à sa matrice). C'est une application linéaire et $Y^{(k)}=P_kX$. Donc pour tout $u\in E_k$, $<Y^{(k)},u>=<P_kX,u>=<X,P_k^tu>$. Comme $P_k^tu$ est dans $\bbR^d$, $<Y^{(k)},u>=<X,P_k^tu>$ suit bien une loi normale. donc $Y$ est un vecteur gaussien.\\
+Si les $(Y^{(k)})$ sont indépendantes, elles sont non-corrélées puisque 
+%------------------- 
+\begin{equation*}
+(\Lambda_{Y^{(k)},Y^{(\ell)}})_{ij}=\Espe[(Y^{(k)}_i-\Espe[Y^{(k)}_i])(Y^{(\ell)}_j-\Espe[Y^{(\ell)}_j])]=0.
+\end{equation*}
+%------------------- 
+Réciproquement, si les $(Y^{(k)})$ sont non corrélées, soit $(u_1,\ldots,u_n)\in E_1\times\cdots\times E_n$, on pose $Z=(<Y^{(1)},u_1>,\ldots,<Y^{(n)},u_n>)\in\bbR^n$. C'est un vecteur gaussien de $\bbR^n$ car pour tout $v\in\bbR^n$ on a
+%------------------- 
+\begin{equation*}
+<v,Z>=\sum_{k=1}^n<Y^{(k)},u_k>v_k=\sum_{k=1}^n<Y^{(k)},u_kv_k>
+\end{equation*}
+%------------------- 
+est encore une combinaison linéaire des coordonnées de $X$, donc suit une loi normale. Sa matrice de variance-covariance est 
+%------------------- 
+\begin{eqnarray*}
+M_{ij}
+&=&\Espe[(<Y^{(i)},u_i>-\Espe[<Y^{(i)},u_i>])(<Y^{(j)},u_j>-\Espe[<Y^{(j)},u_j>])]\\
+&=&\Espe[<Y^{(i)}-\Espe[Y^{(i)}],u_i><Y^{(j)}-\Espe[Y^{(j)}],u_j>]\\
+&=&\sum(\Lambda_{Y^{(i)},Y^{(j)}})_{kl}(u_i)_k(u_j)_l\\
+&=&<u_i,\Lambda_{Y^{(i)},Y^{(j)}})u_j>
+\end{eqnarray*}
+%-------------------
+qui vaut $0$ si $i\neq j$ par hypothèse. Donc $M$ est diagonale et les coordonnées de $Z$ sont indépendantes.
+On a alors
+%------------------- 
+\begin{eqnarray*}
+\Phi_{(Y^{(1)},\ldots,Y^{(n)})}(u_1,\ldots,u_n)
+&=&\Espe[\exp(i\sum_{k=1}^n<Y^{(k)},u_k>)]\\
+&=&\Espe[\prod_{k=1}^n\exp(i<Y^{(k)},u_k>)]\\
+&=&\prod_{k=1}^n\Espe[\exp(i<Y^{(k)},u_k>)]\\
+&=&\prod_{k=1}^n\Phi_{Y^{(k)}}(u_k)
+\end{eqnarray*}
+%------------------- 
+d'où l'indépendance.
+\findemo\\
+%=========================
+
+%=========================
+\cex
+Ces résultats sont valables sous l'hypothèse que le vecteur global $X$ d'origine est gaussien. Soit $X$ de loi $\cN(0,1)$ et $a$ un scalaire. On pose 
+%------------------- 
+\begin{equation*}
+Y_a=-X\1_{|X|\leq a}+X\1_{|X|>a}=X(2\1_{|X|> a}-1)=X(1-2\1_{|X|\leq a}).
+\end{equation*}
+%-------------------
+Alors $Y_a$ suit la loi $\cN(0,1)$. En effet, on a pour toute fonction $f$ mesurable bornée
+%------------------- 
+\begin{eqnarray*}
+\Espe[f(Y_a)]
+&=&\int_{-\infty}^{+\infty}\frac{1}{\sqrt{2\pi}}f(x(1-2\1_{|X|\leq a}))\exp(-x^2/2)dx\\
+&=&\int_{-a}^{+a}\frac{1}{\sqrt{2\pi}}f(-x)\exp(-x^2/2)dx+\int_{[-a,a]^c}\frac{1}{\sqrt{2\pi}}f(x)\exp(-x^2/2)dx\\
+&=&\int_{-\infty}^{+\infty}\frac{1}{\sqrt{2\pi}}f(x)\exp(-x^2/2)dx
+\end{eqnarray*}
+%------------------- 
+en faisant le changement de variable $y=-x$. La covariance de $X$ et $Y_a$ est
+%------------------- 
+\begin{eqnarray*}
+\Espe[XY_a]
+&=&\Espe[X^2(1-2\1_{|X|\leq a})]\\
+&=&\Espe[X^2]-2\Espe[X^2\1_{|X|\leq a}]\\
+&=&1-2\Espe[X^2\1_{|X|\leq a}].
+\end{eqnarray*}
+%------------------- 
+Or l'application qui à $a$ associe 
+%------------------- 
+\begin{eqnarray*}
+2\Espe[X^2\1_{|X|\leq a}]
+&=&2\int_{-a}^a\frac{x^2}{\sqrt{2\pi}}e^{-x^2/2}dx
+\end{eqnarray*}
+%------------------- 
+est une fonction continue, croissante, nulle en $a=0$ et qui tend vers $2$ lorsque $a$ tend vers l'infini. Il existe donc une valeur $0<a^*<\infty$ pour laquelle cette quantité vaut $1$.
+On a alors $\Cov(X,Y_{a^*})=0$, donc les deux variables sont non corrélées. Cependant, $X$ et $Y_{a^*}$ ne sont pas indépendantes car
+%------------------- 
+\begin{eqnarray*}
+\Proba(X>a^*, Y_{a^*}>{a^*})
+&=&\Proba(X>a^*, X>{a^*})\\
+&=&\Proba(X>a^*)\\
+&\neq&\Proba(X>a^*)^2=\Proba(X>a^*)\Proba(Y_{a^*}>{a^*})
+\end{eqnarray*}
+%------------------- 
+car $a^*<\infty$. Ceci s'explique par le fait que
+ $(X,Y_{a^*})$ n'est pas un vecteur gaussien : $X+Y_{a^*}=2X\1_{|X|> {a^*}}$ n'est pas gaussienne car 
+%------------------- 
+\begin{eqnarray*}
+\Espe[f(X+Y_{a^*})]
+&=&\int_{-\infty}^{+\infty}\frac{1}{\sqrt{2\pi}}f(2x\1_{|X|> {a^*}}))\exp(-x^2/2)dx\\
+&=&\int_{[-{a^*},{a^*}]^c}\frac{1}{\sqrt{2\pi}}f(2x)\exp(-x^2/2)dx\\
+&=&\int_{-\infty}^{+\infty}\frac{1}{2\sqrt{2\pi}}\1_{|u|> 2{a^*}}f(u)\exp(-u^2/8)dx
+\end{eqnarray*}
+%------------------- 
+$\frac{1}{2\sqrt{2\pi}}\1_{|u|> 2{a^*}}\exp(-u^2/8)$ n'est pas une densité gaussienne. On peut donc en conclure que $(X,Y_{a^*})$ n'est pas un vecteur gaussien.
+\fincex
+%=========================
+
+%=========================
+\begin{prop}
+Soit $X$ une variable aléatoire à valeurs dans $\bbR^p$ et $Y$ une variable aléatoire à valeurs dans $\bbR^q$ et $Z=(X,Y)$. Si $X$ et $Y$ sont indépendantes, alors $Z$ est gaussien si et seulement si $X$ et $Y$ le sont.
+\end{prop}
+%=========================
+
+%=========================
+\demo
+Si $Z$ est un vecteur gaussien, alors $X$ et $Y$ aussi car toute combinaison linéaire de $X$ (ou $Y$) est une combinaison linéaire de $Z$ donc suit une loi normale.\\
+Réciproquement, par indépendance, la fonction caractéristique de $Z$ est
+%------------------- 
+\begin{eqnarray*}
+\Phi_Z(s,t)&=&\Espe[\exp(i(<s,X>+<t,Y>)]\\
+&=&\Phi_X(s)\Phi_Y(t)\\
+&=&\exp(i<s,m_X>)\exp\Big(-\frac{1}{2}<\Sigma_X s,s>\Big)\exp(i<t,m_Y>)\exp\Big(-\frac{1}{2}<\Sigma_Y t,t>\Big)\\
+&=&\exp(i<(s,t),(m_X,m_Y)>)\exp\Big(-\frac{1}{2}<\Sigma (s,t),(s,t)>\Big),
+\end{eqnarray*}
+%------------------- 
+où $\Sigma$ est la matrice constitué des deux blocs diagonaux $\Sigma_X$ et $\Sigma_Y$ et $0$ ailleurs. Donc $Z$ est gaussienne.
+\findemo
+%=========================
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Lois satellites des lois gaussiennes}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Soit $(X_n)$ une suite de variables aléatoires indépendantes et de même loi ayant un moment d'ordre $2$. On a vu comment construire des estimateurs empiriques $\wb{X}_n$ de l'espérance et $S^2_n$ de la variance à l'aide de la loi des grands nombres. Ils sont sans biais et convergents. On vu aussi comment construire un intervalle de confiance de l'espérance à partir de $\wb{X}_n$ grâce au TCL, lorsque la variance est connue. On cherche maintenant à construire un intervalle de confiance pour la variance, que l'espérance soit connue ou non.
+
+%=========================
+\begin{defi}
+On dit qu'une variable aléatoire réelle $X$ suit une loi du $\chi^2$ à $n$ degrés de liberté si elle peut s'écrire comme la somme des carrés de $n$ variables aléatoires indépendantes de même loi normale centrée réduite.
+\end{defi}
+%=========================
+
+%=========================
+\begin{prop}
+La densité de la loi du $\chi^2$ à $n$ degrés de liberté est 
+%------------------- 
+\begin{equation*}
+f_n(x)=\frac{(1/2)^{n/2}}{\Gamma(n/2)}x^{n/2-1}\exp(-x/2)\1_{\bbR^+}(x),
+\end{equation*}
+%-------------------
+où $\Gamma(x)$ est la fonction Gamma $\Gamma(x)=\int_0^{+\infty}t^{x-1}\exp(-t)dt$. On rappelle que $\Gamma(n+1)=n!$, $\Gamma(x+1)=x\Gamma(x)$ et $\Gamma(1/2)=\sqrt{\pi}$. En particulier, selon la parité de $n$, on a
+%------------------- 
+\begin{eqnarray*}
+f_{2n}(x)&=&\frac{(1/2)^{n}}{(n-1)!}x^{n-1}\exp(-x/2)\1_{\bbR^+}(x),\\
+f_{2n+1}(x)&=&\frac{(1/2)^{n+1/2}}{\sqrt{\pi}(n-1)!}x^{n-1/2}\exp(-x/2)\1_{\bbR^+}(x),
+\end{eqnarray*}
+%-------------------
+voir Figure \ref{fig:chi} pour une représentation graphique.
+%-------------------
+\begin{figure}
+\begin{center}
+\includegraphics[width=.5\textwidth]{IMG/chisq.pdf}
+\end{center}
+\caption{Densité de la loi du $\chi^2$ à $n=1$ (bleu), $2$ (orange), $3$ (jaune), $4$ (violet) et $5$ (vert) degrés de liberté.}
+\label{fig:chi}
+\end{figure}
+%-------------------
+\end{prop}
+%=========================
+
+%=========================
+\demo
+Faisons la démonstration par récurrence sur $n$ par pas de deux. Pour $n=1$, on a $X=X_1^2$ avec $X_1$ de loi $\cN(0,1)$.
+Soit $h$ une fonction mesurable bornée. On a, en utilisant la symétrie puis en faisant le changement de variable $y=x^2$
+%------------------- 
+\begin{eqnarray*}
+\Espe[h(X)]&=&\Espe[h(X_1^2)]\\
+&=&\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}h(x^2)\exp(-x^2/2)dx\\
+&=&2\int_{0}^{\infty}\frac{1}{\sqrt{2\pi}}h(x^2)\exp(-x^2/2)dx\\
+&=&\int_{0}^{\infty}\frac{1}{\sqrt{2\pi}}h(y)y^{-1/2}\exp(-y/2)dy,
+\end{eqnarray*}
+%------------------- 
+on reconnaît la densité annoncée.\\
+Pour $n=2$, on a $X=X_1^2+X_2^2$ avec $X_1$ et $X_2$ indépendantes de loi $\cN(0,1)$.
+Soit $h$ une fonction mesurable bornée. On a, en utilisant la symétrie puis en faisant le changement de variable $(y_1,y_2)=(x_1,x_1^2+x_2^2)$.
+%------------------- 
+\begin{eqnarray*}
+\Espe[h(X)]&=&\Espe[h(X_1^2+X_2^2)]\\
+&=&\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}\frac{1}{{2\pi}}h(x_1^2+x_2^2)\exp(-x_1^2/2)\exp(-x_2^2/2)dx_1dx_2\\
+&=&4\int_{0}^{\infty}\int_{0}^{\infty}\frac{1}{{2\pi}}h(x_1^2+x_2^2)\exp(-(x_1^2+x_2^2)/2)dx_2dx_1\\
+&=&4\int_{0}^{\infty}\int_{y_1^2}^{\infty}\frac{1}{{2\pi}}h(y_2)\exp(-y_2/2)\frac{1}{2\sqrt{y_2-y_1^2}}dy_2dy_1\\
+&=&2\int_{0}^{\infty}\frac{1}{2\pi}h(y_2)\exp(-y_2/2)\int_{0}^{\sqrt{y_2}}\frac{1}{\sqrt{y_2-y_1^2}}dy_1dy_2.
+\end{eqnarray*}
+%------------------- 
+On fait maintenant le changement de variable $u=y_1/\sqrt{y_2}$
+%------------------- 
+\begin{eqnarray*}
+\Espe[h(X)]&=&\Espe[h(X_1^2+X_2^2)]\\
+&=&\int_{0}^{\infty}\frac{1}{\pi}h(y_2)\exp(-y_2/2)\int_{0}^{1}\frac{y_2^{-1/2}}{\sqrt{1-u^2}}y_2^{1/2}dudy_2\\
+&=&\int_{0}^{\infty}\frac{1}{\pi}h(y_2)\exp(-y_2/2)(\arcsin(1)-\arcsin(0))dy_2\\
+&=&\int_{0}^{\infty}\frac{1}{2}h(y_2)\exp(-y_2/2)dy_2
+\end{eqnarray*}
+%------------------- 
+on reconnaît la densité annoncée.\\
+Hypothèse de récurrence au rang $n$\\
+Hérédité : soit $X=X_1^2+\cdots+X_n^2+X_{n+1}^2+X_{n+2}^2$ avec les $X_k$ de loi $\cN(0,1)$ indépendantes. On a $X=Y+Z$ avec $Y$ indépendante de $Z$, $Y$ suivant une loi du $\chi^2$ à $n$ degrés de liberté et $Z$ suivant une loi du $\chi^2$ à $2$ degrés de liberté. On a alors
+%------------------- 
+\begin{eqnarray*}
+\Espe[h(X)]&=&\Espe[h(Y+Z)]\\
+&=&\int_{0}^{\infty}\int_{0}^{\infty}h(y+z)\frac{(1/2)^{n/2}}{\Gamma(n/2)}y^{n/2-1}\exp(-y/2)\frac{1}{2}\exp(-z/2)dydz\\
+\end{eqnarray*}
+%------------------- 
+On pose maintenant $u=y+z$. On obtient
+%------------------- 
+\begin{eqnarray*}
+\Espe[h(X)]&=&\Espe[h(Y+Z)]\\
+&=&\int_{0}^{\infty}\int_{y}^{\infty}h(u)\frac{(1/2)^{n/2}}{\Gamma(n/2)}y^{n/2-1}\exp(-u/2)\frac{1}{2}dydu\\
+&=&\int_{0}^{\infty}h(u)\frac{(1/2)^{(n+2)/2}}{\Gamma(n/2)}\exp(-u/2)\int_{0}^{u}y^{n/2-1}dydu\\
+&=&\int_{0}^{\infty}h(u)\frac{(1/2)^{(n+2)/2}}{\Gamma(n/2)}\exp(-u/2)\frac{2}{n}u^{n/2}du\\
+&=&\int_{0}^{\infty}h(u)\frac{(1/2)^{(n+2)/2}}{\Gamma((n+2)/2)}u^{(n+2)/2-1}\exp(-u/2)du,
+\end{eqnarray*}
+%-------------------
+en utilisant $\Gamma((n+2)/2)=\frac{n}{2}\Gamma(n/2)$.
+\findemo
+%=========================
+
+%=========================
+\begin{prop}
+Soit $(Y_n)$ une suite de variables aléatoires indépendantes et de même loi normale centrée réduite. Alors pour tout $n$, $Z_n=\sqrt{n}\wb{Y}_n$ et $T_n=\sum_{k=1}^n(Y_k-\wb{Y}_n)^2$ sont indépendantes. De plus, $Z_n$ suit une loi normale centrée réduite et $T_n$ suit une loi du $\chi^2$ à $n-1$ degrés de liberté.
+\end{prop}
+%=========================
+
+%=========================
+\demo
+La preuve est caractéristique des techniques gaussiennes. On se place dans une base orthonormée de $\bbR^n$ dont le premier vecteur est $u=(1,1,\ldots,1)/\sqrt{n}$, et on note $U=(U_1,\ldots,U_n)$ les coordonnées de $Y=(Y_1,\ldots,Y_n)$ dans cette base. Alors
+%------------------- 
+\begin{equation*}
+\sum_{k=2}^nU_k^2=\|U-U_1u\|^2=\|Y-<Y,u>u\|^2=\|Y-\wb{Y}_n\|^2=\sum_{k=1}^n(Y_k-\wb{Y}_n)^2.
+\end{equation*}
+%-------------------
+Comme les $(Y_k)$ sont indépendants de loi normale centrée réduite, $Y$ suit la loi $\cN(0,I_n)$, et $U$ aussi puisque c'est un changement de base orthonormée. Ainsi, $U_1=Z_n=\sqrt{n}\wb{Y}_n$ est indépendant de $\sum_{k=2}^nU_k^2=T_n$, $Z_n$ suit une loi normale centrée réduite et $T_n$ suit une loi du $\chi^2$ à $n-1$ degrés de liberté.
+\findemo\\
+%=========================
+
+%=========================
+\exe Soit $(X_1,\ldots,X_n)$ un échantillon aléatoire de loi $\cN(m,\sigma^2)$. On veut estimer $\sigma^2$. Par la loi des grands nombres, 
+%------------------- 
+\begin{equation*}
+S^2_n=\frac{1}{n-1}\sum_{k=1}^n(X_k-\wb{X}_n)^2
+\end{equation*}
+%-------------------
+est un estimateur sans biais convergent de $\sigma^2$. 
+On pose $Y_k=(X_k-m)/\sigma$. On a alors $\wb{X}_n=\sigma\wb{Y}_n+m$ et  $\sum_{k=1}^n(X_k-\wb{X}_n)^2=\sigma^2\sum_{k=1}^n(Y_k-\wb{Y}_n)^2$. On a donc que $\frac{n-1}{\sigma^2}S^2_n$ suit la loi du $\chi^2$ à $n-1$ degrés de liberté. On peut ainsi construire des intervalles de confiance de probabilité $\alpha$ symétriques ou asymétriques. Soit $\chi^2_{\beta}(m)$ le quantile d'ordre $\beta$ de la loi du $\chi^2$ à $m$ degrés de liberté. On a donc
+%------------------- 
+\begin{eqnarray*}
+\Proba(\frac{n-1}{\sigma^2}S^2_n\leq \chi^2_{\alpha}(n-1))&=&\alpha\\
+\Proba(\frac{n-1}{\sigma^2}S^2_n\geq \chi^2_{1-\alpha}(n-1))&=&\alpha\\
+\Proba(\chi^2_{(1-\alpha)/2}(n-1)\leq\frac{n-1}{\sigma^2}S^2_n\leq \chi^2_{(1+\alpha)/2}(n-1))&=&\alpha
+\end{eqnarray*}
+%-------------------
+On obtient les intervalles correspondants pour $\sigma^2$
+%------------------- 
+\begin{eqnarray*}
+\big[\frac{(n-1)S^2_n}{\chi^2_{\alpha}(n-1)}&;&+\infty\big[\\
+\big]-\infty&;&\frac{(n-1)S^2_n}{\chi^2_{1-\alpha}(n-1)}\big]\\
+\big[\frac{(n-1)S^2_n}{\chi^2_{(1+\alpha)/2}(n-1)}&;&\frac{(n-1)S^2_n}{\chi^2_{(1-\alpha)/2}(n-1)}\big].
+\end{eqnarray*}
+%-------------------
+La loi du $\chi^2$ est tabulée, on peut donc calculer explicitement ces valeurs.
+\finexe\\
+%=========================
+
+On revient maintenant vers la construction d'intervalle de confiance pour l'espérance d'une loi gaussienne lorsque sa variance est inconnue. On souhaite tout naturellement remplacer la variance par son estimateur. On commence par étudier la loi obtenue.
+
+%=========================
+\begin{defi}
+On dit qu'une variable aléatoire réelle $X$ suit une loi de Student à $n$ degrés de liberté si $X$ peut s'écrire comme 
+%------------------- 
+\begin{equation*}
+X=\frac{U}{\sqrt{\frac{V}{n}}},
+\end{equation*}
+%-------------------
+où $U$ suit une loi $\cN(0,1)$, $V$ suit une loi $\chi^2(n)$ et $U$ et $V$ sont indépendantes.
+\end{defi}
+%=========================
+
+%=========================
+\begin{prop}
+La densité de la loi de Student à $n$ degrés de liberté est 
+%------------------- 
+\begin{equation*}
+f_n(x)=\frac{1}{\sqrt{\pi n}}\frac{\Gamma((n+1)/2)}{\Gamma(n/2)}\big(1+\frac{x^2}{n}\big)^{-\frac{n+1}{2}}.
+\end{equation*}
+%-------------------
+où $\Gamma(x)$ est la fonction Gamma $\Gamma(x)=\int_0^{+\infty}t^{x-1}\exp(-t)dt$, voir Figure \ref{fig:student} pour une représentation graphique.
+%-------------------
+\begin{figure}
+\begin{center}
+\includegraphics[width=.5\textwidth]{IMG/student.pdf}
+\end{center}
+\caption{Densité de la loi de Student à $n=1$ (bleu), $2$ (orange), $3$ (jaune), $4$ (violet) et $5$ (vert) degrés de liberté.}
+\label{fig:student}
+\end{figure}
+%-------------------
+\end{prop}
+%=========================
+
+%=========================
+\demo
+Soit $h$ une fonction continue bornée. On a, en utilisant l'indépendance de $U$ et $V$ et en faisant le changement de variable $x=\sqrt{n}u/\sqrt{v}$
+%------------------- 
+\begin{eqnarray*}
+\Espe[h(X)]
+&=&\Espe[h(\sqrt{n}U/\sqrt{V})]\\
+&=&\int_{-\infty}^\infty\int_{0}^\infty h(\sqrt{n}u/\sqrt{v})\frac{1}{\sqrt{2\pi}}\exp(-u^2/2)\frac{(1/2)^{n/2}}{\Gamma(n/2)}v^{n/2-1}\exp(-v/2)dudv\\
+&=&\frac{1}{\sqrt{2\pi}}\frac{(1/2)^{n/2}}{\Gamma(n/2)}\int_{-\infty}^\infty\int_{0}^\infty h(x)\exp(-x^2v/(2n))v^{n/2-1}\exp(-v/2)\frac{\sqrt{v}}{\sqrt{n}}dvdx\\
+&=&\frac{1}{\sqrt{2\pi n}}\frac{(1/2)^{n/2}}{\Gamma(n/2)}\int_{-\infty}^\infty h(x)\int_{0}^\infty \exp(-v(1+x^2/n)/2)v^{(n+1)/2-1}dvdx.
+\end{eqnarray*}
+%-------------------
+On fait le changement de variable $y=v(1+x^2/n)/2$ pour faire apparaître la fonction $\Gamma$ dans l'intégrale en $v$.
+%------------------- 
+\begin{eqnarray*}
+\lefteqn{\Espe[h(X)]}\\
+&=&\frac{1}{\sqrt{2\pi n}}\frac{(1/2)^{n/2}}{\Gamma(n/2)}\int_{-\infty}^\infty h(x)\int_{0}^\infty\exp(-y)2^{(n+1)/2-1}(x^2/n+1)^{-(n+1)/2+1}\frac{2dy}{(x^2/n+1)}dx\\
+&=&\frac{1}{\sqrt{\pi n}}\frac{1}{\Gamma(n/2)}\int_{-\infty}^\infty h(x)(x^2/n+1)^{-(n+1)/2}\Gamma((n+1)/2)dx,
+\end{eqnarray*}
+%-------------------
+d'où la densité.
+\findemo
+%=========================
+
+%=========================
+\begin{prop}
+Soit $(X_n)$ une suite de variables aléatoires indépendantes et de même loi $\cN(m,\sigma^2)$. Alors la statistique
+%------------------- 
+\begin{equation*}
+W_n=\frac{\sqrt{n}(\wb{X}_n-m)}{\sqrt{S^2_n}}
+\end{equation*}
+%-------------------
+suit une loi de Student à $n-1$ degrés de liberté.
+\end{prop}
+%=========================
+
+%=========================
+\demo
+On sait que $U=\sqrt{n}(\wb{X}_n-m)/\sigma$ suit une loi $\cN(0,1)$, et d'après la proposition sur la loi du $\chi^2$, $V=\frac{n-1}{\sigma^2}S^2_n$ suit la loi du $\chi^2$ à $(n-1)$ degré de liberté et de plus, $U$ et $V$ sont indépendantes. Donc
+%------------------- 
+\begin{equation*}
+\frac{U}{\sqrt{V/(n-1)}}=\frac{\sqrt{n}(\wb{X}_n-m)}{\sigma}\frac{\sigma\sqrt{n-1}}{\sqrt{(n-1)S^2_n}}=W_n
+\end{equation*}
+%-------------------
+suit une loi de Student à $n-1$ degrés de liberté.
+\findemo\\
+%=========================
+
+%=========================
+\exe Soit $(X_1,\ldots,X_n)$ un échantillon aléatoire de loi $\cN(m,\sigma^2)$. On veut estimer $m$ alors que $\sigma^2$ est également inconnue. Par la loi des grands nombres, 
+%------------------- 
+\begin{equation*}
+\wb{X}_n=\frac{1}{n}\sum_{k=1}^nX_k
+\end{equation*}
+%-------------------
+est un estimateur sans biais convergent de $m$. On sait par ailleurs que $W_n$ suit la loi de Student à $n-1$ degrés de liberté.
+On peut ainsi construire un intervalle de confiance de probabilité $\alpha$ symétriques pour $m$. Comme la loi de Student est symétrique, on a 
+%------------------- 
+\begin{eqnarray*}
+\Proba(-t_{(1+\alpha)/2}(n-1)\leq W_n \leq t_{(1+\alpha)/2}(n-1))&=&\alpha
+\end{eqnarray*}
+%-------------------
+On obtient l'intervalle de confiance pour $m$
+%------------------- 
+\begin{eqnarray*}
+\Big[\wb{X}_n-t_{(1+\alpha)/2}(n-1)\sqrt{\frac{S^2_n}{n}}; \wb{X}_n+t_{(1+\alpha)/2}(n-1)\sqrt{\frac{S^2_n}{n}}\Big].
+\end{eqnarray*}
+%-------------------
+La loi de Student est tabulée, on peut donc calculer explicitement ces valeurs.
+\finexe
+%=========================
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Tests statistiques}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+On s'intéresse maintenant au test d'hypothèse, c'est-à-dire pouvoir répondre par oui ou non à une question concernant une loi à partir d'un échantillon.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Définition}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+Soit $\cP$ une famille de lois de probabilité sur un espace probabilisable $(E,\cE)$.
+%
+%=========================
+\begin{defi}
+On appelle \emph{hypothèse} l'énoncé de toute propriété relative à $\cP$.
+\end{defi}
+%========================
+
+Supposer une hypothèse vraie, c'est se restreindre à un sous-ensemble de $\cP$.\\
+
+%=========================
+\exe Sur $\RBR$, soit $\cP$ la famille des lois de probabilité absolument continues par rapport à la mesure de Lebesgue.\\
+H: "la loi considérée est une loi normale".\\
+Sur $\RBR$, soit $\cP$ la famille des lois normales.\\
+H: "la loi considérée est de moyenne nulle".
+\finexe\\
+%=========================
+
+Soit $\mu\in\cP$ et $(X_1,\ldots, X_n)$ un échantillon aléatoire de loi $\mu$.
+%
+%=========================
+\begin{defi}
+On appelle \emph{test} (ou test statistique, ou test d'hypothèse) toute règle de décision permettant de choisir entre deux hypothèses $H_0$ et $H_1$ pour la loi $\mu$ à partir d'un estimateur $T_n$ construit avec l'échantillon aléatoire $(X_1,\ldots, X_n)$.\\
+On dit que $T_n$ est la statistique de test, $H_0$ l'hypothèse nulle et $H_1$ l'hypothèse alternative.
+\end{defi}
+%========================
+
+L'hypothèse nulle et l'hypothèse alternative ne jouent pas des rôles symétriques. L'hypothèse nulle est l'hypothèse de travail qui sera retenue à défaut d'information contraire.\\
+
+%=========================
+\exe Test de moyenne de Student\\
+Sur $\RBR$, soit $\cP$ l'ensemble des lois normales. On souhaite tester\\
+$H_0$ : "$\mu$ est d'espérance nulle"\\
+contre l'alternative\\
+$H_1$ : "$\mu$ est d'espérance non nulle" (ou $>0$ ou $<0$)\\
+On prend la statistique de test $W_n=\frac{\sqrt{n}(\wb{X}_n)}{\sqrt{S^2_n}}$ qui ne dépend d'aucun paramètre inconnu. Sous $H_0$, on a vu que $W_n$ suit la loi de Student à $n-1$ degrés de liberté. Sous $H_1$, $\wb{X}_n\rightarrow m\neq0$ et $S_n^2\rightarrow \sigma^2$, donc $W_n\rightarrow \pm \infty$ presque surement. Donc sous $H_0$, en utilisant la symétrie de la loi de Student on obtient
+%------------------- 
+\begin{align*}
+\lefteqn{\Proba(|W_n|\leq F^{\leftarrow}_{t(n-1)}(\frac{\alpha}{2}))}\\
+&=\Proba(W_n\leq F^{\leftarrow}_{t(n-1)}(\frac{\alpha}{2}))-\Proba(W_n\leq -F^{\leftarrow}_{t(n-1)}(\frac{\alpha}{2}))\\
+&=\Proba(W_n>F^{\leftarrow}_{t(n-1)}(\frac{\alpha}{2}))-1+\Proba(W_n\leq F^{\leftarrow}_{t(n-1)}(\frac{\alpha}{2}))
+&=2(1-\frac{\alpha}{2})-1\\
+&=1-\alpha.
+\end{align*}
+%-------------------
+et sous $H_1$, $W_n\rightarrow \pm\infty$. La règle de décision est donc rejeter $H_0$ ssi $|W_n|> F^{\leftarrow}_{t(n-1)}(\frac{\alpha}{2}))$.
+\finexe
+%=========================
+%
+%=========================
+\begin{defi}
+On appelle \emph{risque} du test la probabilité de faire une erreur de décision. 
+\begin{itemize}
+\item le \emph{risque de première espèce $\alpha$}, ou niveau ou seuil du test est la probabilité de rejeter $H_0$ à tort. C'est un paramètre choisi par l'utilisatrice ou l'utilisateur, typiquement $5\%$.
+\item le \emph{risque de deuxième espèce $\beta$} est la probabilité de d'accepter $H_0$ à tort. La puissance du test est $\pi=1-\beta$ et est en général difficile à calculer.
+\end{itemize} 
+\end{defi}
+%========================
+
+%=========================
+\exe Test de moyenne de Student\\
+Pour  $H_1$ : "$\mu$ est d'espérance non nulle", la région de rejet pour un niveau $\alpha$ est \\
+$]-\infty,  F^{\leftarrow}_{t(n-1)}(\frac{\alpha}{2}))]\cup[F^{\leftarrow}_{t(n-1)}(\frac{\alpha}{2})),+\infty[$.\\
+Pour  $H_1$ : "$\mu$ est d'espérance $>0$", la région de rejet pour un niveau $\alpha$ est \\
+$[F^{\leftarrow}_{t(n-1)}(1-\alpha)),+\infty[$.\\
+Pour  $H_1$ : "$\mu$ est d'espérance $<0$", la région de rejet pour un niveau $\alpha$ est \\
+$]-\infty,  F^{\leftarrow}_{t(n-1)}(\alpha))]$.
+\finexe
+%=========================
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Test d'ajustement du $\chi^2$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+On considère maintenant l'espace fini $E=\{a_1,\ldots,a_d\}$ muni de la tribu de ses parties $\cE=\cP(E)$. Sur $(E,\cE)$, on considère l'ensemble $\cP$ des lois discrètes qui chargent tous les points de $E$, et $\mu$, $\mu_0$ deux lois de $\cP$. On note $p_i=\mu(a_i)$ et $p_i(0)=\mu_0(a_i)$ pour $1\leq i\leq d$. On souhaite tester
+\begin{itemize}
+\item $H_0$ : $\mu=\mu_0$ contre
+\item $H_1$ : $\mu\neq \mu_0$.
+\end{itemize} 
+%
+On dispose d'un échantillon aléatoire $(X_1,\ldots, X_n)$ de $\mu$ à partir duquel on définit, pour $1\leq i\leq d$
+%------------------- 
+\begin{align*}
+\hat p_i(n)&=\frac{1}{n}\sum_{k=1}^n\1_{(X_k=a_i)},\\
+\hat \mu_n&=\sum_{i=1}^d\hat p_i(n)\delta_{(a_i)}.
+\end{align*}
+%-------------------
+%
+On définit la statistique de test de la pseudo-distance du $\chi^2$ par
+%------------------- 
+\begin{align*}
+D_n^2&=n\sum_{i=1}^d\frac{(\hat p_i(n)-p_i(0))^2}{p_i(0)}.
+\end{align*}
+%-------------------
+%
+%=========================
+\begin{prop}
+Sous $H_0$, $D_n^2$ converge en loi vers la loi du chi-deux à $d-1$ degrés de liberté.
+Sous $H_1$, $D_n^2$ converge presque surement vers $+\infty$.
+\end{prop}
+%========================
+%
+%=========================
+\demo
+$\bullet$ Sous $H_1$, $\hat p_i(n)$ converge ps vers $p_i$ par la loi des grands nombres. Comme il existe au moins un $i$ pour lequel $p_i\neq p_i(0)$, alors $D_n^2$ converge presque surement vers $+\infty$.\\
+$\bullet$ Sous $H_0$, $\mu=\mu_0$. Pour $1\leq k\leq n$, on pose
+%------------------- 
+\begin{align*}
+Z_k=\Big(\frac{1}{\sqrt{p_1(0)}}(\1_{(X_k=a_1)}-p_1(0)),\ldots,\frac{1}{\sqrt{p_d(0)}}(\1_{(X_k=a_d)}-p_d(0))\Big).
+\end{align*}
+%-------------------
+Par le théorème central limite, on a 
+%------------------- 
+\begin{align*}
+\frac{1}{\sqrt{n}}\sum_{k=1}^n Z_k
+&=\sqrt{n}\Big(\frac{1}{\sqrt{p_1(0)}}(\hat p_1(n)-p_1(0)),\ldots,\frac{1}{\sqrt{p_d(0)}}(\hat p_d(n)-p_d(0))\Big)\\
+&\xrightarrow[\cL]{n\rightarrow\infty} \cN(0,\Var(Z_1)).
+\end{align*}
+%-------------------
+Or, on peut voir que \small
+%------------------- 
+\begin{align*}
+\lefteqn{\Var(Z_1)}\\
+&=\left(
+\begin{array}{ccccc}
+1-p_1(0)&-\sqrt{p_1(0)}\sqrt{p_2(0)}&\cdots&\cdots&-\sqrt{p_1(0)}\sqrt{p_n(0)}\\
+-\sqrt{p_2(0)}\sqrt{p_1(0)}&1-p_2(0)&-\sqrt{p_2(0)}\sqrt{p_3(0)}&\cdots&-\sqrt{p_2(0)}\sqrt{p_n(0)}\\
+\vdots&&&&\vdots\\
+-\sqrt{p_n(0)}\sqrt{p_1(0)}&\cdots&\cdots&-\sqrt{p_{n}(0)}\sqrt{p_{n-1}(0)}&1-p_n(0)
+\end{array}
+\right)\\
+&=I_d-\sqrt{p}\ {}^t\!\!\sqrt{p},
+\end{align*}\normalsize
+%-------------------
+où $\sqrt{p}=(\sqrt{p_1(0)},\ldots,\sqrt{p_n(0)})$.
+Soit $h$ l'application continue qui a un vecteur $x$ de $\bbR^d$ associe sa norme euclidienne. Alors 
+%------------------- 
+\begin{align*}
+D_n^2=h(\frac{1}{\sqrt{n}}\sum_{k=1}^n Z_k)\xrightarrow[\cL]{n\rightarrow\infty} h(Y),
+\end{align*}
+%-------------------
+où $Y$ est une variable aléatoire de loi normale centrée de variance $I_d-\sqrt{p}\ {}^t\!\!\sqrt{p}$. En diagonalisant la matrice $I_d-\sqrt{p}\ {}^t\!\!\sqrt{p}$ dans une base orthonormée, on voit que $h(Y)$ suit une loi su chi-deux à $p-1$ degrés de liberté ($I_d-\sqrt{p}\ {}^t\!\!\sqrt{p}$ est la matrice de la projection orthogonale sur Vect$(\sqrt{p})^\perp$).
+\findemo\\
+%=========================
+
+%=========================
+\exe Pour tester sa théorie génétique, Mendel croisa des pois tous jaunes et lisses et obtint à la première génération des pois jaunes ou verts et lisses ou ridés. Plus précisément, il obtint 315 pois jaunes et lisses, 108 pois verts et lisses, 101 pois jaunes et ridés et 32 pois verts et ridés. Est-ce que ces observations confirment ou non la théorie mendélienne ?\\
+
+On modélise l'expérience par $E=\{JL, JR, VL, VR\}$. L'hypothèse $H_0$ correspondant à la théorie mendélienne est $\mu=\mu_0=\frac{9}{16}\delta_{JL}+\frac{3}{16}\delta_{JR}+\frac{3}{16}\delta_{VL}+\frac{1}{16}\delta_{VR}$. La statistique de test vaut
+%------------------- 
+\begin{align*}
+D_n^2&=n\sum_{i=1}^d\frac{(\hat p_i(n)-p_i(0))^2}{p_i(0)}\\
+&=556\Big(\frac{(315/556-9/16)^2}{9/16}+\frac{(108/556-3/16)^2}{3/16}+\frac{(101/556-3/16)^2}{3/16}+\frac{(32/556-1/16)^2}{1/16}\Big)\\
+&=0.47.
+\end{align*}
+%-------------------
+qui est inférieur au quantile $F^{\leftarrow}_{\chi^2(555)}(0.95)=7.815$. Donc au niveau $5\%$, on ne rejette pas $H_0$ : l'expérience ne contredit pas la théorie mendélienne.
+\finexe
+%=========================
+

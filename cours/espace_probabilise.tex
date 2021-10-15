@@ -1,0 +1,873 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Espace de probabilité}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Soit $\Om$ un ensemble et $\POm$ l'ensemble de ses parties
+%-------------------
+\begin{equation*}
+\POm=\{A\ ;\ A\subset\Om\}.
+\end{equation*}
+%-------------------
+En général, l'ensemble $\Om$ représente l'ensemble des résultats possibles d'une expérience. Par exemple, pour modéliser le lancer d'une pièce on prendra $\Om=\{\text{pile},\text{face}\}$, pour modéliser des mesures de taille de femmes et d'hommes adultes on prendra $\Om=[1,2.5]$ (mètres), si on veut distinguer entre femmes et hommes, on prendra $\Om=\{F,H\}\times[1,2.5]$. On verra au chapitre suivant qu'on n'a pas besoin de préciser cet ensemble $\Om$ pour faire des calculs.
+%%%%%%%%%%%%%%%%%%
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+\section{Rappels sur les tribus}
+%%%%%%%%%%%%%%%%%%
+On va commencer par quelques rappels de théorie de la mesure sur la notion de tribu.
+%=========================
+\begin{defi}
+Un sous-ensemble $\Tribu$ de $\POm$ est une tribu (ou $\sigma$-algèbre) sur $\Om$ si
+%----------------------------
+\begin{enumerate}
+\item $\Om\in\Tribu$,
+\item $\Tribu$ est stable par complémentaire: pour tout $A\in\Tribu$, on a $A^c\in\Tribu$, où $A^c$ désigne le complémentaire de $A$ dans $\Om$: $A^c=\Om\backslash A=\{\omega\in \Om ; \omega\notin A\}$,
+\item $\Tribu$ est stable par union dénombrable: pour toute suite $(A_n)_{n\in\bbN}$ d'éléments de $\Tribu$, on a $\bigcup\limits_{n\in\bbN}A_n\in\Tribu$.
+\end{enumerate}
+%----------------------------
+\end{defi}
+%=========================
+%
+%=========================
+\begin{exem}
+La plus petite tribu sur $\Om$ est la tribu triviale ou grossière $\{\emptyset,\Om\}$, la plus grande est la tribu totale $\POm$. Ce sont bien des tribus car elles contiennent $\Om$, sont stables par complémentaires ($\Om^c=\emptyset$) et par union dénombrable (en faisant des unions de $\emptyset$ et $\Om$ on obtient toujours $\emptyset$ ou $\Om$).
+\end{exem}
+%=========================
+
+%=========================
+\begin{exem}
+Sur $\Om=[0,1]$, $\Tribu=\{\emptyset,[0,1/2], ]1/2,1],[0,1]\}$ est une tribu: elle contient $\Om$, elle est stable par complémentaire et par union dénombrable. Plus généralement, si $A\subset\Om$, alors $\Tribu=\{\emptyset,A,A^c,\Om\}$ est une tribu.
+\end{exem}
+%=========================
+
+%=========================
+\begin{cexem}
+L'ensemble des ouverts de $\bbR$ n'est pas une tribu car en général le complémentaire d'un ouvert n'est pas un ouvert.
+\end{cexem}
+%=========================
+
+%=========================
+\begin{cexem}
+Sur $\Om=\{a,b,c\}$, $\{\emptyset, \{a\},\{a,b\}, \Om\}$ n'est pas une tribu car non stable par complémentaire.
+\end{cexem}
+%=========================
+%
+%=========================
+\begin{prop}
+Soit $\Tribu$ une tribu sur $\Om$. Alors
+%----------------------------
+\begin{enumerate}
+\item $\emptyset\in\Tribu$,
+\item $\Tribu$ est stable par union finie,
+\item $\Tribu$ est stable par intersection finie,
+\item $\Tribu$ est stable par intersection dénombrable,
+\item $\Tribu$ est stable par différence: pour tous éléments $A$ et $B$ de $\Tribu$, on a $A\backslash B\in\Tribu$ (on rappelle que $A\backslash B=A\cap B^c$).
+\end{enumerate}
+%----------------------------
+\end{prop}
+%=========================
+%
+%=========================
+\begin{proof}
+    \begin{enumerate}%[itemsep=0pt,parsep=0pt]
+        \item L'ensemble vide est le complémentaire de $\Om$: $\emptyset=\Om^c$.
+        \item On complète l'union finie avec des $\emptyset$ pour se ramener à une union dénombrable.
+        \item Par complémentaire sur l'union, on passe à une intersection finie ou dénombrable.
+        \item Même argument qu'au 3.
+        \item Pour la différence, on a $A\backslash B=A\cap B^c$ et on utilise le point 3 et la stabilité par complémentaire.
+    \end{enumerate}
+\end{proof}
+%=========================
+%
+%=========================
+\begin{prop}
+Une intersection quelconque de tribus est une tribu.
+\end{prop}
+%=========================
+%
+%=========================
+\begin{proof} 
+Soit $(\cF_i)_{i\in I}$ une famille quelconque de tribus. Alors 
+\begin{enumerate}[itemsep=0pt,parsep=0pt]
+    \item  pour tout $i$, $\Om\in\cF_i$, donc $\Om\in\cap_I\cF_i$;
+    \item  si $A\in \bigcap_{i\in I}\cF_i$, alors pour tout $i\in I$, $A\in \cF_i$. Comme ce sont des tribus, on a que pour tout $i\in I$, $A^c\in \cF_i$, donc $A^c\in \bigcap_{i\in I}\cF_i$;
+    \item  si pour tout $n\in\bbN$, $A_n\in \bigcap_{i\in I}\cF_i$, alors pour tout $i\in I,n\in\bbN$, $A_n\in \cF_i$. Comme ce sont des tribus, on a que pour tout $i\in I$, $\cup_{n\in \bbN} A_n\in \cF_i$, donc $\bigcup_{n\in\bbN} A_n\in \bigcap_{i\in I}\cF_i$.
+\end{enumerate}
+\end{proof}
+%=========================
+
+%=========================
+\begin{cexem}
+En général, l'union de deux tribus n'est pas une tribu. 
+\sld{Soit $\Om=\{a,b,c\}$, $\Tribu_1=\big\{\emptyset, \Om, \{a\},\{b,c\}\big\}$, $\Tribu_2=\big\{\emptyset, \Om, \{b\},\{a,c\}\big\}$. Alors $\Tribu_1$ et $\Tribu_2$ sont des tribus, mais pas $\Tribu_1\cup\Tribu_2$ qui n'est pas stable par union finie car contient $\{a\}$ et $\{b\}$ mais pas leur union $\{a,b\}$.}
+\pl{
+    \rep{6cm}
+}
+\end{cexem}
+%=========================
+
+En général, il est difficile d'expliciter tous les éléments d'une tribu. On la décrit souvent par des éléments générateurs.
+%=========================
+\begin{defi}
+Soit $\Partie$ un sous-ensemble  de $\cP(\Omega)$. La tribu $\sigma(\Partie)$ engendrée par $\Partie$ est l'intersection de toutes les tribus contenant $\Partie$. C'est la plus petite tribu contenant $\Partie$. On appelle $\Partie$ système générateur de la tribu $\sigma(\Partie)$.
+\end{defi}
+%=========================
+
+On remarque que c'est bien une tribu, comme intersection de tribus.
+
+%=========================
+\begin{exem}
+$A\subset\Om$, $\sigma(A)=\{\emptyset,\Om,A,A^c\}$ est la plus petite tribu contenant $A$. 
+\end{exem}
+%=========================
+
+%=========================
+\begin{exem}
+Si $\Om$ est un espace topologique, on appelle tribu mesurable de $\Om$ la tribu engendrée par les ouverts de $\Om$. Un borélien est un ensemble appartenant à la tribu mesurable. 
+Sur $\bbR$, on notera $\BR$ la tribu des boréliens. On rappelle que c'est aussi la tribu engendrée par les intervalles, ou par les intervalles de la forme $]-\infty,x]$, $x\in\bbR$. Ainsi, il n'y a pas d'unicité du système générateur.
+\end{exem}
+%=========================
+%
+%=========================
+\begin{defi}
+On appelle espace probabilisable un couple $\OF$ où $\Om$ est un ensemble et $\Tribu$ une tribu sur $\Om$. On appelle \emph{événements} les éléments de $\Tribu$.
+\end{defi}
+%=========================
+%
+%=========================
+\begin{exem}
+L'ensemble des réels muni de la tribu mesurable $\RBR$, un ensemble $\Om$ fini muni de la tribu de ses parties $\Tribu=\POm$.
+\end{exem}
+%=========================
+%
+%%%%%%%%%%%%%%%%%%
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+\section{Loi de Probabilité}
+%%%%%%%%%%%%%%%%%% 
+On définit maintenant la notion de loi de probabilité. D'un point de vue de l'analyse, c'est une mesure positive finie qui charge l'ensemble à probabiliser avec un poids 1.
+%=========================
+\begin{defi}
+Soit $\OF$ un espace probabilisable. Une \emph{probabilité} $\Proba$ (ou \emph{mesure de probabilité}, ou \emph{loi de probabilité} ou \emph{loi}) sur cet espace est une application de $\Tribu$ dans $\bbR_+$ qui satisfait
+%----------------------------
+\begin{enumerate}
+\item $\Proba(\Om)=1$,
+\item $\Proba$ est $\sigma$-additive:  pour toute suite $(A_n)_{n\in\bbN}$ d'événements de $\Tribu$ deux à deux disjoints, on a 
+%-------------------
+\begin{equation*}
+\Proba\Big(\bigcup_{n\in\bbN}A_n\Big)=\sum_{n\in\bbN}\Proba(A_n).
+\end{equation*}
+%-------------------
+\end{enumerate}
+%----------------------------
+Le triplet $\OFP$ s'appelle \emph{espace probabilisé} ou \emph{espace de probabilité}.
+\end{defi}
+%=========================
+%
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{exem}
+\sld{
+Soit $\OF$ un espace probabilisable, $\omega\in\Om$, on définit la masse de Dirac en $\omega$ notée $\delta_\omega$ comme application de $\Tribu$ dans $\{0,1\}$ par $\delta_{\omega}(A)=\1_A(\omega)$ pour tout $A$ dans $\Tribu$. Alors $\delta_\omega$ est une probabilité sur $\OF$.
+En effet, $\delta_{\omega}(\Om)=1$ car $\omega\in\Om$ et si $(A_n)_{n\in\bbN}$ est une suite d'événements de $\Tribu$ deux à deux disjoints alors
+%-------------------
+\begin{align*}
+\omega \in \bigcup_{n\in\bbN}A_n &\Longleftrightarrow \text{ il existe un (unique) } n\in\bbN \text{ tel que } w\in A_n,\\
+\omega \notin \bigcup_{n\in\bbN}A_n &\Longleftrightarrow \text{ pour tout } n\in\bbN \text{ on a } w\notin A_n,
+\end{align*}
+%-------------------
+donc 
+%-------------------
+\begin{equation*}
+\delta_\omega(\bigcup_{n\in\bbN}A_n)=1\Longleftrightarrow \sum_{n\in\bbN}\delta_\omega(A_n)=1,
+\qquad
+\delta_\omega(\bigcup_{n\in\bbN}A_n)=0\Longleftrightarrow \sum_{n\in\bbN}\delta_\omega(A_n)=0,
+\end{equation*}
+%-------------------
+d'où l'égalité puisque $\delta_\omega(\bigcup_{n\in\bbN}A_n)$ ne peut prendre que les valeurs $0$ et $1$.
+}
+\pl{
+\rep{10cm}
+}
+\end{exem}
+%=========================
+
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{exem}
+\sld{
+Sur $\Om$ fini de cardinal $|\Om|$ muni de la tribu de ses parties $\POm$, on définit la loi uniforme (discrète) $\Proba$ par
+%-------------------
+\begin{equation*}
+\Proba(A)=\frac{|A|}{|\Om|},
+\end{equation*}
+%-------------------
+pour tout $A\subset\Om$, où $|A|$ désigne le cardinal de $A$. C'est bien une loi de probabilité sur $\Om$ car $\Proba(\Om)=1$ et le cardinal d'une union disjointe est la somme des cardinaux. On peut remarquer que 
+%-------------------
+\begin{equation*}
+\Proba=\frac{1}{|\Om|}\sum_{\omega\in\Om}\delta_{\omega},
+\end{equation*}
+%-------------------
+puisque le cardinal d'un ensemble correspond au nombre d'éléments de cet ensemble.
+}
+\pl{
+\rep{8cm}
+}
+\end{exem}
+%=========================
+
+\begin{rappel}
+Une mesure $\mu$ sur $\OF$ est une application de $\Tribu$ dans $\bbR_+$ $\sigma$-additive et telle que $\mu(\emptyset)=0$.
+\end{rappel}
+
+%=========================
+\begin{exem}
+Toute mesure de masse $1$ est une probabilité. Par exemple,
+sur $([0,1], \linebreak[5] \cB([0,1]))$, la mesure de Lebesgue $\Leb$ est une probabilité. En effet, comme c'est une mesure, elle est $\sigma$-additive et $\Leb([0,1])=1$.
+\end{exem}
+%=========================
+
+%=========================
+\begin{cexem}
+Sur $([0,2],\cB([0,2]))$, la mesure de Lebesgue $\Leb$ n'est pas une probabilité. En effet, $\Leb([0,2])=2\neq 1$. On peut cependant toujours normaliser une mesure de masse finie pour obtenir une probabilité. Ainsi, $\Leb/2$ est une probabilité sur $([0,2],\cB([0,2]))$.
+\end{cexem}
+%=========================
+
+\begin{rappel}Soit $\mu$ une mesure positive $\sigma$-finie sur un espace mesuré $\OF$. Une mesure $\nu$ admet une densité $f$ par rapport à $\mu$ si  $f$ est positive, mesurable et pour tout $A\in\Tribu$, on a $\nu(A)=f\mu(A)=\int_A fd\mu$.
+\end{rappel}
+
+%=========================
+\begin{exem}
+Toute mesure $\nu$ sur $\RBR$ ayant une densité $f$ d'intégrale $1$ par rapport à la mesure de Lebesgue est une loi de probabilité. En effet, c'est une mesure et on a alors
+$\nu(\bbR)=\int_\bbR f(x)dx=1$.
+\end{exem}
+%=========================
+%
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{prop}
+Soit $\OFP$ un espace probabilisé. Alors les propriétés suivantes sont satisfaites.
+%----------------------------
+\begin{enumerate}
+\item $\Proba(\emptyset)=0$, donc $\Proba$ est une mesure, 
+\item additivité: pour toute suite finie $(A_i)_{1\leq i\leq n}$ d'événements de $\Tribu$ deux à deux disjoints, on a
+%-------------------
+\begin{equation*}
+\Proba\Big(\bigcup_{i=1}^nA_n\Big)=\sum_{i=1}^n\Proba(A_n),
+\end{equation*}
+%-------------------
+\item croissance si $A,B\in\Tribu$ avec $A\subset B$, alors 
+%-------------------
+\begin{equation*}
+\Proba(B\backslash A)=\Proba(B)-\Proba(A), \qquad \Proba(A)\leq \Proba(B),
+\end{equation*}
+%-------------------
+\item pour tout $A\in\Tribu$, $\Proba(A^c)=1-\Proba(A)$,
+\item pour tout $A\in\Tribu$, $0\leq \Proba(A)\leq 1$,
+\item pour toute famille finie $(A_i)_{1\leq i\leq n}$ d'événements de $\Tribu$, on a
+%-------------------
+\begin{equation*}
+\Proba\Big(\bigcup_{i=1}^nA_i\Big)\leq\sum_{i=1}^n\Proba(A_i),
+\end{equation*}
+%-------------------
+\item pour toute suite croissante $A_n\subset A_{n+1}$ d'événements de $\Tribu$, on a
+%-------------------
+\begin{equation*}
+\Proba\Big(\bigcup_{n\in\bbN}A_n\Big)=\lim_{n\rightarrow\infty}\Proba(A_n),
+\end{equation*}
+%-------------------
+\item pour toute suite décroissante $A_n\supset A_{n+1}$ d'événements de $\Tribu$, on a
+%-------------------
+\begin{equation*}
+\Proba\Big(\bigcap_{n\in\bbN}A_n\Big)=\lim_{n\rightarrow\infty}\Proba(A_n),
+\end{equation*}
+%-------------------
+\item pour toute suite $(A_n)_{n\in\bbN}$ d'événements de $\Tribu$, on a
+%-------------------
+\begin{equation*}
+\Proba\Big(\bigcup_{n\in\bbN}A_n\Big)\leq\sum_{n\in\bbN}\Proba(A_n).
+\end{equation*}
+%-------------------
+\end{enumerate}
+%----------------------------
+\end{prop}
+%=========================
+%
+%=========================
+\begin{proof} 
+    \begin{enumerate}
+            \item  Construire une suite disjointe $A_0=\Om$, $A_n=\emptyset$ pour tout $n\geq 1$ et appliquer la $\sigma$-additivité.
+            \item  Compléter la suite avec des $\emptyset$ et appliquer la $\sigma$-additivité.
+            \item  $B=A\cup(B\backslash A)$ union disjointe, utiliser le résultat 2 pour obtenir $\Proba(B)=\Proba(B\backslash A)+\Proba(A)$, ce qui donne la première égalité. Pour avoir la deuxième, écrire $\Proba(A)=\Proba(B)-\Proba(B\backslash A)$ et $\Proba(B\backslash A)\geq 0$.
+            \item  Utiliser 3 pour $B=\Om$.
+            \item  Idem.
+            \item  Récurrence sur $n$ en utilisant 3. et $A_1\cup A_2=A_1\cup(A_2\backslash A_1)$ union disjointe et $A_2\backslash A_1\subset A_2$. On obtient $\Proba(A_1\cup A_2)\leq\Proba(A_1)+\Proba(A_2)$. Puis récurrence.
+            \item  Récrire l'union comme démarrant au rang $p$ par croissance, puis comme union disjointe avec $\cup=A_p\cup(\bigcup\limits_{j\geq p}A_{j+1}\backslash A_j)$.
+            \item  on prend $p=0$, on obtient que la série des différences de proba est convergente (ses termes sont positifs): $\infty>\Proba(\cup)=\sum \Proba(A_{j+1})-\Proba(A_j)$, donc son reste tend vers $0$ quand $p$ tend vers l'infini, ce qui donne $\Proba(\cup)=\lim \Proba (A_p)+0$.
+            \item  Complémentaire de 7.
+            \item  Utiliser 7 pour $B_k=\bigcup\limits_{i=0}^k A_i$ et 6.
+    \end{enumerate}
+\end{proof}
+%=========================
+
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{exem}
+On tire deux cartes avec remise dans un jeu de 52 cartes. On veut calculer
+\begin{itemize}
+\item la probabilit\'e $p_1$ pour que les deux cartes soient des cœurs,
+\item la probabilit\'e $p_2$ pour que l'une au moins soit un cœur,
+\item la probabilit\'e $p_3$ pour que exactement une soit un cœur.
+\end{itemize}
+Pour cela, on modélise l'expérience ``\textit{tirer deux cartes}'' par un ensemble 
+%-------------------
+\begin{equation*}
+\Om=\{R\spadesuit, D\spadesuit,\cdots,1\spadesuit,R\heartsuit,\cdots,1\heartsuit,R\diamondsuit,\cdots,1\diamondsuit,R\clubsuit,\cdots,1\clubsuit\}^2,
+\end{equation*}
+%-------------------
+muni de la tribu de l'ensemble de ses parties et de la loi d'équiprobabilité. On a $|\Om|=52^2=2704$.
+
+\sld{
+On a $p_1=\Proba(A)$ avec 
+$A=\{R\heartsuit,\cdots,1\heartsuit\}^2$,
+de cardinal $|A|=13^2=169$. On a donc $p_1=|A|/|\Om|=13^2/(4\times 13)^2=1/16$.
+
+On a $p_2=\Proba(B)$ avec
+$B^c=\{R\spadesuit, D\spadesuit,\cdots,1\spadesuit,R\diamondsuit,\cdots,1\diamondsuit,R\clubsuit,\cdots,1\clubsuit\}^2$ de cardinal $|B^c|=(3\times 13)^2=1521$. On remarque qu'ici il est plus facile d'expliciter le complémentaire de $B$ (aucun cœur) que $B$ lui-même. On a donc $p_2=\Proba(B)=1-\Proba(B^c)=1-(3\times 13)^2/(4\times 13)^2=1-9/16=7/16$.
+
+On a $p_3=\Proba(C)$ avec 
+$C=B\backslash A$. On a donc $\Proba(C)=\Proba(B)-\Proba(A)=p_2-p_1=7/16-1/16=6/16=3/8$.
+}
+\pl{
+    \rep{10cm}
+}
+\end{exem}
+%=========================
+
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{prop}[Formule de Poincaré]
+Si $n\geq 2$, pour toute suite finie $(A_i)_{1\leq i\leq n}$ d'événements de $\Tribu$ on a 
+%-------------------
+\begin{align*}
+\Proba\Big(\bigcup_{i=1}^nA_i\Big)
+&=\sum_{i=1}^n\Proba(A_i)-\sum_{1\leq i<j\leq n}\Proba(A_i\cap A_j)+\cdots+(-1)^{n-1}\Proba(A_1\cap A_2\cap\cdots\cap A_n)\\
+&=\sum_{i=1}^n(-1)^{i-1}\sum_{\substack{J\subset\{1,\cdots,n\}\\|J|=i}}\Proba\Big(\bigcap_{j\in J}A_j\Big).
+\end{align*}
+%-------------------
+En particulier, pour $n=2$ cela donne $\Proba(A\cup B)=\Proba(A)+\Proba(B)-\Proba(A\cap B)$.
+\end{prop}
+%=========================
+%
+%=========================
+\begin{proof} 
+Par récurrence sur $n$. 
+\begin{description}
+    \item[Initialisation] $A\cup B=A\cup(B\backslash(A\cap B))$ union disjointe, donc $\Proba(A\cup B)=\Proba(A)+\Proba(B)-\Proba(A\cap B)$.
+
+    \item[Hérédité] Hypothèse de récurrence au rang $n-1$. On cherche à montrer au rang $n$. On découpe les intersections en mettant le terme $A_n$ de côté.
+        \begin{align*}
+\sum_{i=1}^n(-1)^{i-1}&\sum_{\substack{J\subset\{1,\cdots,n\}\\|J|=i}}\Proba\Big(\bigcap_{j\in J}A_j\Big)\\
+            &=\sum_{i=1}^{n-1}(-1)^{i-1}\sum_{\substack{J\subset\{1,\cdots,n\}\\|J|=i}}\Proba\Big(\bigcap_{j\in J}A_j\Big)+(-1)^{n-1}\Proba(A_1\cap A_2\cap\cdots\cap A_n)\\
+            &=\sum_{i=1}^{n-1}(-1)^{i-1}\bigg(\sum_{\substack{J\subset\{1,\cdots,n-1\}\\|J|=i}}\Proba\Big(\bigcap_{j\in J}A_j\Big)+\sum_{\substack{J\subset\{1,\cdots,n-1\}\\|J|=i-1}}\Proba\Big(A_n\cap\bigcap_{j\in J}A_j\Big)\bigg)\\
+            &\qquad+(-1)^{n-1}\Proba(A_1\cap A_2\cap\cdots\cap A_n)\\
+            &=\Proba\Big(\bigcup_{i=1}^{n-1}A_i\Big)+\Proba(A_n)+\sum_{i=2}^{n-1}(-1)^{i-1}\sum_{\substack{J\subset\{1,\cdots,n-1\}\\|J|=i-1}}\Proba\Big(\bigcap_{j\in J}(A_j\cap A_n)\Big)\\
+                &\qquad+(-1)^{n-1}\Proba(A_1\cap A_2\cap\cdots\cap A_n)\\
+                &=\Proba\Big(\bigcup_{i=1}^{n-1}A_i\Big)+\Proba(A_n)+\sum_{k=1}^{n-2}(-1)^{k}\sum_{\substack{J\subset\{1,\cdots,n-1\}\\|J|=k}}\Proba\Big(\bigcap_{j\in J}(A_j\cap A_n)\Big)\\
+                    &\qquad+(-1)^{n-1}\Proba(A_1\cap A_2\cap\cdots\cap A_n)\\
+                    &=\Proba\Big(\bigcup_{i=1}^{n-1}A_i\Big)+\Proba(A_n)-\sum_{k=1}^{n-1}(-1)^{k-1}\sum_{\substack{J\subset\{1,\cdots,n-1\}\\|J|=k}}\Proba\Big(\bigcap_{j\in J}(A_j\cap A_n)\Big)\\
+                        &=\Proba\Big(\bigcup_{i=1}^{n-1}A_i\Big)+\Proba(A_n)-\Proba\bigg(\Big(\bigcup_{i=1}^{n-1}A_i\cap A_n\Big)\bigg)\\
+                            &=\Proba\Big(\bigcup_{i=1}^{n-1}A_i\Big)+\Proba(A_n)-\Proba\bigg(\Big(\bigcup_{i=1}^{n-1}A_i\Big)\cap A_n\bigg)\\
+                                &=\Proba\bigg(\Big(\bigcup_{i=1}^{n-1}A_i\Big)\cup A_n\bigg)\\
+                                &=\Proba\Big(\bigcup_{i=1}^nA_i\Big).
+                            \end{align*}
+                    \end{description}
+D'où le résultat par récurrence.
+\end{proof}
+%=========================
+
+%=========================
+\begin{exem}
+On tire toujours deux cartes avec remise dans un jeu de 52 cartes. On veut maintenant calculer
+la probabilit\'e $p_4$ d'obtenir ``\textit{au moins un cœur}'' ou ``\textit{au moins un pique}''.
+\sld{On garde la modélisation précédente. Soit $B$ l'événement ``\textit{au moins un cœur}'' et $D$ l'événement ``\textit{au moins un pique}''. On a vu que $\Proba(B)=7/16$ et par symétrie on a aussi $\Proba(D)=7/16$. On cherche $p_4=\Proba(B\cup D)=\Proba(B)+\Proba(D)-\Proba(B\cap D)$. Or
+$B\cap D=\{R\spadesuit,\cdots,1\spadesuit\}\times\{R\heartsuit,\cdots,1\heartsuit\}\cup\{R\heartsuit,\cdots,1\heartsuit\}\times\{R\spadesuit,\cdots,1\spadesuit\}=E\cup F$ avec maintenant une union disjointe. Donc $\Proba(B\cap D)=\Proba(E\cup F)=\Proba(E)+\Proba(F)=13^2/(4\times 13)^2+13^2/(4\times 13)^2=1/16+1/16=1/8$. Finalement, on a $p_4=7/16+7/16-2/16=12/16=3/4$.}
+\pl{
+    \rep{7cm}
+}
+\end{exem}
+%=========================
+
+%=========================
+\begin{defi}
+Soit $A$ un événement de $\Tribu$. On dit que $A$ est un événement \emph{presque sûr} si $\Proba(A)=1$ et $A$ est un événement \emph{impossible} si $\Proba(A)=0$.
+\end{defi}
+%=========================
+%
+%=========================
+\begin{exem}
+Sur $([0,1],\cB([0,1],\lambda)$, $A=\bbQ\cap[0,1]$ est un événement impossible, mais $A\neq \emptyset$, $B=]0,1[$ est un événement presque sûr mais $B\neq\Om$.
+\end{exem}
+%=========================
+%
+%%%%%%%%%%%%%%%%%% 
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+\section{Formule de Bayes}
+%%%%%%%%%%%%%%%%%% 
+Soit $\OFP$ un espace probabilisé, on introduit la notion de probabilité conditionnelle qui rend compte de l'information apportée par la réalisation d'un événement sur la réalisation d'un autre événement.
+%=========================
+\begin{defi}\label{def.cond}
+Soit $B\in\Tribu$ tel que $\Proba(B)>0$. On appelle probabilité conditionnelle de l'événement $A$ sachant l'événement $B$ le nombre
+%-------------------
+\begin{equation*}
+\Proba(A|B)=\frac{\Proba(A\cap B)}{\Proba(B)}.
+\end{equation*}
+%-------------------
+\end{defi}
+%=========================
+
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{exem}
+Une famille a deux enfants, tout le monde est à la maison. La factrice sonne à la porte.
+%-------------------
+\begin{enumerate}
+    \item Une fille lui ouvre. Quelle est la probabilité que le couple ait deux filles ?
+    \item Une fille lui ouvre et dit ``\textit{Je suis l'ainée}''. Quelle est la probabilité que le couple ait deux filles ?
+\end{enumerate}
+%-------------------
+\sld{
+    On modélise cette expérience par un ensemble $\Om=\{F,G\}^2$ muni de la tribu des parties et de l'équiprobabilité. On définit les événements
+%-------------------
+\begin{itemize}
+\item $A$: ``\textit{le couple a deux filles}'',
+\item $B$: ``\textit{le couple a au moins une fille}'',
+\item $C$: ``\textit{l'ainée est une fille}``.
+\end{itemize}
+%-------------------
+Pour la question 1, on cherche $\Proba(A|B)=|\{(F,F)\}|/|\{(F,G),(G,F),(F,F)\}|=1/3$.
+Pour la question 2, on cherche $\Proba(A|C)=|\{(F,F)\}|/|\{(F,G),(F,F)\}|=1/2$.
+}
+\pl{
+    \rep{7cm}
+}
+\end{exem}
+%=========================
+%
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{prop}
+Soit $B\in\Tribu$ tel que $\Proba(B)>0$. L'application $\Proba(\cdot|B)$ ou $\Proba_B(\cdot)$ de $\Tribu$ dans $\bbR^+$ définie par
+%-------------------
+\begin{equation*}
+A\longmapsto \Proba(A|B)
+\end{equation*}
+%-------------------
+est une probabilité sur $\OF$. On l'appelle loi conditionnelle sachant $B$.
+\end{prop}
+%=========================
+%
+%=========================
+\begin{proof}
+    \sld{
+    $\Proba_B(\Om)=\Proba(B)/\Proba(B)=1$ et si $(A_n)_{n\in\bbN}$ est une suite d'éléments de $\Tribu$ deux à deux disjoints, alors $(A_n\cap B)_{n\in\bbN}$ est également une suite d'événements deux à deux disjoints d'où $\Proba\bigg(\Big(\bigcup_{n\in\bbN} A_n\Big)\cap B\bigg)=\sum_{n\in\bbN}\Proba(A_n\cap B)$ et par suite  $\Proba_B\Big(\bigcup_{n\in\bbN} A_n\Big)=\sum_{n\in\bbN}\Proba_B(A_n)$.}
+    \pl{
+        \rep{5cm}
+    }
+\end{proof}
+%=========================
+%
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{prop}
+Soit $B\in\Tribu$ tel que $\Proba(B)>0$. Alors pour tout $A\in\Tribu$ on a 
+%-------------------
+\begin{equation*}
+\Proba(A\cap B)=\Proba(A|B)\Proba(B).
+\end{equation*}
+%-------------------
+Si $(A_i)_{1\leq i\leq n}$ est une suite finie d'événements telle que $\Proba\Big(\bigcap_{i=1}^{n-1}\limits A_i\Big)>0$ alors on a
+%-------------------
+\begin{equation*}
+\Proba\Big(\bigcap_{i=1}^{n}A_i\Big)=\Proba(A_1)\Proba(A_2|A_1)\Proba(A_3|A_1\cap A_2)\cdots\Proba(A_n|A_1\cap\cdots\cap A_{n-1}).
+\end{equation*}
+%-------------------
+\end{prop}
+%=========================
+%
+%=========================
+\begin{proof} 
+Par récurrence sur $n$. Par hypothèse, tous les événements par lesquels on conditionne sont de probabilité $>0$.
+\begin{description}
+    \item[Initialisation] La définition \ref{def.cond} donne $\Proba(A_1\cap A_2)=\Proba(A_1|A_2)\Proba(A_2)$.
+    \item[Hérédité] Hypothèse de récurrence au rang $n-1$. On montre la propriété au rang $n$:
+        \begin{align*}
+            \Proba\Big(\bigcap_{i=1}^{n}A_i\Big)
+            &=\Proba\bigg(\Big(\bigcap_{i=1}^{n-1}A_i\Big)\cap A_n\bigg)\\
+            &=\Proba\Big(\bigcap_{i=1}^{n-1}A_i\Big)\Proba\Big(A_n \Big| \bigcap_{i=1}^{n-1}A_i\Big)\\
+            &=\Proba(A_1)\Proba(A_2|A_1)\cdots\Proba(A_{n-1}|A_1\cap\cdots\cap A_{n-2})\Proba\Big(A_n \Big| \bigcap_{i=1}^{n-1}A_i)\Big),
+        \end{align*}
+\end{description}
+        d'où le résultat par récurrence sur $n$.
+\end{proof}
+%=========================
+
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{exem}
+On tire successivement 4 cartes (sans remise) dans un jeu de 52 cartes. Quelle est la probabilité de tirer les 4 as?
+\sld{
+Soit $A_n$ l'événement ``\textit{un as sort au $n$-ème tirage}''. On cherche $\Proba\left(A_1 \cap A_2 \cap A_3 \cap A_4\right)$. D'après la proposition ci-dessus, on a
+%-------------------
+\begin{align*}
+\Proba\left(\bigcap_{n=1}^{4}A_n\right)
+&=\Proba(A_1)\Proba(A_2|A_1)\Proba(A_3|A_1\cap A_2)\Proba(A_4|A_1\cap A_2\cap A_3)\\
+&=\frac{4}{52}\frac{3}{51}\frac{2}{50}\frac{1}{49},
+\end{align*}
+%-------------------
+soit une probabilité d'environ $3.69\cdot 10^{-6}$.
+}
+\pl{
+    \rep{8cm}
+}
+\end{exem}
+%=========================
+%
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{defi}
+Une famille finie ou dénombrable $(B_n)_n$ d'événements de $\Tribu$ est un \emph{système complet d'événements} si
+%----------------------------
+\begin{enumerate}
+    \item pour tout $n$, $\Proba(B_n)>0$,
+\item les $(B_n)_n$ ont des intersections deux à deux de probabilité nulle,
+\item $\Proba\Big(\bigcup_n B_n\Big)=1$.
+\end{enumerate}
+%----------------------------
+\end{defi}
+%=========================
+
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{exem}
+Soit $\Om$ un ensemble quelconque et $A\subset\Om$ tel que $0<\Proba(A)<1$. Alors $(A,A^c)$ est un système complet d'événements.
+\end{exem}
+%=========================
+
+%=========================
+\begin{exem}
+    Sur $[0,1]$, pour $n>0$ fixé les \[A_i=]i/n,(i+1)/n[, \quad 0\leq i\leq n-1\] forment un système complet d'événements.
+\end{exem}
+%=========================
+%
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{theo}[Formule des probabilités totales]
+Soit $(B_n)_n$ un système complet d'événements. Alors pour tout événement $A\in\Tribu$ on a
+%-------------------
+\begin{equation*}
+\Proba(A)=\sum_n\Proba(A|B_n)\Proba(B_n).
+\end{equation*}
+%-------------------
+\end{theo}
+%=========================
+%
+%=========================
+\begin{proof} 
+Soit $N$ le complémentaire de $\bigcup_n\limits B_n$, de probabilité nulle. Alors $N\cup \Big(\bigcup_n\limits B_n\Big)=\Om$ et 
+%-------------------
+\begin{align*}
+\Proba(A)=\Proba\bigg(A\cap \Big(\bigcup_n B_n\Big)\bigg)+\Proba(A\cap N)
+\end{align*}
+%-------------------
+car l'union est disjointe. Ensuite, on a 
+%-------------------
+\begin{align*}
+\Proba\Big(A\cap \bigcup_n B_n\Big)=\Proba\Big(\bigcup_n(B_n\cap A)\Big)
+=\Proba\Big(\bigcup_n C_n\Big),
+\end{align*}
+%-------------------
+avec $C_n=\bigcup_{k\leq n}\limits(B_n\cap A)$. On a une union croissante, donc
+%-------------------
+\begin{align*}
+    \Proba\bigg(A\cap \Big(\bigcup_n B_n\Big)\bigg)=\Proba\Big(\bigcup_n C_n\Big)
+=\lim_n \Proba(C_n) =\lim_n \sum_{k\leq n}\Proba(A\cap B_n),
+\end{align*}
+%-------------------
+en utilisant la formule de Poincaré et le fait que les $B_n$ sont deux à deux d'intersection de probabilité nulle.
+Donc $\Proba(A)=\sum_n\Proba(A\cap B_n)+\Proba(A\cap N)$. La dernière probabilité est nulle par croissance. Puis on utilise la définition de probabilité conditionnelle pour remplacer $\Proba(A\cap B_n)$ par $\Proba(A|B_n)\Proba(B_n)$.
+\end{proof}
+%=========================
+
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{exem}
+On considère un QCM à $m$ réponses possibles et un nombre fini de questions. On suppose que l'étudiant a une probabilité $p$ de connaître la réponse à une question prise au hasard. S'il connaît la bonne réponse, il coche la bonne case, sinon il choisit une réponse parmi les $m$ suivant une loi uniforme. On tire au hasard une question, quelle est la probabilité que l'étudiant ait coché la bonne réponse ?
+\sld{
+
+    Soient les événements $A$:``\textit{le candidat a coché la bonne réponse}'' et $B$:``\textit{le candidat connaît la bonne réponse}''. Alors $(B,B^c)$ est un système complet d'événements donc
+%-------------------
+    \begin{align*}
+        \Proba(A)
+        &=\Proba(A|B)\Proba(B)+\Proba(A|B^c)\Proba(B^c)\\
+        &=1\times p+\frac{1}{m}\times (1-p).
+    \end{align*}
+%-------------------
+    La probabilité cherchée est donc $(mp+1-p)/m$.
+}
+\pl{
+    \rep{7cm}
+}
+\end{exem}
+%=========================
+%
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{theo}[Formule de Bayes]
+Soit $(B_n)_n$ un système complet d'événements. Alors pour tout événement $A\in\Tribu$ tel que $\Proba(A)>0$, on a pour tout $i$
+%-------------------
+\begin{equation*}
+\Proba(B_i|A)=\frac{\Proba(A|B_i)\Proba(B_i)}{\sum_n\limits\Proba(A|B_n)\Proba(B_n)}.
+\end{equation*}
+%-------------------
+\end{theo}
+%=========================
+%
+%=========================
+\begin{proof} 
+Inverser la formule de la proba conditionnelle et utiliser la formule des probabilités totales.
+\end{proof}
+%=========================
+
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{exem}
+On reprend l'exemple du QCM et maintenant on cherche la probabilité que l'étudiant connaissait la bonne réponse sachant qu'il a coché la bonne réponse. 
+\sld{
+
+On cherche donc $\Proba(B|A)$. D'après la formule de Bayes, on a
+%-------------------
+\begin{align*}
+\Proba(B|A)
+&=\frac{\Proba(A|B)\Proba(B)}{\Proba(A)}\\
+&=\frac{1\times p}{1\times p+\frac{1}{m}\times (1-p)}=\frac{mp}{mp+1-p}.
+\end{align*}
+%-------------------
+On remarque que cette probabilité tend vers $1$ lorsque $m$ tend vers l'infini ce qui justifie l'utilisation des QCM. Pour $p=1/2$ et $m=3$ elle vaut $3/4$.
+}
+\pl{
+    \rep{6cm}
+}
+\end{exem}
+%=========================
+%
+%%%%%%%%%%%%%%%%%% 
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+\section{Indépendance d'événements et de tribus}
+%%%%%%%%%%%%%%%%%% 
+Soit $\OFP$ un espace probabilisé. 
+%
+%=========================
+\begin{defi}
+    Deux événements $A$ et $B$ de $\Tribu$ sont \emph{indépendants} si $\Proba(A\cap B)=\Proba(A)\Proba(B)$. Soit $(A_i)_{i\in I}$ une famille quelconque d'événements de $\Tribu$. Ils sont \emph{ mutuellement indépendants} (ou \emph{indépendants dans leur ensemble}) si pour toute partie finie non vide $J\subset I$, on a 
+%-------------------
+\begin{equation*}
+\Proba\bigg(\bigcap_{j\in J}A_j\bigg)=\prod_{j\in J}\Proba(A_j).
+\end{equation*}
+%-------------------
+\end{defi}
+%=========================
+
+%=========================
+\begin{exem}
+$\emptyset$ et $\Omega$ sont indépendants de tous les événements de $\Tribu$.
+\end{exem}
+%=========================
+
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================-
+\begin{exem}
+    On lance deux dés, un bleu et un rouge. On modélise cette expérience par $\Om= \left\{ {\color{blue}\drawdie{1}}, \cdots, {\color{blue} \drawdie{6}} \right\} \times  \left\{ {\color{red}\drawdie{1}}, \cdots, {\color{red} \drawdie{6}} \right\} \simeq \{1,2,3,4,5,6\}^2$ muni de la tribu de ses parties et de la loi uniforme. On considère les événements $A$: ``\textit{dé bleu $\leq4$}'' et B: ``\textit{$6$ avec le dé rouge}''.
+%-------------------
+    \sld{
+
+        On a
+        \begin{align*}
+            A&= \left\{ {\color{blue}\drawdie{1}}, \cdots, {\color{blue} \drawdie{4}} \right\} \times  \left\{ {\color{red}\drawdie{1}}, \cdots, {\color{red} \drawdie{6}} \right\} \simeq \{1,2,3,4\}\times\{1,2,3,4,5,6\},
+            \intertext{et}
+            B&=\left\{ {\color{blue}\drawdie{1}}, \cdots, {\color{blue} \drawdie{6}} \right\} \times  \left\{ {\color{red} \drawdie{6}} \right\} \simeq \{1,2,3,4,5,6\}\times\{6\}.
+        \end{align*}
+%-------------------
+        On a $\Proba(A)=4/6$, $\Proba(B)=1/6$, $\Proba(A\cap B)=4/36=\Proba(A)\Proba(B)$. Les deux événements $A$ et $B$ sont donc indépendants.
+    }
+    \pl{
+        \rep{6cm}
+    }
+\end{exem}
+%=========================
+
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{exem}
+Toujours avec le dé bleu et le dé rouge, soit l'événement $C$: ``\textit{la somme des deux dés est impaire}'',
+%-------------------
+\sld{
+    \begin{align*}
+        C&=\left\{ {\color{blue}\drawdie{1}}, {\color{blue} \drawdie{3}}, {\color{blue} \drawdie{5}} \right\} \times  \left\{{\color{red} \drawdie{2}}, {\color{red} \drawdie{4}}, {\color{red} \drawdie{6}} \right\} \cup \left\{ {\color{blue}\drawdie{2}}, {\color{blue} \drawdie{4}}, {\color{blue} \drawdie{6}} \right\} \times  \left\{{\color{red} \drawdie{1}}, {\color{red} \drawdie{3}}, {\color{red} \drawdie{5}} \right\} \\
+        &\simeq \{1,3,5\}\times\{2,4,6\}\cup\{2,4,6\}\times\{1,3,5\}.
+    \end{align*}
+%-------------------
+    $\Proba(C)=18/36=1/2$, $\Proba(A\cap C)=12/36=1/3=\Proba(A)\Proba(C)$ donc $A$ et $C$ sont indépendants.
+    $\Proba(B\cap C)=3/36=1/12=\Proba(B)\Proba(C)$ donc $B$ et $C$ sont indépendants.
+    $\Proba(A\cap B\cap C)=2/36=\Proba(A)\Proba(B)\Proba(C)$ donc $A$, $B$ et $C$ sont indépendants dans leur ensemble.
+}
+\pl{
+    \rep{8cm}
+}
+\end{exem}
+%=========================
+
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+L'indépendance de $n$ événements dans leur ensemble représente $2^n-n-1$ conditions (nombre de parties de card $\geq 2$ = toutes les parties moins celles de cardinal $1$ et $0$). Si $n$ événements sont indépendants, alors ils sont indépendants 2 à 2 (prendre les $J$ de cardinal $2$). La réciproque est fausse en général.
+
+%=========================
+\begin{cexem}
+Avec le dé bleu et le dé rouge, soit maintenant les événements
+%-------------------
+\begin{itemize}
+    \item $D$: ``\textit{dé rouge pair}``, $D= \left\{ {\color{blue}\drawdie{1}}, \cdots , {\color{blue} \drawdie{6}} \right\} \times  \left\{{\color{red} \drawdie{2}}, {\color{red} \drawdie{4}}, {\color{red} \drawdie{6}} \right\} $
+    \item $E$: ``\textit{dé bleu pair}'', $E=\left\{ {\color{blue}\drawdie{2}}, {\color{blue} \drawdie{4}}, {\color{blue} \drawdie{6}} \right\} \times  \left\{{\color{red} \drawdie{1}}, \cdots, {\color{red} \drawdie{6}} \right\}$.
+\end{itemize}
+%-------------------
+Alors 
+\begin{align*}
+    \Proba(C\cap D)&=9/36=1/2\times1/2=\Proba(C)\Proba(D),\\
+    \Proba(C\cap E)&=9/36=1/2\times1/2=\Proba(C)\Proba(E),\\
+    \Proba(D\cap E)&=9/36=1/2\times1/2=\Proba(D)\Proba(E), 
+\end{align*}
+donc $C$ et $D$ sont indépendants, $C$ et $E$ sont indépendants et $D$ et $E$ sont indépendants. Mais on a
+\[
+\Proba(C\cap D\cap E)=\Proba(\emptyset)=0\neq \Proba(C)\Proba(D)\Proba(E).
+\]
+Et les événements $C$, $D$ et $E$ sont indépendants deux à deux mais pas mutuellement indépendants.
+\end{cexem}
+%=========================
+%
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{prop}
+Deux événements $A$ et $B$ de $\Tribu$ tels que $\Proba(B)>0$ sont indépendants si et seulement si $\Proba(A|B)=\Proba(A)$. 
+\end{prop}
+%=========================
+
+%=========================
+\begin{proof} 
+C'est une conséquence directe de la définition de probabilité conditionnelle.
+\end{proof}
+%=========================
+
+%=========================
+\begin{prop} \label{prop.ind2}
+Si $A$ et $B$ sont indépendants, alors $A^c$ et $B$, $A$ et $B^c$, $A^c$ et $B^c$ sont également indépendants.
+\end{prop}
+%=========================
+%
+%=========================
+\begin{proof} 
+Ecrire que $A\cap B^c=A\backslash(A\cap B)$.
+\end{proof}
+%=========================
+%
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+%=========================
+\begin{defi}\label{def.famInd}
+Soit $\cC_1$ et $\cC_2$ deux sous-familles de $\cF$. On dit qu'elles sont indépendantes si pour tous $A\in \cC_1$ et $B\in\cC_2$, $A$ et $B$ sont indépendants.
+Une famille quelconque de sous-familles $\cC_i\subset\Tribu, i\in I$ est mutuellement indépendante si toute famille d'événements $(A_i\in\cC_i, i\in I)$ est mutuellement indépendante.
+\end{defi}
+%=========================
+%
+En particulier on a donc défini l'indépendance de sous-tribus de $\cF$.
+%
+%=========================
+\begin{prop}
+Deux événements $A$ et $B$ sont indépendants si et seulement si les tribus qu'ils engendrent $\sigma(A)$ et $\sigma(B)$ sont indépendantes.
+\end{prop}
+%=========================
+%
+%=========================
+\begin{proof} 
+    Conséquence de la Définition \ref{def.famInd} et de la Proposition \ref{prop.ind2} ci-dessus.
+\end{proof}
+%=========================
+
+\sld{\vfill\pagebreak[5]}%%%%%%%%%%%%%%%
+On peut généraliser ce résultat à des familles d'événements.
+%
+%=========================-
+\begin{prop}\label{pro:indep famille-tribu}
+Soit $\cC_1$ et $\cC_2$ deux familles d'événements de $\Tribu$ stables par intersection finie. Alors $\cC_1$ et $\cC_2$ sont indépendantes si et seulement si $\sigma(\cC_1)$ et $\sigma(\cC_2)$ le sont.
+\end{prop}
+%=========================
+%
+%=========================
+\begin{proof} 
+Si les tribus sont indépendantes, alors par définition les familles le sont aussi puisque toutes les unions d'événements restent dans la tribu.
+Pour la réciproque, supposons que $\cC_1$ et $\cC_2$ sont indépendantes. Soit $\cD$ l'ensemble des événements indépendants de tout élément de $\cC_2$
+%-------------------
+\begin{equation*}
+\cD=\{A\in\Tribu ;\  \forall B\in \cC_2,\ \Proba(A\cap B)=\Proba(A)\Proba(B)\}.
+\end{equation*}
+%-------------------
+On va montrer que $\cD$ est un $\delta$-système.
+%=============
+\begin{rappel}Une famille $\cD$ d'événements de $\Om$ est un $\delta$-système ou classe de Dynkin si
+%-------------------
+\begin{itemize}
+\item $\Om\in\cD$,
+\item $A\in \cD\Rightarrow A^c\in\cD$,
+\item pour toute suite $(A_n)_{n\in\bbN}$ d'événements de $\cD$ deux à deux disjoints $\bigcup_{n\in\bbN} A_n\in\cD$.
+\end{itemize}
+%-------------------
+\end{rappel}
+%=============
+L'événement $\Om\in\cD$ car $\Om$ est indépendant de tous les événements. 
+Soit $A\in\cD$. Alors, pour tout $B\in\cC_2$, $A$ est indépendant de $B$ donc $A^c$ est également indépendant de $B$. Donc $A^c\in\cD$.
+Soit $(A_n)_{n\in\bbN}$ une suite d'événements de $\cD$ deux à deux disjoints et $B\in\cC_2$. On a
+%-------------------
+\begin{equation*}
+\Proba\bigg(\Big(\bigcup_n A_n\Big)\cap B\bigg)=\Proba\Big(\bigcup_n(A_n\cap B)\Big)=\sum_n\Proba(A_n\cap B),
+\end{equation*}
+%-------------------
+car l'union est disjointe, d'où
+%-------------------
+\begin{equation*}
+\Proba\bigg(\Big(\bigcup_n A_n\Big)\cap B\bigg)=\sum_n\Proba(A_n)\Proba(B)=\Proba\Big(\bigcup_n A_n\Big)\Proba(B),
+\end{equation*}
+%-------------------
+en utilisant l'indépendance entre $A_n$ et $B$ et le fait que les $(A_n)$ sont disjoints. On a donc bien $\bigcup_n\limits A_n\in\cD$. Donc $\cD$ est un $\delta$-système. On utilise maintenant le principe de prolongement par mesurabilité.
+%=============
+\begin{rappel}On a le Théorème $\pi-\delta$: Soit $\cD$ un $\delta$-système sur $\Om$ qui contient une famille $\cC$ stable par intersection finie (i.e. un $\pi$-système). Alors $\sigma(\cC)=\delta(\cC)\subset\cD$.
+\end{rappel}
+%=============
+Par hypothèse $\cC_1\subset\cD$. On en conclut que $\sigma(\cC_1)\subset\cD$, ce qui peut écrire comme
+%-------------------
+\begin{equation*}
+\forall A\in \sigma(\cC_1), \forall B\in \cC_2,\ \Proba(A\cap B)=\Proba(A)\Proba(B).
+\end{equation*}
+%-------------------
+Soit $\cE$ l'ensemble des événements indépendants de tout élément de $\sigma(\cC_1)$
+%-------------------
+\begin{equation*}
+\cE=\{A\in\Tribu ;\  \forall B\in \sigma(\cC_1),\ \Proba(A\cap B)=\Proba(A)\Proba(B)\}.
+\end{equation*}
+%-------------------
+On a $\cC_2\subset\cE$ par ce qui précède. On montre de la même façon que $\cE$ est un $\delta$-système, donc $\sigma(\cC_2)\subset\cE$ et on obtient
+%-------------------
+\begin{equation*}
+\forall A\in \sigma(\cC_1), \forall B\in\sigma(\cC_2),\ \Proba(A\cap B)=\Proba(A)\Proba(B),
+\end{equation*}
+%-------------------
+qui est le résultat voulu.
+\end{proof}
+%=========================
+
+Ce résultat nous servira dans la suite pour caractériser l'indépendance des variables aléatoires.
+\newpage
+

@@ -1,0 +1,48 @@
+\documentclass[11pt, a4paper]{book}
+
+\usepackage[paperwidth=210mm, paperheight=297mm,hmargin=25mm,bmargin=25mm]{geometry}
+\input{../common/header.tex}
+
+\def\version{poly}
+%\usepackage[paperwidth=190mm, paperheight=150mm,hmargin=7mm,bmargin=10mm]{geometry}
+%\pagestyle{empty} 
+%\def\version{slide}
+
+
+
+%----- En-tete type ------------------------
+
+
+\title{\color{astral}\sffamily\bfseries Probabilités et Statistique}
+\author{Benoîte de Saporta \& Benjamin Charlier}
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+% CORPS -------------------------------------------------------------------------------
+
+%Le but de ce cours est de présenter et manipuler la théorie des probabilités qui permet de modéliser les phénomènes aléatoires simples comme un lancer de dé ou le tirage d'une pièce, ou beaucoup plus complexes comme les cours de la bourse. Pour celles et ceux d'entre vous qui ont déjà fait un peu de probabilités ou de statistique, vous reverrez sous une forme unifiée commune les variables discrètes et à densité. On verra aussi qu'il existe des variables aléatoires ni discrètes ni à densité. Pour les autres, pas d'affolement, on définira toutes les notions utiles dans ce cours et on prendra le temps de les manipuler en TD.
+
+%\bigskip
+
+%Ce cours s'appuie fortement sur celui de théorie de la mesure. La théorie de la mesure permet de définir rigoureusement les objets mathématiques que l'on va manipuler et de démontrer des résultats importants. Elle sert à construire la théorie des probabilités, mais on peut tout à fait s'en passer (jusqu'à un certain point) pour manipuler les objets aléatoires. Elle servira donc pour le cours, mais pas pour les exercices, ni les examens.
+
+%\bigskip
+
+\input{espace_probabilise.tex}
+%\input{variables_aleatoires.tex}
+%\input{lgn.tex}
+%\input{tcl.tex}
+%\input{vecteurs_gaussiens.tex}
+
+
+
+% BIBLIO-- -------------------------------------------------------------------------------
+\nocite{Bil99,Bil12,BL07,Chu01,Fel68,FF03,Ouv08}
+\bibliographystyle{alpha}
+\bibliography{../common/biblio}
+
+\end{document}
+
