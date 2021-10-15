@@ -1,0 +1,947 @@
+\documentclass{tp_um}
+\input{../common/header.tex}
+\newcommand{\miniscule}{\@setfontsize\miniscule{5}{6}}
+%-----------------------------------------------------------------------------
+
+\def\version{cor}
+%\def\version{eno}
+
+
+
+\title{\Large \sffamily\bfseries TD 1}
+\ue{HAX506X}
+
+\begin{document}
+
+
+\maketitle
+
+
+\bigskip
+
+Les exercices marqués d'une étoile ne sont pas prioritaires.
+
+%\subsection*{Rappels sur les tribus}
+%%=========================
+%\exo{}
+%Soit $\Omega=\{x,y,z\}$.  D\'ecrire compl\`etement toutes les tribus sur $\Omega$
+%%-----------------------
+%\cor{
+%$\Tribu_1=\big\{\emptyset,\Om\}$,
+%$\Tribu_2=\big\{\emptyset,\{x\},\{y,z\},\Om\big\}$,
+%$\Tribu_3=\big\{\emptyset,\{y\},\{x,z\},\Om\big\}$,\\
+%$\Tribu_4=\big\{\emptyset,\{z\},\{x,y\},\Om\big\}$,
+%$\Tribu_5=\POm=\big\{\emptyset,\{x\},\{y\}\{z\},\{x,y\},\{x,z\},\{y,z\},\Om\big\}$.
+%}
+%%-----------------------
+
+%\exo{}
+%Soit $\Omega=\{a,b,c,d\}$. Parmi les ensembles suivants, lesquels sont des tribus?  Pour ceux qui ne sont pas des tribus, d\'ecrire compl\`etement les tribus qu'ils engendrent.
+%\begin{enumerate}
+    %\item  $\Tribu_1=\big\{\emptyset, \Omega, \{a,b\}, \{a,c\}\big\}$,
+%\cor{
+%$\Tribu_1$ n'est pas une tribu, elle ne contient pas le complémentaire de $\{a,b\}$. \\
+%$\sigma(\Tribu_1)=\big\{\emptyset, \Omega, \{a,b\}, \{a,c\}, \{c,d\}, \{b,d\},\{a,b,c\},\{d\},\{a,b,d\},\{c\}, \{b,c,d\},\{a\},$\\
+%$\{a,c,d\},\{b\},\{a,d\},\{b,c\} \big\}=\cP(\Om)$
+%}
+%\item  $\Tribu_2=\big\{\emptyset, \Omega, \{b\}, \{b,c,d\}\big\}$,
+    %\cor{
+    %$\Tribu_2$ n'est pas une tribu, par exemple car elle n'est pas stable par complémentaire $\{b\}^c=\{a,c,d\}\notin\Tribu_2$.\\
+%$\sigma(\Tribu_2)=\big\{\emptyset, \Omega, \{a\},\{b\}, \{a,b\},\{c,d\},\{a,c,d\},\{b,c,d\}, \big\}$.
+%}
+%\item  $\Tribu_3=\big\{\emptyset, \Omega, \{a\},\{b,c,d\},\{b\},\{a,c,d\}\big\}$,
+    %\cor{
+%$\Tribu_3$ n'est pas une tribu, car elle n'est pas stable par union $\{a,b\}=\notin\Tribu_3$.\\
+%$\sigma(\Tribu_3)=\big\{\emptyset, \Omega, \{a\},\{b\}, \{a,b\},\{c,d\},\{a,c,d\},\{b,c,d\}, \big\}$.
+%}
+%\item  $\Tribu_4=\big\{\{a,d\}, \{b,c\}\big\}$,
+    %\cor{
+%$\Tribu_4$ n'est pas une tribu car elle ne contient pas $\Om$.\\
+%$\sigma(\Tribu_4)=\big\{\emptyset, \Omega, \{a,d\}, \{b,c\}\big\}$\\
+%}
+%\item  $\Tribu_5=\big\{\emptyset, \Omega, \{a,d\}, \{b,c\}\big\}$.
+%\cor{
+%$\Tribu_5$ est une tribu.
+%}
+%\end{enumerate}
+%%-----------------------
+
+%\exo{}
+%Soit $A$, $B$ et $C$ trois événements. Ecrire en fonction de ces trois événements les événements
+%\begin{enumerate}
+    %\item $A$ et $B$ ont lieu mais pas $C$,
+%%-----------------------
+    %\cor{
+        %$A\cap B\cap C^c$
+    %}
+%%-----------------------
+%\item $A$ seul a lieu,
+%%-----------------------
+%\cor{
+    %$A\cap B^c\cap C^c$
+%}
+%%-----------------------
+%\item exactement deux de ces événements ont lieu,
+%%-----------------------
+%\cor{
+    %$(A\cap B\cap C^c)\cup(A\cap B^c\cap C)\cup(A^c\cap B\cap C)$
+%}
+%%-----------------------
+%\item au moins deux de ces événements ont lieu,
+%%-----------------------
+%\cor{
+    %$(A\cap B)\cup(A\cap C)\cup(B\cap C)$
+%}
+%%-----------------------
+%\item un de ces événements et un seul a lieu,
+%%-----------------------
+%\cor{
+    %$(A\cap B^c\cap C^c)\cup(A^c\cap B\cap C^c)\cup(A^c\cap B^c\cap C)$
+%}
+%%-----------------------
+%\item au moins un de ces événements a lieu,
+%%-----------------------
+%\cor{
+    %$A\cup B\cup C$
+%}
+%%-----------------------
+%\item aucun de ces événements n'a lieu,
+%%-----------------------
+%\cor{
+    %$A^c\cap B^c\cap C^c$
+%}
+%%-----------------------
+%\item au plus deux de ces événements ont lieu.
+%%-----------------------
+%\cor{
+    %$(A\cap B\cap C)^c$
+%}
+%\end{enumerate}
+%%-----------------------
+
+%=========================
+\subsection*{Loi de probabilité}
+%=========================
+%\exo{}
+%Un individu malsain r\'epartit au hasard 4 virus diff\'erents dans trois ordinateurs
+%num\'erot\'es de 1 \`a 3. Quelle est la probabilit\'e pour que le premier ou le
+%second ordinateur n'aient pas de virus?
+%%-----------------------
+%\cor{
+%On peut modéliser la répartition des virus par un ensemble $\Om=\{1,2,3\}^4$ où $\omega\in\Om$ représente les numéros des ordinateurs infectés par les virus 1, 2, 3 et 4 respectivement, un ordinateur apparaissant autant de fois qu'il a de virus. On muni $\Om$ de la tribu de ses parties et de la loi uniforme. On cherche la probabilité de l'ensemble
+%%-----------------------
+%\begin{eqnarray*}
+%A&\!=\!&\{\omega\in\Om ; \omega \text{ ne contient pas de 1}\}\cup\{\omega\in\Om ; \omega \text{ ne contient pas de 2}\}=B\cup C,\\
+%B&\!=\!&\{2,3\}^4,\quad C=\{1,3\}^4,\quad B\cap C=\{3\}^4.
+%\end{eqnarray*}
+%%-----------------------
+%Ainsi, $\Proba(B)=|B|/|\Om|=2^4/3^4=16/81$, $\Proba(C)=|C|/|\Om|=2^4/3^4=16/81$, $\Proba(B\cap C)=|B\cap C|/|\Om|=1/3^4=1/81$. Donc la probabilité cherchée est $\Proba(A)=\Proba(B\cup C)=\Proba(B)+\Proba(C)-\Proba(B\cap C)=16/81+16/81-1/81=31/81$.
+%}
+%%-----------------------
+
+\exo{}
+Soit $\Om=[-1,2]$ muni de sa tribu des boréliens $\cB([-1,2])$ et de la probabilité $\Proba$ définie par
+%-------------------
+\begin{equation*}
+\Proba(A)=\Leb(A)/3,
+\end{equation*}
+%-------------------
+pour tout $A$ dans $\cB([-1,2])$, où $\Leb$ est la mesure de Lebesgue.
+\begin{enumerate}
+    \item  Montrer que $\Proba$ est bien une loi de probabilité sur $\Om$.
+%-----------------------
+    \cor{
+        $\Proba$ est $\sigma$-additive car la mesure de Lebesgue l'est et $\Proba(\Om)=\Leb(\Om)/3=3/3=~1$. Donc $\Proba$ est bien une probabilité sur $\Om$.
+    }
+%-----------------------
+\item  On choisit un nombre au hasard dans l'intervalle $[-1,2]$. Quelle est la probabilité qu'il soit négatif ou nul ?
+    nul ?
+strictement sup\'erieur \`a 0.5 ?
+%-----------------------
+\cor{
+$\Proba([-1,0])=\Leb([-1,0])/3=1/3$, $\Proba(\{0\})=\Leb(\{0\})/3=0$, $\Proba(]0.5,2])=\Leb(]0.5,2])/3=1.5/3=0.5$.
+}
+\end{enumerate}
+%-----------------------
+
+\exo{}
+Soit $(\Proba_n)_{n\in\bbN}$ une famille dénombrable de lois de probabilité sur le même espace $\OF$.
+\begin{enumerate}
+    \item Montrer que $a\Proba_1+b\Proba_2$ est encore une loi de probabilité sur $\OF$ si $0\leq a=1-b\leq 1$ (on a donc une combinaison convexe).
+%-----------------------
+    \cor{
+        On sait qu'une somme de mesures reste une mesure. Pour ne prendre que des valeurs positives, on doit avoir $a,b\geq 0$. C'est donc une probabilité si elle est de masse $1$ donc si $a+b=1$, d'où le résultat.
+    }
+%-----------------------
+\item Montrer que $\sum_{n\in \bbN}a_n\Proba_n$ est une loi de probabilité sur $\OF$ si $0\leq a_n\leq 1$ pour tout $n$ et $\sum a_n=1$. 
+%-----------------------
+\cor{
+    Une somme de mesures est une mesure. Elle est positive si tous les $a_n$ sont positifs. Sa masse totale est $\sum a_n$ donc doit valoir $1$ pour être une probabilité.
+}
+\end{enumerate}
+%-----------------------
+
+\exo{}
+On se place sur $\RBR$. Soit $\Proba_1$ la loi de probabilité définie par $\Proba_1=\delta_0$ et $\Proba_2$ la mesure ayant pour densité $f(x)=\1_{]0,+\infty[}(x)\exp(-x)$.
+\begin{enumerate}
+    \item Montrer que $\Proba_2$ est une loi de probabilité.
+%-----------------------
+    \cor{
+        Il suffit de calculer l'intégrale sur $\bbR$ de la densité (au passage elle est bien mesurable et positive). On a
+        $\int f(x)=\int_0^\infty e^{-x}dx=[-e^{-x}]_0^\infty=-0+1=1$
+    }
+%-----------------------
+\item En déduire que $\Proba=(\Proba_1+\Proba_2)/2$ est une loi de probabilité. Cette loi n'est ni discrète ni à densité.
+%-----------------------
+\cor{
+    Il suffit d'appliquer le point 1 de l'exercice 2: on a une combinaison convexe de deux lois, c'est donc une loi de probabilité.
+}
+%-----------------------
+\item Calculer $\Proba([a,b])$ pour $0<a<b<+\infty$.
+%-----------------------
+\cor{
+    $\Proba([a,b])=(\Proba_1([a,b])+\Proba_2([a,b]))/2=\Proba_2([a,b])/2=\int_a^be^{-x}dx=(e^{-a}-e^{-b})/2.$
+}
+%-----------------------
+\item Calculer $\Proba([0,b])$ pour $0<b<+\infty$
+%-----------------------
+\cor{
+    $\Proba([0,b])=(\Proba_1([0,b])+\Proba_2([0,b]))/2=(1+\Proba_2([0,b])/)2=(1+1-e^{-b})/2=1-e^{-b}/2.$
+}
+%-----------------------
+\item Calculer $\int_\bbR (x+1) d\bbP(x)$.
+%-----------------------
+\cor{
+    $\int_\bbR x d\bbP(x)=\frac{1}{2}\int_\bbR x d\bbP_1(x)+\frac{1}{2}\int_\bbR x d\bbP_2(x)$\\
+    $=\frac{1}{2} 1+\frac{1}{2}\int_0^{\infty}(x+1)e^{-x}dx=\frac{1}{2}+\frac{1}{2}\big([-(x+1)e^{-x}]_0^\infty+\int_0^\infty e^{-x}dx\big)$\\
+    $=\frac{1}{2}+\frac{1}{2}+\frac{1}{2}=\frac{3}{2}$.
+}
+\end{enumerate}
+%-----------------------
+
+\exo{}
+Soit $\mu$ la mesure de $\cP(\{0,1\})$ dans $\bbR$ définie par $\mu(\{1\})=p$ et $\mu(\{0\})=1-p$ avec $0\leq p\leq 1$.
+\begin{enumerate}
+    \item Vérifier qu'il s'agit bien d'une loi de probabilité.  Que modélise-t-elle ? Cette loi s'appelle la loi de Bernoulli de paramètre $p$.
+%-----------------------
+    \cor{
+        $\mu=(1-p)\delta_0+p\delta_1$ est bien une loi de probabilité d'après l'exercice 2 puisque $p+1-p=1$. Elle modélise une expérience à deux issues favorable (1) et défavorable (0).
+    }
+%-----------------------
+\item Donner l'expression de $\int hd\mu$ pour toute fonction $h$ mesurable bornée ou positive.
+%-----------------------
+\cor{
+    $\int hd\mu=(1-p)h(0)+ph(1)$.
+}
+%-----------------------
+\item Calculer $\int hd\mu$ si elle existe pour la fonction identité $h(x)=x$.
+%-----------------------
+\cor{
+    $h$ est bien positive/bornée sur $\{0,1\}$ donc l'intégrale existe et $\int hd\mu=(1-p)0+p1=p$.
+}
+%-----------------------
+\item Calculer $\int hd\mu$ si elle existe pour la fonction carré $h(x)=x^2$.
+%-----------------------
+\cor{
+    $h$ est bien positive/bornée sur $\{0,1\}$ donc l'intégrale existe et $\int hd\mu=(1-p)0^2+p1^2=p$.
+}
+\end{enumerate}
+%-----------------------
+
+\exo[*]{}
+Soit $\mu$ la mesure de $\cP(\{0,1,\ldots,n\})$ dans $\bbR$ définie par $\mu(\{k\})=\binom{n}{k}p^k(1-p)^{n-k}$ pour $0\leq k\leq n$, avec $n\geq 1$ et $0\leq p\leq 1$.
+\begin{enumerate}
+    \item Vérifier qu'il s'agit bien d'une loi de probabilité.  Que modélise-t-elle ? Cette loi s'appelle la loi Binomiale de paramètres $(n,p)$.
+%-----------------------
+    \cor{
+        $\mu=\sum_{k=0}^n\binom{n}{k}p^k(1-p)^{n-k}\delta_k$ est bien une loi de proba d'après l'exercice 2 puisque $\sum_{k=0}^n\binom{n}{k}p^k(1-p)^{n-k}=(p+1-p)^n=1$.
+        Elle modélise le nombre de succès sur $n$ répétitions indépendantes d'une expérience à deux issues.
+    }
+%-----------------------
+\item Donner l'expression de $\int hd\mu$ pour toute fonction $h$ mesurable bornée ou positive.
+%-----------------------
+\cor{
+    $\int hd\mu=\sum_{k=0}^n\binom{n}{k}p^k(1-p)^{n-k}f(k)$.
+}
+%-----------------------
+\item Calculer $\int hd\mu$ si elle existe pour la fonction identité $h(x)=x$.
+%-----------------------
+\cor{
+    $h$ est bien positive/bornée sur $\{0,\ldots,n\}$ donc l'intégrale existe et \\
+    $\int hd\mu=\sum_{k=0}^n\binom{n}{k}p^k(1-p)^{n-k}k$. \\
+    Pour la calculer, posons 
+    $g(x)=\sum_{k=0}^n\binom{n}{k}x^k(1-p)^{n-k}=(x+1-p)^n$. 
+    On a donc \\
+    $g'(x)=\sum_{k=1}^n\binom{n}{k}kx^{k-1}(1-p)^{n-k}=n(x+1-p)^{n-1}$ et $xg'(x)=\sum_{k=0}^n\binom{n}{k}kx^{k}(1-p)^{n-k}=nx(x+1-p)^{n-1}$. Donc \\
+    $\int hd\mu=\sum_{k=0}^n\binom{n}{k}p^k(1-p)^{n-k}k=pg'(p)=np(p+1-p)^{n-1}=np$.
+}
+%-----------------------
+\item Calculer $\int hd\mu$ si elle existe pour la fonction carré $h(x)=x^2$.
+%-----------------------
+\cor{
+    $h$ est bien positive/bornée sur $\{0,\ldots,n\}$ donc l'intégrale existe et \\
+    $\int hd\mu=\sum_{k=0}^n\binom{n}{k}p^k(1-p)^{n-k}k^2$. \\
+    Pour la calculer, on dérive une fois de plus $g$\\
+    $(xg'(x))'=\sum_{k=1}^n\binom{n}{k}k^2x^{k-1}(1-p)^{n-k}=n(x+1-p)^{n-1}+n(n-1)x(x+1-p)^{n-2}$. Donc \\
+$x(xg'(x))'=\sum_{k=0}^n\binom{n}{k}k^2x^{k}(1-p)^{n-k}=nx(x+1-p)^{n-1}+n(n-1)x^2(x+1-p)^{n-2}$. Ainsi \\
+    $\int hd\mu=\sum_{k=0}^n\binom{n}{k}p^k(1-p)^{n-k}k^2=p(pg'(p))'=np(p+1-p)^{n-1}+n(n-1)p^2(p+1-p)^{n-2}=np+n(n-1)p^2.$
+}
+\end{enumerate}
+%-----------------------
+
+\exo[*]{}
+Soit $\mu$ la mesure de $\cP(\bbN^*)$ dans $\bbR$ définie par $\mu(\{k\})=(1-p)^{k-1}p$ pour $k\geq 1$, avec $0< p< 1$.
+\begin{enumerate}
+    \item Vérifier qu'il s'agit bien d'une loi de probabilité. Que modélise-t-elle ? Cette loi s'appelle la loi géométrique de paramètre $p$.
+%-----------------------
+    \cor{
+        $\mu=\sum_{k=1}^\infty (1-p)^{k-1}p\delta_k$ est bien une loi de proba d'après l'exercice 2 puisque $\sum_{k=1}^\infty (1-p)^{k-1}p=p/(1-1+p)=1$.
+        Il s'agit de la loi du premier succès pour une expérience à deux issues.
+    }
+%-----------------------
+\item Donner l'expression de $\int hd\mu$ pour toute fonction $h$ mesurable bornée ou positive.
+%-----------------------
+\cor{
+    $\int hd\mu=\sum_{k=1}^\infty (1-p)^{k-1}pf(k)$.
+}
+%-----------------------
+\item Calculer $\int hd\mu$ si elle existe pour la fonction identité $h(x)=x$.
+%-----------------------
+\cor{
+    $h$ est bien positive/bornée sur $\bbN^*$ donc l'intégrale existe et \\
+    $\int hd\mu=\sum_{k=1}^\infty (1-p)^{k-1}pk$. \\
+    Pour la calculer, posons 
+    $g(x)=\sum_{k=0}^\infty x^{k}=1/(1-x)$ pour $0<x<1$. C'est une série entière de rayon de convergence $1$ donc on peut la dériver terme à terme et
+    $g'(x)=\sum_{k=1}^\infty kx^{k-1}=1/(1-x)^2$. Donc \\
+    $\int hd\mu=\sum_{k=1}^\infty (1-p)^{k-1}pk=pg'(1-p)=p/(1-1+p)^2=1/p$.
+}
+%-----------------------
+\item Calculer $\int hd\mu$ si elle existe pour la fonction carré $h(x)=x^2$.
+%-----------------------
+\cor{
+    $h$ est bien positive/bornée sur $\bbN^*$ donc l'intégrale existe et \\
+    $\int hd\mu=\sum_{k=1}^\infty (1-p)^{k-1}pk^2$. \\
+    Pour la calculer, on dérive une fois de plus $g$
+    $(xg'(x))'=\sum_{k=1}^\infty k^2x^{k-1}=1/(1-x)^2+2x/(1-x)^3$. Donc \\
+    $\int hd\mu=\sum_{k=1}^\infty (1-p)^{k-1}pk^2=p((1-p)g'(1-p))'=p/p^2+2p(1-p)/p^3=(2-p)/p^2$.
+}
+\end{enumerate}
+%-----------------------
+
+\exo{}
+Soit $\mu$ la mesure de $\cP(\bbN)$ dans $\bbR$ définie par $\mu(\{k\})=e^{-a}\frac{a^k}{k!}$ pour $k\geq 0$, avec $a>0$.
+\begin{enumerate}
+    \item Vérifier qu'il s'agit bien d'une loi de probabilité.  Que modélise-t-elle ? Cette loi s'appelle la loi de Poisson de paramètre $a$.
+%-----------------------
+    \cor{
+        $\mu=\sum_{k=0}^\infty e^{-a}\frac{a^k}{k!}\delta_k$ est bien une loi de proba d'après l'exercice 2 puisque $\sum_{k=0}^\infty e^{-a}\frac{a^k}{k!}=e^{-a}e^a=1$.
+        C'est une approximation du nombre de tirages gagnants sur $n$ expériences à deux issues lorsque $n$ tend vers l'infini et la proba de gagner tend vers $0$ à vitesse $a/n$, cf dernier exercice.
+    }
+%-----------------------
+\item Donner l'expression de $\int hd\mu$ pour toute fonction $h$ mesurable bornée ou positive.
+%-----------------------
+\cor{
+    $\int hd\mu=\sum_{k=0}^\infty e^{-a}\frac{a^k}{k!}f(k)$.
+}
+%-----------------------
+\item Calculer $\int hd\mu$ si elle existe pour la fonction identité $h(x)=x$.
+%-----------------------
+\cor{
+    $h$ est bien positive/bornée sur $\bbN$ donc l'intégrale existe et \\
+    $\int hd\mu=\sum_{k=0}^\infty e^{-a}\frac{a^k}{k!}k$. \\
+    Pour la calculer, posons 
+    $g(x)=\sum_{k=0}^\infty \frac{x^k}{k!}=e^x$. C'est une série entière de rayon de convergence infini donc on peut la dériver terme à terme et
+    $g'(x)=\sum_{k=1}^\infty k \frac{x^{k-1}}{k!}=e^x$. Donc \\
+    $xg'(x)=\sum_{k=0}^\infty k \frac{x^{k}}{k!}=xe^x$. Ainsi\\
+    $\int hd\mu=\sum_{k=0}^\infty e^{-a}\frac{a^k}{k!}k=e^{-a}ag'(a)=e^{-a}ae^{a}=a$.
+}
+%-----------------------
+\item Calculer $\int hd\mu$ si elle existe pour la fonction carré $h(x)=x^2$.
+%-----------------------
+\cor{
+    $h$ est bien positive/bornée sur $\bbN$ donc l'intégrale existe et \\
+    $\int hd\mu=\sum_{k=0}^\infty e^{-a}\frac{a^k}{k!}k^2$. \\
+    Pour la calculer, on dérive une nouvelle fois $g$\\
+    $(xg'(x))'=\sum_{k=1}^\infty k^2 \frac{x^{k-1}}{k!}=(x+1)e^x$. Ainsi\\
+    $\int hd\mu=\sum_{k=0}^\infty e^{-a}\frac{a^k}{k!}k^2=e^{-a}a(ag'(a))'=e^{-a}a(a+1)e^{a}=a(a+1)$.
+}
+\end{enumerate}
+%-----------------------
+
+\exo{}
+Soit $\mu=f.\lambda$ où $\lambda$ est la mesure de Lebesgue sur $\bbR$ et $f$ est la fonction définie par $f(x)=\1_{]0,+\infty[}(x)a\exp(-ax)$ avec $a>0$.
+\begin{enumerate}
+    \item Vérifier qu'il s'agit bien d'une loi de probabilité. Il s'agit de la loi Exponentielle de paramètre $a$.
+%-----------------------
+    \cor{
+        $f$ est mesurable, positive et $\int f(x)dx=\int_0^\infty ae{-ax}dx=a/a=1$.
+    }
+%-----------------------
+\item Donner l'expression de $\int hd\mu$ pour toute fonction $h$ mesurable bornée ou positive.
+%-----------------------
+\cor{
+    $\int hd\mu=\int h(x)f(x)dx=\int_0^\infty h(x)ae^{-ax}dx$.
+}
+%-----------------------
+\item Calculer $\int hd\mu$ si elle existe pour la fonction identité $h(x)=x$.
+%-----------------------
+\cor{
+    $h$ est positive du $\bbR_+$ donc l'intégrale est bien définie et par IPP\\
+    $\int hd\mu=\int_0^\infty xae^{-ax}dx=[-xe^{-ax}]_0^\infty+\int_0^\infty e^{-ax}dx=0+\frac{1}{a}\int_0^\infty ae^{-ax}dx=1/a$.
+}
+%-----------------------
+\item Calculer $\int hd\mu$ si elle existe pour la fonction carré $h(x)=x^2$.
+%-----------------------
+\cor{
+    $h$ est positive du $\bbR_+$ donc l'intégrale est bien définie et par IPP à nouveau\\
+    $\int hd\mu=\int_0^\infty x^2ae^{-ax}dx=[-x^2e^{-ax}]_0^\infty+\int_0^\infty 2xe^{-ax}dx=\frac{1}{a}\int_0^\infty 2xae^{-ax}dx=0+2/a^2$ d'après le calcul précédent.
+}
+\end{enumerate}
+%-----------------------
+
+\exo{}
+On rappelle qu'une suite de lois $(\bbP_n)_{n\geq 1}$ sur $\RBR$
+\begin{itemize}
+\item converge simplement vers une loi $\bbP$ si pour tout $A\in\cB(\bbR)$, $\bbP_n(A)$ converge vers $\bbP(A)$,
+\item converge faiblement vers une loi $\bbP$ si pour toute fonction $f$ continue bornée sur $\bbR$, $\int fd\bbP_n$ converge vers $\int fd\bbP$.
+\end{itemize}
+On pose $\bbP_n=\frac{1}{n}\sum_{k=1}^n\delta_{k/n}$ et $\bbP=\1_{[0,1]}\lambda$ où $\lambda$ est la mesure de Lebesgue sur $\bbR$.
+\begin{enumerate}
+    \item  Montrer que $(\bbP_n)_{n\geq 1}$ ne converge pas simplement vers $\bbP$.
+%-----------------------
+    \cor{
+        $\bbP_n(\bbQ)=1$ car tous les $k/n$ sont des rationnels, et $\bbP(\bbQ)=0$, donc $\bbP_n(\bbQ)\not\rightarrow\bbP(\bbQ)$ et $(\bbP_n)_{n\geq 1}$ ne converge pas simplement vers $\bbP$.
+    }
+%-----------------------
+\item  Montrer que $(\bbP_n)_{n\geq 1}$ converge faiblement vers $\bbP$.
+%-----------------------
+\cor{
+    Soit $f$ une fonction continue bornée. Alors\\
+    $\int fd\bbP_n=\frac{1}{n}\sum_{k=1}^nf(\frac{k}{n})\rightarrow\int_{0}^1f(x)dx=\int fd\bbP$ car c'est une somme de Riemann.
+}
+\end{enumerate}
+%-----------------------
+
+\exo{}
+Soit $(E,\cA,\mu)$ un espace mesuré et $f$ et $(f_n)_{n\geq 1}$ des fonctions mesurables positives sur $(E,\cA)$ telles que
+\begin{equation*}
+f_{n}\xrightarrow[n\rightarrow\infty]{}f\ \mu-\text{pp},\quad\quad
+\forall n\geq1,\  \int_{E}f_{n}d\mu=\int_{E}fd\mu=1.
+\end{equation*}
+\begin{enumerate}
+    \item Pour tout $n\geq1$, montrer que $0\leq\max\{f-f_{n},0\}\leq f$ puis que
+        \begin{equation*}
+            \int_{\Om}\max\{f-f_{n},0\} d\mu\xrightarrow[n\rightarrow\infty]{}0.
+        \end{equation*}
+    
+%-----------------------
+    \cor{
+        Par définition, $\max\{f-f_{n},0\}\geq 0$ et comme les $f_n$ sont positives, $f-f_n\leq f$. Par convergence dominée, on a donc $\int_{\Om}\max\{f-f_{n},0\} d\mu\xrightarrow[n\rightarrow\infty]{}0$.
+    }
+%-----------------------
+\item  En utilisant le fait que, pour $u\in\mathbb{R}$, $|u|=2\max\{u,0\}-u$, montrer que 
+    \begin{equation*}
+        \int_{\Om}|f_n-f| d\mu\xrightarrow[n\rightarrow\infty]{}0.
+    \end{equation*}
+
+%-----------------------
+\cor{
+    $\int_{\Om}|f_n-f| d\mu=2\int_{\Om}\max\{f-f_{n},0\} d\mu-\int_{\Om}f\mu+\int_\Om f_n d\mu\xrightarrow[n\rightarrow\infty]{}0+1-1=0$
+}
+%-----------------------
+\item  On note $\bbP_n=f_n.\mu$ et $\bbP=f.\mu$ les mesures de densité respective $f_n$ et $f$ par rapport à~$\mu$. Montrer que 
+    \begin{equation*}
+        \sup_{A\in\cA}|\bbP_n(A)-\bbP(A)|\xrightarrow[n\rightarrow\infty]{}0.
+    \end{equation*}
+    On dit que $(\bbP_n)$ converge uniformément vers $\bbP$.
+
+%-----------------------
+\cor{
+    $|\bbP_n(A)-\bbP(A)|=\Big|\int_A f_nd\mu-\int_A f\mu\Big|\leq \int_A|f_n-f|\mu\leq \int_E|f_n-f|\mu$. Donc
+    $\sup_{A\in\cA}|\bbP_n(A)-\bbP(A)|\leq \int_E|f_n-f|\mu\xrightarrow[n\rightarrow\infty]{}0$. 
+}
+%-----------------------
+\item  Application : convergence uniforme de la loi Binomiale vers la loi de Poisson. Soit $p_n$ une suite de réels de $[0,1]$ telle que $np_n$ converge vers un réel $a>0$. Montrer que la loi Binomiale de paramètres $(n,p_n)$ converge uniformément vers la loi de Poisson de paramètre $a$.
+
+%-----------------------
+\cor{
+On prend $E=\bbN$, $\cA=\cP(\bbN)$, $\mu=\sum_{k=0}^\infty\delta_k$. Alors la loi Binomiale de paramètres $(n,p_n)$ a pour densité $f_n(k)=\binom{n}{k}p_n^k(1-p_n)^{n-k}\1_{(k\geq n)}$ par rapport ) $\mu$ et la loi de Poisson de paramètre $a$ a pour densité $f(k)=e^{-a}a^k/k!$ par rapport à $\mu$. Il suffit donc de montrer que $f_n(k)\rightarrow f(k)$ pour tout entier $k$. Or
+\begin{eqnarray*}
+    f_n(k)&=&\frac{n!}{k!(n-k)!}\big(\frac{p_n}{n}\big)^k\big(1-\frac{p_n}{n}\big)^{n-k}.
+\end{eqnarray*}
+Or $\big(1-\frac{p_n}{n}\big)^{n-k}=\exp\big((n-k)\log(1-p_n/n)\big)$ est équivalent à $\exp(-a)$ quand $n$ tend vers l'infini. 
+Comme $k$ est fixé, on a aussi
+\begin{equation*}
+    \frac{n!}{(n-k)!}=n\times(n-1)\times\cdots\times(n-k+1)
+    \sim n^k,
+\end{equation*}
+d'où
+\begin{equation*}
+    f_n(k)\sim\exp(-a)\frac{\lambda^k}{k!}=f(k).
+\end{equation*}
+}
+\end{enumerate}
+%-----------------------
+
+\exo[*]{}
+Est-il plus probable d'obtenir au moins une fois 6 en lançant 4 dés usuels,
+ou bien d'obtenir au moins une fois un double 6 en lançant 24 fois 2 dés usuels ?
+%-----------------------
+\cor{
+Calculons les deux probabilités. \\
+Dans le premier cas, on a $\Om=\{1,2,3,4,5,6\}^4$ muni de la tribu de ses parties et de l'équi-probabilité, et $A=$``\textit{au moins une fois 6}''. On a $A^c=\{1,2,3,4,5\}^4$, donc 
+$\Proba(A)=1-5^4/6^4=1-625/1296=671/1296\simeq 0.5177$.\\
+Dans le premier cas, on a $\Om=(\{1,2,3,4,5,6\}^2)^{24}$ muni de la tribu de ses parties et de l'équi-probabilité, et $A=$``\textit{au moins une fois double 6}''. On a $A^c=\{(i,j), i\neq 6 \text{ ou } j\neq 6\}^{24}$, donc 
+$\Proba(A)=1-(36-1)^{24}/36^{24}=1-(35/36)^{24}\simeq 0.4914$.\\
+C'est donc la première possibilité la plus probable (de peu !).
+}
+%-----------------------
+
+%=========================
+\subsection*{Formule de Bayes}
+%=========================
+%\exo{}
+%En \'etudiant une population, on a remarqu\'e que durant un mois $40\%$ des individus sont all\'es à un concert, $25\%$ sont all\'es au théâtre, et $12\%$ sont all\'es à un concert et au théâtre. On sélectionne un nouvel individu au hasard dans la population, et on s'intéresse à ses habitudes culturelles. On note
+%\begin{itemize}
+%\item C l'événement ``\textit{aller à un concert}'',
+%\item T l'événement ``\textit{aller au théâtre}''.
+%\end{itemize}
+%\begin{enumerate}
+    %\item  D'apr\`es l'\'enonc\'e, donner les valeurs de $\Proba(C)$, $\Proba(T)$ et $\Proba(T\cap C)$.
+%%-----------------------
+    %\cor{
+        %$\Proba(C)=0.4$, $\Proba(T)=0.25$ et $\Proba(T\cap C)=0.12$.
+    %}
+%%-----------------------
+    %\noindent {Calculer la probabilit\'e que durant un mois, l'individu}
+%\item  aille à un concert ou au théâtre,
+%%-----------------------
+%\cor{
+    %$\Proba(C\cup T)=\Proba(C)+\Proba(T)-\Proba(C\cap T)=0.4+0.25-0.12=0.53$.
+%}
+%%-----------------------
+%\item  n'aille pas à un concert,
+%%-----------------------
+%\cor{
+    %$\Proba(C^c)=1-\Proba(C)=1-0.4=0.6$.
+%}
+%%-----------------------
+%\item  n'aille ni à un concert ni au théâtre,
+%%-----------------------
+%\cor{
+    %$\Proba(C^c\cap T^c)=\Proba((C\cup T)^c)=1-\Proba(C\cup T)=1-0.53=0.47$.
+%}
+%%-----------------------
+%\item  aille à un concert mais pas au théâtre,
+%%-----------------------
+%\cor{
+    %$\Proba(C\cap T^c)=\Proba(C\backslash T)=\Proba(C\backslash (C\cap T))=\Proba(C)-\Proba(C\cap T)=0.4-0.12=0.28$.
+%}
+%%-----------------------
+%\item  sachant qu'il est all\'e à un concert aille aussi au théâtre,
+%%-----------------------
+%\cor{
+    %$\Proba(T|C)=\Proba(T\cap C)/\Proba(C)=0.12/0.4=0.3$.
+%}
+%%-----------------------
+%\item  sachant qu'il n'est pas all\'e au théâtre n'aille pas à un concert.
+%%-----------------------
+%\cor{
+    %$\Proba(C^c|T^c)=\Proba(C^c\cap T^c)/\Proba(T^c)=0.47/(1-0.25)=47/75=0.63$.
+%}
+%\end{enumerate}
+%%-----------------------
+
+%\exo{}
+%Chez les papous, il y a les papous
+%à poux et les papous pas à poux. La probabilité pour qu'un papou ait des
+%poux vaut $0.2$. De plus, chez les papous, il y a les papous papas et les papous
+%pas papas. La probabilité pour qu'un papou à poux soit papa vaut $0.8$. Or,
+%chez les poux, il y a les poux papas et les poux pas papas : la probabilité
+%pour qu'un papou papa à poux possède au moins un pou papa est de $0.6$.
+%On tire au hasard un papou. Quelle est la probabilité pour que
+%ce soit un papa papou à pou papa ?
+%%-----------------------
+%\cor{
+%On définit les événements
+%\begin{itemize}
+%\item $A$ : ``\textit{papou à poux}'',
+%\item $B$ : ``\textit{papou papa}'',
+%\item $C$ : ``\textit{poux pap}''.
+%\end{itemize}
+%On cherche $\Proba(A\cap B\cap C)$. On a d'après le formule de conditionnement en chaîne
+%\begin{equation*}
+%\Proba(A\cap B\cap C)=\Proba(A)\Proba(B|A)\Proba(C|A\cap B).
+%\end{equation*}
+%D'après l'énoncé, $\Proba(A)=0.2$, $\Proba(B|A)=0.8$, $\Proba(C|A\cap B)=0.6$, donc la probabilité cherchée est 
+%\begin{equation*}
+%\Proba(A\cap B\cap C)=\Proba(A)\Proba(B|A)\Proba(C|A\cap B)=0.2\times 0.8\times 0.6=0.096.
+%\end{equation*}
+%}
+%%-----------------------
+
+%\exo{} % conditionnement simple
+%Une personne possède $5$ pièces : deux d'entre elles ont deux côté face, une a deux côté pile, les deux autres sont normales avec un côté pile et un côté face. On suppose que toutes les pièces sont équilibrées. 
+%\begin{enumerate}
+    %\item La personne ferme les yeux, choisit une pièce au hasard et la lance. Elle obtient face. Quelle est la probabilité que l'autre côté de la pièce soit face ?
+%%--------------------------------------------
+    %\cor{
+        %On introduit le système complet d'événements suivant
+        %\begin{itemize}
+            %\item $A$ : la pièce a deux côté face,
+            %\item $B$ : la pièce a deux côtés pile,
+            %\item $C$ : la pièce est normale.
+        %\end{itemize}
+        %On a $\Proba(A)=\Proba(C)=2/5$ et $\Proba(B)=1/5$.
+        %On note également les événements $F_n$ la pièce donne face au $n$-ème lancer et $AF_n$ l'autre côté donne face au $n$-ème lancer.
+        %On cherche donc\\
+        %$\Proba(AF_1|F_1)=\Proba(AF_1\cap F_1)\Proba(F_1)$\\
+        %$\Proba(F_1)=\Proba(F_1|A)\Proba(A)+\Proba(F_1|B)\Proba(B)+\Proba(F_1|C)\Proba(C)$\\
+        %$=1\times 2/5+0\times1/5+1/2\times2/5=3/5$\\
+        %$\Proba(F_1\cap AF_1)=\Proba(F_1\cap AF_1|A)\Proba(A)+\Proba(F_1\cap AF_1|B)\Proba(B)+\Proba(F_1\cap AF_1|C)\Proba(C)$\\
+        %$=1\times 2/5+0\times1/5+0\times2/5=2/5$\\
+        %$\Proba(AF_1|F_1)=(2/5)/(3/5)=2/3$
+    %}
+%%--------------------------------------------
+%\item La personne referme les yeux, et relance la même pièce. Quelle est la probabilité d'obtenir face ?
+%%--------------------------------------------
+%\cor{
+    %$\Proba(F_2|F_1)=\Proba(F_2\cap F_1)\Proba(F_1)$\\
+    %$\Proba(F_2\cap F_1)=\Proba(F_2\cap F_1|A)\Proba(A)+\Proba(F_2\cap F_1|B)\Proba(B)+\Proba(F_2\cap F_1|C)\Proba(C)$\\
+    %$=1\times 2/5+0\times1/5+1/4\times2/5=1/2$\\
+    %$\Proba(F_2|F_1)=\Proba(F_2\cap F_1)\Proba(F_1)=(1/2)/(3/5)=5/6$
+%}
+%%--------------------------------------------
+%\item Elle ouvre les yeux et voit qu'il a obtenu face. Quelle est la probabilité que l'autre côté de la pièce soit face ?
+%%--------------------------------------------
+%\cor{
+    %$\Proba(AF_2|F_1\cap F_2)=\Proba(AF_2\cap F_1\cap F_2)\Proba(F_1\cap F_2)$\\
+    %$\Proba(AF_2\cap F_2\cap F_1)=\Proba(AF_2\cap F_2\cap F_1|A)\Proba(A)+\Proba(AF_2\cap F_2\cap F_1|B)\Proba(B)+\Proba(AF_2\cap F_2\cap F_1|C)\Proba(C)$\\
+    %$=1\times 2/5+0\times1/5+0\times2/5=2/5$\\
+    %$\Proba(AF_2|F_1\cap F_2)=\Proba(AF_2\cap F_1\cap F_2)\Proba(F_1\cap F_2)=(2/5)/(1/2)=4/5$
+%}
+%%--------------------------------------------
+%\item Elle jette ensuite la pièce, en choisit une autre au hasard et la lance. Quelle est la probabilité d'obtenir face ?
+%%--------------------------------------------
+%\cor{
+    %La probabilité que la pièce jetée soit A est de $4/5$, qu'elle soit $B$ est $0$ donc qu'elle soit $C$ est $1/5$. Soit $Aj$, $Bj$, $Cj$ les événements la pièce jetée est de type $A$, $B$, $C$ respectivement. On a \\
+    %$\Proba(F)=\Proba(F|Aj)\Proba(Aj)+\Proba(F|Bj)\Proba(Bj)+\Proba(F|Cj)\Proba(Cj)$\\
+    %$=(1\times 1/4+0\times 1/4+1/2\times1/2)4/5+(1\times 1/2+0\times 0+1/2\times1/2)0+(1\times 1/2+0\times 1/4+1/2\times1/4)1/5$\\
+    %$=2/5+1/8=21/40$
+%}
+%\end{enumerate}
+%%--------------------------------------------
+
+%\exo{}
+%Les jours o\`u il pleut, la M\`ere Michel ressent des rhumatismes quatre fois sur cinq, alors que quand il n'y a pas de pr\'ecipitations, elle ne souffre qu'une fois sur cinq. On sait de plus que par chez nous, la probabilit\'e de faire face \`a une pr\'ecipitation dans l'espace d'une journ\'ee est de l'ordre de $0.26$ (95 jours de pluie par an en moyenne \`a Montpellier). On introduit les \'ev\'enements suivants
+%\begin{itemize}
+%\item R : ``\textit{la M\`ere Michel souffre de ses rhumatismes}'',
+%\item P : ``\textit{il pleut}''.
+%\end{itemize}
+%\begin{enumerate}
+%\item  D'apr\`es l'\'enonc\'e, donner les valeurs de $\Proba(P)$, $\Proba(R|P)$, et $\Proba(R|P^c)$.
+%%-----------------------
+%\cor{
+%$\Proba(P)=0.26$, $\Proba(R|P)=4/5=0.8$, et $\Proba(R|P^c)=1/5=0.2$.
+%}
+%%-----------------------
+%\item  Calculer $\Proba(P^c)$. 
+%%-----------------------
+%\cor{
+%$\Proba(P^c)=1-\Proba(P^c)=1-0.26=0.74$.
+%}
+%%-----------------------
+%\item  En d\'eduire $\Proba(R)$.
+%%-----------------------
+%\cor{
+%D'après la formule des probabilités totales pour le système complet d'événements $(P,P^c)$, on a 
+%\begin{eqnarray*}
+%\Proba(R)
+%&=&\Proba(R|P)\Proba(P)+\Proba(R|P^c)\Proba(P^c)\\
+%&=&0.8\times0.26+0.2\times0.74=0.356.
+%\end{eqnarray*}
+%}
+%%-----------------------
+%\item  Quelle est la probabilit\'e qu'il pleuve si la M\`ere Michel a des rhumatismes?
+%%-----------------------
+%\cor{
+%Par la formule de Bayes
+%\begin{eqnarray*}
+%\Proba(P|R)
+%&=&\frac{\Proba(R|P)\Proba(P)}{\Proba(R|P)\Proba(P)+\Proba(R|P^c)\Proba(P^c)}\\
+%&=&0.8\times0.26/0.356\\
+%&=&0.58.
+%\end{eqnarray*}
+%}
+%%-----------------------
+%\end{enumerate}
+
+\exo{}
+Le tiers d'une population a \'et\'e vaccin\'e contre une maladie contagieuse.
+Parmi les malades, l'\'epid\'emie touche 1 personne vaccin\'ee pour 5 non vaccin\'ees.
+On sait de plus qu'au cours de cette \'epid\'emie, il y avait un malade sur 10
+parmi les personnes vaccin\'ees.
+\begin{enumerate}
+    \item  Quelle est la probabilit\'e de tomber malade ?
+%-----------------------
+        \cor{
+            On introduit les \'ev\'enements suivants
+            \begin{itemize}
+                \item V : ``\textit{l'individu est vacciné}'',
+                \item M : ``\textit{l'individu est malade}''.
+            \end{itemize}
+            On cherche $\Proba(M)$. L'énoncé donne $\Proba(V)=1/3$, $\Proba(V|M)=1/6$, $\Proba(V^c|M)=5/6$, $\Proba(M|V)=1/10$. La définition des probabilités conditionnelles donne
+            \begin{equation*}
+                \Proba(M\cap V)
+                =\Proba(M|V)\Proba(V)
+                =1/10\times1/3
+                =1/30.
+            \end{equation*}
+            Ensuite, toujours par le définition d'une probabilité conditionnelle, on a
+            \begin{equation*}
+                \Proba(M)
+                =\frac{\Proba(V\cap M)}{\Proba(V|M)}
+                =6/30=1/5.
+            \end{equation*}
+        }
+%-----------------------
+    \item  Quelle est la probabilit\'e de tomber malade pour un individu non vaccin\'e?
+%-----------------------
+        \cor{
+            On cherche $\Proba(M|V^c)$. On a $M=(M\cap V)\cup(M\cap V^c)$ et l'union est disjointe. Donc $\Proba(M\cap V^c)=\Proba(M)-\Proba(M\cap V)=6/30-1/30=5/30=1/6$. Donc
+            \begin{equation*}
+                \Proba(M|V^c)
+                =\frac{\Proba(M\cap V^c)}{\Proba(V^c)}
+                =\frac{\Proba(M\cap V^c)}{1-\Proba(V)}
+                =3/(6\times 2)=1/4.
+            \end{equation*}
+        }
+%-----------------------
+    \item  Le vaccin est-il efficace?
+%-----------------------
+        \cor{
+            La probabilité d'être malade quand on est vacciné est $1/10=0.1$, celle d'être malade quand on n'est pas vacciné est $0.25>0.1$. La deuxième probabilité est significativement plus grande que la première, on peut donc conclure à l'efficacité du vaccin.
+        }
+\end{enumerate}
+%-----------------------
+
+\exo{}
+Vous êtes directrice de cabinet au ministère de la santé. Une maladie grave est présente dans la population, dans la proportion d'une personne malade sur $10000$. Un responsable d'un grand laboratoire pharmaceutique vient vous vanter son nouveau test de dépistage : si une personne est malade, le test est positif à $99\%$. Si une personne n'est pas malade, le test est positif à $0,1\%$. Décidez-vous de généraliser le test de dépistage à l'ensemble de la population ?
+%-----------------------
+\cor{
+On introduit les \'ev\'enements suivants
+\begin{itemize}
+    \item T : ``\textit{le test est positif}'',
+    \item M : ``\textit{l'individu est malade}''.
+\end{itemize}
+D'après l'énoncé, on a $\Proba(M)=10^{-4}$, $\Proba(T|M)=0.99$, $\Proba(T|M^c)=0.001$. Le test a un intérêt préventif si $\Proba(M|T)$ et $\Proba(M^c|T^c)$ sont élevées.
+On peut calculer la probabilité de ne pas être malade sachant que le test est négatif
+\begin{eqnarray*}
+\Proba(M^c|T^c)
+&=&\frac{\Proba(T^c|M^c)\Proba(M^c)}{\Proba(T^c|M)\Proba(M)+\Proba(T^c|M^c)\Proba(M^c)}\\
+&=&\frac{0.999(1-10^{-4})}{0.999(1-10^{-4})+0.01\times10^{-4}}\\
+&=&0.99
+\end{eqnarray*}
+donc ce résultat est plutôt encourageant. Cependant, 
+par la formule de Bayes, on a 
+\begin{eqnarray*}
+\Proba(M|T)
+&=&\frac{\Proba(T|M)\Proba(M)}{\Proba(T|M)\Proba(M)+\Proba(T|M^c)\Proba(M^c)}\\
+&=&\frac{0.99\times 10^{-4}}{0.99\times 10^{-4}+0.001\times(1-10^{-4})}\\
+&=&0.09.
+\end{eqnarray*}
+Donc si le test est positif, la personne est malade avec probabilité moins de 10\%, il ne faut pas généraliser le dépistage avec ce test.
+}
+%-----------------------
+
+%=========================
+\subsection*{Indépendance d'événements et de tribus}
+%=========================
+\exo{}
+Une machine comporte deux composants. La probabilit\'e pour que le premier soit en
+panne est $0,1$. La probabilit\'e pour que le deuxi\`eme soit en panne est
+$0,15$. La probabilit\'e pour qu'au moins un des deux soit en panne
+est $0,25$. Les pannes des deux composants sont-elles ind\'ependantes~?
+%-----------------------
+\cor{
+$A$ : le composant $1$ est en panne, $B$ : le composant $2$ est en panne.\\
+$\Proba(A)\Proba(B)=0.1\times0.15=0.015$\\
+$\Proba(A\cap B)=\Proba(A)+\Proba(B)-\Proba(A\cup B)=0.1+0.15-0,25=0\neq0.25$ donc elles ne sont pas indépendantes.
+}
+%-----------------------
+
+%\exo{}
+%Dans l'entreprise Mabo\^\i te, la probabilit\'e pour que Tartampion quitte l'entreprise est de $0.2$, et la probabilit\'e que Bidule quitte l'entreprise est de $0.25$. On d\'efinit les \'ev\'enements suivants
+%\begin{itemize}
+    %\item $T$: ``\textit{Tartampion quitte l'entreprise}'',
+    %\item $B$: ``\textit{Bidule quitte l'entreprise}''.
+%\end{itemize}
+%\begin{enumerate}
+    %\item  Donner $\Proba(T)$ et $\Proba(B)$.
+%%-----------------------
+        %\cor{
+            %D'après l'énoncé, $\Proba(T)=0.2$, $\Proba(B)=0.25$.
+        %}
+%%-----------------------
+        %On suppose que Tartampion et Bidule se concertent avant de quitter Mabo\^\i te, et que la probabilit\'e qu'ils ou elles partent simultan\'ement est de $0.15$.
+    %\item  Les \'ev\'enements $T$ et $B$ sont-ils encore ind\'ependants?
+%%-----------------------
+        %\cor{
+            %$\Proba(T)\Proba(B)=0.2\times0.25=0.05\neq\Proba(T\cap B)$. Ces événement ne sont pas indépendants.
+        %}
+%%-----------------------
+    %\item  Donner la probabilit\'e que Tartampion ou Bidule quitte l'entreprise.
+%%-----------------------
+        %\cor{
+            %$\Proba(T\cup B)=\Proba(T)+\Proba(B)-\Proba(T\cap B)=0.2+0.25-0.15=0.3$
+        %}
+%%-----------------------
+    %\item  Donner la probabilit\'e que ni Tartampion ni Bidule ne quitte l'entreprise.
+%%-----------------------
+        %\cor{
+            %$\Proba(T^c\cap B^c)=\Proba((T\cup B)^c)=1-\Proba(T\cup B)=1-0.3=0.7.$
+        %}
+%%-----------------------
+    %\item  Donner la probabilit\'e que seul·e Tartampion quitte l'entreprise.
+%%-----------------------
+        %\cor{
+            %$\Proba(T\cap B^c)=\Proba(T\backslash B)=\Proba(T\backslash(T\cap B))=\Proba(T)-\Proba(T\cap B)=0.2-0.15=0.05$.
+        %}
+%%-----------------------
+        %On suppose maintenant que  Tartampion et Bidule ne se concertent plus et que les \'ev\'enements $T$ et $B$ sont ind\'ependants.
+    %\item  Donner la probabilit\'e que Tartampion et Bidule quittent l'entreprise.
+%%-----------------------
+        %\cor{
+            %$\Proba(T\cap B)=\Proba(T)\Proba(B)=0.2\times0.25=0.05$ par indépendance.
+        %}
+%%-----------------------
+    %\item  Donner la probabilit\'e que Tartampion ou Bidule quitte l'entreprise.
+%%-----------------------
+        %\cor{
+            %$\Proba(T\cup B)=\Proba(T)+\Proba(B)-\Proba(T\cap B)=0.2+0.25-0.05=0.4$.
+        %}
+%%-----------------------
+    %\item  Donner la probabilit\'e que ni Tartampion ni Bidule ne quitte l'entreprise.
+%%-----------------------
+        %\cor{
+            %$\Proba(T^c\cap B^c)=\Proba(T^c)\Proba(B^c)$ par indépendance, et $\Proba(T^c)\Proba(B^c)=(1-\Proba(T))(1-\Proba(B))=0.8\times0.75=0.6$.
+        %}
+%%-----------------------
+    %\item  Donner la probabilit\'e que seul-e Tartampion quitte l'entreprise.
+%%-----------------------
+        %\cor{
+            %$\Proba(T\cap B^c)=\Proba(T)\Proba(B^c)$ par indépendance, et $\Proba(T)\Proba(B^c)=\Proba(T)(1-\Proba(B))=0.2\times0.75=0.15$.
+        %}
+%%-----------------------
+    %\item  Donner la probabilit\'e que Tartampion quitte l'entreprise sachant que Bidule reste.
+%%-----------------------
+        %\cor{
+            %$\Proba(T|B^c)=\Proba(T)=0.2$ par indépendance.
+        %}
+%\end{enumerate}
+%%-----------------------
+
+\exo{}
+Dans une population on sait que la probabilité de naissance d'un garçon est de $0.52$
+et par ailleurs que $2\%$ des filles et $1\%$ des garçons présentent une luxation congénitale de la hanche.
+\begin{enumerate}
+    \item  Les événements ``\textit{naissance d'une fille}'' et ``\textit{luxation congénitale de la hanche}'' sont-ils indépendants ?
+%-----------------------
+\cor{
+    Soit $F$ l'événement ``\textit{naissance d'une fille}'' et $L$ ``\textit{luxation congénitale de la hanche}''. D'après l'énoncé, $\Proba(F)=1-0.52=0.48$. Par le formule des probabilités totales pour le système complet d'événements $(F,F^c)$, on a 
+\begin{eqnarray*}
+\Proba(L)
+&=&\Proba(L|F)\Proba(F)+\Proba(L|F^c)\Proba(F^c)\\
+&=&0.02\times0.48+0.01\times0.52=0.0148.
+\end{eqnarray*}
+Enfin, par la définition de la probabilité conditionnelle, on a
+\begin{equation*}
+\Proba(L\cap F)=\Proba(L|F)\Proba(F)=0.02\times0.48=0.0096.
+\end{equation*}
+On a alors $\Proba(L)\Proba(F)=0.0148\times0.48=0.007104\neq \Proba(L\cap F)$. Les événements $L$ et $F$ ne sont donc pas indépendants.
+}
+%-----------------------
+\item  Calculer la probabilité qu'un nouveau-né présentant une luxation soit une fille.
+%-----------------------
+\cor{
+Par la formule de Bayes, on a
+\begin{eqnarray*}
+\Proba(F|L)
+&=&\frac{\Proba(L|F)\Proba(F)}{\Proba(L)}\\
+&=&0.02\times0.48/0.0148\\
+&=&0.65.
+\end{eqnarray*}
+}
+%-----------------------
+\end{enumerate}
+
+\exo[*]{}
+Vous attendez une amie de Sydney, qui voyage jusqu'à Montpellier
+avec changement d'avion à Singapour et Paris. 
+La probabilité d'accident mortel sur un vol est estimée à $p$ pour chaque vol, avec indépendance entre les 3 vols. 
+Votre amie
+n'arrivant pas, quelle est la probabilité que l'accident mortel ait eu lieu
+\begin{enumerate}
+\item  au premier vol ?
+%-----------------------
+\cor{
+Soit $A_i$ l'événement ``\textit{l'accident a lieu au vol $i$}". On cherche  $\Proba(A_1|A_1\cup A_2\cup A_3)$. On a
+\begin{eqnarray*}
+\Proba(A_1|A_1\cup A_2\cup A_3)
+&=&\frac{\Proba(A_1\cap (A_1\cup A_2\cup A_3))}{\Proba(A_1\cup A_2\cup A_3)}\\
+&=&\frac{\Proba(\cup_{i=1}^3(A_1\cap A_i))}{\Proba(\cup_{i=1}^3A_i)}
+\end{eqnarray*}
+On utilise la formule de Poincaré et l'indépendance
+\begin{eqnarray*}
+\Proba(\cup_{i=1}^3(A_1\cap A_i))
+&=& \sum_{i=1}^3\Proba(A_1\cap A_i)-\sum_{1\leq i<j\leq 3}\Proba(A_1\cap A_i\cap A_j)\\
+&&+\Proba(A_1\cap A_2\cap A_3)\\
+&=&(p+2p^2)-(2p^2+p^3)+p^3\\
+&=&p
+\end{eqnarray*}
+\begin{eqnarray*}
+\Proba(\cup_{i=1}^3(A_i))
+&=& \sum_{i=1}^3\Proba(A_i)-\sum_{1\leq i<j\leq 3}\Proba(A_i\cap A_j)\\
+&&+\Proba(A_1\cap A_2\cap A_3\cap A_4)\\
+&=&3p-3p^2+p^3
+\end{eqnarray*}
+Donc $\Proba(A_1|A_1\cup A_2\cup A_3)=1/(3-3p+p^2)$.\\
+Si $p$ est très petit, cette quantité est proche de $1/3$.
+}
+%-----------------------
+\item  au deuxième vol ?
+%-----------------------
+\cor{
+Dans ce cas, l'accident n'a pas eu lieu au premier vol, on cherche donc $\Proba(A_2\backslash A_1|A_1\cup A_2\cup A_3)$
+\begin{eqnarray*}
+\Proba(A_2\backslash A_1|A_1\cup A_2\cup A_3)
+&=&\frac{\Proba(A_2\cap A_1^c\cap (A_1\cup A_2\cup A_3))}{\Proba(A_1\cup A_2\cup A_3)}\\
+&=&\frac{\Proba(\cup_{i=1}^3(A_1^c\cap A_2\cap A_i))}{3p-3p^2+p^3}\\
+&=&\frac{\Proba((A_1^c\cap A_2)\cup(A_1^c\cap A_2\cap A_3))}{3p-3p^2+p^3}\\
+&=&\frac{p(1-p)+p^2(1-p)-p^2(1-p)}{3p-3p^2+p^3}\\
+&=&\frac{p(1-p)}{3p-3p^2+p^3}\\
+\end{eqnarray*}
+Donc $\Proba(A_2\backslash A_1|A_1\cup A_2\cup A_3)=(1-p)/(3-3p+p^2)$.\\
+Si $p$ est très petit, cette quantité est encore proche de $1/3$.
+}
+%-----------------------
+\item  au troisième vol ?
+%-----------------------
+\cor{
+Dans ce cas, l'accident n'a pas eu lieu au premier vol, ni au second on cherche donc $\Proba(A_3\backslash (A_1\cup A_2)|A_1\cup A_2\cup A_3)$
+\begin{eqnarray*}
+\Proba(A_3\backslash (A_1\cup A_2)|A_1\cup A_2\cup A_3)
+&=&\frac{\Proba(A_3\cap A_2^c\cap A_1^c\cap (A_1\cup A_2\cup A_3))}{\Proba(A_1\cup A_2\cup A_3)}\\
+&=&\frac{\Proba(A_3\cap A_2^c\cap A_1^c)}{3p-3p^2+p^3}\\
+&=&\frac{p(1-p)^2}{3p-3p^2+p^3}
+\end{eqnarray*}
+Donc $\Proba(A_3\backslash (A_1\cup A_2)|A_1\cup A_2\cup A_3)=(1-p)^2/(3-3p+p^2)$.\\
+Si $p$ est très petit, cette quantité est encore proche de $1/3$. On vérifie que les trois probabilités somment bien à $1$.
+}
+%-----------------------
+\end{enumerate}
+
+%=========================
+
+
+\end{document}
