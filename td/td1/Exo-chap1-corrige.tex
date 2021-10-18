@@ -156,9 +156,9 @@ pour tout $A$ dans $\cB([-1,2])$, où $\Leb$ est la mesure de Lebesgue.
         $\Proba$ est $\sigma$-additive car la mesure de Lebesgue l'est et $\Proba(\Om)=\Leb(\Om)/3=3/3=~1$. Donc $\Proba$ est bien une probabilité sur $\Om$.
     }
 %-----------------------
-\item  On choisit un nombre au hasard dans l'intervalle $[-1,2]$. Quelle est la probabilité qu'il soit négatif ou nul ?
-    nul ?
-strictement sup\'erieur \`a 0.5 ?
+\item  On choisit un nombre au hasard dans l'intervalle $[-1,2]$. Quelle est la probabilité qu'il soit négatif ou nul?
+    nul?
+strictement sup\'erieur \`a 0.5?
 %-----------------------
 \cor{
 $\Proba([-1,0])=\Leb([-1,0])/3=1/3$, $\Proba(\{0\})=\Leb(\{0\})/3=0$, $\Proba(]0.5,2])=\Leb(]0.5,2])/3=1.5/3=0.5$.
@@ -224,7 +224,7 @@ On se place sur $\RBR$. Soit $\Proba_1$ la loi de probabilité définie par $\Pr
 \exo{}
 Soit $\mu$ la mesure de $\cP(\{0,1\})$ dans $\bbR$ définie par $\mu(\{1\})=p$ et $\mu(\{0\})=1-p$ avec $0\leq p\leq 1$.
 \begin{enumerate}
-    \item Vérifier qu'il s'agit bien d'une loi de probabilité.  Que modélise-t-elle ? Cette loi s'appelle la loi de Bernoulli de paramètre $p$.
+    \item Vérifier qu'il s'agit bien d'une loi de probabilité.  Que modélise-t-elle? Cette loi s'appelle la loi de Bernoulli de paramètre $p$.
 %-----------------------
     \cor{
         $\mu=(1-p)\delta_0+p\delta_1$ est bien une loi de probabilité d'après l'exercice 2 puisque $p+1-p=1$. Elle modélise une expérience à deux issues favorable (1) et défavorable (0).
@@ -253,7 +253,7 @@ Soit $\mu$ la mesure de $\cP(\{0,1\})$ dans $\bbR$ définie par $\mu(\{1\})=p$ e
 \exo[*]{}
 Soit $\mu$ la mesure de $\cP(\{0,1,\ldots,n\})$ dans $\bbR$ définie par $\mu(\{k\})=\binom{n}{k}p^k(1-p)^{n-k}$ pour $0\leq k\leq n$, avec $n\geq 1$ et $0\leq p\leq 1$.
 \begin{enumerate}
-    \item Vérifier qu'il s'agit bien d'une loi de probabilité.  Que modélise-t-elle ? Cette loi s'appelle la loi Binomiale de paramètres $(n,p)$.
+    \item Vérifier qu'il s'agit bien d'une loi de probabilité.  Que modélise-t-elle? Cette loi s'appelle la loi Binomiale de paramètres $(n,p)$.
 %-----------------------
     \cor{
         $\mu=\sum_{k=0}^n\binom{n}{k}p^k(1-p)^{n-k}\delta_k$ est bien une loi de proba d'après l'exercice 2 puisque $\sum_{k=0}^n\binom{n}{k}p^k(1-p)^{n-k}=(p+1-p)^n=1$ par la formule du binôme de Newton.
@@ -294,7 +294,7 @@ $x(xg'(x))'=\sum_{k=0}^n\binom{n}{k}k^2x^{k}(1-p)^{n-k}=nx(x+1-p)^{n-1}+n(n-1)x^
 \exo[*]{}
 Soit $\mu$ la mesure de $\cP(\bbN^*)$ dans $\bbR$ définie par $\mu(\{k\})=(1-p)^{k-1}p$ pour $k\geq 1$, avec $0< p< 1$.
 \begin{enumerate}
-    \item Vérifier qu'il s'agit bien d'une loi de probabilité. Que modélise-t-elle ? Cette loi s'appelle la loi géométrique de paramètre $p$.
+    \item Vérifier qu'il s'agit bien d'une loi de probabilité. Que modélise-t-elle? Cette loi s'appelle la loi géométrique de paramètre $p$.
 %-----------------------
     \cor{
         $\mu=\sum_{k=1}^\infty (1-p)^{k-1}p\delta_k$ est bien une loi de proba d'après l'exercice 2 puisque $\sum_{k=1}^\infty (1-p)^{k-1}p=p/(1-1+p)=1$.
@@ -323,7 +323,7 @@ Soit $\mu$ la mesure de $\cP(\bbN^*)$ dans $\bbR$ définie par $\mu(\{k\})=(1-p)
 \cor{
     $h$ est bien positive/bornée sur $\bbN^*$ donc l'intégrale existe et \\
     $\int hd\mu=\sum_{k=1}^\infty (1-p)^{k-1}pk^2$. \\
-    Pour la calculer, on dérive une fois de plus $g$ :
+    Pour la calculer, on dérive une fois de plus $g$:
     $(xg'(x))'=\sum_{k=1}^\infty k^2x^{k-1}=1/(1-x)^2+2x/(1-x)^3$. Donc \\
     $\int hd\mu=\sum_{k=1}^\infty (1-p)^{k-1}pk^2=p((1-p)g'(1-p))'=p/p^2+2p(1-p)/p^3=(2-p)/p^2$.
 }
@@ -333,7 +333,7 @@ Soit $\mu$ la mesure de $\cP(\bbN^*)$ dans $\bbR$ définie par $\mu(\{k\})=(1-p)
 \exo{}
 Soit $\mu$ la mesure de $\cP(\bbN)$ dans $\bbR$ définie par $\mu(\{k\})=e^{-a}\frac{a^k}{k!}$ pour $k\geq 0$, avec $a>0$.
 \begin{enumerate}
-    \item Vérifier qu'il s'agit bien d'une loi de probabilité.  Que modélise-t-elle ? Cette loi s'appelle la loi de Poisson de paramètre $a$.
+    \item Vérifier qu'il s'agit bien d'une loi de probabilité.  Que modélise-t-elle? Cette loi s'appelle la loi de Poisson de paramètre $a$.
 %-----------------------
     \cor{
         $\mu=\sum_{k=0}^\infty e^{-a}\frac{a^k}{k!}\delta_k$ est bien une loi de proba d'après l'exercice 2 puisque $\sum_{k=0}^\infty e^{-a}\frac{a^k}{k!}=e^{-a}e^a=1$.
@@ -463,7 +463,7 @@ f_{n}\xrightarrow[n\rightarrow\infty]{}f\ \mu-\text{pp},\quad\quad
     $\sup_{A\in\cA}|\bbP_n(A)-\bbP(A)|\leq \int_E|f_n-f|d \mu\xrightarrow[n\rightarrow\infty]{}0$. 
 }
 %-----------------------
-\item  Application : convergence uniforme de la loi Binomiale vers la loi de Poisson. Soit $p_n$ une suite de réels de $[0,1]$ telle que $np_n$ converge vers un réel $a>0$. Montrer que la loi Binomiale de paramètres $(n,p_n)$ converge uniformément vers la loi de Poisson de paramètre $a$.
+\item  Application: convergence uniforme de la loi Binomiale vers la loi de Poisson. Soit $p_n$ une suite de réels de $[0,1]$ telle que $np_n$ converge vers un réel $a>0$. Montrer que la loi Binomiale de paramètres $(n,p_n)$ converge uniformément vers la loi de Poisson de paramètre $a$.
 
 %-----------------------
 \cor{
@@ -487,7 +487,7 @@ d'où
 
 \exo[*]{}
 Est-il plus probable d'obtenir au moins une fois 6 en lançant 4 dés usuels,
-ou bien d'obtenir au moins une fois un double 6 en lançant 24 fois 2 dés usuels ?
+ou bien d'obtenir au moins une fois un double 6 en lançant 24 fois 2 dés usuels?
 %-----------------------
 \cor{
 Calculons les deux probabilités. \\
@@ -559,17 +559,17 @@ C'est donc la première possibilité la plus probable (de peu !).
 %à poux et les papous pas à poux. La probabilité pour qu'un papou ait des
 %poux vaut $0.2$. De plus, chez les papous, il y a les papous papas et les papous
 %pas papas. La probabilité pour qu'un papou à poux soit papa vaut $0.8$. Or,
-%chez les poux, il y a les poux papas et les poux pas papas : la probabilité
+%chez les poux, il y a les poux papas et les poux pas papas: la probabilité
 %pour qu'un papou papa à poux possède au moins un pou papa est de $0.6$.
 %On tire au hasard un papou. Quelle est la probabilité pour que
-%ce soit un papa papou à pou papa ?
+%ce soit un papa papou à pou papa?
 %%-----------------------
 %\cor{
 %On définit les événements
 %\begin{itemize}
-%\item $A$ : ``\textit{papou à poux}'',
-%\item $B$ : ``\textit{papou papa}'',
-%\item $C$ : ``\textit{poux pap}''.
+%\item $A$: ``\textit{papou à poux}'',
+%\item $B$: ``\textit{papou papa}'',
+%\item $C$: ``\textit{poux pap}''.
 %\end{itemize}
 %On cherche $\Proba(A\cap B\cap C)$. On a d'après le formule de conditionnement en chaîne
 %\begin{equation*}
@@ -583,16 +583,16 @@ C'est donc la première possibilité la plus probable (de peu !).
 %%-----------------------
 
 %\exo{} % conditionnement simple
-%Une personne possède $5$ pièces : deux d'entre elles ont deux côté face, une a deux côté pile, les deux autres sont normales avec un côté pile et un côté face. On suppose que toutes les pièces sont équilibrées. 
+%Une personne possède $5$ pièces: deux d'entre elles ont deux côté face, une a deux côté pile, les deux autres sont normales avec un côté pile et un côté face. On suppose que toutes les pièces sont équilibrées. 
 %\begin{enumerate}
-    %\item La personne ferme les yeux, choisit une pièce au hasard et la lance. Elle obtient face. Quelle est la probabilité que l'autre côté de la pièce soit face ?
+    %\item La personne ferme les yeux, choisit une pièce au hasard et la lance. Elle obtient face. Quelle est la probabilité que l'autre côté de la pièce soit face?
 %%--------------------------------------------
     %\cor{
         %On introduit le système complet d'événements suivant
         %\begin{itemize}
-            %\item $A$ : la pièce a deux côté face,
-            %\item $B$ : la pièce a deux côtés pile,
-            %\item $C$ : la pièce est normale.
+            %\item $A$: la pièce a deux côté face,
+            %\item $B$: la pièce a deux côtés pile,
+            %\item $C$: la pièce est normale.
         %\end{itemize}
         %On a $\Proba(A)=\Proba(C)=2/5$ et $\Proba(B)=1/5$.
         %On note également les événements $F_n$ la pièce donne face au $n$-ème lancer et $AF_n$ l'autre côté donne face au $n$-ème lancer.
@@ -605,7 +605,7 @@ C'est donc la première possibilité la plus probable (de peu !).
         %$\Proba(AF_1|F_1)=(2/5)/(3/5)=2/3$
     %}
 %%--------------------------------------------
-%\item La personne referme les yeux, et relance la même pièce. Quelle est la probabilité d'obtenir face ?
+%\item La personne referme les yeux, et relance la même pièce. Quelle est la probabilité d'obtenir face?
 %%--------------------------------------------
 %\cor{
     %$\Proba(F_2|F_1)=\Proba(F_2\cap F_1)\Proba(F_1)$\\
@@ -614,7 +614,7 @@ C'est donc la première possibilité la plus probable (de peu !).
     %$\Proba(F_2|F_1)=\Proba(F_2\cap F_1)\Proba(F_1)=(1/2)/(3/5)=5/6$
 %}
 %%--------------------------------------------
-%\item Elle ouvre les yeux et voit qu'il a obtenu face. Quelle est la probabilité que l'autre côté de la pièce soit face ?
+%\item Elle ouvre les yeux et voit qu'il a obtenu face. Quelle est la probabilité que l'autre côté de la pièce soit face?
 %%--------------------------------------------
 %\cor{
     %$\Proba(AF_2|F_1\cap F_2)=\Proba(AF_2\cap F_1\cap F_2)\Proba(F_1\cap F_2)$\\
@@ -623,7 +623,7 @@ C'est donc la première possibilité la plus probable (de peu !).
     %$\Proba(AF_2|F_1\cap F_2)=\Proba(AF_2\cap F_1\cap F_2)\Proba(F_1\cap F_2)=(2/5)/(1/2)=4/5$
 %}
 %%--------------------------------------------
-%\item Elle jette ensuite la pièce, en choisit une autre au hasard et la lance. Quelle est la probabilité d'obtenir face ?
+%\item Elle jette ensuite la pièce, en choisit une autre au hasard et la lance. Quelle est la probabilité d'obtenir face?
 %%--------------------------------------------
 %\cor{
     %La probabilité que la pièce jetée soit A est de $4/5$, qu'elle soit $B$ est $0$ donc qu'elle soit $C$ est $1/5$. Soit $Aj$, $Bj$, $Cj$ les événements la pièce jetée est de type $A$, $B$, $C$ respectivement. On a \\
@@ -637,8 +637,8 @@ C'est donc la première possibilité la plus probable (de peu !).
 %\exo{}
 %Les jours o\`u il pleut, la M\`ere Michel ressent des rhumatismes quatre fois sur cinq, alors que quand il n'y a pas de pr\'ecipitations, elle ne souffre qu'une fois sur cinq. On sait de plus que par chez nous, la probabilit\'e de faire face \`a une pr\'ecipitation dans l'espace d'une journ\'ee est de l'ordre de $0.26$ (95 jours de pluie par an en moyenne \`a Montpellier). On introduit les \'ev\'enements suivants
 %\begin{itemize}
-%\item R : ``\textit{la M\`ere Michel souffre de ses rhumatismes}'',
-%\item P : ``\textit{il pleut}''.
+%\item $R$: ``\textit{la M\`ere Michel souffre de ses rhumatismes}'',
+%\item $P$: ``\textit{il pleut}''.
 %\end{itemize}
 %\begin{enumerate}
 %\item  D'apr\`es l'\'enonc\'e, donner les valeurs de $\Proba(P)$, $\Proba(R|P)$, et $\Proba(R|P^c)$.
@@ -684,13 +684,13 @@ Parmi les malades, l'\'epid\'emie touche 1 personne vaccin\'ee pour 5 non vaccin
 On sait de plus qu'au cours de cette \'epid\'emie, il y avait un malade sur 10
 parmi les personnes vaccin\'ees.
 \begin{enumerate}
-    \item  Quelle est la probabilit\'e de tomber malade ?
+    \item  Quelle est la probabilit\'e de tomber malade?
 %-----------------------
         \cor{
             On introduit les \'ev\'enements suivants
             \begin{itemize}
-                \item V : ``\textit{l'individu est vacciné}'',
-                \item M : ``\textit{l'individu est malade}''.
+                \item $V$: ``\textit{l'individu est vacciné}'',
+                \item $M$: ``\textit{l'individu est malade}''.
             \end{itemize}
             On cherche $\Proba(M)$. L'énoncé donne $\Proba(V)=1/3$, $\Proba(V|M)=1/6$, $\Proba(V^c|M)=5/6$, $\Proba(M|V)=1/10$. La définition des probabilités conditionnelles donne
             \begin{equation*}
@@ -728,13 +728,13 @@ parmi les personnes vaccin\'ees.
 %-----------------------
 
 \exo{}
-Vous êtes directrice de cabinet au ministère de la santé. Une maladie grave est présente dans la population, dans la proportion d'une personne malade sur $10000$. Un responsable d'un grand laboratoire pharmaceutique vient vous vanter son nouveau test de dépistage : si une personne est malade, le test est positif à $99\%$. Si une personne n'est pas malade, le test est positif à $0,1\%$. Décidez-vous de généraliser le test de dépistage à l'ensemble de la population ?
+Vous êtes directrice de cabinet au ministère de la santé. Une maladie grave est présente dans la population, dans la proportion d'une personne malade sur $10000$. Un responsable d'un grand laboratoire pharmaceutique vient vous vanter son nouveau test de dépistage: si une personne est malade, le test est positif à $99\%$. Si une personne n'est pas malade, le test est positif à $0,1\%$. Décidez-vous de généraliser le test de dépistage à l'ensemble de la population?
 %-----------------------
 \cor{
 On introduit les \'ev\'enements suivants
 \begin{itemize}
-    \item T : ``\textit{le test est positif}'',
-    \item M : ``\textit{l'individu est malade}''.
+    \item $T$: ``\textit{le test est positif}'',
+    \item $M$: ``\textit{l'individu est malade}''.
 \end{itemize}
 D'après l'énoncé, on a $\Proba(M)=10^{-4}$, $\Proba(T|M)=0.99$, $\Proba(T|M^c)=0.001$. Le test a un intérêt préventif si $\Proba(M|T)$ et $\Proba(M^c|T^c)$ sont élevées.
 On peut calculer la probabilité de ne pas être malade sachant que le test est négatif
@@ -766,7 +766,7 @@ $0,15$. La probabilit\'e pour qu'au moins un des deux soit en panne
 est $0,25$. Les pannes des deux composants sont-elles ind\'ependantes~?
 %-----------------------
 \cor{
-$A$ : le composant $1$ est en panne, $B$ : le composant $2$ est en panne.\\
+$A$: le composant $1$ est en panne, $B$: le composant $2$ est en panne.\\
 $\Proba(A)\Proba(B)=0.1\times0.15=0.015$\\
 $\Proba(A\cap B)=\Proba(A)+\Proba(B)-\Proba(A\cup B)=0.1+0.15-0,25=0\neq0.25$ donc elles ne sont pas indépendantes.
 }
@@ -847,7 +847,7 @@ $\Proba(A\cap B)=\Proba(A)+\Proba(B)-\Proba(A\cup B)=0.1+0.15-0,25=0\neq0.25$ do
 Dans une population on sait que la probabilité de naissance d'un garçon est de $0.52$
 et par ailleurs que $2\%$ des filles et $1\%$ des garçons présentent une luxation congénitale de la hanche.
 \begin{enumerate}
-    \item  Les événements ``\textit{naissance d'une fille}'' et ``\textit{luxation congénitale de la hanche}'' sont-ils indépendants ?
+    \item  Les événements ``\textit{naissance d'une fille}'' et ``\textit{luxation congénitale de la hanche}'' sont-ils indépendants?
 %-----------------------
 \cor{
     Soit $F$ l'événement ``\textit{naissance d'une fille}'' et $L$ ``\textit{luxation congénitale de la hanche}''. D'après l'énoncé, $\Proba(F)=1-0.52=0.48$. Par le formule des probabilités totales pour le système complet d'événements $(F,F^c)$, on a 
@@ -884,7 +884,7 @@ La probabilité d'accident mortel sur un vol est estimée à $p$ pour chaque vol
 Votre amie
 n'arrivant pas, quelle est la probabilité que l'accident mortel ait eu lieu
 \begin{enumerate}
-\item  au premier vol ?
+\item  au premier vol?
 %-----------------------
 \cor{
 Soit $A_i$ l'événement ``\textit{l'accident a lieu au vol $i$}". On cherche  $\Proba(A_1|A_1\cup A_2\cup A_3)$. On a
@@ -911,7 +911,7 @@ Donc $\Proba(A_1|A_1\cup A_2\cup A_3)=1/(3-3p+p^2)$.\\
 Si $p$ est très petit, cette quantité est proche de $1/3$.
 }
 %-----------------------
-\item  au deuxième vol ?
+\item  au deuxième vol?
 %-----------------------
 \cor{
 Dans ce cas, l'accident n'a pas eu lieu au premier vol, on cherche donc $\Proba(A_2\backslash A_1|A_1\cup A_2\cup A_3)$
@@ -927,7 +927,7 @@ Donc $\Proba(A_2\backslash A_1|A_1\cup A_2\cup A_3)=(1-p)/(3-3p+p^2)$.\\
 Si $p$ est très petit, cette quantité est encore proche de $1/3$.
 }
 %-----------------------
-\item  au troisième vol ?
+\item  au troisième vol?
 %-----------------------
 \cor{
 Dans ce cas, l'accident n'a pas eu lieu au premier vol, ni au second on cherche donc $\Proba(A_3\backslash (A_1\cup A_2)|A_1\cup A_2\cup A_3)$
