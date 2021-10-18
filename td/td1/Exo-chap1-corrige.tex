@@ -208,7 +208,7 @@ On se place sur $\RBR$. Soit $\Proba_1$ la loi de probabilité définie par $\Pr
 \item Calculer $\Proba([0,b])$ pour $0<b<+\infty$
 %-----------------------
 \cor{
-    $\Proba([0,b])=(\Proba_1([0,b])+\Proba_2([0,b]))/2=(1+\Proba_2([0,b])/)2=(1+1-e^{-b})/2=1-e^{-b}/2.$
+    $\Proba([0,b])=(\Proba_1([0,b])+\Proba_2([0,b]))/2=(1+\Proba_2([0,b]))/2=(1+1-e^{-b})/2=1-e^{-b}/2.$
 }
 %-----------------------
 \item Calculer $\int_\bbR (x+1) d\bbP(x)$.
@@ -256,14 +256,14 @@ Soit $\mu$ la mesure de $\cP(\{0,1,\ldots,n\})$ dans $\bbR$ définie par $\mu(\{
     \item Vérifier qu'il s'agit bien d'une loi de probabilité.  Que modélise-t-elle ? Cette loi s'appelle la loi Binomiale de paramètres $(n,p)$.
 %-----------------------
     \cor{
-        $\mu=\sum_{k=0}^n\binom{n}{k}p^k(1-p)^{n-k}\delta_k$ est bien une loi de proba d'après l'exercice 2 puisque $\sum_{k=0}^n\binom{n}{k}p^k(1-p)^{n-k}=(p+1-p)^n=1$.
+        $\mu=\sum_{k=0}^n\binom{n}{k}p^k(1-p)^{n-k}\delta_k$ est bien une loi de proba d'après l'exercice 2 puisque $\sum_{k=0}^n\binom{n}{k}p^k(1-p)^{n-k}=(p+1-p)^n=1$ par la formule du binôme de Newton.
         Elle modélise le nombre de succès sur $n$ répétitions indépendantes d'une expérience à deux issues.
     }
 %-----------------------
 \item Donner l'expression de $\int hd\mu$ pour toute fonction $h$ mesurable bornée ou positive.
 %-----------------------
 \cor{
-    $\int hd\mu=\sum_{k=0}^n\binom{n}{k}p^k(1-p)^{n-k}f(k)$.
+    $\int hd\mu=\sum_{k=0}^n\binom{n}{k}p^k(1-p)^{n-k}h(k)$.
 }
 %-----------------------
 \item Calculer $\int hd\mu$ si elle existe pour la fonction identité $h(x)=x$.
@@ -323,7 +323,7 @@ Soit $\mu$ la mesure de $\cP(\bbN^*)$ dans $\bbR$ définie par $\mu(\{k\})=(1-p)
 \cor{
     $h$ est bien positive/bornée sur $\bbN^*$ donc l'intégrale existe et \\
     $\int hd\mu=\sum_{k=1}^\infty (1-p)^{k-1}pk^2$. \\
-    Pour la calculer, on dérive une fois de plus $g$
+    Pour la calculer, on dérive une fois de plus $g$ :
     $(xg'(x))'=\sum_{k=1}^\infty k^2x^{k-1}=1/(1-x)^2+2x/(1-x)^3$. Donc \\
     $\int hd\mu=\sum_{k=1}^\infty (1-p)^{k-1}pk^2=p((1-p)g'(1-p))'=p/p^2+2p(1-p)/p^3=(2-p)/p^2$.
 }
@@ -376,7 +376,7 @@ Soit $\mu=f.\lambda$ où $\lambda$ est la mesure de Lebesgue sur $\bbR$ et $f$ e
     \item Vérifier qu'il s'agit bien d'une loi de probabilité. Il s'agit de la loi Exponentielle de paramètre $a$.
 %-----------------------
     \cor{
-        $f$ est mesurable, positive et $\int f(x)dx=\int_0^\infty ae{-ax}dx=a/a=1$.
+        $f$ est mesurable, positive et $\int f(x)dx=\int_0^\infty ae^{-ax}dx=a/a=1$.
     }
 %-----------------------
 \item Donner l'expression de $\int hd\mu$ pour toute fonction $h$ mesurable bornée ou positive.
@@ -388,14 +388,14 @@ Soit $\mu=f.\lambda$ où $\lambda$ est la mesure de Lebesgue sur $\bbR$ et $f$ e
 \item Calculer $\int hd\mu$ si elle existe pour la fonction identité $h(x)=x$.
 %-----------------------
 \cor{
-    $h$ est positive du $\bbR_+$ donc l'intégrale est bien définie et par IPP\\
+    $h$ est positive sur $\bbR$ donc l'intégrale est bien définie et par IPP\\
     $\int hd\mu=\int_0^\infty xae^{-ax}dx=[-xe^{-ax}]_0^\infty+\int_0^\infty e^{-ax}dx=0+\frac{1}{a}\int_0^\infty ae^{-ax}dx=1/a$.
 }
 %-----------------------
 \item Calculer $\int hd\mu$ si elle existe pour la fonction carré $h(x)=x^2$.
 %-----------------------
 \cor{
-    $h$ est positive du $\bbR_+$ donc l'intégrale est bien définie et par IPP à nouveau\\
+    $h$ est positive sur $\bbR$ donc l'intégrale est bien définie et par IPP à nouveau\\
     $\int hd\mu=\int_0^\infty x^2ae^{-ax}dx=[-x^2e^{-ax}]_0^\infty+\int_0^\infty 2xe^{-ax}dx=\frac{1}{a}\int_0^\infty 2xae^{-ax}dx=0+2/a^2$ d'après le calcul précédent.
 }
 \end{enumerate}
@@ -459,19 +459,19 @@ f_{n}\xrightarrow[n\rightarrow\infty]{}f\ \mu-\text{pp},\quad\quad
 
 %-----------------------
 \cor{
-    $|\bbP_n(A)-\bbP(A)|=\Big|\int_A f_nd\mu-\int_A f\mu\Big|\leq \int_A|f_n-f|\mu\leq \int_E|f_n-f|\mu$. Donc
-    $\sup_{A\in\cA}|\bbP_n(A)-\bbP(A)|\leq \int_E|f_n-f|\mu\xrightarrow[n\rightarrow\infty]{}0$. 
+    $|\bbP_n(A)-\bbP(A)|=\Big|\int_A f_nd\mu-\int_A f d \mu\Big|\leq \int_A|f_n-f|\mu\leq \int_E|f_n-f|d \mu$. Donc
+    $\sup_{A\in\cA}|\bbP_n(A)-\bbP(A)|\leq \int_E|f_n-f|d \mu\xrightarrow[n\rightarrow\infty]{}0$. 
 }
 %-----------------------
 \item  Application : convergence uniforme de la loi Binomiale vers la loi de Poisson. Soit $p_n$ une suite de réels de $[0,1]$ telle que $np_n$ converge vers un réel $a>0$. Montrer que la loi Binomiale de paramètres $(n,p_n)$ converge uniformément vers la loi de Poisson de paramètre $a$.
 
 %-----------------------
 \cor{
-On prend $E=\bbN$, $\cA=\cP(\bbN)$, $\mu=\sum_{k=0}^\infty\delta_k$. Alors la loi Binomiale de paramètres $(n,p_n)$ a pour densité $f_n(k)=\binom{n}{k}p_n^k(1-p_n)^{n-k}\1_{(k\geq n)}$ par rapport ) $\mu$ et la loi de Poisson de paramètre $a$ a pour densité $f(k)=e^{-a}a^k/k!$ par rapport à $\mu$. Il suffit donc de montrer que $f_n(k)\rightarrow f(k)$ pour tout entier $k$. Or
+On prend $E=\bbN$, $\cA=\cP(\bbN)$, $\mu=\sum_{k=0}^\infty\delta_k$. Alors la loi Binomiale de paramètres $(n,p_n)$ a pour densité $f_n(k)=\binom{n}{k}p_n^k(1-p_n)^{n-k}\1_{(k\leq n)}$ par rapport à $\mu$ et la loi de Poisson de paramètre $a$ a pour densité $f(k)=e^{-a}a^k/k!$ par rapport à $\mu$. Il suffit donc de montrer que $f_n(k)\rightarrow f(k)$ pour tout entier $k$. Le densité $f_n$ se réécrit
 \begin{eqnarray*}
-    f_n(k)&=&\frac{n!}{k!(n-k)!}\big(\frac{p_n}{n}\big)^k\big(1-\frac{p_n}{n}\big)^{n-k}.
+    f_n(k)&=&\frac{n!}{k!(n-k)!}p_n^k(1-p_n)^{n-k}.
 \end{eqnarray*}
-Or $\big(1-\frac{p_n}{n}\big)^{n-k}=\exp\big((n-k)\log(1-p_n/n)\big)$ est équivalent à $\exp(-a)$ quand $n$ tend vers l'infini. 
+Or $(1-p_n)^{n-k}=\exp\big((n-k)\log(1-p_n)\big)$ est équivalent à $\exp(-a)$ quand $n$ tend vers l'infini. 
 Comme $k$ est fixé, on a aussi
 \begin{equation*}
     \frac{n!}{(n-k)!}=n\times(n-1)\times\cdots\times(n-k+1)
@@ -493,7 +493,7 @@ ou bien d'obtenir au moins une fois un double 6 en lançant 24 fois 2 dés usuel
 Calculons les deux probabilités. \\
 Dans le premier cas, on a $\Om=\{1,2,3,4,5,6\}^4$ muni de la tribu de ses parties et de l'équi-probabilité, et $A=$``\textit{au moins une fois 6}''. On a $A^c=\{1,2,3,4,5\}^4$, donc 
 $\Proba(A)=1-5^4/6^4=1-625/1296=671/1296\simeq 0.5177$.\\
-Dans le premier cas, on a $\Om=(\{1,2,3,4,5,6\}^2)^{24}$ muni de la tribu de ses parties et de l'équi-probabilité, et $A=$``\textit{au moins une fois double 6}''. On a $A^c=\{(i,j), i\neq 6 \text{ ou } j\neq 6\}^{24}$, donc 
+Dans le deuxième cas, on a $\Om=(\{1,2,3,4,5,6\}^2)^{24}$ muni de la tribu de ses parties et de l'équi-probabilité, et $A=$``\textit{au moins une fois double 6}''. On a $A^c=\{(i,j), i\neq 6 \text{ ou } j\neq 6\}^{24}$, donc 
 $\Proba(A)=1-(36-1)^{24}/36^{24}=1-(35/36)^{24}\simeq 0.4914$.\\
 C'est donc la première possibilité la plus probable (de peu !).
 }
