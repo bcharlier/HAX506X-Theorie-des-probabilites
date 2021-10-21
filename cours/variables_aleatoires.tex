@@ -9,13 +9,13 @@ Soit $\OFP$ un espace probabilisé et $(E,\cE)$ un espace probabilisable.
 %
 %=========================
 \begin{defi}
-Une variable aléatoire $X$ sur $\OFP$ à valeurs dans $(E,\cE)$ est une application mesurable de $\OF$ dans $(E,\cE)$
+    Une \emph{variable aléatoire} $X$ sur $\OFP$ à valeurs dans $(E,\cE)$ est une application mesurable de $\OF$ dans $(E,\cE)$
 %-------------------
 \begin{equation*}
 \forall A\in \cE,\quad X^{-1}(A)\in\Tribu.
 \end{equation*}
 %-------------------
-On note alors l'événement \emph{"X appartient à A"} par
+On note alors l'événement ``\textit{$X$ appartient à $A$}'' par
 %-------------------
 \begin{equation*}
 X^{-1}(A)=\{\omega\in\Om ; X(\omega)\in A\}=(X\in A).
@@ -26,30 +26,30 @@ X^{-1}(A)=\{\omega\in\Om ; X(\omega)\in A\}=(X\in A).
 %
 Dans toute la suite de ce cours, on ne considèrera que les deux cas suivants
 %-------------------
-\begin{itemize}
-\item $(E,\cE)=(\bbR,B(\bbR))$, on parle alors de variable aléatoire réelles, 
-\item $(E,\cE)=(\bbR^d,B(\bbR^d))$, on parle alors de vecteurs aléatoires. 
-\end{itemize}
+\begin{enumerate}
+    \item $(E,\cE)=(\bbR,B(\bbR))$, on parle alors de \emph{variable aléatoire réelles}, 
+    \item $(E,\cE)=(\bbR^d,B(\bbR^d))$, on parle alors de \emph{vecteurs aléatoire}. 
+\end{enumerate}
 %-------------------
-D'autres cas sont cependant possibles, comme des variables aléatoires à valeurs dans des espaces de fonctions (on parle alors de processus stochastique) ou même des variables aléatoires à valeurs dans des ensembles de mesures (on parle alors de mesures aléatoires). Vous en verrez des exemples en M1 pour celles et ceux qui choisissent un cursus proba-stat.\\
+D'autres cas sont cependant possibles, comme des variables aléatoires à valeurs dans des espaces de fonctions (on parle alors de processus stochastique) ou même des variables aléatoires à valeurs dans des ensembles de mesures (on parle alors de mesures aléatoires). Vous en verrez des exemples en M1 pour celles et ceux qui choisissent un cursus proba-stat.
 
 %=========================-
-\begin{exem}
+\begin{exem}\label{ex.pieces}
 On lance deux fois une pièce. On modélise cette expérience par $\Om=\{P,F\}^2$ muni de la tribu de ses parties et de la loi uniforme. On considère les applications $X_1$ et $X_2$ de $\Om$ dans $\bbR$ définies par
 %-------------------
 \begin{itemize}
-\item $X_1(\omega_1,\omega_2)=\1_{P}(\omega_1)$ le nombre de P au premier lancer,
-\item $X_2(\omega_1,\omega_2)=\1_{P}(\omega_2)$ le nombre de P au deuxième lancer.
+\item $X_1(\omega_1,\omega_2)=\1_{P}(\omega_1)$ le nombre de $P$ au premier lancer,
+\item $X_2(\omega_1,\omega_2)=\1_{P}(\omega_2)$ le nombre de $P$ au deuxième lancer.
 \end{itemize}
 %-------------------
-Alors $X_1$ et $X_2$ sont des variables aléatoires réelles.
-\end{exe}
+Alors $X_1$ et $X_2$ sont des variables aléatoires réelles à valeurs dans $\left\{ 0,1 \right\}$.
+\end{exem}
 %=========================
 
 %=========================-
 \begin{exem}
 Soit $\Om=]0,1]$ muni de la tribu des boréliens et de la mesure de Lebesgue $\Leb$. On définit l'application $X$ de $\Om$ dans $\bbR$ par $X(\omega)=-\log(\omega)$. Cette application est continue donc mesurable. Ainsi $X$ est une variable aléatoire.
-\end{exe}
+\end{exem}
 %=========================
 
 %=========================-
@@ -66,16 +66,16 @@ Une composée de fonctions mesurables est mesurable.
 
 %=========================-
 \begin{exem}
-On reprend l'exemple du lancer de pièce. 
+    On reprend l'exemple \ref{ex.pieces} du lancer de pièce. 
 Soit les applications $h_1$ et $h_2$ de $(E,\cE)=(\{0,1\},\cP(\{0,1\})$ dans $(G,\cG)=(\{0,1\}^2,\cP(\{0,1\}^2)$, et $h_3$ de $(G,\cG)$ dans $(G,\cG)$ définies par
 %-------------------
-\begin{eqnarray*}
-h_1(x_1)&=&(x_1,0),\\
-h_2(x_2)&=&(0,x_2),\\
-h_3(x,y)&=&x+y.
-\end{eqnarray*}
+\begin{align*}
+h_1(x_1)&= (x_1,0),\\
+h_2(x_2)&= (0,x_2),\\
+h_3(x,y)&= x+y.
+\end{align*}
 %-------------------
-Ces trois applications sont mesurables. Soit $Y=(X_1,X_2)$ est le vecteur nombre de P au premier lancer, nombre de P au deuxième lancer. Comme $Y=h_3(h_1(X_1),h_2(X_2))$, $Y$ est une variable aléatoire à valeurs dans $(G,\cG)$.
+Ces trois applications sont mesurables. Soit $Y=(X_1,X_2)$ est le vecteur nombre de $P$ au premier lancer, nombre de $P$ au deuxième lancer. Comme $Y=h_3(h_1(X_1),h_2(X_2))$, $Y$ est une variable aléatoire à valeurs dans $(G,\cG)$.
 
 Soit $h_4$ de $(G,\cG)=(\{0,1\}^2,\cP(\{0,1\}^2)$ dans $(H,\cH)=(\{0,1,2\},\cP(\{0,1,2\})$ définie par
 %-------------------
@@ -84,10 +84,10 @@ h_4(x,y)=x+y.
 \end{equation*}
 %-------------------
 Alors $Z=X_1+X_2=h_4(X_1,X_2)$ est une variable aléatoire réelle.
-\end{exe}
+\end{exem}
 %=========================
 
-Plus généralement, le vecteur $X=(X_1,\ldots,X_d)$ est un vecteur aléatoire si et seulement si chacune de ses coordonnées est une variable aléatoire (les applications coordonnées sont mesurables).
+Plus généralement, le vecteur $X=(X_1,\cdots,X_d)$ est un vecteur aléatoire si et seulement si chacune de ses coordonnées est une variable aléatoire (les applications coordonnées sont mesurables).
 
 %=========================
 \begin{defi}
@@ -108,40 +108,51 @@ Soit $X$ une variable aléatoire sur $\OFP$ à valeurs dans $(E,\cE)$. La loi de
 
 %=========================
 \begin{proof} 
-Pour tout $A\in\cE$, par définition $\Proba_X(A)=\Proba(X\in A)\geq 0$ donc on a bien une application de $\cE$ dans $\bbR_+$. De plus, $\Proba_X(E)=\Proba(X\in E)=\Proba(\Om)=1$ et si $(A_n)_{n\in\bbN}$ est une suite d'événements deux à deux disjoints de $\cE$, alors $(X\in A_n)_{n\in\bbN}$ est une suite d'événements deux à deux disjoints de $\Tribu$, donc
+\sld{Pour tout $A\in\cE$, par définition $\Proba_X(A)=\Proba(X\in A)\geq 0$ donc on a bien une application de $\cE$ dans $\bbR_+$. De plus, $\Proba_X(E)=\Proba(X\in E)=\Proba(\Om)=1$ et si $(A_n)_{n\in\bbN}$ est une suite d'événements deux à deux disjoints de $\cE$, alors $(X\in A_n)_{n\in\bbN}$ est une suite d'événements deux à deux disjoints de $\Tribu$, donc
 \begin{equation*}
-\Proba_X(\cup A_n)=\Proba(X\in\cup A_n)=\Proba(\cup(X\in A_n))=\sum\Proba(X\in A_n)=\sum\Proba_X(A_n),
+    \Proba_X\Big(\bigcup_{n\in\bbN} A_n\Big)=\Proba\Big(X\in\bigcup_{n\in\bbN} A_n\Big)=\Proba\Big(\bigcup_{n\in\bbN}(X\in A_n)\Big)=\sum_{n\in\bbN}\Proba(X\in A_n)=\sum_{n\in\bbN}\Proba_X(A_n),
 \end{equation*}
 %-------------------
-on a bien la propriété de $\sigma$-additivité, donc $\Proba_X$ est bien une probabilité sur $(E,\cE)$.
+on a bien la propriété de $\sigma$-additivité, donc $\Proba_X$ est bien une probabilité sur $(E,\cE)$.}
+\pl{
+    \rep{6cm}
+}
 \end{proof}
 %=========================
 
-En pratique, on confond souvent une variable aléatoire et sa loi. Si $X=(X_1,\ldots,X_d)$ est un vecteur aléatoire, on appelle également la loi de $X$ la loi jointe du vecteur et les lois des coordonnées $X_i$ (ou de sous-vecteurs) les lois marginales.\\
+En pratique, on confond souvent une variable aléatoire et sa loi. Si $X=(X_1,\cdots,X_d)$ est un vecteur aléatoire, on appelle également la loi de $X$ la \emph{loi jointe} du vecteur et les lois des coordonnées $X_i$ (ou de sous-vecteurs) les \emph{lois marginales}.
 
 %=========================-
-\begin{exem}
+\begin{exem}\renewcommand{\arraystretch}{1.5}
 Dans l'exemple des pièces, $X_1$ et $X_2$ sont à valeurs dans $(E,\cE)=(\{0,1\},\cP(\{0,1\})$. On peut donc complètement décrire leur loi
 %-------------------
 \begin{center}
-\begin{tabular}{c|cccc}
+    {\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
 $A\in\cP(\{0,1\})$&$A=\emptyset$&$A=\{0\}$&$A=\{1\}$&$A=E$\\
 \hline
-$\Proba(X_1\in A)$&$\Proba(\emptyset)=0$&$\Proba(\{FP,FF\})=1/2$&$\Proba(\{PP,PF\})=1/2$&$\Proba(\Om)=1$\\
-$\Proba(X_2\in A)$&$\Proba(\emptyset)=0$&$\Proba(\{PF,FF\})=1/2$&$\Proba(\{PP,FP\})=1/2$&$\Proba(\Om)=1$
+$\Proba(X_1\in A)$&$\Proba(\emptyset)=0$&$\Proba(\{FP,FF\})=\frac 1 2$&$\Proba(\{PP,PF\})=\frac 1 2$&$\Proba(\Om)=1$\\
+$\Proba(X_2\in A)$&$\Proba(\emptyset)=0$&$\Proba(\{PF,FF\})=\frac 1 2$&$\Proba(\{PP,FP\})=\frac 1 2$&$\Proba(\Om)=1$
+\\\hline
 \end{tabular}
+}
 \end{center}
 %-------------------
 $\Proba_{X_1}$ et $\Proba_{X_2}$ sont donc toutes les deux la loi uniforme sur $(\{0,1\},\cP(\{0,1\})$. Remarquons que les lois de $X_1$ et $X_2$ sont égales mais $X_1\neq X_2$.
 
-$Y$ est à valeurs dans $(G,\cG)=(\{0,1\}^2,\cP(\{0,1\}^2)$. On a
+La variable aléatoire $Y$ est à valeurs dans $(G,\cG)=(\{0,1\}^2,\cP(\{0,1\}^2)$. On a
 %-------------------
 \begin{center}
-\begin{tabular}{c|ccccc}
+    {\small
+\begin{tabular}{|c|c|c|c|c|}
+    \hline
 $A\subset E$&$A=\{(0,0)\}$&$A=\{(0,1)\}$&$A=\{(1,0)\}$&$A=\{(1,1)\}$\\
 \hline
-$\Proba(Y= A)$&$\Proba(\{FF\})=1/4$&$\Proba(\{FP\})=1/4$&$\Proba(\{PF\})=1/4$&$\Proba(\{PP\})=1/4$
+$\Proba(Y= A)$&$\Proba(\{FF\})=\frac 1 4$&$\Proba(\{FP\})=\frac 1 4$&$\Proba(\{PF\})=\frac 1 4$&$\Proba(\{PP\})=\frac 1 4$
+\\\hline
 \end{tabular}
+}
 \end{center}
 %-------------------
 Il s'agit encore de la loi uniforme sur $E$.
@@ -149,39 +160,44 @@ Il s'agit encore de la loi uniforme sur $E$.
 Pour $Z$, elle est à valeurs dans $(H,\cH)=(\{0,1,2\},\cP(\{0,1,2\})$
 %-------------------
 \begin{center}
-\begin{tabular}{c|ccc}
+    {\small
+\begin{tabular}{|c|c|c|c|}
+    \hline
 $A\subset E$&$A=\{0\}$&$A=\{1\}$&$A=\{2\}$\\
 \hline
-$\Proba(Z= A)$&$\Proba(\{FF\})=1/4$&$\Proba(\{PF,FP\})=1/2$&$\Proba(\{PP\})=1/4$
+$\Proba(Z= A)$&$\Proba(\{FF\})=\frac 1 4$&$\Proba(\{PF,FP\})=\frac 1 2$&$\Proba(\{PP\})=\frac 1 4$
+\\ \hline
 \end{tabular}
+}
 \end{center}
 %-------------------
-On a donc complètement décrit la loi de $Z$.
-\end{exe}
+On a donc complètement décrit la loi de $Z$.\renewcommand{\arraystretch}{1}
+\end{exem}
 %=========================
 
 %=========================-
-\begin{exem}
+\begin{exem}\label{ex.exp}
 Soit $\Om=]0,1]$ muni de la tribu des boréliens et de la mesure de Lebesgue $\Leb$ et $X$ la variable aléatoire $X(\omega)=-\log(\omega)$. Elle est à valeurs dans $\bbR_+$. Soit $A$ un borélien de $\bbR_+$, on a
 %-------------------
-\begin{eqnarray*}
-\Proba(X\in A)&=&\Proba(\{\omega; -log(\omega)\in A\})\\
-&=&\Leb\{\omega; -log(\omega)\in A\}\\
-&=&\int_{\{\omega; -log(\omega)\in A\}}d\omega\\
-&=&\int_A\exp(-u)du,
-\end{eqnarray*}
+\begin{align*}
+\Proba(X\in A)&=\Proba(\{\omega; -log(\omega)\in A\})\\
+&=\Leb\{\omega; -log(\omega)\in A\}\\
+&=\int_{\{\omega; -log(\omega)\in A\}}d\omega\\
+&=\int_A e^{-u}du,
+\end{align*}
 %-------------------
 en faisant le changement de variable $u=-log(\omega)$.
-\end{exe}
+\end{exem}
 %=========================
 
 %=========================
 \begin{defi}
 Soit $X$ une variable aléatoire sur $\OFP$ à valeurs dans $(E,\cE)$. 
+\begin{itemize}
+    \item   On dit que la loi de $X$ est discrète si c'est une combinaison linéaire finie ou dénombrable de masses de Dirac. On dit alors que $X$ est une \emph{variable aléatoire discrète}.
 
-On dit que la loi de $X$ est discrète si c'est une combinaison linéaire finie ou dénombrable de masses de Dirac. On dit alors que $X$ est une variable aléatoire discrète.
-
-On dit que la loi de $X$ est absolument continue si elle admet une densité par rapport à la mesure de Lebesgue sur $E$. On dit alors que $X$ est une variable aléatoire absolument continue, ou une variable aléatoire à densité.
+    \item    On dit que la loi de $X$ est absolument continue si elle admet une densité par rapport à la mesure de Lebesgue sur $E$. On dit alors que $X$ est une \emph{variable aléatoire absolument continue}, ou une \emph{variable aléatoire à densité}.
+\end{itemize}
 \end{defi}
 %=========================
 
@@ -189,44 +205,50 @@ On dit que la loi de $X$ est absolument continue si elle admet une densité par 
 \begin{exem}
 Les variables aléatoires $X_1$, $X_2$, $Y$ et $Z$ de l'exemple de pile ou face sont toutes des variables aléatoires discrètes. On peut en effet écrire leur loi comme
 %-------------------
-\begin{eqnarray*}
-\Proba_{X_1}&=&\Proba_{X_2}=\frac{1}{2}\delta_{0}+\frac{1}{2}\delta_{1},\\
-\Proba_{Y}&=&\frac{1}{4}\delta_{(0,0)}+\frac{1}{4}\delta_{(0,1)}+\frac{1}{4}\delta_{(1,0)}+\frac{1}{4}\delta_{(1,1)},\\
-\Proba_{Z}&=&\frac{1}{4}\delta_{0}+\frac{1}{2}\delta_{1}+\frac{1}{4}\delta_{2}.
-\end{eqnarray*}
+\begin{align*}
+\Proba_{X_1}&=\Proba_{X_2}=\frac{1}{2}\delta_{0}+\frac{1}{2}\delta_{1},\\
+\Proba_{Y}&=\frac{1}{4}\delta_{(0,0)}+\frac{1}{4}\delta_{(0,1)}+\frac{1}{4}\delta_{(1,0)}+\frac{1}{4}\delta_{(1,1)},\\
+\Proba_{Z}&=\frac{1}{4}\delta_{0}+\frac{1}{2}\delta_{1}+\frac{1}{4}\delta_{2}.
+\end{align*}
 %-------------------
-Soit $\Om=]0,1]$ muni de la tribu des boréliens et de la mesure de Lebesgue $\Leb$ et $X$ la variable aléatoire $X(\omega)=-\log(\omega)$. On a vu que
+\end{exem}
+
+\begin{exem}
+Soit $\Om=]0,1]$ muni de la tribu des boréliens et de la mesure de Lebesgue $\Leb$ et $X$ la variable aléatoire $X(\omega)=-\log(\omega)$ de l'exemple \ref{ex.exp}. On a vu que
 %-------------------
 \begin{equation*}
 \Proba(X\in A)
-=\int_{A}\exp(-u)du,
+=\int_{A} e^{-u}du,
 \end{equation*}
 %-------------------
-pour tout $A$ borélien de $\bbR_+$. On en déduit que la loi de $X$ a pour densité $\exp(-u)\1_{u\geq 0}$ par rapport à la mesure de Lebesgue. $X$ est donc une variable aléatoire absolument continue.
-Soit maintenant $Y(\omega)=\min\{X(\omega),1\}$. Calculons la loi de $Y$, on a
+pour tout $A$ borélien de $\bbR_+$. On en déduit que la loi de $X$ a pour densité $e^{-u}\1_{u\geq 0}$ par rapport à la mesure de Lebesgue. $X$ est donc une variable aléatoire absolument continue.
+\end{exem}
+
+\begin{cexem}\label{ex.min}
+    Toujours avec les notations de l'Exemple \ref{ex.exp}, on pose $Y=\min\{X,1\} = X \wedge 1$. On note de plus $\left\{ 1\in A \right\} = \left\{ \omega \in \Omega; 1 \in A \right\} = \begin{cases}\Omega, \text{ si } 1 \in A \\ \emptyset, \text{ si } 1 \notin A\end{cases}$. Calculons la loi de $Y$, on a 
 %-------------------
-\begin{eqnarray*}
-\Proba(Y\in A)&=&\Proba(\min\{X(\omega),1\}\in A)\\
-&=&\Proba\big(\min\{X(\omega),1\}=1, 1\in A)\cup(\min\{X(\omega),1\}=X, X\in A\big)\\
-&=&\Proba(X\geq 1, 1\in A)+\Proba(X\leq 1, X\in A)
-\end{eqnarray*}
+    \begin{align*}% TODO: debug this!
+\Proba(Y\in A)&=\Proba(X \wedge 1\in A)\\
+&=\Proba\big( \big\{X\wedge 1=1\big\} \cap \big\{ 1\in A\big\} \cup \big\{X\wedge 1=X\big\} \cap \big\{ X\in A\big\} \Big)\\
+&=\Proba(\{X\geq 1\} \cap\{1\in A\})+\Proba(\{ X\leq 1 \} \cap \{X\in A\})
+\end{align*}
 %-------------------
 car $\Proba(X=1)=0$. On a donc
 %-------------------
-\begin{eqnarray*}
+\begin{align*}
 \Proba(Y\in A)
-&=&\1_A(1)\int_{[1,+\infty[}\exp(-u)du+\int_{A\cap[0,1[}\exp(-u)du\\
-&=&\1_A(1)\exp(-1)+\int_{A\cap[0,1[}\exp(-u)du.
-\end{eqnarray*}
+&=\1_A(1)\int_{[1,+\infty[}e^{-u}du+\int_{A\cap[0,1[} e^{-u}du\\
+                &=\1_A(1)e^{-1}+\int_{A\cap[0,1[}e^{-u}du.
+\end{align*}
 %-------------------
 On a en particulier
 %-------------------
 \begin{equation*}
-\Proba(Y=1)=\Proba(X\geq 1)=\exp(-1)>0.
+    \Proba(Y=1)=\Proba(X\geq 1)=e^{-1}>0.
 \end{equation*}
 %-------------------
 La variable aléatoire $Y$ a donc une partie densité sur $]0,1[$ et une partie discrète en $1$. Ce n'est ni une variable aléatoire absolument continue ni une variable aléatoire discrète.
-\end{exe}
+\end{cexem}
 %=========================
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -235,80 +257,550 @@ La variable aléatoire $Y$ a donc une partie densité sur $]0,1[$ et une partie 
 %
 On donne maintenant une liste des lois les plus courantes ainsi que quelques unes de leurs propriétés de base.
 %-------------------
-\begin{description}
-\item[loi de Bernoulli $\cB(p)$] Il s'agit de la loi correspondant à un tirage avec une issue favorable et une issue défavorable, le paramètre $p$ correspond à la probabilité de réussite (issue favorable), $X(\Om)=\{0,1\}$,
+\begin{description}[itemsep=.5em]
+\item[Loi de Bernoulli $\cB(p)$] Il s'agit de la loi correspondant à un tirage avec une issue favorable et une issue défavorable, le paramètre $p$ correspond à la probabilité de réussite (issue favorable), $X(\Om)=\{0,1\}$,
 %-------------------
 \begin{equation*}
 \Proba(X=1)=p,\qquad \Proba(X=0)=1-p.
 \end{equation*}
 %-------------------
-\item[loi Uniforme discrète] sur un ensemble fini $E$ de cardinal $n$, $\sum_{i\in E}\delta_{i}/n$. C'est le résultat d'un tirage avec équi-probabilité, par exemple si $n=6$ le lancer d'un dé non truqué. Si $A\subset E$,
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[]
+        \def\dinf{0};
+        \def\dsup{60};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=1,ymin=0,
+            ]
+            \tikzset{declare function={bern(\k,\p)=\p^\k * (1-\p)^(1-\k) ;}} 
+            \addplot [ycomb,ultra thick,samples at={0,1},blue] {bern(x,0.5)};
+            \addplot [ycomb,ultra thick,samples at={-1,0,...,3},blue] {0};
+%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=1,ymin=0,
+            ]
+            \tikzset{declare function={bern(\k,\p)=\p^\k * (1-\p)^(1-\k) ;}} 
+            \addplot [ycomb,ultra thick,samples at={0,1},blue] {bern(x,0.1)};
+            \addplot [ycomb,ultra thick,samples at={-1,0,...,3},blue] {0};
+%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=1,ymin=0,
+            ]
+            \tikzset{declare function={bern(\k,\p)=\p^\k * (1-\p)^(1-\k) ;}} 
+            \addplot [ycomb,ultra thick,samples at={0,1},blue] {bern(x,0.7)};
+            \addplot [ycomb,ultra thick,samples at={-1,0,...,3},blue] {0};
+%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Schéma de Bernoulli de paramètre $\cB(0.5)$, $\cB(0.1)$ et $\cB(0.7)$}
+\end{figure}
+\item[Loi Uniforme discrète] $\cU(E)$ sur un ensemble fini $E$ de cardinal $n$, $\sum_{i\in E}\delta_{i}/n$. C'est le résultat d'un tirage avec équi-probabilité, par exemple si $n=6$ le lancer d'un dé non truqué. Si $A\subset E$,
 %-------------------
 \begin{equation*}
 \Proba(X\in A)=\frac{|A|}{|E|}.
 \end{equation*}
 %-------------------
-\item[loi Binomiale $\cB(n,p)$] $X$ représente le nombre de tirages favorables lors de $n$ tirages avec remise  dans une urne contenant une proportion $p$ de boules favorables et $1-p$ de boules défavorables, $X(\Om)=\{0,1,\ldots n\}$,
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[]
+        \def\dinf{0};
+        \def\dsup{60};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                xmax=10,ymin=-1,
+                ymax=0.6,ymin=0,
+            ]
+            \tikzset{declare function={unif(\k,\a,\b)=1/(\b-\a);}} 
+            \addplot [ycomb,ultra thick,samples at={0,1,...,3},blue] {unif(x,0,3)};
+            \addplot [ycomb,ultra thick,samples at={-1,0,...,1},blue] {0};
+%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \def\dinf{0};
+        \def\dsup{60};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                xmax=10,ymin=-1,
+                ymax=0.6,ymin=0,
+            ]
+            \tikzset{declare function={unif(\k,\a,\b)=1/(\b-\a);}} 
+            \addplot [ycomb,ultra thick,samples at={2,4,...,8},blue] {unif(x,2,5)};
+            \addplot [ycomb,ultra thick,samples at={-1,0,...,1},blue] {0};
+%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \def\dinf{0};
+        \def\dsup{60};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                xmax=10,ymin=-1,
+                ymax=0.6,ymin=0,
+            ]
+            \tikzset{declare function={unif(\k,\a,\b)=1/(\b-\a);}} 
+            \addplot [ycomb,ultra thick,samples at={-1,0,...,10},blue] {unif(x,-1,10)};
+%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Loi uniforme $\cU({0,1,2,3})$, $\cU({2,4,6,8})$ et $\cU(\{-1,0,1,\cdots, 10\})$}
+\end{figure}
+\item[Loi Binomiale $\cB(n,p)$] $X$ représente le nombre de tirages favorables lors de $n$ tirages avec remise  dans une urne contenant une proportion $p$ de boules favorables et $1-p$ de boules défavorables, $X(\Om)=\{0,1,\cdots,n\}$,
 %-------------------
 \begin{equation*}
-\Proba(X=k)=C_n^kp^k(1-p)^{n-k}.
+    \Proba(X=k)=\binom{n}{k}p^k(1-p)^{n-k}.
 \end{equation*}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[]
+        \def\dinf{0};
+        \def\dsup{60};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=0.4,ymin=0,
+            ]
+            \tikzset{declare function={binomi(\k,\n,\p)=\n!/(\k!*(\n-\k)!)*(\p^\k)*(1-\p)^(\n-\k);}} 
+            \addplot [ycomb,ultra thick,samples at={0,1,...,15},blue] {binomi(x,15,0.1)};
+%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=0.4,ymin=0,
+            ]
+            \tikzset{declare function={binomi(\k,\n,\p)=\n!/(\k!*(\n-\k)!)*(\p^\k)*(1-\p)^(\n-\k);}} 
+            \addplot [ycomb,ultra thick,samples at={0,1,...,15},blue] {binomi(x,15,0.5)};
+%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=0.4,ymin=0,
+            ]
+            \tikzset{declare function={binomi(\k,\n,\p)=\n!/(\k!*(\n-\k)!)*(\p^\k)*(1-\p)^(\n-\k);}} 
+            \addplot [ycomb,ultra thick,samples at={0,1,...,15},blue] {binomi(x,15,0.7)};
+%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Loi Binomiale de paramètre $\cB(5,0.1)$, $\cB(5,0.5)$ et $\cB(5,0.7)$}
+\end{figure}
+
 %-------------------
 La loi Binomiale $\cB(1,p)$ est la loi de Bernoulli de paramètre $p$.
-\item[loi Multinomiale $\cM(n,m, p_1,\ldots,p_m)$] $X=(X_1,\ldots,X_m)$ suit la loi multinomiale si $X_i$ est le nombre de boules de la couleur $i$ tirées lors de $n$ tirages avec remise dans une urne avec des boules de $m$ couleurs et une proportion $p_i$ de boules de la couleur~$i$
+\item[Loi Multinomiale $\cM(n,m, p_1,\cdots,p_m)$] $X=(X_1,\cdots,X_m)$ suit la loi multinomiale si $X_i$ est le nombre de boules de la couleur $i$ tirées lors de $n$ tirages avec remise dans une urne avec des boules de $m$ couleurs et une proportion $p_i$ de boules de la couleur~$i$
 %-------------------
 \begin{equation*}
-\Proba(X=(n_1,\ldots,n_m))=\frac{n!}{n_1!\cdots n_m!}p_1^{n_1}\cdots p_m^{n_m},
+\Proba(X=(n_1,\cdots,n_m))=\frac{n!}{n_1!\cdots n_m!}p_1^{n_1}\cdots p_m^{n_m},
 \end{equation*}
 %-------------------
 $n_1+\cdots+n_m=n$.
 Chaque $X_i$ suit la loi binomiale $\cB(n,p_i)$.
-\item[loi Hypergéométrique $\cH(n,N_1,N)$] $X$ suit la loi hypergéométrique si c'est le nombre de boules favorables tirée lors de $n$ tirages sans remise dans une urne contenant $N$ boules dont $N_1$ favorables (et $N_2=N-N_1$ défavorables), \\$X(\Om)=\{0\vee(n-N_2),\ldots, n\wedge N_1\}$,
+\item[Loi Hypergéométrique $\cH(n,N_1,N)$] $X$ suit la loi hypergéométrique si c'est le nombre de boules favorables tirée lors de $n$ tirages sans remise dans une urne contenant $N$ boules dont $N_1$ favorables (et $N_2=N-N_1$ défavorables), \\$X(\Om)=\{0\vee(n-N_2),\cdots, n\wedge N_1\}$,
  %-------------------
 \begin{equation*}
-\Proba(X=k)=\frac{C_{N_1}^kC_{N_2}^{n-k}}{C_N^n}.
+    \Proba(X=k)=\frac{\binom{N_1}{k}\binom{N_2}{n-k}}{\binom{N}{n}}.
 \end{equation*}
 %-------------------
 Si $N$ et $N_1$ tendent vers l'infini avec $p=N_1/N$ on retrouve la loi binomiale (le \emph{sans remise}) ne joue plus sur une urne infinie).
-\item[loi Géométrique $\cG(p)$] C'est la loi du premier succès : on réalise une succession de tirages (indépendants) à une issue défavorable et une issue favorable. On compte le numéro du tirage du premier succès, $X(\Om)=\bbN^*$,
+\item[Loi Géométrique $\cG(p)$] C'est la loi du premier succès: on réalise une succession de tirages (indépendants) à une issue défavorable et une issue favorable. C'est le rang du premier succès, $X(\Om)=\bbN^*$,
 %-------------------
 \begin{equation*}
 \Proba(X=n)= (1-p)^{n-1}p.
 \end{equation*}
 %-------------------
-\item[loi de Poisson $\cP(\lambda)$] On l'utilise pour des événements discrets rares, $X(\Om)=\bbN$,
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[]
+        \def\dinf{0};
+        \def\dsup{60};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=0.6,ymin=0,
+            ]
+            \tikzset{declare function={geom(\k,\p)=\p*(1-\p)^(\k-1);}} 
+            \addplot [ycomb,ultra thick,samples at={1,2,...,15},blue] {geom(x,0.1)};
+%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=0.6,ymin=0,
+            ]
+            \tikzset{declare function={geom(\k,\p)=\p*(1-\p)^(\k-1);}} 
+            \addplot [ycomb,ultra thick,samples at={1,2,...,15},blue] {geom(x,0.3)};
+%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=0.6,ymin=0,
+            ]
+            \tikzset{declare function={geom(\k,\p)=\p*(1-\p)^(\k-1);}} 
+            \addplot [ycomb,ultra thick,samples at={1,2,...,15},blue] {geom(x,0.5)};
+%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Loi géométrique de paramètre $\cG(0.1)$, $\cG(0.3)$ et $\cG(0.5)$}
+\end{figure}
+\item[Loi de Poisson $\cP(\lambda)$] On l'utilise pour des événements discrets rares, $X(\Om)=\bbN$,
 %-------------------
 \begin{equation*}
-\Proba(X=n)= \exp(-\lambda)\frac{\lambda^n}{n!}.
+    \Proba(X=n)= e^{-\lambda}\frac{\lambda^n}{n!}.
 \end{equation*}
 %-------------------
 La loi binomiale de paramètres $(n,p_n)$ avec $p_n=\lambda/n$ converge vers la loi de Poisson de paramètre $\lambda$ (ce qui justifie la notion d'événement rare).
-\item[loi uniforme continue] Soit $E$ un sous-ensemble de $\bbR$ ou $\bbR^d$ de mesure de Lebesgue finie. La loi uniforme continue sur $E$ est la loi de densité $\1_E/\Leb(E)$ par rapport à la mesure de Lebesgue sur $\bbR$ ou $\bbR^d$. Si $A$ est un borélien de $E$
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[]
+        \def\dinf{0};
+        \def\dsup{60};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=0.4,ymin=0,
+            ]
+            \tikzset{declare function={poiss(\k,\la)=exp(-\la)*\la^\k/(\k!);}} 
+            \addplot [ycomb,ultra thick,samples at={1,2,...,20},blue] {poiss(x,0.5)};
+%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=0.4,ymin=0,
+            ]
+            \tikzset{declare function={poiss(\k,\la)=exp(-\la)*\la^\k/(\k!);}} 
+            \addplot [ycomb,ultra thick,samples at={1,2,...,20},blue] {poiss(x,4)};
+%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=0.4,ymin=0,
+            ]
+            \tikzset{declare function={poiss(\k,\la)=exp(-\la)*\la^\k/(\k!);}} 
+            \addplot [ycomb,ultra thick,samples at={1,2,...,20},blue] {poiss(x,10)};
+%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Loi de Poisson de paramètre $\cP(0.5)$, $\cP(4)$ et $\cP(10)$}
+\end{figure}
+\item[Loi uniforme continue] Soit $E$ un sous-ensemble de $\bbR$ ou $\bbR^d$ de mesure de Lebesgue finie. La loi uniforme continue sur $E$ est la loi de densité $\1_E/\Leb(E)$ par rapport à la mesure de Lebesgue sur $\bbR$ ou $\bbR^d$. Si $A$ est un borélien de $E$
  %-------------------
 \begin{equation*}
 \Proba(X\in A)=\int_A\frac{\1_E(x)}{\Leb(E)}dx=\frac{\Leb(A)}{\Leb(E)}.
 \end{equation*}
 %-------------------
-\item[loi exponentielle $\cE(\lambda)$] C'est une loi positive qui modélise des durées de vie d'objets (ampoule, composant électronique, \ldots) ou des temps d'attente. C'est une loi de densité
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[]
+        \def\dinf{0};
+        \def\dsup{1};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=1,ymin=0,
+                xmax=10,xmin=-1,
+            ]
+            \addplot gnuplot [name path =f, smooth, very thick,mark=none,domain=\dinf:\dsup,samples=60] {1}; 
+            \path[name path=axiis1] (axis cs:\dinf,0) -- (axis cs:\dsup,0);
+            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinf:\dsup}];
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \def\dinf{2};
+        \def\dsup{7};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=1,ymin=0,
+                xmax=10,xmin=-1,
+            ]
+            \addplot gnuplot [name path =f, smooth, very thick,mark=none,domain=\dinf:\dsup,samples=60] {.2}; 
+            \path[name path=axiis1] (axis cs:\dinf,0) -- (axis cs:\dsup,0);
+            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinf:\dsup}];
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \def\dinf{1};
+        \def\dsup{2};
+        \def\dinfs{3};
+        \def\dsups{4};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=1,ymin=0,
+                xmax=10,xmin=-1,
+            ]
+            \addplot gnuplot [name path =f, smooth, very thick,mark=none,domain=\dinf:\dsup,samples=60] {.5}; 
+            \path[name path=axiis1] (axis cs:\dinf,0) -- (axis cs:\dsup,0);
+            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinf:\dsup}];
+
+            \addplot gnuplot [blue,name path =f, smooth, very thick,mark=none,domain=\dinfs:\dsups,samples=60] {.5}; 
+            \path[name path=axiis1] (axis cs:\dinfs,0) -- (axis cs:\dsups,0);
+            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinfs:\dsups}];
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Loi uniforme $\cU([0,1])$, $\cU([2,7])$ et $\cU([1,2]\cup [3,4])$}
+\end{figure}
+\item[Loi exponentielle $\cE(\lambda)$] C'est une loi positive qui modélise des durées de vie d'objets (ampoule, composant électronique, \dots) ou des temps d'attente. C'est une loi de densité
  %-------------------
 \begin{equation*}
 \lambda\exp(-\lambda x)\1_{x\geq 0}.
 \end{equation*}
 %-------------------
-\item[loi normale $\cN(m,\sigma^2)$] C'est la loi qui a pour densité
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[]
+        \def\dinf{0};
+        \def\dsup{10};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=1,ymin=0,
+                xmax=10,xmin=-1,
+            ]
+            \addplot gnuplot [name path =f, smooth, very thick,mark=none,domain=\dinf:\dsup,samples=60] {\expo{1}}; 
+            \path[name path=axiis1] (axis cs:\dinf,0) -- (axis cs:\dsup,0);
+            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=0.001:\dsup}];
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \def\dinf{0};
+        \def\dsup{10};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=1,ymin=0,
+                xmax=10,xmin=-1,
+            ]
+            \addplot gnuplot [name path =f, smooth, very thick,mark=none,domain=\dinf:\dsup,samples=60] {\expo{2}}; 
+            \path[name path=axiis1] (axis cs:\dinf,0) -- (axis cs:\dsup,0);
+            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=0.001:\dsup}];
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \def\dinf{0};
+        \def\dsup{10};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=1,ymin=0,
+                xmax=10,xmin=-1,
+            ]
+            \addplot gnuplot [name path =f, smooth, very thick,mark=none,domain=\dinf:\dsup,samples=60] {\expo{.3}}; 
+            \path[name path=axiis1] (axis cs:\dinf,0) -- (axis cs:\dsup,0);
+            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=0.001:\dsup}];
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Loi exponentielle de paramètre $\cE(1)$, $\cE(2)$ et $\cE(0.3)$}
+\end{figure}
+\item[Loi normale ou Gaussienne $\cN(m,\sigma)$] C'est la loi qui a pour densité
  %-------------------
 \begin{equation*}
 \frac{1}{\sigma\sqrt{2\pi}}\exp(-(x-m)^2/2\sigma^2).
 \end{equation*}
 %-------------------
-Elle est universelle en un sens qu'on verra à la fin du semestre.
-\item[loi normale multi-dimensionnelle $\cN(m,\Sigma)$] où $m$ est un vecteur de dimension $d$ et $\Sigma$ une matrice carrée de taille $d$ définie positive. Elle a pour densité sur $\bbR^d$
+Attention, selon les auteurs on paramétrise cette loi par moyenne/variance ou moyenne/écart type. Elle est universelle en un sens qu'on verra à la fin du semestre (Théorème centrale limite). 
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[]
+        \def\dinf{-10};
+        \def\dsup{10};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=.6,ymin=0,
+            ]
+            \addplot gnuplot [name path=f, smooth, thick,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{0}{1}}; 
+            \path[name path=axiis1] (axis cs:\dinf,0) -- (axis cs:\dsup,0);
+            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinf:\dsup}];
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \def\dinf{-10};
+        \def\dsup{10};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=.6,ymin=0,
+            ]
+            \addplot gnuplot [name path=f,smooth, thick,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{0}{3}};
+            \path[name path=axiis1] (axis cs:\dinf,0) -- (axis cs:\dsup,0);
+            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinf:\dsup}];
+        \end{axis}
+    \end{tikzpicture}
+    \begin{tikzpicture}[]
+        \def\dinf{-10};
+        \def\dsup{10};
+        \begin{axis}[
+                height=0.3\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=.6,ymin=0,
+            ]
+            \addplot gnuplot [name path=f,smooth,thick,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{5}{.6}};
+            \path[name path=axiis1] (axis cs:\dinf,0) -- (axis cs:\dsup,0);
+            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinf:\dsup}];
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Loi normale de paramètre $\cN(0,1)$, $\cN(0,3)$ et $\cB(5, 0.6)$}
+\end{figure}
+\item[Loi normale multi-dimensionnelle $\cN(m,\Sigma)$] où $m$ est un vecteur de dimension $d$ et $\Sigma$ une matrice carrée de taille $d$ définie positive. Elle a pour densité sur $\bbR^d$
  %-------------------
 \begin{equation*}
 \frac{1}{\det(\Sigma)^{1/2}(2\pi)^{d/2}}\exp(-(x-m)^t\Sigma^{-1}(x-m)/2).
 \end{equation*}
 %-------------------
-On manipulera cette loi surtout en fin de semestre dans le chapitre sur les vecteurs gaussiens.
+On manipulera cette loi surtout au semestre prochain (on parle de vecteurs gaussiens).
 \end{description}
 %-------------------
 %
@@ -326,11 +818,13 @@ Soit $X$ une variable aléatoire sur $\OFP$ à valeurs dans $(E,\cE)$. Alors $\T
 \begin{proof} 
 Montrons que c'est une tribu. 
 
-$X^{-1}(\emptyset_E)=(X\in\emptyset_E)=\emptyset_\Om$ donc $\emptyset_\Om\in\Tribu_X$. 
+\begin{enumerate}
+    \item   $X^{-1}(\emptyset_E)=(X\in\emptyset_E)=\emptyset_\Om$ donc $\emptyset_\Om\in\Tribu_X$. 
 
-Soit $B\in \Tribu_X$. Par définition, il existe $A\in\cE$ tel que $B=X^{-1}(A)=(X\in A)$. Alors $B^c=(X\in A)^c=(X\notin A)=(X\in A^c)=X^{-1}(A^c)$, donc $B^c\in\Tribu_X$ car $A^c\in\cE$. 
+    \item  Soit $B\in \Tribu_X$. Par définition, il existe $A\in\cE$ tel que $B=X^{-1}(A)=(X\in A)$. Alors $B^c=(X\in A)^c=(X\notin A)=(X\in A^c)=X^{-1}(A^c)$, donc $B^c\in\Tribu_X$ car $A^c\in\cE$. 
 
-Soit enfin une suite $(B_n)_{n\in\bbN}$ d'événements de $\Tribu_X$. Il existe une suite $(A_n)_{n\in\bbN}$ d'événements de $\cE$ telle que $B_n=(X\in A_n)$ pour tout $n$. Alors $\cup B_n=\cup (X\in A_n)=(X\in \cup A_n)$. Comme $\cup A_n$ est dans $\cE$ qui est une tribu, alors $\cup B_n$ est dans $\Tribu_X$.
+    \item   Soit enfin une suite $(B_n)_{n\in\bbN}$ d'événements de $\Tribu_X$. Il existe une suite $(A_n)_{n\in\bbN}$ d'événements de $\cE$ telle que $B_n=(X\in A_n)$ pour tout $n\in\bbN$. Alors $\bigcup_{n\in\bbN} B_n=\bigcup_{n\in\bbN} (X\in A_n)=(X\in \bigcup_{n\in\bbN} A_n)$. Comme $\bigcup_{n\in\bbN} A_n$ est dans $\cE$ qui est une tribu, alors $\bigcup_{n\in\bbN} B_n$ est dans $\Tribu_X$.
+\end{enumerate}
 
 On a donc montré que $\Tribu_X$ est une tribu sur $\Om$.
 \end{proof}
@@ -355,7 +849,7 @@ Si une famille $\cA$ engendre la tribu $\cE$, alors $\sigma(X)=\sigma\{X^{-1}(A)
 \end{eqnarray*}
 %-------------------
 Remarquons que les quatre tribus $\Tribu_{X_1}$, $\Tribu_{X_2}$,  $\Tribu_{Y}$ et $\Tribu_{Z}$ sont différentes. On a vu que $X_1$ et $X_2$ ont la même loi, mais elles n'engendrent pas la même tribu.
-\end{exe}
+\end{exem}
 %=========================
 %
 %=========================-
@@ -364,10 +858,10 @@ Soit $X$ et $Y$ deux variables aléatoires sur $\OFP$ à valeurs dans $(E_1,\cE_
 \end{defi}
 %=========================-
 
-Même si $X$ et $Y$ ne prennent pas leurs valeurs dans les même ensemble, les tribus $\sigma(X)$ et $\sigma(Y)$ sont des tribus sur $\Om$, on peut donc les comparer en terme d'indépendance. \\
+Même si $X$ et $Y$ ne prennent pas leurs valeurs dans les mêmes ensembles, les tribus $\sigma(X)$ et $\sigma(Y)$ sont des tribus sur $\Om$, on peut donc les comparer en terme d'indépendance.
 
 %=========================-
-\begin{exem} et \cex
+\begin{exem} %et \cex
 Reprenons l'exemple des deux lancers de pièce. On a vu
 %-------------------
 \begin{eqnarray*}
@@ -378,7 +872,7 @@ Reprenons l'exemple des deux lancers de pièce. On a vu
 \end{eqnarray*}
 %-------------------
 $X_1$ et $X_2$ sont indépendantes, $X_1$ et $Y$, $X_1$ et $Z$, $Y$ et $Z$ ne sont pas indépendantes car $\Proba(\{FP,FF\}\cap\{PP\})=0\neq\Proba(\{FP,FF\})\Proba(\{PP\})$.
-\end{exe}$\dagger$
+\end{exem}
 %=========================
 
 %=========================-
@@ -403,7 +897,7 @@ Reprenons l'exemple des deux lancers de pièce. On a vu
 \end{eqnarray*}
 %-------------------
 $Z=Y_1+Y_2$ et on a bien $\sigma(Z)\subset\sigma(Y)$.
-\end{exe}
+\end{exem}
 %=========================
 %
 %=========================-
@@ -421,7 +915,7 @@ On a vu que $\sigma(g(X))\subset\sigma(X)$ et $\sigma(h(Y))\subset\sigma(Y)$. C'
 %=========================-
 \begin{exem}
 Soit $X=(X_1,X_2)$ et $Y=(Y_1,Y_2)$ deux vecteurs aléatoires indépendants. Alors $X_1$ est indépendant de $Y$, $Y_1$ et $Y_2$.
-\end{exe}
+\end{exem}
 %=========================
 %
 %=========================-
@@ -442,7 +936,7 @@ On a $\sigma(X^{-1}(\cC_1))=X^{-1}(\sigma(\cC_1))=X^{-1}(\cE_1)$ et de même pou
 Pour des variables aléatoires $X$ et $Y$ à valeurs dans des ensembles dénombrables $E=(e_n,n\in\bbN)$ et $G=(g_n,n\in\bbN)$ munis de la tribu des parties, on sait que $E$ engendre $\cP(E)$ et $G$ engendre $\cP(G)$. Ils sont stables par intersection finie donc $X$ et $Y$ sont indépendantes si et seulement si pour tous $n$ et $m$ dans $\bbN$ les événements $(X=e_n)$ et $(Y=g_m)$ sont indépendants.
 
 Pour des variables aléatoires réelles $X$ et $Y$, comme les boréliens sont engendrés par exemple par les intervalles de la forme $[-\infty,t]$ qui sont stables par intersection finie, $X$ et $Y$ sont indépendantes si et seulement si pour tous $s,t$ dans $\bbR$ les événements $(X\leq s)$ et $(Y\leq t)$ sont indépendants.
-\end{exe}
+\end{exem}
 %=========================
 %
 %=========================-
@@ -458,10 +952,10 @@ Soit $X$ et $Y$ deux variables aléatoires sur $\OFP$ à valeurs dans $(E_1,\cE_
 
 %=========================
 \begin{proof} 
-Par définition, $X$ et $Y$ sont indépendantes si et seulement si pour tous $A\in \cE_1$ et $B\in\cE_2$ on a $\Proba((X\in A)\cap(Y\in B))=\Proba(X\in A)\Proba(Y\in B)$. Or
+    Par définition, $X$ et $Y$ sont indépendantes si et seulement si pour tous $A\in \cE_1$ et $B\in\cE_2$ on a $\Proba(\{X\in A\}\cap\{Y\in B\})=\Proba(X\in A)\Proba(Y\in B)$. Or
 %-------------------
 \begin{eqnarray*}
-\Proba((X\in A)\cap(Y\in B))&=&\Proba((X,Y)\in A\times B)=\Proba_{(X,Y)}(A\times B),\\
+    \Proba(\{X\in A\}\cap\{Y\in B\})&=&\Proba((X,Y)\in A\times B)=\Proba_{(X,Y)}(A\times B),\\
 \Proba(X\in A)\Proba(Y\in B)&=&\Proba_X(A)\Proba_Y(B).
 \end{eqnarray*}
 %-------------------
@@ -491,26 +985,28 @@ F_X(t)=\Proba_X(]-\infty,t])=\Proba(X\leq t).
 %=========================-
 \begin{exem}
 La fonction de répartition de la masse de Dirac en $x$ est $F(t)=\1_{[x,+\infty[}(t)$. 
-\end{exe}
+    \end{exem}
 %=========================
 
 %=========================
 \begin{prop}
-Si $X$ est une variable aléatoire discrète de loi $\sum p_i\delta_{x_i}$ sa fonction de répartition est la fonction en escalier $F(t)=\sum p_i\1_{[x_i,+\infty[}(t)$.
-Si $X$ est une variable aléatoire absolument continue de densité $f$, alors sa fonction de répartition est $F(t)=\int_{-\infty}^tf(u)du$. En particulier, la densité $f$ est la dérivée de la fonction de répartition $F$.
+    \begin{itemize}
+        \item    Si $X$ est une variable aléatoire discrète de loi $\sum_{i\in\bbN} p_i\delta_{x_i}$ sa fonction de répartition est la fonction en escalier $F(t)=\sum_{n\in\bbN} p_i\1_{[x_i,+\infty[}(t)$.
+                \item        Si $X$ est une variable aléatoire absolument continue de densité $f$, alors sa fonction de répartition est $F(t)=\int_{-\infty}^tf(u)du$. En particulier, la densité $f$ est la dérivée de la fonction de répartition $F$.
+            \end{itemize}
 \end{prop}
 %=========================
 
 %=========================
 \begin{proof} 
-Si $X$ est une variable aléatoire discrète de loi $\sum p_i\delta_{x_i}$, par définition, on a
+Si $X$ est une variable aléatoire discrète de loi $\sum_{n\in\bbN} p_i\delta_{x_i}$, par définition, on a
 %-------------------
-\begin{eqnarray*}
-F(t)&=&\Proba(X\leq t)\\
-&=&\int_{-\infty}^t\sum p_id\delta_{x_i}(u)\\
-&=&\sum p_i\int_{-\infty}^td\delta_{x_i}(u)\\
-&=&\sum p_i\1_{[x_i,+\infty[}(t),
-\end{eqnarray*}
+\begin{align*}
+F(t)&=\Proba(X\leq t)\\
+&=\int_{-\infty}^t\sum_{n\in\bbN} p_id\delta_{x_i}(u)\\
+&=\sum_{n\in\bbN} p_i\int_{-\infty}^td\delta_{x_i}(u)\\
+&=\sum_{n\in\bbN} p_i\1_{[x_i,+\infty[}(t),
+\end{align*}
 %-------------------
 où l'on a pu intervertir série et intégrale car tout est positif. Si $X$ est une variable aléatoire absolument continue de densité $f$, par définition, on a
 %-------------------
@@ -525,43 +1021,62 @@ ce qui entraine $F'=f$ puisque l'égalité est valable pour tout réel $t$.
 
 %=========================-
 \begin{exem}
-Reprenons l'exemple du lancer de 2 pièces. On a 
+    Reprenons l'exemple \ref{ex.pieces} du lancer de 2 pièces. On a 
 %-------------------
-\begin{eqnarray*}
-F_{X_1}(t)&=&1/2\1_{[0,+\infty[}(t)+1/2\1_{[1,+\infty[}(t)\\
-&=&1/2\1_{[0,1[}(t)+\1_{[1,+\infty[}(t).
-\end{eqnarray*}
+\begin{align*}
+F_{X_1}(t)&=1/2\1_{[0,+\infty[}(t)+1/2\1_{[1,+\infty[}(t)\\
+&=1/2\1_{[0,1[}(t)+\1_{[1,+\infty[}(t).
+\end{align*}
 %-------------------
-Pour l'exemple logarithmique, on a
+Pour l'exemple \ref{ex.exp}, on a
 %-------------------
-\begin{eqnarray*}
+\begin{align*}
 F_X(t)
-&=&\int_{-\infty}^t\exp(-u)\1_{u\geq 0}du\\
-&=&\int_{0}^t\exp(-u)du\\
-&=&1-\exp(-t),
-\end{eqnarray*}
+&=\int_{-\infty}^te^{-u}\1_{u\geq 0}du\\
+&=\int_{0}^te^{-u}du\\
+&=1-e^{-t},
+\end{align*}
 %-------------------
-qu'on avait déjà calculé directement. Revenons maintenant à $Y=X\wedge 1$. On a vu que $\Proba(Y\in A)=\1_A(1)\exp(-1)+\int_{A\cap[0,1[}\exp(-u)du$, donc on a
+qu'on avait déjà calculé directement. Revenons maintenant à l'exemple \ref{ex.min} où $Y=X\wedge 1$. On a vu que $\Proba(Y\in A)=\1_A(1)e^{-1}+\int_{A\cap[0,1[}e^{-u}du$, donc on a
 %-------------------
 \begin{align*}
 F_Y(t)
-&=\1_{]-\infty,t]}(1)\exp(-1)+\int_{]-\infty,t]\cap[0,1[}\exp(-u)du\\
-&=\1_{t\geq 1}\exp(-1)+\1_{[0,1[}(t)(1-\exp(-t))+\1_{t\geq 1}(1-\exp(1))\\
-&=(1-\exp(-t))\1_{[0,1[}(t)+\1_{[1,+\infty[}(t),
+&=\1_{]-\infty,t]}(1)e^{-1}+\int_{]-\infty,t]\cap[0,1[}e^{-u}du\\
+    &=\1_{t\geq 1}(t)e^{-1}+\1_{[0,1[}(t)(1-e^{-t})+\1_{t\geq 1}(t)(1-e^{-1}))\\
+        &=(1-e^{-t})\1_{[0,1[}(t)+\1_{[1,+\infty[}(t),
 \end{align*}
 %-------------------
 qui n'est pas dérivable en $1$, voir Figure \ref{fig:melange}.
+\end{exem}
+%=========================
 %-------------------
-\begin{figure}
-\begin{center}
-\includegraphics[width=.6\textwidth]{IMG/repart_melange.pdf}
-\end{center}
+\begin{figure}[h]
+\centering
+    \begin{tikzpicture}[]
+        \def\dinf{-2};
+        \def\dsup{2};
+        \begin{axis}[
+                height=0.3\textwidth,
+                width=0.7\textwidth,
+                axis y line=left,
+                axis x line=middle,
+                xlabel={},
+                ylabel={},
+                every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+                enlargelimits, %needed to avoid a bug in fillbetween pkg
+                ymax=1,ymin=0,
+                xmax=\dsup,xmin=\dinf,
+            ]
+            \addplot gnuplot [blue, smooth, very thick,mark=none,domain=\dinf:0,samples=60] {0}; 
+            \addplot gnuplot [blue, smooth, very thick,mark=none,domain=0:1,samples=60] {1-exp(-x)}; 
+            \addplot gnuplot [blue, smooth, very thick,mark=none,domain=1:\dsup,samples=60] {1}; 
+        \end{axis}
+    \end{tikzpicture}
+
 \caption{Fonction de répartition de $Y$}
 \label{fig:melange}
 \end{figure}
 %-------------------
-\end{exe}
-%=========================
 
 %=========================
 \begin{prop}
@@ -569,8 +1084,8 @@ Une fonction de répartition $F$ vérifie les propriétés suivantes
 %-------------------
 \begin{enumerate}
 \item $0\leq F\leq 1$,
-\item $F$ est croissante, continue à droite avec une limite à gauche en tout point,
-\item $\lim_{t\rightarrow -\infty}F(t)=0$ et $\lim_{t\rightarrow +\infty}F(t)=1$.
+\item $F$ est croissante, continue à droite avec une limite à gauche en tout point (càdlàg),
+\item $\lim_{t\rightarrow -\infty} \limits F(t)=0$ et $\lim_{t\rightarrow +\infty} \limits F(t)=1$.
 \end{enumerate}
 %-------------------
 \end{prop}
@@ -579,23 +1094,23 @@ Une fonction de répartition $F$ vérifie les propriétés suivantes
 %=========================
 \begin{proof} 
 Le premier point vient de $F(t)=\Proba(X\leq t)\in[0,1]$.\\
-La croissance découle de la croissance des probabilités : $A\subset B \Rightarrow\Proba(A)\leq \Proba(B)$. En effet si $s\leq t$ alors $]-\infty,s]\subset ]-\infty, t]$ donc $F(s)\leq F(t)$.\\
+La croissance découle de la croissance des probabilités: $A\subset B \Rightarrow\Proba(A)\leq \Proba(B)$. En effet si $s\leq t$ alors $]-\infty,s]\subset ]-\infty, t]$ donc $F(s)\leq F(t)$.\\
 Pour la continuité à droite, remarquons qu'on peut écrire l'intervalle $]-\infty,t]$ comme une intersection décroissante
 %-------------------
 \begin{equation*}
-]-\infty,t]=\bigcap_{n\geq 1}]-\infty, t+\frac{1}{n}],
+]-\infty,t]=\bigcap_{n\geq 1}]-\infty, t+\tfrac{1}{n}],
 \end{equation*}
 %-------------------
 d'où
 %-------------------
 \begin{equation*}
-F(t)=\Proba(X\leq t)=\Proba(\bigcap_{n\geq 1} X\leq t+\frac{1}{n})=\lim_{n\rightarrow\infty}\Proba(X\leq t+1/n)=\lim_{n\rightarrow\infty}F(t+1/n).
+F(t)=\Proba(X\leq t)=\Proba(\bigcap_{n\geq 1} X\leq t+\tfrac{1}{n})=\lim_{n\rightarrow\infty}\Proba(X\leq t+\tfrac 1 n)=\lim_{n\rightarrow\infty}F(t+\tfrac 1 n).
 \end{equation*}
 %-------------------
 Ensuite, par croissance de $F$, on a 
 %-------------------
 \begin{equation*}
-\lim_{h\rightarrow 0^+}F(t+h)=\lim_{n\rightarrow\infty}F(t+1/n)=F(t).
+\lim_{h\rightarrow 0^+}F(t+h)=\lim_{n\rightarrow\infty}F(t+\tfrac 1 n)=F(t).
 \end{equation*}
 %-------------------
 La limite à gauche est une conséquence du fait que $F$ est croissante et bornée par $1$.
@@ -612,16 +1127,15 @@ en utilisant la probabilité d'une limite décroissante et
 \end{equation*}
 %-------------------
 en utilisant la probabilité d'une limite croissante. On conclut en utilisant encore la croissance pour obtenir la limite de $F(t)$.
-
 %Pour la réciproque, pour $a<b$ on pose $\mu(]a,b])=F(b)-F(a)$ et on étend cette définition aux unions finies d'intervalles. C'est une fonction d'ensemble $\sigma$-additive et elle est positive car $F$ est croissante. Alors $\mu$ se prolonge de façon unique en une mesure sur $\RBR$ (cf cours de théorie de la mesure). De plus  $\mu(\bbR)=\lim_{t\rightarrow +\infty}F(t)-\lim_{t\rightarrow -\infty}F(t)=1$ donc $\mu$ est une probabilité.
 \end{proof}
 %=========================
 
-On peut également montrer la réciproque : une fonction vérifiant ces trois points est la fonction de répartition d'une variable aléatoire réelle. Pour cela, pour $a<b$ on pose $\mu(]a,b])=F(b)-F(a)$ et on étend cette définition aux unions finies d'intervalles. C'est une fonction d'ensemble $\sigma$-additive et elle est positive car $F$ est croissante. Alors $\mu$ se prolonge de façon unique en une mesure sur $\RBR$ (cf cours de théorie de la mesure). De plus  $\mu(\bbR)=\lim_{t\rightarrow +\infty}F(t)-\lim_{t\rightarrow -\infty}F(t)=1$ donc $\mu$ est une probabilité.\\
+On peut également montrer la réciproque: une fonction vérifiant ces trois points est la fonction de répartition d'une variable aléatoire réelle. Pour cela, pour $a<b$ on pose $\mu(]a,b])=F(b)-F(a)$ et on étend cette définition aux unions finies d'intervalles. C'est une fonction d'ensemble $\sigma$-additive et elle est positive car $F$ est croissante. Alors $\mu$ se prolonge de façon unique en une mesure sur $\RBR$ (cf cours de théorie de la mesure). De plus  $\mu(\bbR)=\lim_{t\rightarrow +\infty}F(t)-\lim_{t\rightarrow -\infty}F(t)=1$ donc $\mu$ est une probabilité.\\
 
 %=========================
 \begin{prop}
-La fonction de répartition caractérise la loi : si $X$ et $Y$ sont deux variables aléatoires sur $\OFP$ à valeurs dans $\RBR$ de fonction de répartition respective $F_X$ et $F_Y$ alors $F_X=F_Y$ si et seulement si $\Proba_X=\Proba_Y$.
+La fonction de répartition caractérise la loi: si $X$ et $Y$ sont deux variables aléatoires sur $\OFP$ à valeurs dans $\RBR$ de fonction de répartition respective $F_X$ et $F_Y$ alors $F_X=F_Y$ si et seulement si $\Proba_X=\Proba_Y$.
 \end{prop}
 %=========================
 
@@ -641,13 +1155,13 @@ Une fonction de répartition admet au plus un nombre dénombrable de points de d
 
 %=========================
 \begin{proof} 
-Soit $D_n$ l'ensemble des points de discontinuité avec un saut d'amplitude au moins égale à $1/n$
+Soit $D_n$ l'ensemble des points de discontinuité avec un saut d'amplitude au moins égale à $\frac 1 n$
 %-------------------
 \begin{equation*}
-D_n=\{t\in \bbR ; F(t)-\lim_{s\rightarrow t^-}F(s)\geq 1/n\}.
+D_n=\{t\in \bbR ; F(t)-\lim_{s\rightarrow t^-}F(s)\geq \tfrac 1 n\}.
 \end{equation*}
 %-------------------
-Comme $0\leq F\leq 1$, on a $card(D_n)\leq n$. L'ensemble des points de discontinuité $D=\cup D_n$ est donc dénombrable.
+Comme $0\leq F\leq 1$, on a $card(D_n)\leq n$. L'ensemble des points de discontinuité $D=\bigcup_{n\in\bbN} D_n$ est donc dénombrable.
 \end{proof}
 %=========================
 
@@ -662,17 +1176,17 @@ S_X(t)=1-F_X(t)=\Proba_X(]t,+\infty[)=\Proba(X>t).
 \end{defi}
 %=========================
 
-La fonction de survie caractérise également la loi et a des propriétés similaires à celles de la fonction de répartition. Pour certaines applications (en démographie, médecine, \ldots) ou pour certaines lois, elle peut-être plus pratique à manipuler que la fonction de répartition.\\
+La fonction de survie caractérise également la loi et a des propriétés similaires à celles de la fonction de répartition. Pour certaines applications (en démographie, médecine, \dots) ou pour certaines lois, elle peut-être plus pratique à manipuler que la fonction de répartition.\\
 
 %=========================-
 \begin{exem}
 Soit $X$ et $Y$ des variables aléatoires réelles indépendantes de même fonction de survie $S$. Alors la variable aléatoire $Z=\min\{X,Y\}$ a pour fonction de survie $S^2$. En effet, pour tout réel $t$ on a $\Proba(Z>t)=\Proba(X>t,Y>t)=\Proba(X>t)\Proba(Y>t)=S(t)S(t)$. Le calcul est un peu plus compliqué avec la fonction de répartition car $(Z\leq t)\neq (X\leq t)\cap(Y\leq t)$.
-\end{exe}
+\end{exem}
 %=========================
 
 %=========================-
 \begin{exem}
-On dit que $X$ suit une loi exponentielle de paramètre $\alpha$ si $X\geq 0$ et pout tout $t\geq 0$ on a $\Proba(X>t)=\exp(-\alpha t)$. Cette loi est \emph{sans mémoire} au sens suivant : pour tous $0\leq s,t$
+    On dit que $X$ suit une loi exponentielle de paramètre $\alpha$ si $X\geq 0$ et pout tout $t\geq 0$ on a $\Proba(X>t)=e^{-\alpha t}$. Cette loi est \emph{sans mémoire} au sens suivant: pour tous $0\leq s,t$
  %-------------------
 \begin{equation*}
 \Proba(X>t+s \ |\ X>s)=\Proba(X>t).
@@ -680,280 +1194,279 @@ On dit que $X$ suit une loi exponentielle de paramètre $\alpha$ si $X\geq 0$ et
 %-------------------
 En effet, on peut calculer cette probabilité
  %-------------------
-\begin{eqnarray*}
+\begin{align*}
 \Proba(X>t+s \ |\ X>s)
-&=&\frac{\Proba(X>t+s,X>s)}{\Proba(X>s)}\\
-&=&\frac{\Proba(X>t+s)}{\Proba(X>s)}\\
-&=&\frac{\exp(-\alpha(t+s))}{\exp(-\alpha s)}\\
-&=&\exp(-\alpha t)\\
-&=&\Proba(X>t).
-\end{eqnarray*}
+&=\frac{\Proba(X>t+s,X>s)}{\Proba(X>s)}\\
+&=\frac{\Proba(X>t+s)}{\Proba(X>s)}\\
+&=\frac{e^{-\alpha(t+s)}}{e^{-\alpha s}}\\
+&=e^{-\alpha t}\\
+&=\Proba(X>t).
+\end{align*}
 %-------------------
-De plus, ce résultat à la réciproque suivante : si $X$ est une variable aléatoire sans mémoire, alors elle suit une loi exponentielle. La propriété d'absence de mémoire peut se récrire de façon équivalente avec la fonction de survie comme
+De plus, ce résultat à la réciproque suivante: si $X$ est une variable aléatoire sans mémoire, alors elle suit une loi exponentielle. La propriété d'absence de mémoire peut se récrire de façon équivalente avec la fonction de survie comme
  %-------------------
 \begin{equation*}
 S(t+s)=S(t)S(s),
 \end{equation*}
 %-------------------
-et on sait que les seules fonctions multiplicatives (continues à gauche, ou décroissantes) sont les exponentielles. On pose $\alpha=-\log S(1)>0$ et on obtient $S(t)=\exp(-\alpha t)$.
-\end{exe}
+et on sait que les seules fonctions multiplicatives (continues à gauche, ou décroissantes) sont les exponentielles. On pose $\alpha=-\log S(1)>0$ et on obtient $S(t)=e^{-\alpha t}$.
+\end{exem}
 %=========================
 
-%=========================
-\begin{prop}
-Soit $F$ une fonction de répartition et $u$ un réel de $[0,1]$. Alors l'ensemble $\{t; F(t)>u\}$ est un intervalle dont la borne droite vaut $+\infty$.
-La borne gauche est strictement supérieure à $-\infty$ si $u>0$ et strictement inférieure à $+\infty$ si $u<1$.
-\end{prop}
-%=========================
+%%=========================
+%\begin{prop}
+%Soit $F$ une fonction de répartition et $u$ un réel de $[0,1]$. Alors l'ensemble $\{t\in\bbR; F(t)>u\}$ est un intervalle dont la borne droite vaut $+\infty$.
+%La borne gauche est strictement supérieure à $-\infty$ si $u>0$ et strictement inférieure à $+\infty$ si $u<1$.
+%\end{prop}
+%%=========================
 
-%=========================
-\begin{proof} 
-Soit $t_1\in A=\{t; F(t)>u\}$, et $t_2\geq t_1$. Comme $F(t_1)>u$ et que $F$ est croissante, on a aussi $F(t_2)>u$, donc $t_2\in A$. Ainsi $A$ est un intervalle dont la borne droite est $+\infty$.\\
-Si $u>0$ comme $\lim_{-\infty}F(t)=0$ il existe $t>-\infty$ tel que $F(t)\leq u$ qui n'est donc pas dans $A$, donc la borne gauche est $>-\infty$.\\
-Si $u<1$ comme $\lim_{+\infty}F(t)=1$ il existe $t<+\infty$ tel que $F(t)>u$ donc la borne gauche est $<+\infty$.
-\end{proof}
-%=========================
+%%=========================
+%\begin{proof} 
+%Soit $t_1\in A=\{t; F(t)>u\}$, et $t_2\geq t_1$. Comme $F(t_1)>u$ et que $F$ est croissante, on a aussi $F(t_2)>u$, donc $t_2\in A$. Ainsi $A$ est un intervalle dont la borne droite est $+\infty$.\\
+%Si $u>0$ comme $\lim_{-\infty}F(t)=0$ il existe $t>-\infty$ tel que $F(t)\leq u$ qui n'est donc pas dans $A$, donc la borne gauche est $>-\infty$.\\
+%Si $u<1$ comme $\lim_{+\infty}F(t)=1$ il existe $t<+\infty$ tel que $F(t)>u$ donc la borne gauche est $<+\infty$.
+%\end{proof}
+%%=========================
 
-%=========================
-\begin{defi}
-Soit $F$ une fonction de répartition. On appelle fonction de quantile la fonction définie pour $u\in ]0,1[$ par
- %-------------------
-\begin{equation*}
-F^{\leftarrow}(u)=\inf\{t; F(t)>u\}.
-\end{equation*}
-%-------------------
-\end{defi}
-%=========================
+%%=========================
+%\begin{defi}
+%Soit $F$ une fonction de répartition. On appelle \emph{fonction de quantile} la fonction définie pour $u\in ]0,1[$ par
+ %%-------------------
+%\begin{equation*}
+%F^{\leftarrow}(u)=\inf\{t \in \bbR; F(t)>u\}.
+%\end{equation*}
+%%-------------------
+%\end{defi}
+%%=========================
 
-Notons que le borne inférieure d'un intervalle non vide est toujours bien définie. Comme $0<u<1$, $\{t; F(t)>u\}$ est non vide et sa borne inférieure n'est pas $\pm\infty$. \\
+%Notons que le borne inférieure d'un intervalle non vide est toujours bien définie. Comme $0<u<1$, $\{t \in \bbR; F(t)>u\}$ est non vide et sa borne inférieure n'est pas $\pm\infty$.
 
-%=========================-
-\begin{exem}
-En particulier $F^{\leftarrow}(0.5)$ s'appelle la médiane de la loi de fonction de répartition $F$. On a une probabilité égale d'être inférieur ou supérieur à la médiane. $F^{\leftarrow}(0.25)$ et $F^{\leftarrow}(0.75)$ s'appellent les quartiles de la loi de fonction de répartition $F$. Plus généralement, $F^{\leftarrow}(\alpha)$ est le quantile d'ordre $\alpha$ de la loi de fonction de répartition $F$.
-\end{exe}
-%=========================
+%%=========================-
+%\begin{exem}
+%En particulier $F^{\leftarrow}(0.5)$ s'appelle la médiane de la loi de fonction de répartition $F$. On a une probabilité égale d'être inférieur ou supérieur à la médiane. $F^{\leftarrow}(0.25)$ et $F^{\leftarrow}(0.75)$ s'appellent les quartiles de la loi de fonction de répartition $F$. Plus généralement, $F^{\leftarrow}(\alpha)$ est le quantile d'ordre $\alpha$ de la loi de fonction de répartition $F$.
+%\end{exem}
+%%=========================
 
-Pour étudier les propriétés de la fonction quantile, on a besoin de faire le lien avec la fonction de répartition.
-%
-%=========================
-\begin{lem}\label{lem:Ffleche}
-Soit $F$ une fonction de répartition et $F^{\leftarrow}$ sa fonction de quantile. Alors pour tous $0<u<1$ et $t\in\bbR$, on a 
-\begin{enumerate}
-\item $F(t)>u \Rightarrow F^{\leftarrow}(u)\leq t$,
-\item $F^{\leftarrow}(u)> t \Rightarrow F(t)\leq u$,
-\item $F^{\leftarrow}(u)\leq t \Rightarrow F(t)\geq u$.
-\end{enumerate} 
-\end{lem}
-%=========================
+%Pour étudier les propriétés de la fonction quantile, on a besoin de faire le lien avec la fonction de répartition.
+%%
+%%=========================
+%\begin{lem}\label{lem:Ffleche}
+%Soit $F$ une fonction de répartition et $F^{\leftarrow}$ sa fonction de quantile. Alors pour tous $0<u<1$ et $t\in\bbR$, on a 
+%\begin{enumerate}
+%\item $F(t)>u \Rightarrow F^{\leftarrow}(u)\leq t$,
+%\item $F^{\leftarrow}(u)> t \Rightarrow F(t)\leq u$,
+%\item $F^{\leftarrow}(u)\leq t \Rightarrow F(t)\geq u$.
+%\end{enumerate} 
+%\end{lem}
+%%=========================
 
-%=========================
-\begin{proof} 
-1. En effet, si $F(t)>u$, alors $t\in\{x; F(x)>u\}$ donc $t\geq\inf\{x; F(x)>u\}=F^{\leftarrow}(u)$. \\
-2. C'est la contraposée de 1.\\
-3. Si $F^{\leftarrow}(u)\leq t$, alors pour tout $s>t$, $F(s)>u$ et par continuité à droite de $F$ lorsque $s$ tend vers $t$ par valeurs positives on a $F(t)\geq u$.
-\end{proof}
-%=========================
-%
-%=========================
-\begin{prop}
-Soit $F^{\leftarrow}$ une fonction de quantile. Alors elle est finie en tout point, croissante, continue à droite avec une limite à gauche en tout point et elle admet au plus un nombre dénombrable de points de discontinuité.
-\end{prop}
-%=========================
+%%=========================
+%\begin{proof} 
+%1. En effet, si $F(t)>u$, alors $t\in\{x; F(x)>u\}$ donc $t\geq\inf\{x; F(x)>u\}=F^{\leftarrow}(u)$. \\
+%2. C'est la contraposée de 1.\\
+%3. Si $F^{\leftarrow}(u)\leq t$, alors pour tout $s>t$, $F(s)>u$ et par continuité à droite de $F$ lorsque $s$ tend vers $t$ par valeurs positives on a $F(t)\geq u$.
+%\end{proof}
+%%=========================
+%%
+%%=========================
+%\begin{prop}
+%Soit $F^{\leftarrow}$ une fonction de quantile. Alors elle est finie en tout point, croissante, continue à droite avec une limite à gauche en tout point et elle admet au plus un nombre dénombrable de points de discontinuité.
+%\end{prop}
+%%=========================
 
-%=========================
-\begin{proof} 
-Finie en tout point : l'ensemble $\{t; F(t)>u\}$ est un intervalle de la forme $]a,+\infty[$ ou $[a, +\infty[$ avec $a>-\infty$ car $u>0$ et $a<+\infty$ car $u<1$. Cet ensemble a donc une borne inférieure finie.\\
-Croissante : comme $F$ est croissante, si $u\leq u'$ et $F(t)>u'$ alors $F(t)>u$ donc $\{t; F(t)>u'\}\subset \{t; F(t)>u\}$ et ainsi $F^{\leftarrow}(u)\leq F^{\leftarrow}(u')$.\\
-Continuité à droite : caractérisation par les suites. Soit $u\in]0;1[$. On doit montrer qu'on a 
-%-------------------
-\begin{equation*}
-\lim_{n\rightarrow\infty} F^{\leftarrow}(u+1/n)= F^{\leftarrow}(u).
-\end{equation*}
-%-------------------
-Par croissance de $F^{\leftarrow}$, on a toujours que $F^{\leftarrow}(u+1/n)\geq F^{\leftarrow}(u)$ pour tout $n$. Il suffit donc de montrer que 
-%-------------------
-\begin{equation*}
-\forall \epsilon>0,\ \exists N\ ; \ \forall n\geq N,\ F^{\leftarrow}(u+1/n)\leq F^{\leftarrow}(u)+\epsilon.
-\end{equation*}
-%-------------------
-Raisonnons par l'absurde : posons $t=F^{\leftarrow}(u)$ et supposons qu'il existe $\epsilon_0>0$ et une sous-suite $(n_k)$ telle que
-%-------------------
-\begin{equation*}
-\forall k,\ F^{\leftarrow}(u+1/n_k)> F^{\leftarrow}(u)+\epsilon_0=t+\epsilon_0.
-\end{equation*}
-%------------------
-On applique le Lemme \ref{lem:Ffleche} (2.) à $u_0=u+1/n_k$ et $t_0=t+\epsilon_0$. Par hypothèse, on a $F^{\leftarrow}(u_0)>t_0$ donc $F(t_0)\leq u_0$ qui se traduit par 
-$F(t+\epsilon_0)\leq u+1/n_k$ quel que soit $k$. Lorsque $k$ tend vers l'infini, on obtient $F(t+\epsilon_0)\leq u$, donc $t+\epsilon_0\notin\{x;F(x)>u\}$ ce qui implique $t+\epsilon_0\leq F^{\leftarrow}(u)$. Contradiction. On a donc bien la continuité à droite.\\
-Pour les limites à gauche, on utilise la croissance et le fait que $(F^{\leftarrow}(u-1/n))$ est bornée par $F^{\leftarrow}(u)<+\infty$.\\
-Points de discontinuité : soit $D_{n,m}$ l'ensemble des points de discontinuité avec un saut d'amplitude au moins égale à $F^{\leftarrow}(1-1/m)/n$ dans l'intervalle $]1/m,1-1/m[$ sur lequel $F^{\leftarrow}$ est bornée par $F^{\leftarrow}(1-1/m)<+\infty$ par croissance
-%-------------------
-\begin{equation*}
-D_{n,m}=\{1/m<u<1-1/m ; F^{\leftarrow}(u)-\lim_{s\rightarrow u^-}F^{\leftarrow}(s)\geq F^{\leftarrow}(1-1/m)/n\}.
-\end{equation*}
-%-------------------
-Comme $F^{\leftarrow}$ est bornée par $F^{\leftarrow}(1-1/m)$ sur $]1/m,1-1/m[$, on a $card(D_{n,m})\leq n$. L'ensemble des points de discontinuité $D=\cup D_{n,m}$ est donc dénombrable.
-\end{proof}
-%=========================
-%
-%=========================
-\begin{prop}
-Soit $F$ une fonction de répartition et $F^{\leftarrow}$ sa fonction de quantile. Soit $U$ une variable aléatoire de loi uniforme sur $]0,1[$, alors la variable aléatoire $F^{\leftarrow}(U)$ a pour fonction de répartition $F$.
-\end{prop}
-%=========================
+%%=========================
+%\begin{proof} 
+%Finie en tout point: l'ensemble $\{t; F(t)>u\}$ est un intervalle de la forme $]a,+\infty[$ ou $[a, +\infty[$ avec $a>-\infty$ car $u>0$ et $a<+\infty$ car $u<1$. Cet ensemble a donc une borne inférieure finie.\\
+%Croissante: comme $F$ est croissante, si $u\leq u'$ et $F(t)>u'$ alors $F(t)>u$ donc $\{t; F(t)>u'\}\subset \{t; F(t)>u\}$ et ainsi $F^{\leftarrow}(u)\leq F^{\leftarrow}(u')$.\\
+%Continuité à droite: caractérisation par les suites. Soit $u\in]0;1[$. On doit montrer qu'on a 
+%%-------------------
+%\begin{equation*}
+%\lim_{n\rightarrow\infty} F^{\leftarrow}(u+1/n)= F^{\leftarrow}(u).
+%\end{equation*}
+%%-------------------
+%Par croissance de $F^{\leftarrow}$, on a toujours que $F^{\leftarrow}(u+1/n)\geq F^{\leftarrow}(u)$ pour tout $n$. Il suffit donc de montrer que 
+%%-------------------
+%\begin{equation*}
+%\forall \epsilon>0,\ \exists N\ ; \ \forall n\geq N,\ F^{\leftarrow}(u+1/n)\leq F^{\leftarrow}(u)+\epsilon.
+%\end{equation*}
+%%-------------------
+%Raisonnons par l'absurde: posons $t=F^{\leftarrow}(u)$ et supposons qu'il existe $\epsilon_0>0$ et une sous-suite $(n_k)$ telle que
+%%-------------------
+%\begin{equation*}
+%\forall k,\ F^{\leftarrow}(u+1/n_k)> F^{\leftarrow}(u)+\epsilon_0=t+\epsilon_0.
+%\end{equation*}
+%%------------------
+%On applique le Lemme \ref{lem:Ffleche} (2.) à $u_0=u+1/n_k$ et $t_0=t+\epsilon_0$. Par hypothèse, on a $F^{\leftarrow}(u_0)>t_0$ donc $F(t_0)\leq u_0$ qui se traduit par 
+%$F(t+\epsilon_0)\leq u+1/n_k$ quel que soit $k$. Lorsque $k$ tend vers l'infini, on obtient $F(t+\epsilon_0)\leq u$, donc $t+\epsilon_0\notin\{x;F(x)>u\}$ ce qui implique $t+\epsilon_0\leq F^{\leftarrow}(u)$. Contradiction. On a donc bien la continuité à droite.\\
+%Pour les limites à gauche, on utilise la croissance et le fait que $(F^{\leftarrow}(u-1/n))$ est bornée par $F^{\leftarrow}(u)<+\infty$.\\
+%Points de discontinuité: soit $D_{n,m}$ l'ensemble des points de discontinuité avec un saut d'amplitude au moins égale à $F^{\leftarrow}(1-1/m)/n$ dans l'intervalle $]1/m,1-1/m[$ sur lequel $F^{\leftarrow}$ est bornée par $F^{\leftarrow}(1-1/m)<+\infty$ par croissance
+%%-------------------
+%\begin{equation*}
+%D_{n,m}=\{1/m<u<1-1/m ; F^{\leftarrow}(u)-\lim_{s\rightarrow u^-}F^{\leftarrow}(s)\geq F^{\leftarrow}(1-1/m)/n\}.
+%\end{equation*}
+%%-------------------
+%Comme $F^{\leftarrow}$ est bornée par $F^{\leftarrow}(1-1/m)$ sur $]1/m,1-1/m[$, on a $card(D_{n,m})\leq n$. L'ensemble des points de discontinuité $D=\cup D_{n,m}$ est donc dénombrable.
+%\end{proof}
+%%=========================
+%%
+%%=========================
+%\begin{prop}
+%Soit $F$ une fonction de répartition et $F^{\leftarrow}$ sa fonction de quantile. Soit $U$ une variable aléatoire de loi uniforme sur $]0,1[$, alors la variable aléatoire $F^{\leftarrow}(U)$ a pour fonction de répartition $F$.
+%\end{prop}
+%%=========================
 
-%=========================
-\begin{proof} 
-On applique le Lemme \ref{lem:Ffleche}. En conséquence, pour tout $t$ dans $\bbR$, on a
- %-------------------
-\begin{eqnarray*}
-F(t)=\Proba(U<F(t))&\leq &\Proba(F^{\leftarrow}(U)\leq t)\\
-&\leq&\Proba(U\leq F(t))=F(t).
-\end{eqnarray*}
-%-------------------
-Ainsi, $\Proba(F^{\leftarrow}(U)\leq t)=F(t)$ et $F^{\leftarrow}(U)$ a bien pour fonction de répartition $F$.
-\end{proof}
-%=========================
+%%=========================
+%\begin{proof} 
+%On applique le Lemme \ref{lem:Ffleche}. En conséquence, pour tout $t$ dans $\bbR$, on a
+ %%-------------------
+%\begin{eqnarray*}
+%F(t)=\Proba(U<F(t))&\leq &\Proba(F^{\leftarrow}(U)\leq t)\\
+%&\leq&\Proba(U\leq F(t))=F(t).
+%\end{eqnarray*}
+%%-------------------
+%Ainsi, $\Proba(F^{\leftarrow}(U)\leq t)=F(t)$ et $F^{\leftarrow}(U)$ a bien pour fonction de répartition $F$.
+%\end{proof}
+%%=========================
 
-Ce résultat permet de simuler des variables aléatoires à partir d'un simulateur de loi uniforme. Dès qu'on sait calculer la fonction quantile d'une loi, on sait la simuler. En particulier, si $F$ est inversible, $F^{\leftarrow}=F^{-1}$. Si $F$ est la fonction de répartition d'une loi discrète, on peut facilement représenter graphiquement $F^{\leftarrow}$, voir Figure \ref{fig:binom}.
-%-------------------
-\begin{figure}
-\begin{center}
-\includegraphics[width=.45\textwidth]{IMG/F_binom.pdf}\quad
-\includegraphics[width=.45\textwidth]{IMG/Q_binom.pdf}
-\end{center}
-\caption{Fonctions de répartition (gauche) et fonction quantile (droite) de la loi Binomiale de paramètres $(2,1/2)$.}
-\label{fig:binom}
-\end{figure}
+%Ce résultat permet de simuler des variables aléatoires à partir d'un simulateur de loi uniforme. Dès qu'on sait calculer la fonction quantile d'une loi, on sait la simuler. En particulier, si $F$ est inversible, $F^{\leftarrow}=F^{-1}$. Si $F$ est la fonction de répartition d'une loi discrète, on peut facilement représenter graphiquement $F^{\leftarrow}$, voir Figure \ref{fig:binom}.
+%%-------------------
+%\begin{figure}[h]
+%\centering
+%\includegraphics[width=.45\textwidth]{IMG/F_binom}
+%\includegraphics[width=.45\textwidth]{IMG/Q_binom}
+%\caption{Fonctions de répartition (gauche) et fonction quantile (droite) de la loi Binomiale de paramètres $(2,1/2)$.}
+%\label{fig:binom}
+%\end{figure}
 %-------------------
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Fonction de répartition pour les vecteurs aléatoires}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-La notion de fonction de répartition peut se généraliser à un vecteur aléatoire, mais on perd la possibilité de l'inverser. Elle caractérise également la loi.
-%
-%=========================
-\begin{defi}
-Soit $X=(X_1,\ldots,X_d)$ un vecteur aléatoire. On appelle fonction de répartition de $X$ la fonction $F_X$ de $\bbR^d$ dans $[0,1]$ qui a $t=(t_1,\ldots, t_d)$ associe
-%-------------------
-\begin{equation*}
-F_X(t)=\Proba(X_1\leq t_1,X_2\leq t_2,\ldots,X_d\leq t_d).
-\end{equation*}
-%-------------------
-\end{defi}
-%=========================
+%\section{Fonction de répartition pour les vecteurs aléatoires}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%La notion de fonction de répartition peut se généraliser à un vecteur aléatoire, mais on perd la possibilité de l'inverser. Elle caractérise également la loi.
+%%
+%%=========================
+%\begin{defi}
+%Soit $X=(X_1,\cdots,X_d)$ un vecteur aléatoire. On appelle fonction de répartition de $X$ la fonction $F_X$ de $\bbR^d$ dans $[0,1]$ qui a $t=(t_1,\cdots, t_d)$ associe
+%%-------------------
+%\begin{equation*}
+%F_X(t)=\Proba(X_1\leq t_1,X_2\leq t_2,\cdots,X_d\leq t_d).
+%\end{equation*}
+%%-------------------
+%\end{defi}
+%%=========================
 
-%=========================-
-\begin{exem}
-Soit $X=(X_1,X_2)$ un vecteur aléatoire sur $\bbR^2$ de loi
-%-------------------
-\begin{equation*}
-\Proba_X=\frac{1}{4}\delta_{(-1,0)}+\frac{1}{4}\delta_{(0,1)}+\frac{1}{4}\delta_{(0,-1)}+\frac{1}{4}\delta_{(1,0)}.
-\end{equation*}
-%-------------------
-Sa fonction de répartition est 
-%-------------------
-\begin{eqnarray*}
-F_X(t_1,t_2)&=&\frac{1}{4}\1_{]-\infty, t_1]\times]-\infty, t_2](-1,0)}+\frac{1}{4}\1_{]-\infty, t_1]\times]-\infty, t_2](0,1)}\\
-&&+\frac{1}{4}\1_{]-\infty, t_1]\times]-\infty, t_2](0,-1)}+\frac{1}{4}\1_{]-\infty, t_1]\times]-\infty, t_2](1,0)}.
-\end{eqnarray*}
-%-------------------
-\end{exe}
-%=========================
+%%=========================-
+%\begin{exem}
+%Soit $X=(X_1,X_2)$ un vecteur aléatoire sur $\bbR^2$ de loi
+%%-------------------
+%\begin{equation*}
+%\Proba_X=\frac{1}{4}\delta_{(-1,0)}+\frac{1}{4}\delta_{(0,1)}+\frac{1}{4}\delta_{(0,-1)}+\frac{1}{4}\delta_{(1,0)}.
+%\end{equation*}
+%%-------------------
+%Sa fonction de répartition est 
+%%-------------------
+%\begin{eqnarray*}
+%F_X(t_1,t_2)&=&\frac{1}{4}\1_{]-\infty, t_1]\times]-\infty, t_2](-1,0)}+\frac{1}{4}\1_{]-\infty, t_1]\times]-\infty, t_2](0,1)}\\
+%&&+\frac{1}{4}\1_{]-\infty, t_1]\times]-\infty, t_2](0,-1)}+\frac{1}{4}\1_{]-\infty, t_1]\times]-\infty, t_2](1,0)}.
+%\end{eqnarray*}
+%%-------------------
+%\end{exem}
+%%=========================
 
-La fonction de répartition vectorielle a les mêmes propriétés qu'en scalaire : valeurs entre $0$ et $1$, croissance en un certain sens, de continuité à droite avec limite à gauche, limites en $\pm\infty$ (si toutes les coordonnées tendent en même temps).
+%La fonction de répartition vectorielle a les mêmes propriétés qu'en scalaire: valeurs entre $0$ et $1$, croissance en un certain sens, de continuité à droite avec limite à gauche, limites en $\pm\infty$ (si toutes les coordonnées tendent en même temps).
 
-%=========================
-\begin{prop}
-La loi de $X_i$ est appelée $i$-ème loi marginale de $X$. Sa fonction de répartition est
-%-------------------
-\begin{equation*}
-F_{X_i}(t_i)=\lim_{t_1,\ldots,t_{i-1},t_{i+1},\ldots,t_d\rightarrow+\infty}F_X(t).
-\end{equation*}
-%-------------------
-\end{prop}
-%=========================
+%%=========================
+%\begin{prop}
+%La loi de $X_i$ est appelée $i$-ème loi marginale de $X$. Sa fonction de répartition est
+%%-------------------
+%\begin{equation*}
+%F_{X_i}(t_i)=\lim_{t_1,\cdots,t_{i-1},t_{i+1},\cdots,t_d\rightarrow+\infty}F_X(t).
+%\end{equation*}
+%%-------------------
+%\end{prop}
+%%=========================
 
-%=========================
-\begin{proof} 
-On a $F_{X_i}(t_i)=\Proba(X_i\in]-\infty,t_i])$ et $(X_i\in]-\infty,t_i])$ peut s'écrire comme l'union croissante
-%-------------------
-\begin{equation*}
-(X_i\in]-\infty,t_i])=\bigcup_{t_1,\ldots,t_{i-1},t_{i+1},\ldots,t_d\rightarrow+\infty}(X_1\in]-\infty,t_1],\ldots,X_d\in]-\infty,t_d]).
-\end{equation*}
-%-------------------
-Cette union n'est pas dénombrable, mais on peut prendre l'intersection avec $\bbQ$. On utilise alors la propriété des lois de probabilité pour obtenir l'égalité avec la limite (restreinte à $\bbQ$) et la continuité à droite de $F$ pour enlever cette restriction à $\bbQ$.
-\end{proof}
-%=========================
+%%=========================
+%\begin{proof} 
+%On a $F_{X_i}(t_i)=\Proba(X_i\in]-\infty,t_i])$ et $(X_i\in]-\infty,t_i])$ peut s'écrire comme l'union croissante
+%%-------------------
+%\begin{equation*}
+%(X_i\in]-\infty,t_i])=\bigcup_{t_1,\cdots,t_{i-1},t_{i+1},\cdots,t_d\rightarrow+\infty}(X_1\in]-\infty,t_1],\cdots,X_d\in]-\infty,t_d]).
+%\end{equation*}
+%%-------------------
+%Cette union n'est pas dénombrable, mais on peut prendre l'intersection avec $\bbQ$. On utilise alors la propriété des lois de probabilité pour obtenir l'égalité avec la limite (restreinte à $\bbQ$) et la continuité à droite de $F$ pour enlever cette restriction à $\bbQ$.
+%\end{proof}
+%%=========================
 
-Les lois marginales dépendent donc uniquement de la loi du vecteur. La réciproque est fausse en général : on ne peut pas reconstituer une loi vectorielle avec seulement les lois marginales.\\
+%Les lois marginales dépendent donc uniquement de la loi du vecteur. La réciproque est fausse en général: on ne peut pas reconstituer une loi vectorielle avec seulement les lois marginales.\\
 
-%=========================-
-\cex
-On reprend l'exemple des 4 points. La loi du couple $X=(X_1,X_2)$ est
-%-------------------
-\begin{equation*}
-\Proba_X=\frac{1}{4}\delta_{(-1,0)}+\frac{1}{4}\delta_{(0,1)}+\frac{1}{4}\delta_{(0,-1)}+\frac{1}{4}\delta_{(1,0)}.
-\end{equation*}
-%-------------------
-%-------------------
-\begin{equation*}
-\begin{array}{cc|c|c|c}
-&&\multicolumn{3}{c}{X_1}\\
-&&-1&0&1\\
-\cline{1-5}
-\multirow{3}{*}{$X_2$}&-1&0&1/4&0\\
-\cline{2-5}
-&0&1/4&0&1/4\\
-\cline{2-5}
-&1&0&1/4&0\\
-\cline{2-5}
-\end{array}
-\end{equation*}
-%-------------------
-et les lois marginales de $X_1$ et $X_2$ sont
-%-------------------
-\begin{equation*}
-\Proba_{X_1}=\Proba_{X_2}=\frac{1}{4}\delta_{-1}+\frac{1}{2}\delta_{0}+\frac{1}{4}\delta_{1}.
-\end{equation*}
-%-------------------
-Soit maintenant le vecteur $Y=(Y_1,Y_2)$ de loi donnée par le tableau suivant
-%-------------------
-\begin{equation*}
-\begin{array}{cc|c|c|c}
-&&\multicolumn{3}{c}{Y_1}\\
-&&-1&0&1\\
-\cline{1-5}
-\multirow{3}{*}{$Y_2$}&-1&1/16&1/8&1/16\\
-\cline{2-5}
-&0&1/8&1/4&1/8\\
-\cline{2-5}
-&1&1/16&1/8&1/16\\
-\cline{2-5}
-\end{array}
-\end{equation*}
-%-------------------
-Alors les lois marginales de $Y_1$ et $Y_2$ sont
-%-------------------
-\begin{equation*}
-\Proba_{Y_1}=\Proba_{Y_2}=\frac{1}{4}\delta_{-1}+\frac{1}{2}\delta_{0}+\frac{1}{4}\delta_{1}.
-\end{equation*}
-%-------------------
-Les marginales $X_1$ et $X_2$ et $Y_1$ et $Y_2$ ont même loi. Cependant les vecteurs $X$ et $Y$ n'ont pas la même loi. Les lois marginales ne suffisent pas à caractériser la loi d'un vecteur.
-\fincex
-%=========================
+%%=========================-
+%\begin{cexem}
+%On reprend l'exemple des 4 points. La loi du couple $X=(X_1,X_2)$ est
+%%-------------------
+%\begin{equation*}
+%\Proba_X=\frac{1}{4}\delta_{(-1,0)}+\frac{1}{4}\delta_{(0,1)}+\frac{1}{4}\delta_{(0,-1)}+\frac{1}{4}\delta_{(1,0)}.
+%\end{equation*}
+%%-------------------
+%%-------------------
+%\begin{equation*}
+%\begin{array}{cc|c|c|c}
+%&&\multicolumn{3}{c}{X_1}\\
+%&&-1&0&1\\
+%\cline{1-5}
+%\multirow{3}{*}{$X_2$}&-1&0&1/4&0\\
+%\cline{2-5}
+%&0&1/4&0&1/4\\
+%\cline{2-5}
+%&1&0&1/4&0\\
+%\cline{2-5}
+%\end{array}
+%\end{equation*}
+%%-------------------
+%et les lois marginales de $X_1$ et $X_2$ sont
+%%-------------------
+%\begin{equation*}
+%\Proba_{X_1}=\Proba_{X_2}=\frac{1}{4}\delta_{-1}+\frac{1}{2}\delta_{0}+\frac{1}{4}\delta_{1}.
+%\end{equation*}
+%%-------------------
+%Soit maintenant le vecteur $Y=(Y_1,Y_2)$ de loi donnée par le tableau suivant
+%%-------------------
+%\begin{equation*}
+%\begin{array}{cc|c|c|c}
+%&&\multicolumn{3}{c}{Y_1}\\
+%&&-1&0&1\\
+%\cline{1-5}
+%\multirow{3}{*}{$Y_2$}&-1&1/16&1/8&1/16\\
+%\cline{2-5}
+%&0&1/8&1/4&1/8\\
+%\cline{2-5}
+%&1&1/16&1/8&1/16\\
+%\cline{2-5}
+%\end{array}
+%\end{equation*}
+%%-------------------
+%Alors les lois marginales de $Y_1$ et $Y_2$ sont
+%%-------------------
+%\begin{equation*}
+%\Proba_{Y_1}=\Proba_{Y_2}=\frac{1}{4}\delta_{-1}+\frac{1}{2}\delta_{0}+\frac{1}{4}\delta_{1}.
+%\end{equation*}
+%%-------------------
+%Les marginales $X_1$ et $X_2$ et $Y_1$ et $Y_2$ ont même loi. Cependant les vecteurs $X$ et $Y$ n'ont pas la même loi. Les lois marginales ne suffisent pas à caractériser la loi d'un vecteur.
+%\end{cexem}
+%%=========================
 
-%=========================
-\begin{prop}
-La fonction de répartition caractérise la loi : si $X$ et $Y$ sont deux vecteurs aléatoires sur $\OFP$ à valeurs dans $\RBRd$ de fonction de répartition respective $F_X$ et $F_Y$ alors $F_X=F_Y$ si et seulement si $\Proba_X=\Proba_Y$.
-\end{prop}
-%=========================
+%%=========================
+%\begin{prop}
+%La fonction de répartition caractérise la loi: si $X$ et $Y$ sont deux vecteurs aléatoires sur $\OFP$ à valeurs dans $\RBRd$ de fonction de répartition respective $F_X$ et $F_Y$ alors $F_X=F_Y$ si et seulement si $\Proba_X=\Proba_Y$.
+%\end{prop}
+%%=========================
 
-%=========================
-\begin{proof} 
-Si $\Proba_X=\Proba_Y$, alors par définition $F_X=F_Y$. Réciproquement, si $F_X=F_Y$ alors $\Proba_X$ et $\Proba_Y$ coïncident sur les pavés de la forme $]-\infty,t_1]\times\cdots]-\infty, t_d]$. Or ces pavée engendrent la tribu des boréliens de $\bbR^d$, on a donc $\Proba_X=\Proba_Y$ pour tous les boréliens.
-\end{proof}
-%=========================
-%
+%%=========================
+%\begin{proof} 
+%Si $\Proba_X=\Proba_Y$, alors par définition $F_X=F_Y$. Réciproquement, si $F_X=F_Y$ alors $\Proba_X$ et $\Proba_Y$ coïncident sur les pavés de la forme $]-\infty,t_1]\times\cdots]-\infty, t_d]$. Or ces pavée engendrent la tribu des boréliens de $\bbR^d$, on a donc $\Proba_X=\Proba_Y$ pour tous les boréliens.
+%\end{proof}
+%%=========================
+%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Espérance}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -974,13 +1487,13 @@ on dit que $X$ est intégrable et alors $\int_\Om X(\omega)d\Proba(\omega)$ s'ap
 \begin{exem}
 Reprenons l'exemple des deux lancers de pièce. Comme $X_1$, $X_2$, $Y$ et $Z$ sont à valeurs positives, on a 
 %-------------------
-\begin{eqnarray*}
+\begin{align*}
 \Espe[X_1]
-&=&\int_\Om X_1(\omega)d\Proba(\omega)\\
-&=&X_1(PP)\Proba(PP)+X_1(PF)\Proba(PF)+X_1(FP)\Proba(FP)+X_1(FF)\Proba(FF)\\
-&=&1\times \frac{1}{4}+1\times \frac{1}{4}+0\times \frac{1}{4}+0\times \frac{1}{4}\\
-&=&\frac{1}{2}.
-\end{eqnarray*}
+&=\int_\Om X_1(\omega)d\Proba(\omega)\\
+&=X_1(PP)\Proba(PP)+X_1(PF)\Proba(PF)+X_1(FP)\Proba(FP)+X_1(FF)\Proba(FF)\\
+&=1\times \frac{1}{4}+1\times \frac{1}{4}+0\times \frac{1}{4}+0\times \frac{1}{4}\\
+&=\frac{1}{2}.
+\end{align*}
 %-------------------
 On montre de la même façon que $\Espe[X_2]=1/2$, $\Espe[Z]=\Espe[X_1]+\Espe[X_2]=1$ par linéarité de l'intégrale. On a aussi, en choisissant le norme $1$ par exemple
 %-------------------
@@ -993,40 +1506,40 @@ On montre de la même façon que $\Espe[X_2]=1/2$, $\Espe[Z]=\Espe[X_1]+\Espe[X_
 %-------------------
 d'où
 %-------------------
-\begin{eqnarray*}
+\begin{align*}
 \Espe[Y]
-&=&\int_\Om (X_1(\omega),X_2(\omega))d\Proba(\omega)\\
-&=&(X_1(PP),X_2(PP))\Proba(PP)+(X_1(PF),X_2(PF))\Proba(PF)\\
-&&+(X_1(FP),X_2(FP))\Proba(FP)+(X_1(FF),X_2(FF))\Proba(FF)\\
-&=&(1,1)\times \frac{1}{4}+(1,0)\times \frac{1}{4}+(0,1)\times \frac{1}{4}+(0,0)\times \frac{1}{4}\\
-&=&(\frac{1}{2},\frac{1}{2})\\
-&=&(\Espe[X_1],\Espe[X_2]),
-\end{eqnarray*}
+&=\int_\Om (X_1(\omega),X_2(\omega))d\Proba(\omega)\\
+&=(X_1(PP),X_2(PP))\Proba(PP)+(X_1(PF),X_2(PF))\Proba(PF)\\
+& \qquad+(X_1(FP),X_2(FP))\Proba(FP)+(X_1(FF),X_2(FF))\Proba(FF)\\
+&=(1,1)\times \frac{1}{4}+(1,0)\times \frac{1}{4}+(0,1)\times \frac{1}{4}+(0,0)\times \frac{1}{4}\\
+&=(\frac{1}{2},\frac{1}{2})\\
+&=(\Espe[X_1],\Espe[X_2]),
+\end{align*}
 %-------------------
 le dernier résultat étant une conséquence directe des propriétés de l'intégrale.
-\end{exe}
+\end{exem}
 %=========================
 
 %=========================-
 \begin{exem}
 Reprenons l'exemple logarithmique. La variable aléatoire $X$ est positive et
 %-------------------
-\begin{eqnarray*}
+\begin{align*}
 \Espe[X]
-&=&\int_\Om X(\omega)d\Proba(\omega)\\
-&=&\int_0^1-\log(\omega)d\lambda(\omega)\\
-&=&[-\omega\log(\omega)]_0^1+\int_0^1\frac{1}{\omega}\omega d\omega\\
-&=&1,
-\end{eqnarray*}
+&=\int_\Om X(\omega)d\Proba(\omega)\\
+&=\int_0^1-\log(\omega)d\lambda(\omega)\\
+&=[-\omega\log(\omega)]_0^1+\int_0^1\frac{1}{\omega}\omega d\omega\\
+&=1,
+\end{align*}
 %-------------------
 par intégration par partie. Donc $X$ est intégrable et son espérance vaut $1$.
-\end{exe}
+\end{exem}
 %=========================
 
 %=========================
 \begin{prop}
-L'espérance est linéaire : si $X$ et $Y$ sont des variables aléatoires intégrables, alors pour tous $a$ et $b$ dans $\bbR$ la variable aléatoire $Z=aX+bY$ est intégrable et $\Espe[Z]=a\Espe[X]+b\Espe[Y]$.
-Un vecteur $X=(X_1,\ldots X_d)$ est intégrable si et seulement si chacune de ses coordonnées est intégrable, et dans ce cas $\Espe[X]=(\Espe[X_1],\ldots,\Espe[X_d])$.
+L'espérance est linéaire: si $X$ et $Y$ sont des variables aléatoires intégrables, alors pour tous $a$ et $b$ dans $\bbR$ la variable aléatoire $Z=aX+bY$ est intégrable et $\Espe[Z]=a\Espe[X]+b\Espe[Y]$.
+Un vecteur $X=(X_1,\cdots X_d)$ est intégrable si et seulement si chacune de ses coordonnées est intégrable, et dans ce cas $\Espe[X]=(\Espe[X_1],\cdots,\Espe[X_d])$.
 \end{prop}
 %=========================
 
@@ -1056,7 +1569,7 @@ Comme $\Proba_X$ est la mesure image de $\Proba$ par $X$, c'est une conséquence
 %=========================
 
 Grâce à ce résultat, tous les calculs se font dans l'espace d'arrivée, c'est pour ça qu'on n'a pas besoin de s'occuper de décrire l'ensemble $\Om$.
-Les calculs d'espérance se font dans $\bbR$ ou $\bbR^d$ comme des intégrales contre la loi de $X$.\\
+Les calculs d'espérance se font dans $\bbR$ ou $\bbR^d$ comme des intégrales contre la loi de $X$.
 
 %=========================-
 \begin{exem}
@@ -1072,26 +1585,27 @@ Pour une variable aléatoire à densité $f$, $\Proba_X=f .\lambda$ donc on a (s
 \Espe[X]=\int x\Proba_X(dx)=\int xf(x)dx.
 \end{equation*}
 %-------------------
-\end{exe}
+\end{exem}
 %=========================
 
 %=========================-
 \begin{exem}
 Espérance des lois usuelles
 %-------------------
-\begin{description}
-\item[loi de Bernoulli $\cB(p)$] $\Espe[X]=p$
-\item[loi Uniforme discrète] sur $\{1,\ldots,n\}$, $\Espe[X]=(n+1)/2$
-\item[loi Binomiale $\cB(n,p)$] $\Espe[X]=np$
-\item[loi Multinomiale $\cM(n,m, p_1,\ldots,p_m)$] $\Espe[X]=(np_1,\ldots,np_m)$
-\item[loi Hypergéométrique $\cH(n,N_1,N)$] $\Espe[X]=nN_1/N$
-\item[loi Géométrique $\cG(p)$] $\Espe[X]=1/p$
-\item[loi de Poisson $\cP(\lambda)$] $\Espe[X]=\lambda$
-\item[loi uniforme continue] sur $[a,b]$, $\Espe[X]=(a+b)/2$
-\item[loi exponentielle $\cE(\lambda)$] $\Espe[X]=1/\lambda$
-\item[loi normale $\cN(m,\sigma^2)$] $\Espe[X]=m$
-\item[loi normale multi-dimensionnelle $\cN(m,\Sigma)$] $\Espe[X]=m$\end{exe}
+\begin{description}[itemsep=.5em]
+\item[Loi de Bernoulli $\cB(p)$:] $\Espe[X]=p$
+\item[Loi Uniforme discrète $\cU(\{1,\cdots,n\})$:] $\Espe[X]=(n+1)/2$
+\item[Loi Binomiale $\cB(n,p)$:] $\Espe[X]=np$
+\item[Loi Multinomiale $\cM(n,m, p_1,\cdots,p_m)$:] $\Espe[X]=(np_1,\cdots,np_m)$
+\item[Loi Hypergéométrique $\cH(n,N_1,N)$:] $\Espe[X]=nN_1/N$
+\item[Loi Géométrique $\cG(p)$:] $\Espe[X]=1/p$
+\item[Loi de Poisson $\cP(\lambda)$:] $\Espe[X]=\lambda$
+\item[Loi uniforme continue {$\cU([a,b])$}:] $\Espe[X]=(a+b)/2$
+\item[Loi exponentielle $\cE(\lambda)$:] $\Espe[X]=1/\lambda$
+\item[Loi normale $\cN(m,\sigma^2)$:] $\Espe[X]=m$
+\item[Loi normale multi-dimensionnelle $\cN(m,\Sigma)$:] $\Espe[X]=m$
 \end{description}
+\end{exem}
 %-------------------
 %=========================
 
@@ -1108,7 +1622,7 @@ Si $X$ est un vecteur aléatoire (ou une variable aléatoire réelle) et si $A\i
 %-------------------
 En particulier, la fonction de répartition d'une variable aléatoire réelle peut s'écrire comme
 $F_X(t)=\Proba(X\in]-\infty,t])=\Espe[\1_{]-\infty,t]}(X)]$.
-\end{exe}
+\end{exem}
 %=========================
 
 %=========================
@@ -1120,7 +1634,7 @@ Soit $X$ une variable aléatoire intégrable (réelle ou vectorielle). On dit qu
 %=========================-
 \begin{exem}
 Soit $X$ une variable aléatoire intégrable (réelle ou vectorielle), alors $X-\Espe[X]$ est centrée.
-\end{exe}
+\end{exem}
 %=========================
 
 %=========================
@@ -1172,24 +1686,24 @@ qui est bien la formule annoncée.
 \begin{exem}
 Variance des lois usuelles
 %-------------------
-\begin{description}
-\item[loi de Bernoulli $\cB(p)$] $\Var(X)=p(1-p)$
-\item[loi Uniforme discrète] sur $\{1,\ldots,n\}$, $\Var(X)=(n^2-1)/12$
-\item[loi Binomiale $\cB(n,p)$] $\Var(X)=np(1-p)$
-\item[loi Hypergéométrique $\cH(n,N_1,N)$] $\Var(X)=nN_1(N-n)(N-N_1)/(N^2(N-1))$
-\item[loi Géométrique $\cG(p)$] $\Var(X)=(1-p)/p^2$
-\item[loi de Poisson $\cP(\lambda)$] $\Var(X)=\lambda$
-\item[loi uniforme continue] sur $[a,b]$, $\Var(X)=(b-a)^2/12$
-\item[loi exponentielle $\cE(\lambda)$] $\Var(X)=1/\lambda^2$
-\item[loi normale $\cN(m,\sigma^2)$] $\Var(X)=\sigma^2$. En particulier, $\cN(0,1)$ s'appelle la loi normale centrée réduite.
-\end{exe}
+\begin{description}[itemsep=.5em]
+\item[Loi de Bernoulli $\cB(p)$:] $\Var(X)=p(1-p)$
+\item[Loi Uniforme discrète $\cU(\{1,\cdots,n\})$:] $\Var(X)=(n^2-1)/12$
+\item[Loi Binomiale $\cB(n,p)$:] $\Var(X)=np(1-p)$
+\item[Loi Hypergéométrique $\cH(n,N_1,N)$:] $\Var(X)=nN_1(N-n)(N-N_1)/(N^2(N-1))$
+\item[Loi Géométrique $\cG(p)$:] $\Var(X)=(1-p)/p^2$
+\item[Loi de Poisson $\cP(\lambda)$:] $\Var(X)=\lambda$
+\item[Loi uniforme continue  {$\cU([a,b])$}:] $\Var(X)=(b-a)^2/12$
+\item[Loi exponentielle $\cE(\lambda)$:] $\Var(X)=1/\lambda^2$
+\item[Loi normale $\cN(m,\sigma^2)$:] $\Var(X)=\sigma^2$. En particulier, $\cN(0,1)$ s'appelle la loi normale centrée réduite.
 \end{description}
+\end{exem}
 %-------------------
 %=========================
 
 %=========================
 \begin{prop}
-La variance est une fonction quadratique : pour tout réel $a$ on a $\Var(aX)=a^2\Var(X)$. De plus $\Var(X+a)=\Var(X)$.
+La variance est une fonction quadratique: pour tout réel $a$ on a $\Var(aX)=a^2\Var(X)$. De plus $\Var(X+a)=\Var(X)$.
 \end{prop}
 %=========================
 
@@ -1197,17 +1711,17 @@ La variance est une fonction quadratique : pour tout réel $a$ on a $\Var(aX)=a^
 \begin{proof} 
 On a 
 %-------------------
-\begin{eqnarray*}
-\Var(aX)&=&\Espe[(aX-\Espe[aX])^2]\\
-&=&a^2\Espe[(X-\Espe[X])^2],
-\end{eqnarray*}
+\begin{align*}
+\Var(aX)&=\Espe[(aX-\Espe[aX])^2]\\
+&= a^2\Espe[(X-\Espe[X])^2],
+\end{align*}
 %-------------------
 De plus, on a
 %-------------------
-\begin{eqnarray*}
-\Var(X+a)&=&\Espe[(X+a-\Espe[X+a])^2]\\
-&=&\Espe[(X-\Espe[X])^2],
-\end{eqnarray*}
+\begin{align*}
+\Var(X+a)&=\Espe[(X+a-\Espe[X+a])^2]\\
+&=\Espe[(X-\Espe[X])^2],
+\end{align*}
 %-------------------
 qui est bien égal à $\Var(X)$.
 \end{proof}
@@ -1216,7 +1730,7 @@ qui est bien égal à $\Var(X)$.
 %=========================-
 \begin{exem}
 Soit $X$ une variable aléatoire de loi normale centrée réduite. Alors $\sigma X+m$ a pour espérance $m$ et variance $\sigma^2$. Si  $X$ est une variable aléatoire de loi normale $\cN(m,\sigma^2)$, alors $(X-m)/\sigma$ est centrée réduite.
-\end{exe}
+\end{exem}
 %=========================
 
 %=========================
@@ -1248,11 +1762,12 @@ Soit $X$ et $Y$ deux variables aléatoires réelles de carré intégrable.  Alor
 \begin{proof} 
 On a 
 %-------------------
-\begin{eqnarray*}
-\Cov(X,Y)&=&\Espe[(X-\Espe[X])(Y-\Espe[Y])]\\
-&=&\Espe[XY-X\Espe[Y]-\Espe[X]Y+\Espe[X]\Espe[Y]]\\
-&=&\Espe[XY]-\Espe[X]\Espe[Y].
-\end{eqnarray*}
+\begin{align*}
+\Cov(X,Y)
+&=\Espe[(X-\Espe[X])(Y-\Espe[Y])]\\
+&=\Espe[XY-X\Espe[Y]-\Espe[X]Y+\Espe[X]\Espe[Y]]\\
+&=\Espe[XY]-\Espe[X]\Espe[Y].
+\end{align*}
 %-------------------
 \end{proof}
 %=========================
@@ -1272,12 +1787,13 @@ Soit $X$ et $Y$ deux variables aléatoires réelles de carré intégrable.  Alor
 \begin{proof} 
 On a 
 %-------------------
-\begin{eqnarray*}
-\Var(X+Y)&=&\Espe[(X+Y-\Espe[X+Y])^2]\\
-&=&\Espe[((X-\Espe[X])+(Y-\Espe[Y]))^2]\\
-&=&\Espe[(X-\Espe[X])^2]+\Espe[(Y-\Espe[Y])^2]+2\Espe[(X-\Espe[X])(Y-\Espe[Y])]\\
-&=&\Var(X)+\Var(Y)+2\Cov(X,Y),
-\end{eqnarray*}
+\begin{align*}
+\Var(X+Y)
+&=\Espe[(X+Y-\Espe[X+Y])^2]\\
+&=\Espe[((X-\Espe[X])+(Y-\Espe[Y]))^2]\\
+&=\Espe[(X-\Espe[X])^2]+\Espe[(Y-\Espe[Y])^2]+2\Espe[(X-\Espe[X])(Y-\Espe[Y])]\\
+&=\Var(X)+\Var(Y)+2\Cov(X,Y),
+\end{align*}
 %-------------------
 qui est bien la formule annoncée.
 \end{proof}
@@ -1287,27 +1803,27 @@ qui est bien la formule annoncée.
 \begin{exem}
 Soit le vecteur $X=(X_1,X_2)$ de loi donnée par le tableau suivant
 %-------------------
-\begin{equation*}
-\begin{array}{cc|c|c|c}
-&&\multicolumn{3}{c}{X_1}\\
-&&-1&0&1\\
-\cline{1-5}
-\multirow{3}{*}{$X_2$}&-1&0&1/4&0\\
-\cline{2-5}
-&0&1/4&0&1/4\\
-\cline{2-5}
-&1&0&1/4&0\\
-\cline{2-5}
-\end{array}
-\end{equation*}
+\begin{center}
+    \begin{tabular}{cc|c|c|c|}
+        \cline{3-5} & &\multicolumn{3}{c|}{$X_1$}\\
+        \cline{3-5} & &$-1$&0&1\\
+        \cline{1-5}
+        \multicolumn{1}{ |c| }{\multirow{3}{*}{$X_2$}}&$-1$&0&$1/4$&0\\
+        \cline{2-5}
+        \multicolumn{1}{ |c| }{}&0&$1/4$&0&$1/4$\\
+        \cline{2-5}
+        \multicolumn{1}{ |c| }{}&1&0&$1/4$&0\\
+        \hline
+    \end{tabular}
+\end{center}
 %-------------------
 On a $\Espe[X_1]=\Espe[X_2]=0$ et $\Espe[X_1X_2]=0$, donc $\Cov(X_1,X_2)=0$.
-\end{exe}
+\end{exem}
 %=========================
 
 	%=========================
 \begin{defi}
-Soit $X$ et $Y$ deux variables aléatoires réelles de carré intégrable. On dit que $X$ et $Y$ sont \emph{non corrélées} si $Cov(X,Y)=0$.
+Soit $X$ et $Y$ deux variables aléatoires réelles de carré intégrable. On dit que $X$ et $Y$ sont \emph{non corrélées} si $\Cov(X,Y)=0$.
 \end{defi}
 %=========================
 
@@ -1316,12 +1832,12 @@ En particulier, si $X$ et $Y$ sont non corrélées alors $\Var(X+Y)=\Var(X)+\Var
 %=========================-
 \begin{exem}
 $X_1$ et $X_2$ ci-dessus sont non-corrélées.
-\end{exe}
+\end{exem}
 %=========================
 
 %=========================
 \begin{defi}
-Soit $X=(X_1,\ldots,X_d)$ un vecteur (colonne) aléatoire de $\bbR^d$ tel que $|X|^2$ est intégrable. La matrice de variance-covariance de $X$ est
+Soit $X=(X_1,\cdots,X_d)$ un vecteur (colonne) aléatoire de $\bbR^d$ tel que $|X|^2$ est intégrable. La matrice de variance-covariance de $X$ est
 %-------------------
 \begin{equation*}
 \Var(X)=\Espe[(X-\Espe[X])(X-\Espe[X])^t].
@@ -1334,7 +1850,7 @@ C'est une matrice symétrique semi-définie positive de taille $d\times d$ dont 
 %=========================-
 \begin{exem}
 La matrice de variance-covariance de la loi normale multidimensionnelle $\cN(m,\Sigma)$ est $\Sigma$.
-\end{exe}
+\end{exem}
 %=========================
 
 On a vu que la fonction de répartition caractérise la loi. L'espérance sur une famille bien choisie de fonction caractérise également la loi.
@@ -1357,7 +1873,7 @@ Comme $F_X(t)=\Espe[\1_{]-\infty, t]}(X)]$, c'est équivalent à dire que $X$ et
 \end{proof}
 %=========================
 
-On peut généraliser directement cet énoncé à toute famille de fonctions mesurables qui contient les $\1_{]-\infty, t]}$ : les fonctions indicatrices d'intervalles, les fonctions indicatrices de boréliens, les fonctions mesurables bornées. C'est une conséquence directe du théorème d'unicité des mesure.
+On peut généraliser directement cet énoncé à toute famille de fonctions mesurables qui contient les $\1_{]-\infty, t]}$: les fonctions indicatrices d'intervalles, les fonctions indicatrices de boréliens, les fonctions mesurables bornées. C'est une conséquence directe du théorème d'unicité des mesure.
 \rappel{[Théorème de caractérisation des mesures sur un $\pi$-système] Soit $\mu_1$ et $\mu_2$ deux mesures positives sur l'espace probabilisable $\OF$ telles que $\mu_1(A)=\mu_2(A)$ pour tout $A\in\cC$ où $\cC$ est une famille de parties de $\Om$ stable par intersection finie (i.e. un $\pi$-système) qui engendre $\Tribu$. Si $\mu_1(\Om)=\mu_2(\Om)<\infty$, alors $\mu_1=\mu_2$.}
 
 On peut également généraliser cet énoncé à toute famille de fonctions qui permet d'approcher les $\1_{]-\infty, t]}$ (via le théorème de convergence dominée ou le théorème de convergence monotone), par exemple, les fonctions continues bornées, les fonctions $C^\infty$ bornées ou les fonctions $C^\infty$ à support compact. \\
@@ -1366,23 +1882,23 @@ On peut également généraliser cet énoncé à toute famille de fonctions qui 
 \begin{exem}
 Soit $X$ une variable aléatoire de loi normale centrée réduite. Alors $Y=\sigma X+m$ suit la loi $\cN(m,\sigma^2)$. Réciproquement, si  $Y$ est une variable aléatoire de loi normale $\cN(m,\sigma^2)$, alors $X=(Y-m)/\sigma$ suit la loi $\cN(0,1)$. En effet, pour toute fonction $\varphi$ mesurable bornée (par exemple), on obtient par le changement de variable $y=\sigma x+m$
 %-------------------
-\begin{eqnarray*}
+\begin{align*}
 \Espe[\varphi(\sigma X+m)]
-&=&\frac{1}{(2\pi)^{1/2}}\int_{-\infty}^{+\infty}\varphi(\sigma x+m)\exp(-x^2/2)dx\\
-&=&\frac{1}{(2\pi)^{1/2}}\int_{-\infty}^{+\infty}\varphi(y)\exp(-((y-m)/\sigma)^2/2)\frac{dy}{\sigma}\\
-&=&\frac{1}{\sigma(2\pi)^{1/2}}\int_{-\infty}^{+\infty}\varphi(y)\exp(-(y-m)^2/(2\sigma^2))dy\\
-&=&\int_{-\infty}^{+\infty}\varphi(y)f_Y(y)dy\\
-&=&\Espe[\varphi(Y)],
-\end{eqnarray*}
+&=\frac{1}{(2\pi)^{1/2}}\int_{-\infty}^{+\infty}\varphi(\sigma x+m)\exp(-x^2/2)dx\\
+&=\frac{1}{(2\pi)^{1/2}}\int_{-\infty}^{+\infty}\varphi(y)\exp(-((y-m)/\sigma)^2/2)\frac{dy}{\sigma}\\
+&=\frac{1}{\sigma(2\pi)^{1/2}}\int_{-\infty}^{+\infty}\varphi(y)\exp(-(y-m)^2/(2\sigma^2))dy\\
+&=\int_{-\infty}^{+\infty}\varphi(y)f_Y(y)dy\\
+&=\Espe[\varphi(Y)],
+\end{align*}
 %-------------------
 où on reconnaît que $Y$ suit la loi $\cN(m,\sigma^2)$ en identifiant sa densité $f_Y$. La réciproque est complètement analogue. On peut ainsi très facilement identifier des lois (par leur densité) construites à partir de lois connues.
-\end{exe}
+\end{exem}
 %=========================
 
 Une autre conséquence de cette propriété est la caractérisation de l'indépendance par l'espérance.
 
 %=========================
-\begin{cor}
+\begin{coro}
 Soit $X$ et $Y$ deux variables aléatoires. Alors $X$ et $Y$ sont indépendantes si et seulement si
 %-------------------
 \begin{equation*}
@@ -1390,7 +1906,7 @@ Soit $X$ et $Y$ deux variables aléatoires. Alors $X$ et $Y$ sont indépendantes
 \end{equation*}
 %-------------------
 pour toutes fonctions $\varphi$ et $\psi$ mesurables bornées.
-\end{cor}
+\end{coro}
 %=========================
 
 %=========================
@@ -1414,7 +1930,7 @@ et
 \end{equation*}
 %-------------------
 On a $\Espe[\varphi(X_1)\psi(X_2)]\neq\Espe[\varphi(X_1)]\Espe[\psi(X_2)]$, donc $X_1$ et $X_2$ ne sont pas indépendantes.
-\end{exe}
+\end{exem}
 %=========================
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1428,31 +1944,31 @@ Une famille intéressante de fonctions tests est la famille des exponentielles c
 Soit $X$ une variable (ou vecteur) aléatoire. On appelle \emph{fonction caractéristique} de $X$ (ou de la loi de $X$) la fonction $\Phi_X$ de $\bbR$ (ou $\bbR^d$) dans $\bbC$ qui à $u$ associe
 %-------------------
 \begin{equation*}
-\Phi_X(u)=\Espe[exp(i<u,X>)],
+    \Phi_X(u)=\Espe[e^{i\prs{u,X}}],
 \end{equation*}
 %-------------------
-où $<u,X>=uX$ dans le cas scalaire et $<u,X>=\sum_{i=1}^du_iX_i$ dans le cas vectoriel (c'est le produit scalaire). C'est une fonction à valeurs complexes, de module majoré par $1$ et telle que $\Phi_X(0)=1$.
+où $\prs{u,X}=uX$ dans le cas scalaire et $\prs{u,X}=\sum_{i=1}^du_iX_i$ dans le cas vectoriel (c'est le produit scalaire). C'est une fonction à valeurs complexes, de module majoré par $1$ et telle que $\Phi_X(0)=1$.
 \end{defi}
 %=========================
 
-En analyse la fonction caractéristique s'appelle plutôt la transformée de Fourier.\\
+La fonction caractéristique est en fait  la \emph{transformée de Fourier} de la loi.
 
 %=========================-
 \begin{exem} Fonction caractéristique pour les lois usuelles
 %-------------------
-\begin{description}
-\item[loi de Bernoulli $\cB(p)$] $1-p+p\exp(iu)$
-\item[loi Uniforme discrète] $\frac{\exp(iu)}{n}\sum_{k=0}^{n-1}\exp(kiu)$
-\item[loi Binomiale $\cB(n,p)$] $(1-p+p\exp(iu))^n$
-\item[loi Multinomiale $\cM(n,m, p_1,\ldots,p_m)$] $(\sum_{i=1}^mp_i\exp(iu_i))^n$
-\item[loi Géométrique $\cG(p)$] $\frac{p\exp(iu)}{1-(1-p)\exp(iu)}$
-\item[loi de Poisson $\cP(\lambda)$] $\exp(\lambda(\exp(iu)-1))$
-\item[loi uniforme continue] $\frac{\exp(iub)-\exp(ita)}{iu(b-a)}$
-\item[loi exponentielle $\cE(\lambda)$] $(1-iu/\lambda)^{-1}$
-\item[loi normale $\cN(m,\sigma^2)$] $\exp(imu-\sigma^2u^2/2)$
-\item[loi normale multi-dimensionnelle $\cN(m,\Sigma)$] $\exp(i<u,m>-(<u,\Sigma u>/2)$
-\end{exe}
+\begin{description}[itemsep=.5em]
+    \item[Loi de Bernoulli $\cB(p)$:] $\Phi_X(u)=1-p+p e^{iu}$
+    \item[Loi Uniforme discrète:] $\Phi_X(u)=\frac{1}{n}\sum_{k=1}^{n}\limits e^{kiu}$
+    \item[Loi Binomiale $\cB(n,p)$:] $\Phi_X(u)=(1-p+p e^{iu})^n$
+    \item[Loi Multinomiale $\cM(n,m, p_1,\cdots,p_m)$:] $\Phi_X(u_1, \cdots,u_m)=\Big(\sum_{i=1}^m\limits p_i e^{iu_i}\Big)^n$
+    \item[Loi Géométrique $\cG(p)$:] $\Phi_X(u)=\frac{p e^{iu}}{1-(1-p) e^{iu}}$
+\item[Loi de Poisson $\cP(\lambda)$:] $\Phi_X(u)=e^{\lambda(e^{iu}-1)}$
+\item[Loi uniforme continue {$\cU([a,b])$}:] $\Phi_X(u)=\frac{e^{iub}-e^{iua}}{iu(b-a)}$
+\item[Loi exponentielle $\cE(\lambda)$:] $\Phi_X(u)=(1-i\frac{u}{\lambda})^{-1}$
+\item[Loi normale $\cN(m,\sigma)$:] $\Phi_X(u)=e^{imu-\sigma^2u^2/2}$
+\item[Loi normale multi-dimensionnelle $\cN(m,\Sigma)$:] $\Phi_X(u)=e^{i\prs{u,m}-\prs{u,\Sigma u}/2}$
 \end{description}
+\end{exem}
 %-------------------
 %=========================
 
@@ -1463,7 +1979,7 @@ Pour pouvoir montrer que la fonction caractéristique caractérise la loi d'une 
 Soit $Y$ une variable aléatoire de loi $\cN(0,I_d)$ et $\sigma$ un réel strictement positif. Alors la densité de $\sigma Y$ peut s'écrire comme
 %-------------------
 \begin{equation*}
-f(x)=\frac{1}{(2\pi)^{d}}\int_{\bbR^d}e^{-i<x,u>-\frac{\sigma^2}{2}|u|^2}du
+    f(x)=\frac{1}{(2\pi)^{d}}\int_{\bbR^d}e^{-i \prs{x,u} - \frac{\sigma^2}{2} \snorm{u}^2}du
 \end{equation*}
 %-------------------
 \end{prop}
@@ -1474,31 +1990,31 @@ f(x)=\frac{1}{(2\pi)^{d}}\int_{\bbR^d}e^{-i<x,u>-\frac{\sigma^2}{2}|u|^2}du
 La fonction caractéristique de $Y$ est
 %-------------------
 \begin{align*}
-\Phi_{Y}(u)=\Espe[e^{i<u,Y>}]=\exp(-|u|^2/2).
+    \Phi_{Y}(u)=\Espe[e^{i\prs{u,Y}}]= e^{-\tfrac{1}{2}\norm{u}^2}.
 \end{align*}
 %-------------------
 On a donc pour toute fonction mesurable bornée $h$
 %-------------------
 \begin{align*}
 \Espe[h(\sigma Y)]
-&=\int_{\bbR^d}h(\sigma y)\frac{1}{(2\pi)^{d/2}}\exp(-\sum_{i=1}^dy_i^2/2)dy\\
-&=\int_{\bbR^d}h(\sigma y)\frac{1}{(2\pi)^{d/2}}\Phi_{Y}(y)dy\\
-&=\int_{\bbR^d}h(z)\frac{1}{\sigma^d(2\pi)^{d/2}}\Phi_{Y}(z/\sigma)dz.
+&=\int_{\bbR^d}h(\sigma y)\frac{e^{ -\norm{y}^2/2}}{(2\pi)^{\tfrac d 2}}dy\\
+&=\frac{1}{(2\pi)^{d/2}}\int_{\bbR^d}h(\sigma y)\Phi_{Y}(y)dy\\
+&=\frac{1}{\sigma^d(2\pi)^{d/2}}\int_{\bbR^d}h(z)\Phi_{Y}(\tfrac z \sigma)dz.
 \end{align*}
 %-------------------
 en faisant le changement de variable $z=\sigma y$. On en déduit que la densité de $\sigma Y$ peut s'écrire comme
 %-------------------
 \begin{align*}
 f(z)&=\frac{1}{\sigma^d(2\pi)^{d/2}}\Phi_{Y}(z/\sigma)\\
-&=\frac{1}{\sigma^d(2\pi)^{d/2}}\int_{\bbR^d}e^{i<z/\sigma,v>}\frac{1}{(2\pi)^{d/2}}e^{-|v|^2/2}dv\\
-&=\frac{1}{(2\pi)^{d}}\int_{\bbR^d}e^{i<z,u>}e^{-|u|^2\sigma^2/2}du
+&=\frac{1}{\sigma^d(2\pi)^{d/2}}\int_{\bbR^d}e^{i\prs{\frac z \sigma,v}}\frac{1}{(2\pi)^{d/2}}e^{-\norm{v}^2/2}dv\\
+&=\frac{1}{(2\pi)^{d}}\int_{\bbR^d}e^{i\prs{z,u}}e^{-\norm{u}^2\sigma^2/2}du
 \end{align*}
 %-------------------
 en faisant le changement de variable $u=v/\sigma$. On fait enfin le changement de variable $y=-u$ pour obtenir
 %-------------------
 \begin{align*}
 f(z)
-&=\frac{1}{(2\pi)^{d}}\int_{\bbR^d}e^{-i<z,y>}e^{-|y|^2\sigma^2/2}dy
+&=\frac{1}{(2\pi)^{d}}\int_{\bbR^d}e^{-i\prs{z,y}}e^{-\norm{y}^2\sigma^2/2}dy
 \end{align*}
 %-------------------
 qui est bien la forme voulue.
@@ -1513,23 +2029,24 @@ Soit $X_1$ et $X_2$ deux variables aléatoires. Alors $\Proba_{X_1}=\Proba_{X_2}
 
 %=========================
 \begin{proof} 
-Si $\Proba_{X_1}=\Proba_{X_2}$ alors par définition $\Phi_{X_1}=\Phi_{X_2}$. \\
+Si $\Proba_{X_1}=\Proba_{X_2}$ alors par définition $\Phi_{X_1}=\Phi_{X_2}$.
+
 Pour démontrer la réciproque de ce résultat, on va introduire une perturbation gaussienne et faire tendre sa variance vers $0$. Soit $Y$ une variable aléatoire de loi $\cN(0,I_d)$ indépendante de $X$, et caractérisons la loi de la variable aléatoire $X+\sigma Y$, pour $\sigma>0$. Pour toute fonction test continue bornée $h$, on a, en utilisant l'indépendance et la formule précédente pour la densité de $\sigma Y$
 %-------------------
 \begin{align*}
 \Espe[h(X+\sigma Y)]
 &=\int_{\bbR^d\times\bbR^d} h(x+z)d\Proba_X(x)d\Proba_{\sigma Y}(z)\\
-&=\int_{\bbR^d\times\bbR^d} h(x+z)\frac{1}{(2\pi)^{d}}\int_{\bbR^d}e^{-i<z,u>-\frac{\sigma^2}{2}|u|^2}dudzd\Proba_X(x)
+&=\int_{\bbR^d\times\bbR^d} h(x+z)\frac{1}{(2\pi)^{d}}\int_{\bbR^d}e^{-i\prs{z,u}-\frac{\sigma^2}{2}\norm{u}^2}dudzd\Proba_X(x)
 \end{align*}
 %-------------------
 On fait le changement de variable $v=x+z$ sur la variable $z$ pour obtenir
 %-------------------
 \begin{align*}
 \Espe[h(X+\sigma Y)]
-&=\int_{\bbR^d\times\bbR^d} h(v)\frac{1}{(2\pi)^{d}}\int_{\bbR^d}e^{-i<v-x,u>-\frac{\sigma^2}{2}|u|^2} dudvd\Proba_X(x)\\
-&=\int_{\bbR^d\times\bbR^d} h(v)\frac{1}{(2\pi)^{d}}e^{-i<z,u>-\frac{\sigma^2}{2}|u|^2}\Big(\int_{\bbR^d}e^{i<x,u>}d\Proba_X(x)\Big) dudv\\
-&=\int_{\bbR^d\times\bbR^d} h(v)\frac{1}{(2\pi)^{d}}e^{-i<z,u>-\frac{\sigma^2}{2}|u|^2}\Phi_X(u) dudv\\
-&=\int_{\bbR^d} h(v)\Big(\int_{\bbR^d} \frac{1}{(2\pi)^{d}}e^{-i<z,u>-\frac{\sigma^2}{2}|u|^2}\Phi_X(u) du\Big)dv.
+&=\int_{\bbR^d\times\bbR^d} h(v)\frac{1}{(2\pi)^{d}}\int_{\bbR^d}e^{-i\prs{v-x,u}-\frac{\sigma^2}{2}\norm{u}^2} dudvd\Proba_X(x)\\
+&=\int_{\bbR^d\times\bbR^d} h(v)\frac{1}{(2\pi)^{d}}e^{-i\prs{z,u} - \frac{\sigma^2}{2}\norm{u}^2}\Big(\int_{\bbR^d}e^{i\prs{x,u}}d\Proba_X(x)\Big) dudv\\
+&=\int_{\bbR^d\times\bbR^d} h(v)\frac{1}{(2\pi)^{d}}e^{-i\prs{z,u}-\frac{\sigma^2}{2}\norm{u}^2}\Phi_X(u) dudv\\
+&=\int_{\bbR^d} h(v)\Big(\int_{\bbR^d} \frac{1}{(2\pi)^{d}}e^{-i\prs{z,u}-\frac{\sigma^2}{2}\norm{u}^2}\Phi_X(u) du\Big)dv.
 \end{align*}
 %-------------------
 On fait maintenant tendre $\sigma$ vers $0$. Comme $h$ est continue et bornée, le théorème de convergence dominée donne
@@ -1538,11 +2055,11 @@ On fait maintenant tendre $\sigma$ vers $0$. Comme $h$ est continue et bornée, 
 \Espe[h(X)]
 &=\Espe[\lim_{\sigma\rightarrow 0}h(X+\sigma Y)]\\
 &=\lim_{\sigma\rightarrow 0}\Espe[h(X+\sigma Y)]\\
-&=\lim_{\sigma\rightarrow 0}\int_{\bbR^d} h(v)\Big(\int_{\bbR^d} \frac{1}{(2\pi)^{d}}e^{-i<z,u>-\frac{\sigma^2}{2}|u|^2}\Phi_X(u) du\Big)dv
+&=\lim_{\sigma\rightarrow 0}\int_{\bbR^d} h(v)\Big(\int_{\bbR^d} \frac{1}{(2\pi)^{d}}e^{-i\prs{z,u}-\frac{\sigma^2}{2}\norm{u}^2}\Phi_X(u) du\Big)dv
 \end{align*}
 %-------------------
 qui ne dépend de $X$ que par $\Phi_X$. Donc si $\Phi_{X_1}=\Phi_{X_2}$ on a bien  $\Proba_{X_1}=\Proba_{X_2}$.
-%Soit $(e_1,\ldots, e_d)$ la base canonique de $\bbR^d$ ($d\geq 1$). Pour tout $t$ dans $\bbR^d$, l'égalité des parties réelles et imaginaires de $\Phi_X$ et $\Phi_Y$ donne
+%Soit $(e_1,\cdots, e_d)$ la base canonique de $\bbR^d$ ($d\geq 1$). Pour tout $t$ dans $\bbR^d$, l'égalité des parties réelles et imaginaires de $\Phi_X$ et $\Phi_Y$ donne
 %%-------------------
 %\begin{equation*}
 %\Espe[cos(<t,X>)]=\Espe[cos(<t,Y>)],\quad \Espe[sin(<t,X>)]=\Espe[sin(<t,Y>)].
@@ -1569,14 +2086,14 @@ qui ne dépend de $X$ que par $\Phi_X$. Donc si $\Phi_{X_1}=\Phi_{X_2}$ on a bie
 %=========================
 
 %=========================
-\begin{cor}
+\begin{coro}
 Soit $X$ et $Y$ deux variables aléatoires. Alors elles sont indépendantes si et seulement si $\Phi_{(X,Y)}=\Phi_X\Phi_Y$
 %-------------------
 \begin{equation*}
 \Phi_{(X,Y)}(s,t)=\Phi_X(s)\Phi_Y(t).
 \end{equation*}
 %-------------------
-\end{cor}
+\end{coro}
 %=========================
 
 %=========================
@@ -1593,7 +2110,7 @@ Soit $X$ une variable aléatoire réelle de fonction caractéristique $\Phi_X$.
 \item Si $\Espe[|X|^n]<\infty$, alors $\Phi_X$ est $n$ fois dérivable et pour $k\leq n$
 %-------------------
 \begin{equation*}
-\Phi_X^{(k)}(t)=i^k\int x^k\exp(itx)d\Proba_X(x)=i^k\Espe[X^k\exp(itX)].
+    \Phi_X^{(k)}(t)=i^k\int x^k e^{itx}d\Proba_X(x)=i^k\Espe[X^k e^{itX}].
 \end{equation*}
 %-------------------
 En particulier, $\Phi_X^{(k)}(0)=i^k\Espe[X^k]$.
@@ -1639,7 +2156,7 @@ En particulier, $\Phi_X^{(k)}(0)=i^k\Espe[X^k]$.
 \indent Sens 1. Par récurrence sur $n$\\
 $\bullet$ Pour $n=0$, $\Phi_X^{(0)}(t)=\Phi_X(t)=\Espe[(iX)^0e^{itX}]$\\
 $\bullet$ Hypothèse de récurrence au rang $n-1$ pour un $n$ fixé\\
-$\bullet$ Hérédité : on suppose que $|X|^n$ est intégrable et on va utiliser le théorème de dérivation sous l'intégrale. Par hypothèse de récurrence, on a 
+$\bullet$ Hérédité: on suppose que $|X|^n$ est intégrable et on va utiliser le théorème de dérivation sous l'intégrale. Par hypothèse de récurrence, on a 
 %-------------------
 \begin{equation*}
 \Phi_X^{(n-1)}(t)=i^{n-1}\int x^{n-1}\exp(itx)d\Proba_X(x)=i^{n-1}\Espe[X^{n-1}\exp(itX)].
@@ -1719,18 +2236,18 @@ La fonction caractéristique $\Phi=(t)=e^{-t^2/2}$ de la loi normale centrée r�
 On en déduit que $\Espe[X^n]=0$ si $n$ est impair et $\Espe[X^{2n}]=-\Phi^{(2n)}(0)=(2n)!/(2^n n!)$.\\
 On a de même accès à tous les moments de 
 la loi normale $\cN(m,\sigma^2)$. En effet, soit $Y$ de loi $\cN(m,\sigma^2)$. Alors $X=(Y-m)/\sigma$ est de loi $\cN(0,1)$, autrement dit $Y=\sigma X+m$ a donc des moments à tout ordre. De plus
-\begin{eqnarray*}
-\Espe[Y^n]&=&\Espe[(\sigma X+m)^n]=\sum_{k=0}^nC_n^k\sigma^k\Espe[X^k]m^{n-k}.
-\end{eqnarray*}
+\[
+    \Espe[Y^n]=\Espe[(\sigma X+m)^n]=\sum_{k=0}^n\binom{n}{k}\sigma^k\Espe[X^k]m^{n-k}.
+\]
 D'où 
-\begin{eqnarray*}
-\Espe[Y^{2n}]&=&\sum_{k=0}^nC_{2n}^{2k}\sigma^{2k}m^{2n-2k}\frac{(2k)!}{(2^k k!)}
+\begin{align*}
+\Espe[Y^{2n}]&=\sum_{k=0}^n\binom{2n}{2k}\sigma^{2k}m^{2n-2k}\frac{(2k)!}{(2^k k!)}
 =\sum_{k=0}^n\frac{(2n)!}{(2n-2k)!(2^k k!)}\sigma^{2k}m^{2n-2k}\\
-\Espe[Y^{2n+1}]&=&\sum_{k=0}^nC_{2n+1}^{2k}\sigma^{2k}m^{2n+1-2k}\frac{(2k)!}{(2^k k!)}
+\Espe[Y^{2n+1}]&=\sum_{k=0}^n\binom{2n+1}{2k}\sigma^{2k}m^{2n+1-2k}\frac{(2k)!}{(2^k k!)}
 =\sum_{k=0}^n\frac{(2n+1)!}{(2n+1-2k)!(2^k k!)}\sigma^{2k}m^{2n+1-2k}.
-\end{eqnarray*}
+\end{align*}
 On a ainsi tous les moments.
-\end{exe}
+\end{exem}
 %=========================
 %
 %=========================
@@ -1759,25 +2276,25 @@ qui est le résultat attendu.
 %=========================
 
 %=========================
-\begin{cor}
+\begin{coro}
 Si $X$ et $Y$ sont deux variables aléatoires indépendantes, alors la fonction caractéristique de leur somme est le produit des fonctions caractéristiques de $X$ et $Y$
 %-------------------
 \begin{equation*}
 \Phi_{X+Y}(t)=\Phi_X(t)\Phi_Y(t).
 \end{equation*}
 %-------------------
-\end{cor}
+\end{coro}
 %=========================
 
 %=========================
 \begin{proof} Pour tout réel ou vecteur $t$ on a 
 %-------------------
-\begin{eqnarray*}
-\Phi_{X+Y}(t)&=&\Espe[\exp(i<t,(X+Y)>)]\\
-&=&\Espe[\exp(i<t,X>)\exp(i<t,Y>)]\\
-&=&\Espe[\exp(i<t,X>)]\Espe[\exp(i<t,Y>Ò)]\\
-&=&\Phi_X(t)\Phi_Y(t),
-\end{eqnarray*}
+\begin{align*}
+    \Phi_{X+Y}(t)&=\Espe[e^{i\prs{t,(X+Y)}}]\\
+    &=\Espe[e^{i\prs{t,X}} e^{i\prs{t,Y}}]\\
+    &=\Espe[e^{i\prs{t,X}}]\Espe[e^{i\prs{t,Y}}]\\
+&=\Phi_X(t)\Phi_Y(t),
+\end{align*}
 %-------------------
 en utilisant l'indépendance de $X$ et $Y$.
 \end{proof}
@@ -1787,21 +2304,21 @@ en utilisant l'indépendance de $X$ et $Y$.
 \begin{exem} 
 Soit $X$ et $Y$ indépendantes de loi de Poisson de paramètre respectif $\lambda$ et $\mu$. Alors $X+Y$ suit la loi de Poisson de paramètre $\lambda+\mu$. En effet, on a 
 %-------------------
-\begin{eqnarray*}
-\Phi_{X+Y}(t)&=&\Phi_X(t)\Phi_Y(t)\\
-&=&\exp(\lambda(\exp(it)-1))\exp(\mu(\exp(it)-1))\\
-&=&\exp((\lambda+\mu)(\exp(it)-1)),
-\end{eqnarray*}
+\begin{align*}
+\Phi_{X+Y}(t)&=\Phi_X(t)\Phi_Y(t)\\
+&=e^{\lambda(e^{it}-1)} e^{\mu( e^{it}-1)}\\
+&=e^{(\lambda+\mu)(e^{it}-1)},
+\end{align*}
 %-------------------
 et on reconnaît la fonction caractéristique de la loi de Poisson.
-\end{exe}
+\end{exem}
 %=========================
 
 La fonction génératrice des moments ou transformée de Laplace est une variante de la fonction génératrice qui a des propriétés analogues mais requiert des conditions d'intégralité. On l'utilise en général pour des lois à support dans $\bbR_+$. Elle a les mêmes propriétés que la fonction caractéristique.
 
 %=========================
 \begin{defi}
-Soit $X$ une variable (ou vecteur) aléatoire. On appelle \emph{transformée de Laplace} (ou fonction génératrice des moments) de $X$ (ou de la loi de $X$) la fonction $L_X(s)=\Espe[\exp<s,X>]$ définie pour les valeurs de $s$ pour lesquelles $\exp<s,X>$ est intégrable.
+    Soit $X$ une variable (ou vecteur) aléatoire. On appelle \emph{transformée de Laplace} (ou fonction génératrice des moments) de $X$ (ou de la loi de $X$) la fonction $L_X(s)=\Espe[e^{\prs{s,X}}]$ définie pour les valeurs de $s$ pour lesquelles $e^{\prs{s,X}}$ est intégrable.
 \end{defi}
 %=========================
 

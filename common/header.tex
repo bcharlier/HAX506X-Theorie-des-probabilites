@@ -21,6 +21,7 @@
 \newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
 \newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\usepackage{multirow}
 %----------
 %  Version
 %-----------
@@ -64,6 +65,7 @@
 
 \newcommand\chideux[1]{#1<=0||(#1!=int(#1))?1/0:x<=0?0.0:exp((0.5*#1-1.0)*log(x)-0.5*x-lgamma(0.5*#1)-#1*0.5*log(2))}
 \newcommand\gauss[2]{1/(#2*sqrt(2*pi))*exp(-((x-#1)^2)/(2*#2^2))} 
+\newcommand\expo[1]{#1*exp(-x*#1)} 
 \newcommand\student[1]{gamma(.5*(#1+1))/(sqrt(#1*pi)*gamma(.5*#1))*((1+x^2/#1)^(-.5*(#1+1)))}
 
 % display dices
@@ -187,7 +189,7 @@ innerbottommargin=2pt,
 linewidth=4pt,
 linecolor=gray!80,
 innerrightmargin=0pt,
-]{cor}{\sffamily\bfseries Corollaire}[section]
+]{coro}{\sffamily\bfseries Corollaire}[section]
 
 \newmdtheoremenv[
 hidealllines=true,
@@ -306,8 +308,6 @@ innerrightmargin=0pt,
 \newcommand{\Partie}{\cE}
 \newcommand{\Proba}{\bbP}
 \newcommand{\Espe}{\bbE}
-\newcommand{\Var}{\text{Var}}
-\newcommand{\Cov}{\text{Cov}}
 \newcommand{\OF}{(\Om,\Tribu)}
 \newcommand{\BR}{\cB(\bbR)}
 \newcommand{\RBR}{\big(\bbR,\cB(\bbR)\big)}
@@ -356,6 +356,7 @@ innerrightmargin=0pt,
 \newcommand{\cP}{\mathcal{P}}
 \newcommand{\cS}{\mathcal{S}}
 \newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
 \newcommand{\cV}{\mathcal{V}}
 \newcommand{\cX}{\mathcal{X}}
 
@@ -409,12 +410,14 @@ innerrightmargin=0pt,
 \providecommand{\one}{\mathds{1}}
 \DeclareMathOperator{\card}{Card}
 \DeclareMathOperator{\vol}{Vol}
-\DeclareMathOperator{\var}{Var}
+\DeclareMathOperator{\var}{\mathsf{Var}}
+\newcommand{\Var}{\var}
 \DeclareMathOperator{\vect}{\mathsf{Vect}}
 \DeclareMathOperator{\med}{median}
 \DeclareMathOperator{\hess}{Hess}
 \DeclareMathOperator{\jac}{Jac}
-\DeclareMathOperator{\cov}{cov}
+\DeclareMathOperator{\cov}{\mathsf{Cov}}
+\newcommand{\Cov}{\cov}
 \DeclareMathOperator{\diag}{\mathsf{Diag}}
 \DeclareMathOperator{\im}{\mathsf{Im}}
 \RedeclareMathOperator{\ker}{\mathsf{Ker}}
