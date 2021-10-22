@@ -9,7 +9,7 @@ Soit $\OFP$ un espace probabilisé et $(E,\cE)$ un espace probabilisable.
 %
 %=========================
 \begin{defi}
-    Une \emph{variable aléatoire} $X$ sur $\OFP$ à valeurs dans $(E,\cE)$ est une application mesurable de $\OF$ dans $(E,\cE)$
+    Une \emph{variable aléatoire} $X$ sur $\OFP$ à valeurs dans $(E,\cE)$ est une application mesurable de $\OF$ dans $(E,\cE)$ telle que
 %-------------------
 \begin{equation*}
 \forall A\in \cE,\quad X^{-1}(A)\in\Tribu.
@@ -27,11 +27,11 @@ X^{-1}(A)=\{\omega\in\Om ; X(\omega)\in A\}=(X\in A).
 Dans toute la suite de ce cours, on ne considèrera que les deux cas suivants
 %-------------------
 \begin{enumerate}
-    \item $(E,\cE)=(\bbR,B(\bbR))$, on parle alors de \emph{variable aléatoire réelles}, 
-    \item $(E,\cE)=(\bbR^d,B(\bbR^d))$, on parle alors de \emph{vecteurs aléatoire}. 
+    \item $(E,\cE)=(\bbR,B(\bbR))$, on parle alors de \emph{variable aléatoire réelle},
+    \item $(E,\cE)=(\bbR^d,B(\bbR^d))$, on parle alors de \emph{vecteur aléatoire}. 
 \end{enumerate}
 %-------------------
-D'autres cas sont cependant possibles, comme des variables aléatoires à valeurs dans des espaces de fonctions (on parle alors de processus stochastique) ou même des variables aléatoires à valeurs dans des ensembles de mesures (on parle alors de mesures aléatoires). Vous en verrez des exemples en M1 pour celles et ceux qui choisissent un cursus proba-stat.
+D'autres cas sont cependant possibles, comme des variables aléatoires à valeurs dans des espaces de fonctions (on parle alors de processus stochastique) ou même des variables aléatoires à valeurs dans des ensembles de mesures (on parle alors de mesures aléatoires). Vous verrez des exemples en M1 pour celles et ceux qui choisiront un cursus proba-stat.
 
 %=========================-
 \begin{exem}\label{ex.pieces}
@@ -67,7 +67,7 @@ Une composée de fonctions mesurables est mesurable.
 %=========================-
 \begin{exem}
     On reprend l'exemple \ref{ex.pieces} du lancer de pièce. 
-Soit les applications $h_1$ et $h_2$ de $(E,\cE)=(\{0,1\},\cP(\{0,1\})$ dans $(G,\cG)=(\{0,1\}^2,\cP(\{0,1\}^2)$, et $h_3$ de $(G,\cG)$ dans $(G,\cG)$ définies par
+Soit les applications $h_1$ et $h_2$ de $(E,\cE)=(\{0,1\},\cP(\{0,1\}))$ dans $(G,\cG)=(\{0,1\}^2,\cP(\{0,1\}^2))$, et $h_3$ de $(G,\cG)$ dans $(G,\cG)$ définies par
 %-------------------
 \begin{align*}
 h_1(x_1)&= (x_1,0),\\
@@ -75,7 +75,7 @@ h_2(x_2)&= (0,x_2),\\
 h_3(x,y)&= x+y.
 \end{align*}
 %-------------------
-Ces trois applications sont mesurables. Soit $Y=(X_1,X_2)$ est le vecteur nombre de $P$ au premier lancer, nombre de $P$ au deuxième lancer. Comme $Y=h_3(h_1(X_1),h_2(X_2))$, $Y$ est une variable aléatoire à valeurs dans $(G,\cG)$.
+Ces trois applications sont mesurables. Soit $Y=(X_1,X_2)$ le vecteur nombre de $P$ au premier lancer, nombre de $P$ au deuxième lancer. Comme $Y=h_3(h_1(X_1),h_2(X_2))$, $Y$ est une variable aléatoire à valeurs dans $(G,\cG)$.
 
 Soit $h_4$ de $(G,\cG)=(\{0,1\}^2,\cP(\{0,1\}^2)$ dans $(H,\cH)=(\{0,1,2\},\cP(\{0,1,2\})$ définie par
 %-------------------
@@ -225,7 +225,7 @@ pour tout $A$ borélien de $\bbR_+$. On en déduit que la loi de $X$ a pour dens
 \end{exem}
 
 \begin{cexem}\label{ex.min}
-    Toujours avec les notations de l'Exemple \ref{ex.exp}, on pose $Y=\min\{X,1\} = X \wedge 1$. On note de plus $\left\{ 1\in A \right\} = \left\{ \omega \in \Omega; 1 \in A \right\} = \begin{cases}\Omega, \text{ si } 1 \in A \\ \emptyset, \text{ si } 1 \notin A\end{cases}$. Calculons la loi de $Y$, on a 
+    Toujours avec les notations de l'Exemple \ref{ex.exp}, on pose $Y=\min\{X,1\} = X \wedge 1$. On note de plus $\left\{ 1\in A \right\} = \left\{ \omega \in \Omega; 1 \in A \right\} = \begin{cases}\Omega, \text{ si } 1 \in A \\ \emptyset, \text{ si } 1 \notin A\end{cases}$. Calculons la loi de $Y$. On a 
 %-------------------
     \begin{align*}% TODO: debug this!
 \Proba(Y\in A)&=\Proba(X \wedge 1\in A)\\
