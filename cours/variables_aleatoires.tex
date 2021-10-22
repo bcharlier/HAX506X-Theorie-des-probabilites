@@ -991,7 +991,7 @@ La fonction de répartition de la masse de Dirac en $x$ est $F(t)=\1_{[x,+\infty
 %=========================
 \begin{prop}
     \begin{itemize}
-        \item    Si $X$ est une variable aléatoire discrète de loi $\sum_{i\in\bbN} p_i\delta_{x_i}$ sa fonction de répartition est la fonction en escalier $F(t)=\sum_{n\in\bbN} p_i\1_{[x_i,+\infty[}(t)$.
+        \item    Si $X$ est une variable aléatoire discrète de loi $\sum_{i\in\bbN} p_i\delta_{x_i}$ sa fonction de répartition est la fonction en escalier $F(t)=\sum_{i\in\bbN} p_i\1_{[x_i,+\infty[}(t)$.
                 \item        Si $X$ est une variable aléatoire absolument continue de densité $f$, alors sa fonction de répartition est $F(t)=\int_{-\infty}^tf(u)du$. En particulier, la densité $f$ est la dérivée de la fonction de répartition $F$.
             \end{itemize}
 \end{prop}
@@ -999,13 +999,13 @@ La fonction de répartition de la masse de Dirac en $x$ est $F(t)=\1_{[x,+\infty
 
 %=========================
 \begin{proof} 
-Si $X$ est une variable aléatoire discrète de loi $\sum_{n\in\bbN} p_i\delta_{x_i}$, par définition, on a
+Si $X$ est une variable aléatoire discrète de loi $\sum_{i\in\bbN} p_i\delta_{x_i}$, par définition, on a
 %-------------------
 \begin{align*}
 F(t)&=\Proba(X\leq t)\\
-&=\int_{-\infty}^t\sum_{n\in\bbN} p_id\delta_{x_i}(u)\\
-&=\sum_{n\in\bbN} p_i\int_{-\infty}^td\delta_{x_i}(u)\\
-&=\sum_{n\in\bbN} p_i\1_{[x_i,+\infty[}(t),
+&=\int_{-\infty}^t\sum_{i\in\bbN} p_id\delta_{x_i}(u)\\
+&=\sum_{i\in\bbN} p_i\int_{-\infty}^td\delta_{x_i}(u)\\
+&=\sum_{i\in\bbN} p_i\1_{[x_i,+\infty[}(t),
 \end{align*}
 %-------------------
 où l'on a pu intervertir série et intégrale car tout est positif. Si $X$ est une variable aléatoire absolument continue de densité $f$, par définition, on a
@@ -1203,7 +1203,7 @@ En effet, on peut calculer cette probabilité
 &=\Proba(X>t).
 \end{align*}
 %-------------------
-De plus, ce résultat à la réciproque suivante: si $X$ est une variable aléatoire sans mémoire, alors elle suit une loi exponentielle. La propriété d'absence de mémoire peut se récrire de façon équivalente avec la fonction de survie comme
+De plus, ce résultat admet la réciproque suivante: si $X$ est une variable aléatoire sans mémoire, alors elle suit une loi exponentielle. La propriété d'absence de mémoire peut se récrire de façon équivalente avec la fonction de survie comme
  %-------------------
 \begin{equation*}
 S(t+s)=S(t)S(s),
@@ -1744,7 +1744,7 @@ Soit $X$ et $Y$ deux variables aléatoires réelles de carré intégrable. On ap
 \end{defi}
 %=========================
 
-Remarquons que la covariance dépend de loi loi du couple $X$, $Y$ et pas seulement des lois marginales de $X$ et $Y$.
+Remarquons que la covariance dépend de loi du couple $(X,Y)$ et pas seulement des lois marginales de $X$ et $Y$.
 Cette quantité est bien définie par l'inégalité de Cauchy-Schwartz.
 
 %=========================
