@@ -1,0 +1,217 @@
+\documentclass[11pt, a4paper]{tp_um}
+
+\usepackage[paperwidth=210mm, paperheight=297mm,hmargin=25mm,bmargin=25mm]{geometry}
+\input{../../common/header.tex}
+\newcommand{\miniscule}{\@setfontsize\miniscule{5}{6}}
+%-----------------------------------------------------------------------------
+
+\def\version{cor}
+%\def\version{eno}
+
+
+
+\title{\Large \sffamily\bfseries DM}
+\ue{HAX506X}
+
+\begin{document}
+
+
+\maketitle
+
+\`A rendre le mardi 14 décembre. 
+
+\exo{}
+
+\begin{enumerate}
+    \item  Soit $X$ une variable aléatoire réelle centrée, qui prend un nombre $m\in\N^*$ fini de valeurs $v_1,\cdots,v_m$ dans l'intervalle compact $[a, b] .$ On introduit la fonction 
+        \[
+            \lambda \mapsto \psi(\lambda):=\log \left(\mathbb{E}\left[e^{\lambda X}\right]\right).
+        \]
+        \begin{enumerate}
+            \item  Montrer que $\psi$ est bien définie et $\mathcal C^{2}$ sur $\mathbb{R}$. Calculer $\psi(0)$, $\psi^{\prime}(0)$, puis montrer :
+                \[
+                    \forall \lambda \in \mathbb{R}, \quad \psi^{\prime \prime}(\lambda)=\frac{\mathbb{E}\left[X^{2} e^{\lambda X}\right]}{\mathbb{E}\left[e^{\lambda X}\right]}-\left(\frac{\mathbb{E}\left[X e^{\lambda X}\right]}{\mathbb{E}\left[e^{\lambda X}\right]}\right)^{2}
+                \]
+                \cor{
+                    Pour $k \leq m$, notons $p_{k}=$ $\mathbb{P}\left[X=v_{k}\right]$. Pour $\lambda \in \mathbb{R}$, on a $\mathbb{E}\left[e^{\lambda X}\right]=\sum_{k=1}^{m} e^{\lambda v_{k}} p_{k}$. Ainsi, $\lambda \mapsto \mathbb{E}\left[e^{\lambda X}\right]$ est $\mathcal C^{\infty}$ à valeurs dans $\mathbb{R}_{+}^{*}$, si bien que $\psi$ est bien définie et $\mathcal C^{\infty}$.
+
+On a $\psi(0)=\log \mathbb{E}\left[e^{0 X}\right]=\log \mathbb{E}[1]=\log 1=0$
+Par ailleurs,
+\[
+\psi^{\prime}: \lambda \mapsto \frac{\sum_{k=1}^{m} e^{\lambda v_{k}} v_{k} p_{k}}{\sum_{k=1}^{m} e^{\lambda v_{k}} p_{k}}=\frac{\mathbb{E}\left[X e^{\lambda X}\right]}{\mathbb{E}\left[e^{\lambda X}\right]}
+\]
+si bien que $\psi^{\prime}(0)=\mathbb{E}[X]=0, X$ étant centrée.
+Enfin, pour $\lambda \in \mathbb{R}$,
+\[
+\begin{aligned}
+\psi^{\prime \prime}(\lambda) &=\frac{\left(\sum_{k=1}^{m} e^{\lambda v_{k}} v_{k}^{2} p_{k}\right)\left(\sum_{k=1}^{m} e^{\lambda v_{k}} p_{k}\right)-\left(\sum_{k=1}^{m} e^{\lambda v_{k}} v_{k} p_{k}\right)^{2}}{\left(\sum_{k=1}^{m} e^{\lambda v_{k}} p_{k}\right)^{2}} \\
+&=\frac{\mathbb{E}\left[X^{2} e^{\lambda X}\right]}{\mathbb{E}\left[e^{\lambda X}\right]}-\left(\frac{\mathbb{E}\left[X e^{\lambda X}\right]}{\mathbb{E}\left[e^{\lambda X}\right]}\right)^{2}
+\end{aligned}
+\]
+                }
+            \item  Soit $\lambda \in \mathbb{R}$. On introduit une variable $X_{\lambda}$ dont la loi est déterminée par
+                \[
+                    \forall x \in \mathbb{R}, \quad \mathbb{P}\left[X_{\lambda}=x\right]=\frac{e^{\lambda x} \mathbb{P}[X=x]}{\mathbb{E}\left[e^{\lambda X}\right]}
+                \]
+                Vérifier qu'on définit ainsi bien une loi de probabilité, puis montrer que la variance de la variable aléatoire $X_{\lambda}$ est $\psi''(\lambda)$.
+                \cor{
+Seuls les $v_{k}$ se voient attribuer un poids non-nul (et tous les $v_{k}$, si on part du principe que tous les $p_{k}$ sont non-nuls). D'autre part, tous ces poids sont positifs. De plus, ces poids se somment à 1 , par définition de l'espérance de $e^{\lambda X}$. Aussi, ces poids définissent bien une loi de probabilité.
+
+La variable $X_{\lambda}$ ne prend qu'un nombre fini de valeurs, on peut donc parler de son espérance et sa variance. Sa variance vaut $\mathbb{E}\left[X_{\lambda}^{2}\right]-\mathbb{E}\left[X_{\lambda}\right]^{2}$. Or, d'une part,
+\[
+\mathbb{E}\left[X_{\lambda}^{2}\right]=\sum_{k=1}^{m} v_{k}^{2} \frac{e^{\lambda v_{k}} p_{k}}{\mathbb{E}\left[e^{\lambda X}\right]}=\frac{\mathbb{E}\left[X^{2} e^{\lambda X}\right]}{\mathbb{E}\left[e^{\lambda X}\right]}
+\]
+et, d'autre part,
+\[
+\mathbb{E}\left[X_{\lambda}\right]^{2}=\left(\sum_{k=1}^{m} v_{k} \frac{e^{\lambda v_{k}} p_{k}}{\mathbb{E}\left[e^{\lambda X}\right]}\right)^{2}=\left(\frac{\mathbb{E}\left[X e^{\lambda X}\right]}{\mathbb{E}\left[e^{\lambda X}\right]}\right)^{2}
+\]
+Ainsi, la variance de $X_{\lambda}$ vaut $\psi^{\prime \prime}(\lambda)$.
+                }
+            \item  Montrer que pour tout $\lambda \in \mathbb{R}$, on a $\psi^{\prime \prime}(\lambda) \leq\frac{(b-a)^{2}}{4}$. \textit{On pourra utiliser la formule $\var X=\min _{c \in \mathbb{R}} \mathbb{E}\left[(X-c)^{2}\right]$.}
+
+                \cor{
+
+La variance de $X_{\lambda}$ est majorée par $\mathbb{E}\left[\left(X_{\lambda}-\frac{a+b}{2}\right)^{2}\right]$. Vu que $\left|X_{\lambda}-\frac{a+b}{2}\right|$ vaut toujours au plus $\frac{b-a}{2}$, on a $\psi^{\prime \prime}(\lambda)=\var X_{\lambda} \leq \frac{(b-a)^{2}}{4}$.
+                }
+
+
+            \item En déduire que $\psi(\lambda) \leq \frac{\lambda^2 (b-a)^2}{8}$ pour $\lambda \in \mathbb{R}_{+}$.
+
+                \cor{
+Soit $\lambda \in \mathbb{R}_{+}$. Intégrant l'inégalité précédente entre 0 et $\lambda \geq 0$, on a
+\[
+\psi^{\prime}(\lambda) \leq \underbrace{\psi^{\prime}(0)}_{=0}+\frac{\lambda(b-a)^{2}}{4}=\frac{\lambda(b-a)^{2}}{4}
+\]
+$\psi^{\prime}$ étant de classe $\mathcal C^{1}$. Intégrant une seconde fois, on obtient, pour $\lambda \in \mathbb{R}_{+}$
+\[
+\psi(\lambda) \leq \underbrace{\psi(0)}_{=0}+\frac{\lambda^{2}(b-a)^{2}}{8}=\frac{\lambda^{2}(b-a)^{2}}{8}
+\]
+$\psi$ étant de classe $\mathcal C^{1}$.
+
+                }
+            \end{enumerate}
+        \item  Soit maintenant $\left(X_{1}, \cdots, X_{n}\right)$ une famille de variables aléatoires réelles indépendantes. On suppose que pour tout $i=1,\cdots,n$, la variable aléatoire $X_{i}$ prend un nombre fini de valeurs dans un intervalle compact $\left[a_{i}, b_{i}\right] .$ On note $S_{n}=X_{1}+\cdots+X_{n} .$
+        \begin{enumerate}
+            \item Soit $\lambda \in \mathbb{R}_{+}$. Montrer que, pour tout $t \geq 0$, on a
+                \begin{equation}\label{eq.one}
+                    \mathbb{P}\left[S_{n}-\mathbb{E}\left[S_{n}\right] \geq t\right] \leq \mathbb{E}\left[\exp \left(\lambda\left(S_{n}-\mathbb{E}\left[S_{n}\right]-t\right)\right)\right] \leq \exp \left(-\lambda t+\frac{\lambda^{2}}{8} \sum_{i=1}^{n}\left(b_{i}-a_{i}\right)^{2}\right)
+                \end{equation}
+            
+\cor{
+Soit $t$ et $\lambda$ deux réels positifs. On a
+\[
+\mathbb{P}\left[S_{n}-\mathbb{E}\left[S_{n}\right] \geq t\right] \leq \mathbb{P}\left[e^{\lambda\left(S_{n}-\mathbb{E}\left[S_{n}\right]-t\right)} \geq 1\right] \leq \mathbb{E}\left[\exp \left(\lambda\left(S_{n}-\mathbb{E}\left[S_{n}\right]-t\right)\right)\right]
+\]
+la première inégalité découlant de la positivité de $\lambda$, la seconde étant l'inégalité de Markov appliquée à la variable aléatoire positive $e^{\lambda\left(S_{n}-\mathbb{E}\left[S_{n}\right]-t\right)}$ et la constante 1.
+Par ailleurs,
+\[
+\begin{aligned}
+\mathbb{E}\left[\exp \left(\lambda\left(S_{n}-\mathbb{E}\left[S_{n}\right]-t\right)\right)\right] &=e^{-\lambda t} \times \mathbb{E}\left[e^{\lambda \sum_{i=1}^{n} X_{i}-\mathbb{E}\left[X_{i}\right]}\right] \\
+&=e^{-\lambda t} \times \mathbb{E}\left[\prod_{i=1}^{n} e^{\lambda\left(X_{i}-\mathbb{E}\left[X_{i}\right]\right)}\right] \\
+& \stackrel{\text { indép. }}{=} e^{-\lambda t} \prod_{i=1}^{n} \mathbb{E}\left[e^{\lambda\left(X_{i}-\mathbb{E}\left[X_{i}\right]\right)}\right] \\
+&=e^{-\lambda t} \prod_{i=1}^{n} e^{\psi_{i}(\lambda)}
+\end{aligned}
+\]
+où $\psi_{i}: \lambda \mapsto \log \mathbb{E}\left[e^{\lambda\left(X_{i}-\mathbb{E}\left[X_{i}\right]\right.}\right]$. Par l'inégalité de la question $1.(d)$ appliquée aux variables centrées $X_{i}-\mathbb{E}\left[X_{i}\right]$, et car l'exponentielle est croissante,
+\[
+\begin{aligned}
+\mathbb{E}\left[\exp \left(\lambda\left(S_{n}-\mathbb{E}\left[S_{n}\right]-t\right)\right)\right] \leq & e^{-\lambda t} \prod_{i=1}^{n} \exp \left(\frac{\lambda^{2}\left(b_{i}-a_{i}\right)^{2}}{8}\right) \\
+=& \exp \left(-\lambda t+\frac{\lambda^{2}}{8} \sum_{i=1}^{n}\left(b_{i}-a_{i}\right)^{2}\right)
+\end{aligned}
+\]
+}
+            \item En optimisant en $\lambda$ le membre de droite de \eqref{eq.one}, montrer les inégalités suivantes, pour $t \geq 0$ :
+                \[
+                    \begin{aligned}
+                        \mathbb{P}\left[S_{n}-\mathbb{E}\left[S_{n}\right] \geq t\right] &\leq \exp \left(-\frac{2 t^{2}}{\sum_{i=1}^{n}\left(b_{i}-a_{i}\right)^{2}}\right), \\
+                        \mathbb{P}\left[\left|S_{n}-\mathbb{E}\left[S_{n}\right]\right| \geq t\right] &\leq 2 \exp \left(-\frac{2 t^{2}}{\sum_{i=1}^{n}\left(b_{i}-a_{i}\right)^{2}}\right).
+                    \end{aligned}
+                \]
+                \cor{
+Il s'agit de minimiser la fonction polynomiale $\lambda \mapsto-\lambda t+\frac{\lambda^{2}}{8} \sum_{i=1}^{n}\left(b_{i}-a_{i}\right)^{2}$ sur le domaine $\mathbb{R}_{+}$. Ce polynôme ayant coefficient dominant positif et degré pair, il atteint son minimum sur $\mathbb{R}$ en un point $\lambda_{0}$ annulant sa dérivée; un tel point doit vérifier
+\[
+-t+\frac{\lambda_{0} \sum_{i=1}^{n}\left(b_{i}-a_{i}\right)^{2}}{4}=0
+\]
+Cette équation ayant une unique solution, sa solution minimise le polynôme considéré. On note que $\lambda_{0}=\frac{4 t}{\sum_{i=1}^{n}\left(b_{i}-a_{i}\right)^{2}}>0$. Invoquant la question précédente pour cette valeur de $\lambda$, on obtient
+\[
+\begin{aligned}
+\mathbb{P}\left[S_{n}-\mathbb{E}\left[S_{n}\right] \geq t\right] & \leq \exp \left(-\frac{4 t}{\sum_{i=1}^{n}\left(b_{i}-a_{i}\right)^{2}} t+\left(\frac{4 t}{\sum_{i=1}^{n}\left(b_{i}-a_{i}\right)^{2}}\right)^{2} \frac{1}{8} \sum_{i=1}^{n}\left(b_{i}-a_{i}\right)^{2}\right) \\
+& \leq \exp \left(\frac{(-4+2) t^{2}}{\sum_{i=1}^{n}\left(b_{i}-a_{i}\right)^{2}}\right)=\exp \left(-\frac{2 t^{2}}{\sum_{i=1}^{n}\left(b_{i}-a_{i}\right)^{2}}\right)
+\end{aligned}
+\]
+D'autre part,
+\[
+\begin{aligned}
+\mathbb{P}\left[S_{n}-\mathbb{E}\left[S_{n}\right] \leq-t\right]=& \mathbb{P}\left[\left(-X_{1}\right)+\cdots+\left(-X_{n}\right)-\mathbb{E}\left[\left(-X_{1}\right)+\cdots+\left(-X_{n}\right)\right] \geq t\right] \\
+\leq & \exp \left(-\frac{2 t^{2}}{\sum_{i=1}^{n}\left(-a_{i}-\left(-b_{i}\right)\right)^{2}}\right) \\
+=& \exp \left(-\frac{2 t^{2}}{\sum_{i=1}^{n}\left(b_{i}-a_{i}\right)^{2}}\right)
+\end{aligned}
+\]
+
+                }
+        \end{enumerate}
+    \item On dispose d'une pièce dont on doute qu'elle soit équilibrée\ldots En effet, on la lance $1000$ fois et on obtient $450$ fois "Pile". Montrer, en utilisant la question précédente, que si la pièce était équilibrée, la probabilité d'observer une telle proportion de "Pile" est en fait assez petite.
+        \cor{
+            On modélise l'expérience en prenant $X_{1}, \cdots, X_{1000}$ des variables aléatoires indépendantes identiquement distribuées de lois de Bernoulli de paramètre $1/2$. Appliquant la seconde inégalité de 2.(b) pour les $a_{i}$ égaux à 0, les $b_{i}$ à 1 et $t=50$, on majore la probabilité d'obtention d'un écart au moins aussi grand que celui observé par
+\[
+2 \exp \left(-\frac{2 \times 50^{2}}{1000}\right)=2 e^{-5} \simeq 1,35 \%
+\]
+        }
+
+    \end{enumerate}
+
+
+\bigskip
+
+\exo{} Soit $f$ une fonction continue de $[0,1]$ dans $\mathbb{R}$. On souhaite démontrer que $f$ est limite simple d'une suite de fonctions polynomiales. Pour cela, on se donne, pour $x \in[0,1]$ et $n \in \mathbb{N}$, une variable aléatoire $S_{n}(x)$, de loi binomiale de paramètre $(n, x)$.
+\begin{enumerate}
+    \item Vérifier que les fonctions
+        \[
+            x \mapsto P_n(x) := \mathbb{E}\left[f\left(\frac{S_{n}(x)}{n}\right)\right]
+        \]
+        sont des fonctions polynomiales.
+        \cor{
+On rappelle que, par convention, $0^{0}=1$, de telle sorte que $x \rightarrow x^{0}$ est une fonction polynomiale. Soit $n \in \mathbb{N}$. Pour $x \in[0,1]$, on a, par définition de la loi binomiale et de l'espérance,
+\[
+P_{n}(x):=\mathbb{E}\left[f\left(\frac{X_{n}(x)}{n}\right)\right]=\sum_{k=0}^{n} f(k / n) \binom{n}{k} x^{k}(1-x)^{n-k}
+\]
+si bien que $x \mapsto P_{n}(x)$ est une fonction polynomiale.
+        }
+    \item  Montrer que la suite de fonctions $P_n$ converge simplement vers $f$ (ce qui prouve le résultat avec la construction explicite d'une suite de polynômes qui convient). \textit{Etant donné $\eta>0$, on pourra considérer des événements du type $\{ |S_{n}(x) / n - x| > \eta\}$ et $ \{|S_{n}(x) / n - x| \leq \eta\}$.}
+    \cor{
+Fixons $x \in[0,1]$. Soit $n \in \mathbb{N}$. Soit $\epsilon>0$. Par continuité de $f$ en $x$, il existe $\eta>0$ tel que
+\[
+\forall y \in[0,1],|x-y|<\eta \Longrightarrow|f(x)-f(y)|<\epsilon
+\]
+Par la loi des grands nombres, on a $\mathbb{P}\left[\left|\frac{S_{n}}{n}-x\right|<\eta\right] \underset{n \rightarrow \infty}{\longrightarrow} 1$. Soit $n_{0}$ rang au-delà duquel $\mathbb{P}\left[\left|\frac{S_{n}}{n}-x\right|<\eta\right]>1-\frac{\epsilon}{\|f\|_{\infty}}$. (Ce rang dépend de $x$.)
+Pour $n \geq n_{0}$,
+\[
+\begin{aligned}
+\left|P_{n}(x)-f(x)\right| &=\left|\mathbb{E}\left[f\left(S_{n} / n\right)\right]-f(x)\right| \\
+&=\left|\mathbb{E}\left[f\left(S_{n} / n\right)-f(x)\right]\right| \\
+& \leq \mathbb{E}\left[\left|f\left(S_{n} / n\right)-f(x)\right|\right] \\
+& \leq \mathbb{E}\left[\left|f\left(S_{n} / n\right)-f(x)\right| \1_{\left.\left|\frac{S_{n}}{n}-x\right|<\eta\right]}\right]+\mathbb{E}\left[\left|f\left(S_{n} / n\right)-f(x)\right| \1_{\left|\frac{S_{n}}{n}-x\right| \geq \eta}\right] \\
+& \leq \epsilon+\mathbb{E}\left[2\|f\|_{\infty} \1_{\left|\frac{S_{n}}{n}-x\right| \geq \eta}\right] \\
+& \leq \epsilon+2\|f\|_{\infty} \mathbb{P}\left[\left|S_{n} / n-x\right| \geq \eta\right] \\
+& \leq 3 \epsilon
+\end{aligned}
+\]
+Puisque $\epsilon$ aurait pu être pris au tiers de sa valeur, $P_{n}(x)$ converge vers $f(x)$, et $f$ est bien limite simple de fonctions polynomiales.
+
+    }
+
+    \item  Montrer, en utilisant l'inégalité de Bienaymé-Tchebichev avec un moment d'ordre deux, que la convergence est uniforme en $x$. \textit{On pourra utiliser l'uniforme continuité de $f$.}
+        \cor{
+Soit $f$ une fonction continue de $[0,1]$ vers $\mathbb{R}$. Soit $\epsilon>0$. Par uniforme continuité de $f$ (l'intervalle $[0,1]$ est compact), il existe un $\eta$ qui convenait pour tous les $x$ dans notre réponse à la question $2 .$
+
+Pour prouver l'uniformité de la convergence précédente, il suffit de démontrer qu'on peut choisir $n_{0}$ de manière indépendante de $x$ dans la réponse à la question 2. Nous y parviendrons en proposant un $n_{0}$ explicite, ce qui sera fait en suivant quantitativement la preuve de la loi faible des grands nombres.
+
+Soit $x \in[0,1]$. Pour $n \in \mathbb{N}$, soit $B_{1}, \ldots, B_{n}$ une suite de variables aléatoires indépendantes identiquement distribuées de loi de Bernoulli de paramètre $x$. La variance d'une telle variable aléatoire est bien définie et vaut $x(1-x)$. L'espérance de $S_{n}:=B_{1}+\cdots+B_{n}$ vaut la somme des espérance des $B_{i}$, c'est-à-dire $n x$. La variance de $S_{n}$ est la somme des variances des $B_{i}$, c'est-à-dire $n x(1-x)$, les $B_{i}$ étant indépendants. On a, par l'inégalité de Bienaymé-Tchebychev,
+\[
+\mathbb{P}\left[\left|S_{n} / n-x\right|<\eta\right]=\mathbb{P}\left[\left|S_{n}-n x\right|<n \eta\right] \leq \frac{n x(1-x)}{n^{2} \eta^{2}} \leq \frac{1}{4 \eta^{2} n}
+\]
+Puisque le membre de droite de cette inégalité tend vers 0 quand $n$ tend vers l'infini et puisqu'il ne dépend pas de $x$, on peut choisir $n_{0}$ indépendamment de $x$ et la convergence uniforme est établie.
+        }
+\end{enumerate}
+
+\end{document}
