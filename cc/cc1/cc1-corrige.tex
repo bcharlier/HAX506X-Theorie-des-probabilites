@@ -1,0 +1,161 @@
+\documentclass[11pt, a4paper]{tp_um}
+
+\usepackage[paperwidth=210mm, paperheight=297mm,hmargin=25mm,bmargin=25mm]{geometry}
+\input{../../common/header.tex}
+\newcommand{\miniscule}{\@setfontsize\miniscule{5}{6}}
+%-----------------------------------------------------------------------------
+
+\def\version{cor}
+%\def\version{eno}
+
+
+
+\title{\Large \sffamily\bfseries CC1}
+\ue{HAX506X}
+
+\begin{document}
+
+
+\maketitle
+\bigskip
+\bigskip
+
+\textit{Durée 1h00. Les documents, la calculatrice, les téléphones portables, tablettes, ordinateurs ne sont pas autorisés. La qualité de la rédaction sera prise en compte.} 
+
+
+\bigskip
+\exo{}
+Sur Orion, les Rigolus et les Tristus cherchent à faire la paix. Heureusement, il y a trois fois plus de Rigolus que de Tristus. Chez les Rigolus, 60\% sont favorables à la paix, 16\% veulent la guerre et 24\% sont sans opinion. Chez les Tristus,  68\% souhaitent faire la guerre, tandis que 12\% veulent la paix et que 20\% sont sans opinion. Vous rencontrez par hasard un habitant d'Orion (on ne vous demande pas la probabilité de le rencontrer\dots) et vous lui demandez son opinion.
+\begin{enumerate}[itemsep=7pt, topsep=7pt]
+			\item  Calculer la probabilité qu'il soit sans opinion.
+			\item  S'il vous répond qu'il est favorable à la paix, quelle est la probabilité qu'il soit un Rigolus?
+		\end{enumerate}
+
+\exo{}
+Passe-Partout possède un trousseau de 10 clés, dont une seule ouvre la salle du trésor.
+	\begin{enumerate}[itemsep=7pt, topsep=7pt]
+		\item Pour récupérer les Boyards, il teste une après l'autre les dix clés, en retirant chaque clé testée. Déterminer la probabilité $p_k$ qu'il faille $k$ essais pour ouvrir la salle du trésor.
+		
+		\cor{Remarquons tout d'abord que dans ce cas il faut au plus $10$ essais pour ouvrir la salle du trésor. Notons $A_k$ l'évènement "la salle s'ouvre avec la $k$-ème clé". On a clairement $p_1 = \P(A_1) = \frac{1}{10}$. Puis, la probabilité que la salle s'ouvre avec la deuxième clé testée vaut
+		\[
+		p_2
+		= \P(\bar A_1 \cap A_2)
+		= \P(A_2 \mid \bar A_1) \P(\bar A_1)
+		= \dfrac{1}{9} \times \dfrac{9}{10}
+		= \dfrac{1}{10}\,.
+		\]
+		De même, on obtient la valeur de $p_3$ via la formule des probabilités composées:
+		\[
+		p_3
+		= \P(\bar A_1 \cap \bar A_2 \cap A_3)
+		= \P(A_3 \mid \bar A_2) \P(\bar A_2 \mid \bar A_1) \P(\bar A_1)
+		= \dfrac{1}{8} \times \dfrac{8}{9} \times \dfrac{9}{10} 
+		= \dfrac{1}{10}\,.
+		\]
+		Et ainsi de suite. On trouve donc que $p_k = \frac{1}{10}$, pour tout $k = 1, \ldots, 10$.}
+		\item Après un apéro avec le Père Fouras, Passe-Partout n'est plus assez lucide pour retirer chaque clé testée. Il essaye donc chaque clé l'une après l'autre en remettant la clé testée dans le trousseau. Déterminer la probabilité $q_k$ qu'il faille $k$ essais pour ouvrir la salle du trésor.
+		
+		\cor{Ici, $k$ peut prendre toutes les valeurs possibles dans $\N^*$. La probabilité $q_1$ est identique à $p_1$ et vaut $1/10$. Avec les notations précédentes, la probabilité $q_2$ est donnée par
+		\[
+		q_2
+		= \P(\bar A_1 \cap A_2)
+		= \P(A_2 \mid \bar A_1) \P(\bar A_1)
+		= \dfrac{1}{10} \times \dfrac{9}{10}\,.
+		\]
+		De même, la probabilité $q_3$ vaut
+		\[
+		q_3
+		= \P(\bar A_1 \cap \bar A_2 \cap A_3)
+		= \P(A_3 \mid \bar A_2) \P(\bar A_2 \mid \bar A_1) \P(\bar A_1)
+		= \dfrac{1}{10} \times \dfrac{9}{10} \times \dfrac{9}{10} 
+		= \dfrac{1}{10} \Big( \dfrac{9}{10}\Big)^2\,.
+		\]
+		Plus généralement, pour tout $k \in \N^*$, la valeur de $q_k$ est donnée par
+		\begin{align*}
+		q_k
+		&= \P(\bar A_1 \cap \cdots \cap \bar A_{k-1} \cap A_k)\\
+		&= \P(A_n \mid \bar A_{k-1}) \P(\bar A_{k-1} \mid \bar A_{k-2}) \cdots \P(\bar A_2 \mid \bar A_1) \P(\bar A_1)\\
+		&= \dfrac{1}{10} \times \dfrac{9}{10} \times \dfrac{9}{10} \times \cdots \times \dfrac{9}{10}\\
+		&= \dfrac{1}{10} \Big( \dfrac{9}{10}\Big)^{k-1}\,.
+		\end{align*}
+		}
+		\item Passe-Partout s'en va récupérer les Boyards de la salle aux trésors tous les soirs. De son côté, le Père Fouras organise un apéro tous les quatre jours. Un soir, Passe-Partout a déjà essayé 7 clés mais n'a toujours pas ouvert la salle du trésor. Quelle est la probabilité qu'il ait partagé quelques verres avec le Père Fouras ?
+		
+            \cor{Notons $\text{Apéro}$ l'évènement ``\textit{le Père Fouras organise un apéro}'' et $P_7$ l'évènement
+		\[
+		P_7 = \bar A_1 \cap \cdots \cap \bar A_7\,,
+		\]
+		qui est réalisé si et seulement si la salle du trésor n'est pas ouverte après le septième essai. La probabilité recherchée est $\P(\text{Apéro} \mid P_7)$ qui se calcule via la formule de Bayes appliquée avec la partition $(\text{Apéro}, \overline{\text{Apéro}})$ :
+		\[
+		\P(\text{Apéro} \mid P_7)
+		= \dfrac{\P(P_7 \mid \text{Apéro}) \P(\text{Apéro})}{\P(P_7 \mid \text{Apéro}) \P(\text{Apéro}) + \P(P_7 \mid \overline{\text{Apéro}}) \P(\overline{\text{Apéro}})}
+		\]
+		L'énoncé donne $\P(\text{Apéro}) = 1/4$ et donc $\P(\overline{\text{Apéro}}) = \frac{3}{4}$. Par ailleurs, à l'aide des questions précédentes, on obtient
+		\[
+		\P(P_7 \mid \overline{\text{Apéro}})
+		= p_8 + p_9 + p_{10}
+		= \dfrac{3}{10}\,,
+		\]
+		et
+		\[
+		\P(P_7 \mid \text{Apéro})
+		= \sum_{k=8}^{+\infty} q_k
+		= \sum_{k=8}^{+\infty} \dfrac{1}{10} \Big( \dfrac{9}{10}\Big)^{k-1}
+		= \dfrac{1}{10}  \Big(\dfrac{9}{10}\Big)^7 \,\sum_{k=0}^{+\infty} \Big(\dfrac{9}{10}\Big)^k
+		= \Big(\dfrac{9}{10}\Big)^7\,,
+		\]
+		où l'on a reconnu une série géométrique de raison $\frac{9}{10}$. On trouve alors
+		\[
+		\P(\text{Apéro} \mid P_7)
+		= \dfrac{\big(\frac{9}{10}\big)^7 \times \frac{1}{4}}{\big(\frac{9}{10}\big)^7 \times \frac{1}{4} + \frac{3}{10} \times \frac{3}{4}}
+		\approx 0.35
+		\,,
+		\]
+		}
+	\end{enumerate}
+
+    \exo{}
+    	On considère un espace probabilisé $(\Omega, \mathcal{F}, \P)$ et une suite $(A_n)_{n \in \N}$ d'évènements sur $\Omega$. On rappelle que la limite supérieure des $A_n$, notée $\limsup_n A_n$, correspond à l'ensemble des élements de $\Omega$ qui appartiennent à une infinité de $A_n$.
+	\begin{enumerate}[itemsep=7pt, topsep=7pt]
+		\item Justifier que $\limsup_n A_n$ est bien dans la tribu ${\cal A}$.
+		
+		\cor{Dire qu'un élément $\omega \in \Omega$ appartient à $\limsup_n A_n$ signifie que pour tout $n \in \N$, il existe $k \geq n$ tel que $\omega \in A_k$. Ainsi,
+			\[
+			\limsup_n A_n = \bigcap_{n = 0}^{+\infty} \bigcup_{k=n}^{+\infty} A_k\,.
+			\]
+			Pour $n \in \N$ fixé, l'union $\cup_{k=n}^{+\infty} A_k$ appartient à la tribu ${\cal F}$ qui est stable par union dénombrable. Par suite, comme ${\cal F}$ est également stable par intersection dénombrable, l'intersection $\cap_{n = 0}^{+\infty} \cup_{k=n}^{+\infty} A_k$ est bien dans ${\cal F}$.
+		}
+		\item On considère la suite d'ensembles $B_n = \cup_{k=n}^{+\infty} A_k$. Montrer qu'elle est décroissante pour l'inclusion.
+		
+		\cor{Pour $n \in \N$, l'union $\cup_{k=n+1}^{+\infty} A_k$ est clairement incluse dans l'union $\cup_{k=n}^{+\infty} A_k$, ce qui prouve la décroissance de la suite $(B_n)$.}
+		\item On suppose que $\sum_{n=0}^{+\infty} \P(A_n) < +\infty$. Montrer que $\lim_{n \to +\infty} \P(B_n) = 0$. En déduire que $\P(\limsup_n A_n) = 0$.
+		
+		\cor{Par sous-additivité de la probabilité, on a
+			\[
+			0 \leq \P(B_n) = \P\bigg(\bigcup_{k=n}^{+\infty} A_k\bigg) \leq \sum_{k=n}^{+\infty} \P(A_k)\,.
+			\]
+			Or, par hypothèse, ce dernier terme est le reste d'une série convergence, donc converge vers $0$ quand $n \to \infty$. Par encadrement, on obtient bien 
+			\[
+			\lim_{n \to +\infty} \P(B_n) = 0\,.
+			\]
+			Puis, par décroissance monotone, on en déduit que
+			\[
+			\P(\limsup_n A_n) = \P(\bigcap_{n=0}^{+\infty} B_n) = \lim_{n \to +\infty} \P(B_n) = 0\,.
+			\]
+			Ainsi, sous une hypothèse de sommabilité des $A_n$, la probabilité qu'une infinité de $A_n$ se réalise est nulle. Ce résultat est connu sous le nom de lemme de Borel-Cantelli. Il est possible de montrer une réciproque partielle sous une hypothèse d'indépendance des $A_n$.
+		}
+	\end{enumerate}
+    Soit maintenant $(X_n)_{n\geq 1}$ une suite de variable aléatoire indépendantes de même loi de Bernoulli de paramètre $p \in]0, 1[$: $\P(X_n = 1) = p$, $\P(X_n = 0) = 1 - p$.
+        \begin{enumerate}[resume, topsep=7pt]
+            %\item Montrer qu'il y a presque sûrement une infinité de $n$ tels que $X_n = 1$.
+            \item  Pour $n \in \N$, on définit l’événement $A_n = \{X_n = X_{n+1} = \cdots = X_{2n-1} = 1\}$. Montrer qu'avec probabilité $1$, seul un nombre fini de $A_n$ sont réalisés.
+                \cor{
+                On calcule
+\[
+\P\left(A_{n}\right)=\P\left(X_{n}=1, \cdots, X_{2 n-1}=1\right)=p^{n}
+\]
+Alors, $\sum_{n \geq 1} \P\left(A_{n}\right)=\sum_{n \geq 1} p^{n}=\frac{1}{1-p}<\infty$. La question précédente (c'est le lemme de Borel-Cantelli) implique alors que $\P\left(\lim \sup A_{n}\right)=0$. Ce qui signifie qu'avec probabilité 1 , il existe un $k$ tel que $A_{n}$ n'a lieu pour aucun $n \geq k$.
+                }
+        \end{enumerate}
+
+\end{document}
