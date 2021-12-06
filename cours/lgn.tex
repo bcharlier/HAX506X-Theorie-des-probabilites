@@ -18,61 +18,69 @@ Soit $X$ une variable aléatoire réelle intégrable et $t>0$, alors
 %=========================
 
 %=========================
-\demo 
+\begin{proof} 
 On a $\1_{[t,\infty[}(X)\leq (X/t)\1_{[t,\infty[}(X)\leq X^+/t\leq|X|/t$ et on intègre par rapport à $\Proba$.
-\findemo\\
+            \end{proof}
 %=========================
 
 %=========================
-\exe
-Soit $X$ une variable aléatoire de loi exponentielle de paramètre $\lambda$. Alors l'inégalité de Markov donne
-$e^{-\lambda t}=\Proba(X\geq t)\leq\frac{\Espe[X]}{t}\leq \frac{1}{\lambda t}$.
-\finexe
+\begin{exem}
+Soit $X$ une variable aléatoire de loi exponentielle de paramètre $\lambda$. 
+\sld{Alors l'inégalité de Markov donne
+$e^{-\lambda t}=\Proba(X\geq t)\leq\frac{\Espe[X]}{t}\leq \frac{1}{\lambda t}$.}
+\pl{\rep{3cm}}
+\end{exem}
 %=========================
 
 %=========================
-\begin{cor}Si $X^p$ est intégrable, $p>0$ alors
+\begin{coro}[Inégalité de Tchébychev]
+    Si $X^p$ est intégrable, $p>0$ alors
 %-------------------
 \begin{equation*}
 \Proba(|X|\geq t)\leq \frac{\Espe[|X|^p]}{t^p}.
 \end{equation*}
 %-------------------
-(Inégalité de Tchébychev) Si $X$ est de carré intégrable alors
+ Si $X$ est de carré intégrable alors
 %-------------------
 \begin{equation*}
 \Proba(|X-\Espe[X]|\geq t)\leq \frac{\Var(X)}{t^2}.
 \end{equation*}
 %-------------------
-\end{cor}
+\end{coro}
 %=========================
 
 %=========================
-\demo 
+\begin{proof} 
 Utiliser l'inégalité de Markov pour $|X|^p$ car $(X\geq t)\subset (|X|^p\geq t^p)$ pour $t>0$. Puis utiliser le cas particulier $p=2$ et reconnaître $\Var(X)=\Espe[(X-\Espe[X])^2]$.
-\findemo\\
+\end{proof}
 %=========================
 
 %=========================-
-\exe 
-Soit $(X_n)$ une suite de variables aléatoires indépendantes de même loi de Bernoulli de paramètre $p$. On pose $S_n=\sum_{k=1}^n X_k$. $S_n$ suit la loi binomiale de paramètres $(n,p)$. Alors, pour tout $\epsilon>0$ on a
+\begin{exem} 
+    \sld{
+        Soit $(X_n)$ une suite de variables aléatoires indépendantes de même loi de Bernoulli de paramètre $p$. On pose $S_n=\sum_{k=1}^n X_k$. $S_n$ suit la loi binomiale de paramètres $(n,p)$. Alors, pour tout $\varepsilon>0$ on a
 %-------------------
-\begin{equation*}
-\Proba(|S_n/n-p|\geq \epsilon)\leq \frac{\Var(S_n/n)}{\epsilon^2}=\frac{p(1-p)}{n\epsilon^2}.
-\end{equation*}
+        \begin{equation*}
+            \Proba(|S_n/n-p|\geq \varepsilon)\leq \frac{\Var(S_n/n)}{\varepsilon^2}=\frac{p(1-p)}{n\varepsilon^2}.
+        \end{equation*}
 %-------------------
-Donc la probabilité que $S_n/n$ la fréquence des succès  s'écarte de sa moyenne la probabilité de succès $p$ tend vers $0$ lorsque $n$ tend vers l'infini. Remarquons que l'inégalité reste valable pour n'importe quelle loi de carré intégrable en remplaçant $p$ par son espérance et $p(1-p)$ par sa variance.
-\finexe
+Le ratio $S_n/n$ correspond à la fréquence empirique des succès tandis que le paramètre $p$ correspond à la probabilité théorique d'apparition d'un succès. D'après l'inégalité précédente, la probabilité que la fréquence empirique s'éloigne de la probabilité théorique tend vers 0. Remarquons que l'inégalité reste valable pour n'importe quelle loi de carré intégrable en remplaçant $p$ par son espérance et $p(1-p)$ par sa variance.
+
+
+    }
+    \pl{\rep{8cm}}
+\end{exem}
 %=========================
 
 %=========================
-\begin{defi} Soit $(\cF_n)_{n\in\bbN}$ une famille indépendante de tribus sur $\OFP$. Soit $\overline\cF_n$ la tribu engendrée par $(\cF_k, k\geq n)$ et $\overline\cF_{\infty}=\cap_{n\in\bbN}\overline\cF_n$. La tribu $\overline\cF_\infty$ s'appelle tribu des événements terminaux ou tribu terminale de la suite $(\cF_n)_{n\in\bbN}$.
+\begin{defi} Soit $(\cF_n)_{n\in\bbN}$ une famille indépendante de tribus sur $\OFP$. Soit $\overline\cF_n$ la tribu engendrée par $(\cF_k, k\geq n)$ et $\overline\cF_{\infty}=\bigcap_{n\in\bbN}\overline\cF_n$. La tribu $\overline\cF_\infty$ s'appelle tribu des événements terminaux ou tribu terminale de la suite $(\cF_n)_{n\in\bbN}$.
 \end{defi}
 %=========================
 
 %=========================-
-\exe 
+\begin{exem} 
 Par exemple, $\cF_n=\sigma(X_n)$ pour une suite $(X_n)$ de variables aléatoires indépendantes. La tribu terminale correspond aux événement qu'on peut définir à partir de la suite $(X_n)$ mais qui ne dépendent pas des premiers termes (la limite par exemple).
-\finexe\\
+\end{exem}
 %========================= 
 
 La tribu terminale vérifie la loi du tout ou rien ou loi du $0-1$.
@@ -83,7 +91,7 @@ La tribu terminale vérifie la loi du tout ou rien ou loi du $0-1$.
 %=========================
 
 %=========================
-\demo 
+\begin{proof} 
 Soit $A\in\overline\cF_\infty$ fixé. On considère l'ensemble des événements indépendants de $A$
 %-------------------
 \begin{equation*}
@@ -92,20 +100,22 @@ Soit $A\in\overline\cF_\infty$ fixé. On considère l'ensemble des événements 
 %-------------------
 On veut montrer que $\overline\cF_\infty\subset \cC$. Alors $A$ est indépendant de lui-même donc sa probabilité est $0$ ou $1$.\\
 Soit les tribus $\underline\cF_n=\sigma(\cF_k, k\leq n)$. Les tribus $\underline\cF_n$ et $\overline\cF_{n+1}$ sont indépendantes, donc tout élément de $\underline\cF_n$ est indépendant de $A$ pour tout $n$ car $\overline\cF_\infty\subset\overline\cF_{n+1}$. Ainsi, $\underline\cF_\infty=\cup \underline\cF_n\subset\cC$. Or, $\Om\in\underline\cF_\infty$, $\underline\cF_\infty$ est stable par complémentaire et union finie (car union croissante de tribus). Le théorème $\pi$-$\delta$ implique $\sigma(\underline\cF_\infty)\subset \cC$. De plus, pour tout $k$, on a $\cF_k\subset\underline\cF_k\subset\underline\cF_\infty\subset\sigma(\underline\cF_\infty)$, donc $\overline\cF_n\subset\sigma(\underline\cF_\infty)$ pour tout $n$ et $\overline\cF_\infty\subset\sigma(\underline\cF_\infty)\subset\cC$, ce qui prouve le résultat.
-\findemo\\
+\end{proof}
 %=========================
 
 %=========================-
-\exe 
-On dispose d'une infinité de pièces qu'on lance à tour de rôle. La $n$-ème pièce a une probabilité $p_n$ de donner Pile. On suppose que les lancers sont indépendants. Soit $A_n$ l'événement "le lancer de la $n$-ème pièce a donné pile".
+\begin{exem} 
+    On dispose d'une infinité de pièces qu'on lance à tour de rôle. La $n$-ème pièce a une probabilité $p_n$ de donner Pile. On suppose que les lancers sont indépendants.
+    \sld{Soit $A_n$ l'événement ``\textit{le lancer de la $n$-ème pièce a donné pile}''.
 Alors l'événement
 %-------------------
 \begin{equation*}
 A=\bigcap_{n\in\bbN}\bigcup_{m\geq n}A_m=(A_n \text{ est réalisé pour une infinité de }n)=\limsup A_n
 \end{equation*}
 %-------------------
-est un événement terminal pour la suite de tribus $\cF_n=\sigma(A_n)$, donc $\Proba(A)=0$ ou $1$. L'événement $A$ s'appelle aussi \emph{"$A_n$ a lieu infiniment souvent"}, noté $(A_n \text{ is})$. Ici il correspond à "obtenir une infinité de pile" (d'où son nom). Dire que $\Proba(A)=0$ signifie que pour presque tout $\omega\in\Om$, il existe $n(\omega)$ fini tel que pour tout $n\geq n(\omega)$, $\omega\notin A_n$, i.e. $A_n$ n'a pas lieu. Le résultat suivant permet de savoir si on est dans le cas $\Proba(A)=0$ ou $\Proba(A)=1$.
-\finexe
+est un événement terminal pour la suite de tribus $\cF_n=\sigma(A_n)$, donc $\Proba(A)=0$ ou $1$. L'événement $A$ s'appelle aussi ``\textit{$A_n$ a lieu infiniment souvent}'', noté $(A_n \text{ is})$. Ici il correspond à ``\textit{obtenir une infinité de pile}'' (d'où son nom). Dire que $\Proba(A)=0$ signifie que pour presque tout $\omega\in\Om$, il existe $n(\omega)$ fini tel que pour tout $n\geq n(\omega)$, $\omega\notin A_n$, i.e. $A_n$ n'a pas lieu. Le résultat suivant permet de savoir si on est dans le cas $\Proba(A)=0$ ou $\Proba(A)=1$.}
+\pl{\rep{8cm}}
+\end{exem}
 %=========================
 
 %=========================
@@ -121,42 +131,47 @@ Soit $(A_n)_{n\in\bbN}$ une suite d'événements.
 %=========================
 
 %=========================
-\demo 
-Premier point : Pour tout $n$, on a
+\begin{proof} 
+    \sld{
+    \begin{enumerate}
+        \item  Pour tout $n$, on a
 %-------------------
-\begin{equation*}
-A=\bigcap_{n\in\bbN}\bigcup_{m\geq n}A_m=(A_n\text{ is})\subset\bigcup_{m\geq n}A_m,
-\end{equation*}
+            \begin{equation*}
+                A=\bigcap_{n\in\bbN}\bigcup_{m\geq n}A_m=(A_n\text{ is})\subset\bigcup_{m\geq n}A_m,
+            \end{equation*}
 %-------------------
-donc $\Proba(A_n\text{ is})=\Proba(A)\leq\sum_{m\geq n}\Proba(A_m)$ car intersection décroissante, et ce terme tend vers $0$ avec $n$ quand la série converge.\\
-Deuxième point : par indépendance
+            donc $\Proba(A_n\text{ is})=\Proba(A)\leq\sum_{m\geq n}\Proba(A_m)$ car intersection décroissante, et ce terme tend vers $0$ avec $n$ quand la série converge.\\
+        \item Par indépendance
 %-------------------
-\begin{eqnarray*}
-\Proba(\bigcup_{m=n}^NA_m)&=&1-\Proba(\bigcap_{m=n}^NA_m^c)\\
-&=&1-\prod_{m=n}^N(1-\Proba(A_m)).
-\end{eqnarray*}
+            \begin{align*}
+                \Proba(\bigcup_{m=n}^NA_m)&=1-\Proba(\bigcap_{m=n}^NA_m^c)\\
+                &=1-\prod_{m=n}^N(1-\Proba(A_m)).
+            \end{align*}
 %-------------------
-Comme $1-x\leq \exp(-x)$ pour tout $x\geq 0$, on a
+            Comme $1-x\leq \exp(-x)$ pour tout $x\geq 0$, on a
 %-------------------
-\begin{equation*}
-\Proba(\bigcup_{m=n}^NA_m)\geq 1-\prod_{m=n}^N\exp(-\Proba(A_m))=1-\exp(-\sum_{m=n}^N\Proba(A_m)).
-\end{equation*}
+            \begin{equation*}
+                \Proba(\bigcup_{m=n}^NA_m)\geq 1-\prod_{m=n}^N\exp(-\Proba(A_m))=1-\exp(-\sum_{m=n}^N\Proba(A_m)).
+            \end{equation*}
 %-------------------
-Quand $N$ tend vers l'infini, la série dans le terme de droite tend vers l'infini donc $\Proba(\bigcup_{m=n}^NA_m)$ tend vers $1$, et on passe à la limite en $n$ encore par intersection décroissante.
-\findemo\\
+            Quand $N$ tend vers l'infini, la série dans le terme de droite tend vers l'infini donc $\Proba(\bigcup_{m=n}^NA_m)$ tend vers $1$, et on passe à la limite en $n$ encore par intersection décroissante.
+    \end{enumerate}
+}\pl{\rep{12cm}}
+\end{proof}
 %=========================
 
 %=========================-
-\exe 
-On revient sur les pièces. Si $\sum p_n<\infty$ (par exemple, $p_n=1/n^2$) alors $\Proba(A)=0$ on aura ps un nombre fini de Pile; si $\sum p_n=\infty$ (par exemple, $p_n=1/n$, $p_n=p$ fixé,\ldots) alors $\Proba(A)=1$, on aura ps une infinité de Pile.
-\finexe\\
+\begin{exem} 
+    \sld{On revient sur les pièces. Si $\sum p_n<\infty$ (par exemple, $p_n=1/n^2$) alors $\Proba(A)=0$ on aura ps un nombre fini de Pile; si $\sum p_n=\infty$ (par exemple, $p_n=1/n$, $p_n=p>0$ fixé,\ldots) alors $\Proba(A)=1$, on aura ps une infinité de Pile.}\pl{\rep{3cm}}
+\end{exem}
 %=========================
 
 %=========================-
-\exe[Le singe dactylo]
-\emph{Un singe tape au hasard sur un clavier d'ordinateur pendant un temps infini. Quelle est la probabilité que son texte contienne les oeuvres complètes de Molière ?}\\
-La suite de lettres (et espaces, ponctuation...) tapées par le singe est une réalisation d'une suite de variables aléatoires $(X_n)$ indépendantes et de même loi (uniforme sur le clavier). Soit $(a_1,\ldots,a_N)$ la chaîne de caractères (finie) correspondent aux oeuvres complètes de Molière. On pose $B_k=(X_k=a_1,\ldots,X_{k+N-1}=a_N)$ pout $k\geq 0$ et $A_n=B_{(n-1)N+1}$, $n\geq 1$, autrement dit $A_1=B_1$, $A_2=B_{N+1}$, $A_3=B_{2N+1}$,\ldots, de sorte que les événements $(A_n)$ sont indépendants. Chaque événement $A_n$ est de probabilité nb touches$^{-N}>0$ donc $\sum\Proba(A_n)=\infty$. Le lemme de Borel Cantelli dit que $\Proba(A_n\text{ is})=1$ donc non seulement le singe tapera tout Molière, mais en plus il le fera une infinité de fois avec probabilité $1$.
-\finexe
+\begin{exem}[Le singe dactylo]
+Un singe tape au hasard sur un clavier d'ordinateur pendant un temps infini. Quelle est la probabilité que son texte contienne les oeuvres complètes de Molière ?
+
+La suite de lettres (et espaces, ponctuation...) tapées par le singe est une réalisation d'une suite de variables aléatoires $(X_n)$ indépendantes et de même loi (uniforme sur le clavier). Soit $(a_1,\cdots,a_N)$ la chaîne de caractères (finie) correspondent aux oeuvres complètes de Molière. On pose $B_k=(X_k=a_1,\cdots,X_{k+N-1}=a_N)$ pout $k\geq 0$ et $A_n=B_{(n-1)N+1}$, $n\geq 1$, autrement dit $A_1=B_1$, $A_2=B_{N+1}$, $A_3=B_{2N+1}$,\dots de sorte que les événements $(A_n)$ sont indépendants. Chaque événement $A_n$ est de probabilité nb touches$^{-N}>0$ donc $\sum\Proba(A_n)=\infty$. Le lemme de Borel Cantelli dit que $\Proba(A_n\text{ is})=1$ donc non seulement le singe tapera tout Molière, mais en plus il le fera une infinité de fois avec probabilité $1$.
+\end{exem}
 %=========================
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -166,124 +181,136 @@ Il existe différentes notions de convergence pour les suites de variables aléa
 %
 %=========================
 \begin{defi} 
-On dit que la suite $(X_n)$ converge presque sûrement (ps) vers la variable aléatoire $X$, noté $X_n\xrightarrow{ps}X$, si  
+    On dit que la suite $(X_n)$ \emph{converge presque sûrement (ps)} vers la variable aléatoire $X$, noté $X_n\xrightarrow{ps}X$, si  
 %-------------------
 \begin{equation*}
-\Proba(\omega\in\Om : \lim_{n\rightarrow\infty}X_n(\omega)=X(\omega))=1.
+\Proba\Big(\omega\in\Om : \lim_{n\rightarrow\infty}X_n(\omega)=X(\omega)\Big)=1.
 \end{equation*}
 %-------------------
-Autrement dit il existe $A\subset\Om$ de mesure pleine tel que pour tout $\omega\in A$, pour tout $\epsilon>0$, il existe $n_0(\omega)$ tel que pour tout $n\geq n_0$, $|X_n(\omega)-X(\omega)|\leq \epsilon$.
+Autrement dit, il existe $A\subset\Om$ de mesure pleine tel que pour tout $\omega\in A$, pour tout $\varepsilon>0$, il existe $n_0(\omega)$ tel que pour tout $n\geq n_0$, $|X_n(\omega)-X(\omega)|\leq \varepsilon$.
 \end{defi}
 %=========================
 
 %=========================
-\exe 
-Soit $\Om=[0,1]$ muni de la tribu des boréliens et de la mesure de Lebesgue. Pour $n\geq 1$, on pose
+\begin{exem} 
+\sld{Soit $\Om=[0,1]$ muni de la tribu des boréliens et de la mesure de Lebesgue. Pour $n\geq 1$, on pose
  %-------------------
 \begin{equation*}
 X_n(\omega)=\1_{[0,1/n]}(\omega).
 \end{equation*}
 %-------------------
-Alors la suite $(X_n)$ converge ps vers $0$ (même si $X_n(0)=1$ pour tout $n$).
-\finexe
+Alors la suite $(X_n)$ converge ps vers $0$ (même si $X_n(0)=1$ pour tout $n$).}\pl{\rep{3cm}}
+\end{exem}
 %=========================
 
 %=========================
 \begin{defi} 
-On dit que la suite $(X_n)$ converge en probabilité vers la variable aléatoire $X$, noté $X_n\xrightarrow{\Proba}X$, si pour tout $\epsilon>0$ 
+    On dit que la suite $(X_n)$ \emph{converge en probabilité} vers la variable aléatoire $X$, noté $X_n\xrightarrow{\Proba}X$, si pour tout $\varepsilon>0$ 
 \begin{equation*}
-\lim_{n\rightarrow\infty}\Proba(|X_n-X|\geq \epsilon)=0.
+\lim_{n\rightarrow\infty}\Proba(|X_n-X|\geq \varepsilon)=0.
 \end{equation*}
-Autrement dit, pour tout $\epsilon, \eta>0$, il existe $n_0$ tel que pour tout $n\geq n_0$, $\Proba(|X_n-X|\geq \epsilon)\leq \eta$.
+Autrement dit, pour tout $\varepsilon, \eta>0$, il existe $n_0$ tel que pour tout $n\geq n_0$, $\Proba(|X_n-X|\geq \varepsilon)\leq \eta$.
 \end{defi}
 %=========================
 
 %=========================-
-\exe 
-Soit $(X_n)$ une suite de variables aléatoires indépendantes de même loi de Bernoulli de paramètre $p$. On pose $S_n=\sum_{k=1}^n X_k$. $S_n$ suit le loi binomiale de paramètres $(n,p)$. Alors, pour tout $\epsilon>0$ on a, par l'inégalité de Tchébychev
+\begin{exem} 
+Soit $(X_n)$ une suite de variables aléatoires indépendantes de même loi de Bernoulli de paramètre $p$. On pose $S_n=\sum_{k=1}^n X_k$ qui suit donc une loi binomiale de paramètres $(n,p)$.
+\sld{Alors, pour tout $\varepsilon>0$ on a, par l'inégalité de Tchébychev
 %-------------------
 \begin{equation*}
-\Proba(|S_n/n-p|\geq \epsilon)\leq \frac{\Var(S_n/n)}{\epsilon^2}=\frac{p(1-p)}{n\epsilon^2}.
+    \Proba(|S_n/n-p|\geq \varepsilon)\leq \frac{\Var(S_n/n)}{\varepsilon^2}=\frac{p(1-p)}{n\varepsilon^2} \xrightarrow[n\to +\infty]{} 0.
 \end{equation*}
 %-------------------
-Donc $S_n/n$ la fréquence des succès converge en probabilité vers la probabilité de succès $p$ lorsque $n$ tend vers l'infini.
-\finexe
+Donc la fréquence $S_n/n$ des succès converge en probabilité vers la probabilité de succès $p$ lorsque $n$ tend vers l'infini.
+}\pl{\rep{6cm}}
+\end{exem}
 %=========================
 
 %=========================
 \begin{prop} 
-La suite $(X_n)$ converge presque sûrement vers la variable aléatoire $X$ si et seulement si pour tout $\epsilon>0$
-%-------------------
-\begin{equation*}
-\lim_{m\rightarrow\infty}\Proba(\sup_{n\geq m}|X_n-X|\geq \epsilon)=0.
-\end{equation*}
-%-------------------
-En particulier, la convergence ps implique la convergence en probabilité. 
-La convergence ps peut-être caractérisée par le critère de Cauchy
-%-------------------
-\begin{equation*}
-\forall\epsilon>0,\quad \Proba\big(\bigcup_{n\geq 1}\bigcap_{m\geq n}|X_n-X_m|<\epsilon\big)=1.
-\end{equation*}
-%-------------------
+    Si la suite $(X_n)$ converge presque sûrement vers la variable aléatoire $X$ alors la $(X_n)$ converge en probabilité vers $X$. 
 \end{prop}
 %=========================
 
-%=========================
-\demo 
-Remarquons d'abord que l'ensemble $(\omega\in\Om : \lim_{n\rightarrow\infty}X_n(\omega)=X(\omega))$ est bien un événement puisqu'il est égal à
-%-------------------
-\begin{equation*}
-\bigcap_{k\geq 1}\bigcup_{m\geq 1}\bigcap_{n\geq m}(|X_n-X|<1/k).
-\end{equation*}
-%-------------------
-De plus, pour tout suite $(A_p)$ d'événements, $\Proba(\cap A_p)=1$ si et seulement si $\Proba(A_p)=1$ pour tout $p$ par croissance de la probabilité car $\cap A_p\subset A_p $. Ainsi, $(X_n)$ converge presque sûrement vers $X$ si et seulement si
-%-------------------
-\begin{equation*}
-\forall\epsilon>0,\quad \Proba(\bigcup_{m\geq 1}\bigcap_{n\geq m}|X_n-X|< \epsilon)=1,
-\end{equation*}
-%-------------------
-en prenant $1/(k-1)<\epsilon\leq k$. Par passage au complémentaire, cette condition est équivalente à
-%-------------------
-\begin{equation*}
-\forall\epsilon>0,\quad \Proba(\bigcap_{m\geq 1}\bigcup_{n\geq m}|X_n-X|\geq \epsilon)=0,
-\end{equation*}
-%-------------------
-qui est exactement
-%-------------------
-\begin{equation*}
-\forall\epsilon>0,\quad \Proba(|X_n-X|\geq \epsilon\text{ is})=\Proba(\limsup|X_n-X|\geq \epsilon)=0,
-\end{equation*}
-%-------------------
-\rappel{La $\limsup$ d'une suite réelle est définie par 
-%-------------------
-\begin{equation*}
-\limsup_{n\rightarrow\infty} x_n=\lim_{m\rightarrow\infty} \sup_{n\geq m} x_n.
-\end{equation*}
-%-------------------
-C'est la plus grande limite d'une sous-suite convergente extraite de $(x_n)$.
-}
-En particulier, $\limsup_{n\rightarrow\infty} x_n\geq M$ ssi pour tout $m$ il existe $n\geq M$ tel que $x_n\geq M$, autrement dit
-$$(\limsup_{n\rightarrow\infty} x_n\geq M)=\bigcap_m\bigcup_{n\geq m}(x_n\geq M)=(x_n\geq M\text{ i.s.}).$$
-%
-Par la propriété de la probabilité d'une intersection décroissante, c'est encore équivalent à la formulation voulue
-%-------------------
-\begin{equation*}
-\forall\epsilon>0,\quad \lim_{m\rightarrow\infty}\Proba(\sup_{n\geq m}|X_n-X|\geq \epsilon)=0.
-\end{equation*}
-%-------------------
-On voit alors que la convergence ps implique la convergence en proba qui est la même formulation sans le $\sup$ car $|X_m-X|\geq \epsilon\subset \sup_{n\geq m}|X_n-X|\geq \epsilon$. Un raisonnement similaire fait passer du critère de Cauchy ps 
-%-------------------
-\begin{equation*}
-\Proba(\omega\in\Om : \lim_{n\rightarrow\infty}\sup_{p,q\geq n}|X_p(\omega)-X_q(\omega)|=0)=1
-\end{equation*}
-%-------------------
-à celui de l'énoncé.
-\findemo\\
+\begin{proof}
+    \pl{\rep{8cm}}
+\end{proof}
+
+
+% \begin{prop} 
+% La suite $(X_n)$ converge presque sûrement vers la variable aléatoire $X$ si et seulement si pour tout $\varepsilon>0$
+% %-------------------
+% \begin{equation*}
+% \lim_{m\rightarrow\infty}\Proba\Big(\sup_{n\geq m}|X_n-X|\geq \varepsilon\Big)=0.
+% \end{equation*}
+% %-------------------
+% En particulier, la convergence ps implique la convergence en probabilité. 
+% La convergence ps peut-être caractérisée par le critère de Cauchy
+% %-------------------
+% \begin{equation*}
+% \forall\varepsilon>0,\quad \Proba\Big(\bigcup_{n\geq 1}\bigcap_{m\geq n}|X_n-X_m|<\varepsilon\Big)=1.
+% \end{equation*}
+% %-------------------
+% \end{prop}
+% %=========================
+% 
+% %=========================
+% \begin{proof} 
+% Remarquons d'abord que l'ensemble $(\omega\in\Om : \lim_{n\rightarrow\infty}X_n(\omega)=X(\omega))$ est bien un événement puisqu'il est égal à
+% %-------------------
+% \begin{equation*}
+% \bigcap_{k\geq 1}\bigcup_{m\geq 1}\bigcap_{n\geq m}(|X_n-X|<1/k).
+% \end{equation*}
+% %-------------------
+% De plus, pour tout suite $(A_p)$ d'événements, $\Proba(\cap A_p)=1$ si et seulement si $\Proba(A_p)=1$ pour tout $p$ par croissance de la probabilité car $\cap A_p\subset A_p $. Ainsi, $(X_n)$ converge presque sûrement vers $X$ si et seulement si
+% %-------------------
+% \begin{equation*}
+% \forall\varepsilon>0,\quad \Proba\Big(\bigcup_{m\geq 1}\bigcap_{n\geq m}|X_n-X|< \varepsilon\Big)=1,
+% \end{equation*}
+% %-------------------
+% en prenant $1/(k-1)<\varepsilon\leq k$. Par passage au complémentaire, cette condition est équivalente à
+% %-------------------
+% \begin{equation*}
+% \forall\varepsilon>0,\quad \Proba(\bigcap_{m\geq 1}\bigcup_{n\geq m}|X_n-X|\geq \varepsilon)=0,
+% \end{equation*}
+% %-------------------
+% qui est exactement
+% %-------------------
+% \begin{equation*}
+% \forall\varepsilon>0,\quad \Proba(|X_n-X|\geq \varepsilon\text{ is})=\Proba(\limsup|X_n-X|\geq \varepsilon)=0,
+% \end{equation*}
+% %-------------------
+% \rappel{La $\limsup$ d'une suite réelle est définie par 
+% %-------------------
+% \begin{equation*}
+% \limsup_{n\rightarrow\infty} x_n=\lim_{m\rightarrow\infty} \sup_{n\geq m} x_n.
+% \end{equation*}
+% %-------------------
+% C'est la plus grande limite d'une sous-suite convergente extraite de $(x_n)$.
+% }
+% En particulier, $\limsup_{n\rightarrow\infty} x_n\geq M$ ssi pour tout $m$ il existe $n\geq M$ tel que $x_n\geq M$, autrement dit
+% $$(\limsup_{n\rightarrow\infty} x_n\geq M)=\bigcap_m\bigcup_{n\geq m}(x_n\geq M)=(x_n\geq M\text{ i.s.}).$$
+% %
+% Par la propriété de la probabilité d'une intersection décroissante, c'est encore équivalent à la formulation voulue
+% %-------------------
+% \begin{equation*}
+% \forall\varepsilon>0,\quad \lim_{m\rightarrow\infty}\Proba(\sup_{n\geq m}|X_n-X|\geq \varepsilon)=0.
+% \end{equation*}
+% %-------------------
+% On voit alors que la convergence ps implique la convergence en proba qui est la même formulation sans le $\sup$ car $|X_m-X|\geq \varepsilon\subset \sup_{n\geq m}|X_n-X|\geq \varepsilon$. Un raisonnement similaire fait passer du critère de Cauchy ps 
+% %-------------------
+% \begin{equation*}
+% \Proba(\omega\in\Om : \lim_{n\rightarrow\infty}\sup_{p,q\geq n}|X_p(\omega)-X_q(\omega)|=0)=1
+% \end{equation*}
+% %-------------------
+% à celui de l'énoncé.
+% \end{proof}
 %=========================
 
 %=========================
-\cex 
-La convergence ps entraine la convergence en probabilité, mais la réciproque est fausse en général. Soit $\Om=[0,1]$ muni de la tribu des boréliens et de la mesure de Lebesgue. On définit une suite de variables aléatoires $(X_i)_{i\geq 1}$ par $X_i(\omega)=\1_{](k-1)/2^n,k/2^n]}$ où 
+\begin{cexem} 
+La convergence ps entraîne la convergence en probabilité, mais la réciproque est fausse en général. Soit $\Om=[0,1]$ muni de la tribu des boréliens et de la mesure de Lebesgue. On définit une suite de variables aléatoires $(X_i)_{i\geq 1}$ par $X_i(\omega)=\1_{](k-1)/2^n,k/2^n]}(\omega)$ où 
 $n=n(i)=\min\{m; i+1\leq 2^{m+1}\}$ et $k=k(i)=i+1-2^n$ (la numérotation est en fait reliée au développement en base 2 de $i$).
 En particulier, on a 
 \begin{itemize}
@@ -300,112 +327,119 @@ En particulier, on a
 C'est la plus petite limite d'une sous-suite convergente extraite de $(x_n)$. De plus, une suite réelle est convergente si et seulement si elle a une unique valeur d'adhérence donc si et seulement si $\liminf=\limsup$.
 }
 
-Alors pour tout $\omega\in ]0,1]$, $\liminf X_i(\omega)=0$ et $\limsup X_i(\omega)=1$, donc la suite $(X_n)$ ne converge pas ps. Or pour tout $0<\epsilon<1$, $\Proba(|X_i|\geq \epsilon)=\Proba(|X_i|=1)=2^{-n}$ si $i=2^n+k-1$ avec $1\leq k\leq 2^n$. Donc la suite $(X_i)$ converge en probabilité vers $0$.
-\fincex
+Alors pour tout $\omega\in ]0,1]$, $\liminf X_i(\omega)=0$ et $\limsup X_i(\omega)=1$, donc la suite $(X_n)$ ne converge pas ps. Or pour tout $0<\varepsilon<1$, $\Proba(|X_i|\geq \varepsilon)=\Proba(|X_i|=1)=2^{-n}$ si $i=2^n+k-1$ avec $1\leq k\leq 2^n$. Donc la suite $(X_i)$ converge en probabilité vers $0$.
+\end{cexem}
+
+% TODO: Peut-être mettre un exemple plus simple : Xn Bernoulli(1/n), alors Xn \to 0 en proba, mais par Borel-Cantelli P(\limsup Xn = 1) = 1, donc Xn ne converge pas vers 0 ps.
+
 %=========================
 
 %=========================
-\begin{prop} 
-La convergence en probabilité est métrisable : l'application $d$ définie par $d(X,Y)=\Espe[|X-Y|\wedge 1]$ est une distance sur l'ensemble des variables aléatoires (réelles ou vectorielles) et $(X_n)$ converge vers $X$ en probabilité si et seulement si $\lim d(X_n,X)=0$.
-\end{prop}
-%=========================
-
-%=========================
-\demo 
-C'est une distance car positive, symétrique, vérifie l'inégalité triangulaire et $d(X,Y)=0$ implique $X=Y$ ps. En utilisant l'inégalité de Markov, pour tout $0<\epsilon\leq 1$ on a 
-%-------------------
-\begin{equation*}
-\Proba(|X_n-X|\geq \epsilon)=\Proba(|X_n-X|\wedge 1\geq \epsilon)\leq \frac{\Espe[|X-Y\wedge 1]}{\epsilon}=\frac{d(X_n,X)}{\epsilon}.
-\end{equation*}
-%-------------------
-Réciproquement, pour tout $\epsilon>0$, on a 
-%-------------------
-\begin{eqnarray*}
-d(X_n,X)&=&\int_{(|X_n-X|\geq \epsilon)}|X_n-X|\wedge 1d\Proba+\int_{(|X_n-X|< \epsilon)}|X_n-X|\wedge 1d\Proba\\
-&\leq&\Proba(|X_n-X|\geq \epsilon)+\epsilon.
-\end{eqnarray*}
-%-------------------
-Ainsi $\Proba(|X_n-X|\geq \epsilon)$ tend vers $0$ si et seulement si $d(X_n,X)$ tend vers $0$.
-\findemo
-%=========================
-
-%=========================
-\begin{prop} 
-Soit $(X_n)$ une suite de variables aléatoires et $X$ une variable aléatoire définies sur le même ensemble. Alors $(X_n)$ converge en probabilité vers $X$ si et seulement si de toute suite déterministe croissante d'entier $(n')$ on peut extraire une sous-suite $(n'_k)$ telle que $(X_{n'_k})$ converge vers $X$ ps.
-\end{prop}
-%=========================
-
-%=========================
-\demo 
-Condition suffisante : soit $(n')$ une suite déterministe croissante d'entier et $(n'_k)$ une sous-suite telle que $(X_{n'_k})$ converge vers $X$ ps. En particulier, $(X_{n'_k})$ converge vers $X$ en proba. Ainsi, la suite $(X_n)$ a une unique valeur d'adhérence $X$ pour la convergence en proba, donc $(X_n)$ converge en proba vers $X$ car la convergence en proba est \emph{métrisable}.\\
-Condition nécessaire : la suite converge en probabilité. On regarde $(n'=n)$ (même raisonnement pour toutes les autres). Pour tout $k\geq 1$, soit $n_k$ le plus petit entier tel que $\Proba(|X_{n_k}-X|\geq 1/k)\leq 2^{-k}$, alors $\sum_k\Proba(|X_{n_k}-X|\geq 1/k)<\infty$ et par le lemme de Borel Cantelli $|X_{n_k}-X|\geq 1/k$ ps à partir d'un certain rang. Donc $X_{n_k}$ tend vers $X$ ps.
-\findemo\\
-%=========================
-
-Il en résulte que la convergence ps n'est pas métrisable, car sinon elle coïnciderait avec la convergence en proba.
-
-%=========================
-\begin{prop} 
-Soit $(X_n)$ une suite de variables aléatoires convergeant ps vers $X$ et $h$ une fonction continue sur $\bbR$. Alors $h(X_n)$ converge presque sûrement vers $h(X)$. En particulier, si $(X_n)$ et $(Y_n)$ sont deux suites de variables aléatoires convergeant presque sûrement vers $X$ et $Y$ respectivement, alors pour tous réels $a$ et $b$ la suite $(aX_n+bY_n)$ converge presque sûrement vers $aX+bY$ et  la suite $(X_nY_n)$ converge presque sûrement vers $XY$.
-\end{prop}
-%=========================
-
-%=========================
-\demo 
-La convergence presque sûre correspond à la convergence simple des fonctions de $\Om$ dans $\bbR$ (à un sous-ensemble de mesure nulle près). Les propriétés de la convergence simple sont donc également vraies pour la convergence presque sûre (en remarquant que l'union de deux ensembles de probabilité nulle est de probabilité nulle).
-\findemo
-%=========================
-
-%=========================
-\begin{prop} 
-Soit $(X_n)$ et $(Y_n)$ deux suites de variables aléatoires convergeant en probabilité vers $X$ et $Y$ respectivement, alors
-%-------------------
-\begin{enumerate}
-\item pour toute fonction continue $h$, on a $h(X_n)$ converge en probabilité vers $h(X)$,
-\item  tous réels $a$ et $b$ la suite $(aX_n+bY_n)$ converge en probabilité vers $aX+bY$,
-\item $(X_nY_n)$ converge en probabilité vers $XY$
-\end{enumerate}
-%-------------------
-\end{prop}
-%=========================
-
-%=========================
-\demo 
-On extrait des sous-suites qui donnent la convergence ps, et on applique la propriété pour la convergence ps.
-\findemo
-%=========================
-
-%=========================
-\begin{theo} 
-L'espace des variables aléatoires (fonctions mesurables) est complet pour la distance $d$ de la convergence en probabilité : une suite est convergente en probabilité si et seulement si elle est de Cauchy en probabilité.
-\end{theo}
-%=========================
-
-%=========================
-\demo 
-On doit montrer qu'une suite converge en probabilité si et seulement si elle est de Cauchy. 
-Une suite convergente est de Cauchy. En effet, si $(X_n)$ tend vers $X$ en probabilité, alors $d(X_n,X)$ tend vers $0$ et pour tout $\epsilon>0$, il existe $n_0$ tel que pour tout $p,q\geq n_0$, $d(X_p,X_q)\leq d(X_p,X)+d(X,X_q)\leq\epsilon$ car une distance vérifie l'inégalité triangulaire. De manière équivalente d'après la définition de $d$,
+% \begin{prop} 
+%     La convergence en probabilité est \emph{métrisable}: l'application $d$ définie par $d(X,Y)=\Espe[|X-Y|\wedge 1]$ est une distance sur l'ensemble des variables aléatoires (réelles ou vectorielles) et $(X_n)$ converge vers $X$ en probabilité si et seulement si $\lim d(X_n,X)=0$.
+% \end{prop}
+% %=========================
+% 
+% %=========================
+% \begin{proof} 
+% C'est une distance car positive, symétrique, vérifie l'inégalité triangulaire et $d(X,Y)=0$ implique $X=Y$ ps. En utilisant l'inégalité de Markov, pour tout $0<\varepsilon\leq 1$ on a 
+% %-------------------
+% \begin{equation*}
+% \Proba(|X_n-X|\geq \varepsilon)=\Proba(|X_n-X|\wedge 1\geq \varepsilon)\leq \frac{\Espe[|X-Y\wedge 1]}{\varepsilon}=\frac{d(X_n,X)}{\varepsilon}.
+% \end{equation*}
+% %-------------------
+% Réciproquement, pour tout $\varepsilon>0$, on a 
+% %-------------------
+% \begin{align*}
+% d(X_n,X)&=\int_{(|X_n-X|\geq \varepsilon)}|X_n-X|\wedge 1d\Proba+\int_{(|X_n-X|< \varepsilon)}|X_n-X|\wedge 1d\Proba\\
+% &\leq\Proba(|X_n-X|\geq \varepsilon)+\varepsilon.
+% \end{align*}
+% %-------------------
+% Ainsi $\Proba(|X_n-X|\geq \varepsilon)$ tend vers $0$ si et seulement si $d(X_n,X)$ tend vers $0$.
+% \end{proof}
+% %=========================
+% 
+% %=========================
+% \begin{prop} 
+% Soit $(X_n)$ une suite de variables aléatoires et $X$ une variable aléatoire définies sur le même ensemble. Alors $(X_n)$ converge en probabilité vers $X$ si et seulement si de toute suite déterministe croissante d'entier $(n')$ on peut extraire une sous-suite $(n'_k)$ telle que $(X_{n'_k})$ converge vers $X$ ps.
+% \end{prop}
+% %=========================
+% 
+% %=========================
+% \begin{proof} 
+%     \begin{enumerate}
+%         \item  \textit{Condition suffisante}: soit $(n')$ une suite déterministe croissante d'entier et $(n'_k)$ une sous-suite telle que $(X_{n'_k})$ converge vers $X$ ps. En particulier, $(X_{n'_k})$ converge vers $X$ en proba. Ainsi, la suite $(X_n)$ a une unique valeur d'adhérence $X$ pour la convergence en proba, donc $(X_n)$ converge en proba vers $X$ car la convergence en proba est métrisable.
+% 
+%         \item \textit{Condition nécessaire}: la suite converge en probabilité. On regarde $(n'=n)$ (même raisonnement pour toutes les autres). Pour tout $k\geq 1$, soit $n_k$ le plus petit entier tel que $\Proba(|X_{n_k}-X|\geq 1/k)\leq 2^{-k}$, alors $\sum_k\Proba(|X_{n_k}-X|\geq 1/k)<\infty$ et par le lemme de Borel Cantelli $|X_{n_k}-X|\geq 1/k$ ps à partir d'un certain rang. Donc $X_{n_k}$ tend vers $X$ ps.
+%     \end{enumerate}
+% \end{proof}
+% %=========================
+% 
+% Il en résulte que la convergence ps n'est pas métrisable, car sinon elle coïnciderait avec la convergence en proba.
+% 
+% %=========================
+ \begin{prop} 
+ Soit $(X_n)$ une suite de variables aléatoires convergeant ps vers $X$ et $h$ une fonction continue sur $\bbR$. Alors $h(X_n)$ converge presque sûrement vers $h(X)$. En particulier, si $(X_n)$ et $(Y_n)$ sont deux suites de variables aléatoires convergeant presque sûrement vers $X$ et $Y$ respectivement, alors pour tous réels $a$ et $b$ la suite $(aX_n+bY_n)$ converge presque sûrement vers $aX+bY$ et  la suite $(X_nY_n)$ converge presque sûrement vers $XY$.
+ \end{prop}
+ %=========================
+ 
+ %=========================
+ \begin{proof} 
+ La convergence presque sûre correspond à la convergence simple des fonctions de $\Om$ dans $\bbR$ (à un sous-ensemble de mesure nulle près). Les propriétés de la convergence simple sont donc également vraies pour la convergence presque sûre (en remarquant que l'union de deux ensembles de probabilité nulle est de probabilité nulle).
+ \end{proof}
+ %=========================
+ 
+ %=========================
+ \begin{prop} 
+ Soit $(X_n)$ et $(Y_n)$ deux suites de variables aléatoires convergeant en probabilité vers $X$ et $Y$ respectivement, alors
  %-------------------
-\begin{equation*}
-\forall \epsilon>0, \exists n_0, \forall p,q\geq n_0\quad \Proba(|X_p-X_q|\geq \epsilon)\leq \epsilon
-\end{equation*}
-%-------------------
-qui est exactement le critère de Cauchy pour la convergence en probabilité. \\
-Réciproquement, si la suite $(X_n)$ satisfait le critère de Cauchy, en prenant $\epsilon=1/2^k$, on peut construire une suite croissante d'indices $n_k$ tels que
+ \begin{enumerate}
+ \item pour toute fonction continue $h$, on a $h(X_n)$ converge en probabilité vers $h(X)$,
+ \item  tous réels $a$ et $b$ la suite $(aX_n+bY_n)$ converge en probabilité vers $aX+bY$,
+ \item $(X_nY_n)$ converge en probabilité vers $XY$
+ \end{enumerate}
  %-------------------
-\begin{equation*}
-\Proba(|X_{n_k}-X_{n_{k+1}}|\geq 2^{-k})\leq 2^{-k}.
-\end{equation*}
-%-------------------
-On applique alors le lemme de Borel Cantelli aux événements $A_k=(|X_{n_k}-X_{n_{k+1}}|\geq 2^{-k})$ dont la série des probabilités converge : $\Proba(A_k\text{ is})=0$. En passant au complémentaire, on obtient que pour presque tout $\omega$, il existe un entier $k_0(\omega)$ tel que pour tout $k\geq k_0(\omega)$, $|X_{n_k}-X_{n_{k+1}}|\leq 2^{-k}$. Soit alors $\epsilon>0$ et $p,q\geq k_0$. On a
- %-------------------
-\begin{eqnarray*}
-|X_{n_p}-X_{n_{q}}|&\leq&\sum_{k=p}^{q-1}|X_{n_k}-X_{n_{k+1}}|\\
-&\leq&\sum_{k=p}^{q-1}2^{-k}\leq\sum_{k=p}^{\infty}2^{-k}\leq 2^{-p+1}.
-\end{eqnarray*}
-%-------------------
-La suite réelle $(X_{n_k}(\omega)$ est donc de Cauchy pour presque tout $\omega$, donc $(X_{n_k})$ converge ps et en proba vers une variable aléatoire $X$. Dans un espace métrisable, une suite de Cauchy dont une sous-suite converge est une suite convergente. Comme la convergence en probabilité est métrisable, $(X_n)$ converge en probabilité.
-\findemo
+ \end{prop}
+ %=========================
+ 
+ %=========================
+ \begin{proof} 
+     Admis.
+% On extrait des sous-suites qui donnent la convergence ps, et on applique la propriété pour la convergence ps.
+ \end{proof}
+%=========================
+
+% %=========================
+% \begin{theo} 
+% L'espace des variables aléatoires (fonctions mesurables) est complet pour la distance $d$ de la convergence en probabilité : une suite est convergente en probabilité si et seulement si elle est de Cauchy en probabilité.
+% \end{theo}
+% %=========================
+% 
+% %=========================
+% \begin{proof} 
+% On doit montrer qu'une suite converge en probabilité si et seulement si elle est de Cauchy. 
+% Une suite convergente est de Cauchy. En effet, si $(X_n)$ tend vers $X$ en probabilité, alors $d(X_n,X)$ tend vers $0$ et pour tout $\varepsilon>0$, il existe $n_0$ tel que pour tout $p,q\geq n_0$, $d(X_p,X_q)\leq d(X_p,X)+d(X,X_q)\leq\varepsilon$ car une distance vérifie l'inégalité triangulaire. De manière équivalente d'après la définition de $d$,
+%  %-------------------
+% \begin{equation*}
+% \forall \varepsilon>0, \exists n_0, \forall p,q\geq n_0\quad \Proba(|X_p-X_q|\geq \varepsilon)\leq \varepsilon
+% \end{equation*}
+% %-------------------
+% qui est exactement le critère de Cauchy pour la convergence en probabilité. \\
+% Réciproquement, si la suite $(X_n)$ satisfait le critère de Cauchy, en prenant $\varepsilon=1/2^k$, on peut construire une suite croissante d'indices $n_k$ tels que
+%  %-------------------
+% \begin{equation*}
+% \Proba(|X_{n_k}-X_{n_{k+1}}|\geq 2^{-k})\leq 2^{-k}.
+% \end{equation*}
+% %-------------------
+% On applique alors le lemme de Borel Cantelli aux événements $A_k=(|X_{n_k}-X_{n_{k+1}}|\geq 2^{-k})$ dont la série des probabilités converge : $\Proba(A_k\text{ is})=0$. En passant au complémentaire, on obtient que pour presque tout $\omega$, il existe un entier $k_0(\omega)$ tel que pour tout $k\geq k_0(\omega)$, $|X_{n_k}-X_{n_{k+1}}|\leq 2^{-k}$. Soit alors $\varepsilon>0$ et $p,q\geq k_0$. On a
+%  %-------------------
+% \begin{align*}
+% |X_{n_p}-X_{n_{q}}|&\leq\sum_{k=p}^{q-1}|X_{n_k}-X_{n_{k+1}}|\\
+% &\leq \sum_{k=p}^{q-1}2^{-k}\leq\sum_{k=p}^{\infty}2^{-k}\leq 2^{-p+1}.
+% \end{align*}
+% %-------------------
+% La suite réelle $(X_{n_k}(\omega)$ est donc de Cauchy pour presque tout $\omega$, donc $(X_{n_k})$ converge ps et en proba vers une variable aléatoire $X$. Dans un espace métrisable, une suite de Cauchy dont une sous-suite converge est une suite convergente. Comme la convergence en probabilité est métrisable, $(X_n)$ converge en probabilité.
+% \end{proof}
 %=========================
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -429,26 +463,28 @@ On peut définir une notion de convergence associée à la norme $L^p$.
 
 %=========================
 \begin{defi} 
-Soit $0<p<\infty$. On dit que $(X_n)$ converge vers $X$ dans $L^p$ si pour tout $n$, $X_n\in L^p\OFP$, $X\in L^p\OFP$ et $\lim\|X_n-X\|_p=0$.
+    Soit $0<p<\infty$. On dit que $(X_n)$ \emph{converge vers $X$ dans $L^p$} si pour tout $n$, $X_n\in L^p\OFP$, $X\in L^p\OFP$ et $\lim\|X_n-X\|_p=0$.
 \end{defi}
 %=========================
 
 %=========================
-\exe 
+\begin{exem} 
 Soit $\Om=]0,1]$ muni de la tribu des boréliens et de la mesure de Lebesgue. Soit $\alpha>0$ et pour $n\geq 1$
  %-------------------
-\begin{equation*}
+\sld{
+    \begin{equation*}
 X_n(\omega)=\omega^{-\alpha}\1_{]0,1/n]}(\omega).
 \end{equation*}
 %-------------------
 On a que $X_n\in L^p$ dès que $\alpha p< 1$ puisque
  %-------------------
 \begin{equation*}
-\Espe[X_n^p]=\int_0^{1/n}\omega^{-\alpha p}d\omega=[\frac{\omega^{1-\alpha p}}{1-\alpha p}]_0^{1/n}=\frac{1}{1-\alpha p}n^{\alpha p-1}\xrightarrow[n\rightarrow \infty]{} 0,
+    \Espe[X_n^p]=\int_0^{1/n}\omega^{-\alpha p}d\omega=[\frac{\omega^{1-\alpha p}}{1-\alpha p}]_0^{1/n}=\frac{1}{1-\alpha p}n^{\alpha p-1}\xrightarrow[n\rightarrow \infty]{} 0,
 \end{equation*}
 %-------------------
 Donc la suite $(X_n)$ converge vers $0$ dans $L^p$ dès que $\alpha p< 1$.
-\finexe
+}\pl{\rep{6cm}}
+\end{exem}
 %=========================
 
 %=========================
@@ -458,19 +494,21 @@ La convergence dans $L^p$ implique la convergence en probabilité.
 %=========================
 
 %=========================
-\demo 
-C'est une conséquence directe de l'inégalité de Markov
+\begin{proof} 
+    \sld{
+        C'est une conséquence directe de l'inégalité de Markov
  %-------------------
-\begin{equation*}
-\Proba(|X_n-X|\geq \epsilon)=\Proba(|X_n-X|^p\geq \epsilon^p)\leq \Espe[|X_n-X|^p]/\epsilon^p=\|X_n-X\|_p^p/\epsilon^p\rightarrow 0,
-\end{equation*}
+        \begin{equation*}
+            \Proba(|X_n-X|\geq \varepsilon)=\Proba(|X_n-X|^p\geq \varepsilon^p)\leq \Espe[|X_n-X|^p]/\varepsilon^p=\|X_n-X\|_p^p/\varepsilon^p\rightarrow 0,
+        \end{equation*}
 %-------------------
-ce qui prouve le résultat.
-\findemo\\
+        ce qui prouve le résultat.
+    }\pl{\rep{6cm}}
+\end{proof}
 %=========================
 
 %=========================
-\cex 
+\begin{cexem} 
 La réciproque est fausse : en général, ni la convergence ps, ni la convergence en probabilité n'entrainent la convergence dans $L^p$.\\
 Soit $\Om=]0,1]$ muni de la tribu des boréliens et de la mesure de Lebesgue. Soit $\alpha>0$ et pour $n\geq 1$
  %-------------------
@@ -478,7 +516,7 @@ Soit $\Om=]0,1]$ muni de la tribu des boréliens et de la mesure de Lebesgue. So
 X_n(\omega)=\omega^{-\alpha}\1_{]0,1/n]}(\omega).
 \end{equation*}
 %-------------------
-Pour tout $\epsilon\in]0,1[$, $\Proba(|X_n|\geq \epsilon)=1/n$. Donc la suite $(X_n)$ converge en probabilité vers $0$. Mais $X_n\notin L^p$ dès que $\alpha p\geq 1$ puisque
+Pour tout $\varepsilon\in]0,1[$, $\Proba(|X_n|\geq \varepsilon)=1/n$. Donc la suite $(X_n)$ converge en probabilité vers $0$. Mais $X_n\notin L^p$ dès que $\alpha p\geq 1$ puisque
  %-------------------
 \begin{equation*}
 \Espe[X_n^p]=\int_0^{1/n}\omega^{-\alpha p}d\omega=+\infty.
@@ -491,17 +529,17 @@ Soit maintenant $\Om=\bbR$ muni de la tribu des boréliens. Pour tout $n\geq 1$,
 \Proba(X_n=n)=n^{-p}=1-\Proba(X_n=0).
 \end{equation*}
 %-------------------
-Soit $\epsilon>0$. Pour tout $n\geq 1$, $\Proba(|X_n|\geq \epsilon)=n^{-p}$, donc $(X_n)$ converge en probabilité vers $0$.
-De plus, $\sum\Proba(|X_n|\geq \epsilon)<+\infty$ si $p>1$, donc par le lemme de Borel-Cantelli $\Proba(|X_n|\geq \epsilon \ is)=1$, autrement dit en passant au complémentaire ps pour tout $\epsilon>0$, il existe $N$ tel que pour tout $n\geq N$, $|X_n|< \epsilon$ donc on a aussi la convergence ps vers $0$.
+Soit $\varepsilon>0$. Pour tout $n\geq 1$, $\Proba(|X_n|\geq \varepsilon)=n^{-p}$, donc $(X_n)$ converge en probabilité vers $0$.
+De plus, $\sum\Proba(|X_n|\geq \varepsilon)<+\infty$ si $p>1$, donc par le lemme de Borel-Cantelli $\Proba(|X_n|\geq \varepsilon \ is)=1$, autrement dit en passant au complémentaire ps pour tout $\varepsilon>0$, il existe $N$ tel que pour tout $n\geq N$, $|X_n|< \varepsilon$ donc on a aussi la convergence ps vers $0$.
 Mais $\Espe[X_n^p]=n^{-1}n=1$. La suite ne converge donc pas vers $0$ dans $L^p$. 
-\fincex\\
+\end{cexem}
 %=========================
 
 Pour passer de la convergence en probabilité à la convergence dans $L^p$, on introduit la notion d'équi-intégrabilité, ou intégrabilité uniforme.
 
 %=========================
 \begin{defi} 
-Une famille quelconque $(X_i)_{i\in I}$ de variables aléatoires intégrables est équi-intégrable ou uniformément intégrable si
+    Une famille quelconque $(X_i)_{i\in I}$ de variables aléatoires intégrables est \emph{équi-intégrable} ou \emph{uniformément intégrable} si
  %-------------------
 \begin{equation*}
 \lim_{c\rightarrow+\infty}\sup_{i\in I}\int_{(|X_i|>c)}|X_i|d\Proba=0.
@@ -515,7 +553,7 @@ Une famille quelconque $(X_i)_{i\in I}$ de variables aléatoires intégrables es
 La famille $(X_i)_{i\in I}$ de variables aléatoires intégrables est équi-intégrable si et seulement si les deux conditions suivantes sont réalisées
 %-------------------
 \begin{enumerate}
-\item pour tout $\epsilon>0$, il existe $\eta>0$ tel que pour tout $A\in\Tribu$, $\Proba(A)\leq\eta$ implique $\int_A|X_i|d\Proba\leq\epsilon$ pour tout $i\in I$,
+\item pour tout $\varepsilon>0$, il existe $\eta>0$ tel que pour tout $A\in\Tribu$, $\Proba(A)\leq\eta$ implique $\int_A|X_i|d\Proba\leq\varepsilon$ pour tout $i\in I$,
 \item $\sup_{i\in I}\Espe[|X_i|]<\infty$.
 \end{enumerate}
 %-------------------
@@ -523,22 +561,22 @@ La famille $(X_i)_{i\in I}$ de variables aléatoires intégrables est équi-int�
 %=========================
 
 %=========================
-\demo 
-Supposons que la famille est équi-intégrable. Pour tout $\epsilon>0$, il existe $c>0$ tel que 
+\begin{proof} 
+Supposons que la famille est équi-intégrable. Pour tout $\varepsilon>0$, il existe $c>0$ tel que 
 %-------------------
 \begin{equation*}
-\sup_{i\in I}\int_{(|X_i|>c)}|X_i|d\Proba\leq\epsilon/2.
+\sup_{i\in I}\int_{(|X_i|>c)}|X_i|d\Proba\leq\varepsilon/2.
 \end{equation*}
 %-------------------
 Soit $A\in\Tribu$. Alors, pour tout $i$ on a 
 %-------------------
 \begin{equation*}
-\int_A|X_i|d\Proba\leq\int_{A\cap(|X_i|>c)}|X_i|d\Proba+\int_{A\cap(|X_i|\leq c)}|X_i|d\Proba\leq \epsilon/2+c\Proba(A).
+\int_A|X_i|d\Proba\leq\int_{A\cap(|X_i|>c)}|X_i|d\Proba+\int_{A\cap(|X_i|\leq c)}|X_i|d\Proba\leq \varepsilon/2+c\Proba(A).
 \end{equation*}
 %-------------------
-On a donc le premier point pour $\eta=\epsilon/2c$ et le deuxième en prenant $A=\Om$.\\
-Réciproquement, si on a les deux points, soit $M=\sup_{i\in I}\Espe[|X_i|]$, $\epsilon$ et $\eta$ donnés par le premier point. On pose $c_0=M/\eta$. Alors pour tout $c\geq c_0$ et pour tout $i$, l'inégalité de Markov implique $\Proba(|X_i|>c)\leq M/c\leq\eta$. On applique donc le premier point à $A=(|X_i|>c)$ pour chaque $i$ et on obtient $\sup_{i\in I}\int_{(|X_i|>c)}|X_i|d\Proba\leq\epsilon$. D'où la limite.
-\findemo
+On a donc le premier point pour $\eta=\varepsilon/2c$ et le deuxième en prenant $A=\Om$.\\
+Réciproquement, si on a les deux points, soit $M=\sup_{i\in I}\Espe[|X_i|]$, $\varepsilon$ et $\eta$ donnés par le premier point. On pose $c_0=M/\eta$. Alors pour tout $c\geq c_0$ et pour tout $i$, l'inégalité de Markov implique $\Proba(|X_i|>c)\leq M/c\leq\eta$. On applique donc le premier point à $A=(|X_i|>c)$ pour chaque $i$ et on obtient $\sup_{i\in I}\int_{(|X_i|>c)}|X_i|d\Proba\leq\varepsilon$. D'où la limite.
+\end{proof}
 %=========================
 
 %=========================
@@ -554,7 +592,7 @@ Soit $(X_n)$ une suite de variables aléatoires intégrables et $X$ une variable
 %=========================
 
 %=========================
-\demo 
+\begin{proof} 
 $1\Rightarrow 2$ Comme $X_n\xrightarrow{\Proba}X$, on peut en extraire une sous-suite $(X_{n_k})$ qui converge ps vers $X$. 
 \rappel{[Lemme de Fatou]\\
 Soit $(f_n)$ une suite de fonctions mesurables positives et $\mu$ une mesure. Alors
@@ -570,28 +608,28 @@ Le lemme de Fatou et la propriété d'équi-intégrabilité donnent
 \Espe[|X|]=\Espe[\liminf |X_{n_k}|]\leq\liminf\Espe[|X_{n_k}|]\leq\sup\Espe[|X_n|]<\infty.
 \end{equation*}
 %-------------------
-Donc $X$ est intégrable. De plus, pour tout $\epsilon>0$, on a 
+Donc $X$ est intégrable. De plus, pour tout $\varepsilon>0$, on a 
 %-------------------
-\begin{eqnarray*}
-\Espe[|X_n-X|]&=&\int_{(|X_n-X|<\epsilon/3)}|X_n-X|d\Proba+\int_{(|X_n-X|\geq\epsilon/3)}|X_n-X|d\Proba\\
-&\leq&\epsilon/3+\int_{(|X_n-X|\geq\epsilon/3)}|X_n|d\Proba+\int_{(|X_n-X|\geq\epsilon/3)}|X|d\Proba.
-\end{eqnarray*}
+\begin{align*}
+\Espe[|X_n-X|]&=\int_{(|X_n-X|<\varepsilon/3)}|X_n-X|d\Proba+\int_{(|X_n-X|\geq\varepsilon/3)}|X_n-X|d\Proba\\
+&\leq \varepsilon/3+\int_{(|X_n-X|\geq\varepsilon/3)}|X_n|d\Proba+\int_{(|X_n-X|\geq\varepsilon/3)}|X|d\Proba.
+\end{align*}
 %-------------------
-Comme $X$ est intégrable, la famille $(X_n,X)$ est encore équi-intégrable. On applique la proposition précédente. Soit $\eta>0$. Pour $n$ assez grand, on a $\Proba(|X_n-X|\geq\epsilon/3)\leq\eta$ car la suite converge en probabilité. Donc pour tout $n$ assez grand, les deux intégrales ci-dessus sont inférieures à $\epsilon/3$. On obtient $\Espe[|X_n-X|]\leq \epsilon$ pour $n$ assez grand, d'où la convergence de $(X_n)$ vers $X$ dans $L^1$.\\
-Réciproque $2\Rightarrow 1$.  Soit $\epsilon>0$ et $n_0$ tel que pour tout $n\geq n_0$, $\|X_n-X\|_1\leq\epsilon/2$. Comme $X$ et les $X_n$ sont dans $L^1$, la famille finie $(X,X_n,n\leq n_0)$ est équi-intégrable. Donc il existe $\eta$ tel que si $\Proba(A)\leq\eta$ alors
+Comme $X$ est intégrable, la famille $(X_n,X)$ est encore équi-intégrable. On applique la proposition précédente. Soit $\eta>0$. Pour $n$ assez grand, on a $\Proba(|X_n-X|\geq\varepsilon/3)\leq\eta$ car la suite converge en probabilité. Donc pour tout $n$ assez grand, les deux intégrales ci-dessus sont inférieures à $\varepsilon/3$. On obtient $\Espe[|X_n-X|]\leq \varepsilon$ pour $n$ assez grand, d'où la convergence de $(X_n)$ vers $X$ dans $L^1$.\\
+Réciproque $2\Rightarrow 1$.  Soit $\varepsilon>0$ et $n_0$ tel que pour tout $n\geq n_0$, $\|X_n-X\|_1\leq\varepsilon/2$. Comme $X$ et les $X_n$ sont dans $L^1$, la famille finie $(X,X_n,n\leq n_0)$ est équi-intégrable. Donc il existe $\eta$ tel que si $\Proba(A)\leq\eta$ alors
 %-------------------
 \begin{equation*}
-\int_A|X_n|d\Proba\leq\epsilon/2,\quad\int_A|X|d\Proba\leq\epsilon/2
+\int_A|X_n|d\Proba\leq\varepsilon/2,\quad\int_A|X|d\Proba\leq\varepsilon/2
 \end{equation*}
 %-------------------
 pour $n\leq n_0$. Pour $n>n_0$, on a par inégalité triangulaire
 %-------------------
 \begin{equation*}
-\int_A|X_n|d\Proba\leq\int_A|X|d\Proba+\|X_n-X\|_1\leq\epsilon.
+\int_A|X_n|d\Proba\leq\int_A|X|d\Proba+\|X_n-X\|_1\leq\varepsilon.
 \end{equation*}
 %-------------------
 La suite $(X_n)$ vérifie donc les deux points de la proposition (pour le deuxième, $\Espe[|X_n|]\leq\Espe[|X_n-X|]+\Espe[|X|]$), elle est uniformément intégrable. Et on a déjà vu que convergence $L^1$ implique convergence en proba.
-\findemo
+\end{proof}
 %=========================
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -606,205 +644,216 @@ Si $\Espe[|X|]<\infty$, alors $(S_n/n)$ converge ps et dans $L^1$ vers $\Espe[X]
 %=========================
 
 %=========================
-\demo 
+\begin{proof} 
 Remarquons d'abord que la famille $(X_n)$ est équi-intégrable. En effet, elle est dans $L^1$ et 
 %------------------- 
 \begin{equation*}
 \lim_{c\rightarrow+\infty}\sup_{n}\Espe[\1_{(|X_n|>c)}|X_n|]=\lim_{c\rightarrow+\infty}\sup_{n}\Espe[\1_{(|X_1|>c)}|X_1|]=\lim_{c\rightarrow+\infty}\Espe[\1_{(|X_1|>c)}|X_1|]=0
 \end{equation*}
 %-------------------
-puisque toutes les variables ont même loi. Donc pour tout $\epsilon>0$, il existe $\eta>0$ tel que pour tout $A\in \cF$ et $n\in\bbN$, on ait $\Espe[\1_A|X_n|]\leq\epsilon$. On en déduit que 
+puisque toutes les variables ont même loi. Donc pour tout $\varepsilon>0$, il existe $\eta>0$ tel que pour tout $A\in \cF$ et $n\in\bbN$, on ait $\Espe[\1_A|X_n|]\leq\varepsilon$. On en déduit que 
 %-------------------
 \begin{equation*}
-\Espe[\1_A|S_n/n|]\leq n\Espe[\1_A|X_n|/n]=\Espe[\1_A|X_n|]\leq\epsilon.
+\Espe[\1_A|S_n/n|]\leq n\Espe[\1_A|X_n|/n]=\Espe[\1_A|X_n|]\leq\varepsilon.
 \end{equation*}
 %-------------------
 De plus, $\Espe[|S_n|/n]\leq n\Espe[|X_1|]/n\leq \Espe[|X_1|]$ est borné indépendamment de $n$. Donc la famille $S_n/n$ est également équi-intégrable. Ainsi, si on montre la convergence ps, on aura la convergence en proba puis la convergence dans $L^1$ par équi-intégrabilité.\\
 
-Quite à remplacer $X_k$ par $X_k-\Espe[X_k]$, on peut considérer que les $X_k$ sont centrées. Quite également à regarder la convergence coordonnée par coordonnée (ce qui est équivalent à la convergence du vecteur pour la convergence ps) on suppose qu'on est en dimension $1$.\\
-$\bullet$ La première étape de la preuve consiste à prouver le résultat sous l'hypothèse plus forte $\Espe[|X|^4]<\infty$. Dans ce cas, pour tout $n\geq 1$ et $\delta>0$, l'inégalité de Markov donne
+Quitte à remplacer $X_k$ par $X_k-\Espe[X_k]$, on peut considérer que les $X_k$ sont centrées. Quitte également à regarder la convergence coordonnée par coordonnée (ce qui est équivalent à la convergence du vecteur pour la convergence ps) on suppose qu'on est en dimension $1$.\\
+
+\begin{enumerate}
+    \item La première étape de la preuve consiste à prouver le résultat sous l'hypothèse plus forte $\Espe[|X|^4]<\infty$. Dans ce cas, pour tout $n\geq 1$ et $\delta>0$, l'inégalité de Markov donne
 %-------------------
-\begin{equation*}
-\Proba(|S_n|\geq n\delta)\leq\frac{\Espe[S_n^4]}{\delta^4n^4}.
-\end{equation*}
+        \begin{equation*}
+            \Proba(|S_n|\geq n\delta)\leq\frac{\Espe[S_n^4]}{\delta^4n^4}.
+        \end{equation*}
 %-------------------
-On décompose maintenant $\Espe[S_n^4]$. On a 
+        On décompose maintenant $\Espe[S_n^4]$. On a 
 %-------------------
-\begin{eqnarray*}
-S_n^4&=&\big(\sum_{k=1}^nX_k\big)^4\\
-&=&\sum_{i=1}^nX_i\sum_{j=1}^nX_j\sum_{k=1}^nX_k\sum_{l=1}^nX_l\\
-&=&\sum_{i=1}^nX_i^4+4\sum_{1\leq i\neq j\leq n}X_i^3X_j+3\sum_{1\leq i\neq j\leq n}X_i^2X_j^2\\
-&&+6\sum_{1\leq i,j,k\text{ distincts}\leq n}X_iX_jX_k^2+\sum_{1\leq i,j,k,l\text{ distincts}\leq n}X_iX_jX_kX_l.
-\end{eqnarray*}
+        \begin{align*}
+            S_n^4&=\big(\sum_{k=1}^nX_k\big)^4\\
+            &=\sum_{i=1}^nX_i\sum_{j=1}^nX_j\sum_{k=1}^nX_k\sum_{\ell=1}^nX_\ell\\
+            &=\sum_{i=1}^nX_i^4+4\sum_{1\leq i\neq j\leq n}X_i^3X_j+3\sum_{1\leq i\neq j\leq n}X_i^2X_j^2\\
+            & \qquad+6\sum_{1\leq i,j,k\text{ distincts}\leq n}X_iX_jX_k^2+\sum_{1\leq i,j,k,\ell\text{ distincts}\leq n}X_iX_jX_kX_\ell.
+        \end{align*}
 %-------------------
-En utilisant la linéarité de l'espérance, et le fait que les $X_i$ sont indépendants, centrés et de même loi, on obtient
+        En utilisant la linéarité de l'espérance, et le fait que les $X_i$ sont indépendants, centrés et de même loi, on obtient
 %-------------------
-\begin{eqnarray*}
-\Espe[S_n^4]&=&\sum_{i=1}^n\Espe[X_i^4]+4\sum_{1\leq i\neq j\leq n}\Espe[X_i^3]\Espe[X_j]+3\sum_{1\leq i\neq j\leq n}\Espe[X_i^2]\Espe[X_j^2]\\
-&&+6\sum_{1\leq i,j,k\text{ distincts}\leq n}\Espe[X_i]\Espe[X_j]\Espe[X_k^2]+\sum_{1\leq i,j,k,l\text{ distincts}\leq n}\Espe[X_i]\Espe[X_j]\Espe[X_k]\Espe[X_l]\\
-&=&n\Espe[X^4]+0+3n(n-1)\Espe[X^2]^2+0+0.
-\end{eqnarray*}
+        \begin{align*}
+            \Espe[S_n^4]&=\sum_{i=1}^n\Espe[X_i^4]+4\sum_{1\leq i\neq j\leq n}\Espe[X_i^3]\Espe[X_j]+3\sum_{1\leq i\neq j\leq n}\Espe[X_i^2]\Espe[X_j^2]\\
+            & \qquad+6\sum_{1\leq i,j,k\text{ distincts}\leq n}\Espe[X_i]\Espe[X_j]\Espe[X_k^2]+\sum_{1\leq i,j,k,\ell\text{ distincts}\leq n}\Espe[X_i]\Espe[X_j]\Espe[X_k]\Espe[X_\ell]\\
+            &=n\Espe[X^4]+0+3n(n-1)\Espe[X^2]^2+0+0.
+        \end{align*}
 %-------------------
-On obtient donc 
+        On obtient donc 
 %-------------------
-\begin{equation*}
-\Proba(|S_n|\geq n\delta)\leq\frac{\Espe[n\Espe[X^4]+3n(n-1)\Espe[X^2]^2]}{\delta^4n^4},
-\end{equation*}
+        \begin{equation*}
+            \Proba(|S_n|\geq n\delta)\leq\frac{n\Espe[X^4]+3n(n-1)\Espe[X^2]^2}{\delta^4n^4},
+        \end{equation*}
 %-------------------
-qui est le terme générique d'une série convergente. Le lemme de Borel Cantelli donne donc la convergence ps de $(S_n/n)$ vers $0$.\\
-$\bullet$ Deuxième étape : cas général. Soit $\epsilon>0$. Pour tout $i\geq 1$, il existe des variables aléatoires $Y_i$ étagées, centrées, indépendantes et de même loi telles que $\Espe[|X_i-Y_i|]\leq\epsilon$, par définition de l'intégrale de Lebesgue. Soit $T_n=\sum_{k=1}^nY_k$. Alors on a 
+        qui est le terme générique d'une série convergente. Le lemme de Borel Cantelli donne donc la convergence ps de $(S_n/n)$ vers $0$.\\
+    \item Deuxième étape : cas général. Soit $\varepsilon>0$. Pour tout $i\geq 1$, il existe des variables aléatoires $Y_i$ étagées, centrées, indépendantes et de même loi telles que $\Espe[|X_i-Y_i|]\leq\varepsilon$, par définition de l'intégrale de Lebesgue. Soit $T_n=\sum_{k=1}^nY_k$. Alors on a 
  %-------------------
-\begin{equation*}
-\frac{1}{n}|S_n|\leq \frac{1}{n}\sum_{i=1}^n|X_i-Y_i|+\frac{1}{n}|T_n|.
-\end{equation*}
+        \begin{equation*}
+            \frac{1}{n}|S_n|\leq \frac{1}{n}\sum_{i=1}^n|X_i-Y_i|+\frac{1}{n}|T_n|.
+        \end{equation*}
 %-------------------
-Les variables $Y_i$ sont étagées donc bornées, elles vérifient donc le premier point. On a ainsi $T_n/n$ qui tend vers $0$. Il suffit donc de regarder la moyenne des différences $|X_i-Y_i|$. Soit $Z_i=|X_i-Y_i|$. On sait que le variables $(Z_i)$ sont indépendantes, de même loi, intégrables, positives et vérifient $\Espe[Z_i]\leq\epsilon$ pour tout $i$. On veut examiner $\limsup\sum_{k=1}^nZ_k/n$. On utilise un argument dit de bloc : on va découper selon les valeurs de $n$ avec une partition en puissances de $2$ et minorer différemment sur chaque bloc. Soit $k\geq 0$ et $\delta>0$. On a
+        Les variables $Y_i$ sont étagées donc bornées, elles vérifient donc le premier point. On a ainsi $T_n/n$ qui tend vers $0$. Il suffit donc de regarder la moyenne des différences $|X_i-Y_i|$. Soit $Z_i=|X_i-Y_i|$. On sait que le variables $(Z_i)$ sont indépendantes, de même loi, intégrables, positives et vérifient $\Espe[Z_i]\leq\varepsilon$ pour tout $i$. On veut examiner $\limsup\sum_{k=1}^nZ_k/n$. On utilise un argument dit de bloc : on va découper selon les valeurs de $n$ avec une partition en puissances de $2$ et minorer différemment sur chaque bloc. Soit $k\geq 0$ et $\delta>0$. On a
 %-------------------
-\begin{eqnarray*}
-\lefteqn{\Proba(\max_{2^k<n\leq 2^{k+1}}\frac{1}{n}\sum_{i=1}^nZ_i\geq 2\Espe[1]+\delta)}\\
-&\leq&\Proba(\exists i\leq 2^{k+1}, Z_i>2^k)+\Proba(\max_{2^k<n\leq 2^{k+1}}\frac{1}{n}\sum_{i=1}^nZ_i\1_{[0,2^k]}(Z_i)\geq 2\Espe[Z_1]+\delta)\\
-&=&A_k+B_k,
-\end{eqnarray*}
+        \begin{align*}
+            \Proba\bigg(\max_{2^k<n\leq 2^{k+1}}&\frac{1}{n}\sum_{i=1}^nZ_i\geq 2\Espe[Z_1]+\delta\bigg)\\
+            &\leq \Proba(\exists i\leq 2^{k+1}, Z_i>2^k)+\Proba(\max_{2^k<n\leq 2^{k+1}}\frac{1}{n}\sum_{i=1}^nZ_i\1_{[0,2^k]}(Z_i)\geq 2\Espe[Z_1]+\delta)\\
+            &= A_k+B_k,
+        \end{align*}
 %-------------------
-car soit tous les $Z_i$ sont inférieurs à $2^k$, soit il y en a au moins un qui est supérieur. D'une part, en majorant l'union sur les $i\leq 2^{k+1}$ par la somme, on a
+        car soit tous les $Z_i$ sont inférieurs à $2^k$, soit il y en a au moins un qui est supérieur. D'une part, en majorant l'union sur les $i\leq 2^{k+1}$ par la somme, on a
 %-------------------
-\begin{eqnarray*}
-A_k&=&\Proba(\exists i\leq 2^{k+1}, Z_i>2^k)\\
-&\leq&2^{k+1}\Proba(Z_1>2^k)\\
-&=&4\times2^{k-1}\Proba(Z_1>2^k)\\
-&\leq& 4\int_{2^{k-1}}^{2^k}\Proba(Z_1>t)dt.
-\end{eqnarray*}
+        \begin{align*}
+            A_k= \Proba(\exists i\leq 2^{k+1}, Z_i>2^k)
+            &\leq 2^{k+1}\Proba(Z_1>2^k)\\
+            &=4\times2^{k-1}\Proba(Z_1>2^k)\\
+            &\leq 4\int_{2^{k-1}}^{2^k}\Proba(Z_1>t)dt.
+        \end{align*}
 %-------------------
-D'autre part, en utilisant $2^k<n\leq 2^{k+1}$ et la positivité des $Z_i$, on obtient
+        D'autre part, en utilisant $2^k<n\leq 2^{k+1}$ et la positivité des $Z_i$, on obtient
 %-------------------
-\begin{eqnarray*}
-B_k
-&\leq&\Proba(\sum_{i=1}^{2^{k+1}}Z_i\1_{[0,2^k]}(Z_i)\geq 2^{k+1}\Espe[Z_1]+\delta2^k)\\
-&\leq&\Proba(\sum_{i=1}^{2^{k+1}}Z_i\1_{[0,2^k]}(Z_i)\geq 2^{k+1}\Espe[Z_1\1_{[0,2^k]}(Z_1)]+\delta2^k)\\
-&\leq&\Proba(\sum_{i=1}^{2^{k+1}}Z_i\1_{[0,2^k]}(Z_i)- \Espe[Z_i\1_{[0,2^k]}(Z_i)]\geq\delta2^k)\\
-&\leq&\Proba(\big|\sum_{i=1}^{2^{k+1}}Z_i\1_{[0,2^k]}(Z_i)- \Espe[Z_i\1_{[0,2^k]}(Z_i)]\big|\geq\delta2^k)\\
-\end{eqnarray*}
+        \begin{align*}
+            B_k
+            &\leq\Proba\bigg(\sum_{i=1}^{2^{k+1}}Z_i\1_{[0,2^k]}(Z_i)\geq 2^{k+1}\Espe[Z_1]+\delta2^k\bigg)\\
+            &\leq\Proba\bigg(\sum_{i=1}^{2^{k+1}}Z_i\1_{[0,2^k]}(Z_i)\geq 2^{k+1}\Espe[Z_1\1_{[0,2^k]}(Z_1)]+\delta2^k\bigg)\\
+            &\leq\Proba\bigg(\sum_{i=1}^{2^{k+1}}Z_i\1_{[0,2^k]}(Z_i)- \Espe[Z_i\1_{[0,2^k]}(Z_i)]\geq\delta2^k\bigg)\\
+            &\leq\Proba\bigg(\big|\sum_{i=1}^{2^{k+1}}Z_i\1_{[0,2^k]}(Z_i)- \Espe[Z_i\1_{[0,2^k]}(Z_i)]\big|\geq\delta2^k\bigg)\\
+        \end{align*}
 %-------------------
-puisque $\Espe[Z_1]\geq \Espe[Z_1\1_{[0,2^k]}(Z_1)]$.
-On utilise maintenant l'inégalité de Tchébychev 
+        puisque $\Espe[Z_1]\geq \Espe[Z_1\1_{[0,2^k]}(Z_1)]$.
+        On utilise maintenant l'inégalité de Tchébychev 
 %-------------------
-\begin{eqnarray*}
-B_k
-&\leq&\frac{1}{\delta^22^{2k}}2^{k+1}\Var[Z_1^2\1_{[0,2^k]}(Z_1)]\\
-&\leq&\frac{1}{\delta^22^{k}}2\Espe[Z_1^2\1_{[0,2^k]}(Z_1)].
-\end{eqnarray*}
+        \begin{align*}
+            B_k
+            &\leq\frac{1}{\delta^22^{2k}}2^{k+1}\Var[Z_1^2\1_{[0,2^k]}(Z_1)]\\
+            &\leq\frac{1}{\delta^22^{k}}2\Espe[Z_1^2\1_{[0,2^k]}(Z_1)].
+        \end{align*}
 %-------------------
-On a ainsi obtenu
+        On a ainsi obtenu
 %-------------------
-\begin{eqnarray*}
-{\Proba(\max_{2^k<n\leq 2^{k+1}}\frac{1}{n}\sum_{i=1}^nZ_i\geq 2\Espe[1]+\delta)}
-&\leq&4\int_{2^{k-1}}^{2^k}\Proba(Z_1>t)dt+\frac{1}{\delta^22^{k}}2\Espe[Z^2\1_{[0,2^k]}(Z_1)].
-\end{eqnarray*}
+        \[
+            {\Proba\bigg(\max_{2^k<n\leq 2^{k+1}}\frac{1}{n}\sum_{i=1}^nZ_i\geq 2\Espe[Z_1]+\delta\bigg)}
+            &\leq 4\int_{2^{k-1}}^{2^k}\Proba(Z_1>t)dt+\frac{1}{\delta^22^{k}}2\Espe[Z^2\1_{[0,2^k]}(Z_1)].
+        \]
 %-------------------
-On somme maintenant ces inégalités sur $k$. D'une part
+        On somme maintenant ces inégalités sur $k$. D'une part
 %-------------------
-\begin{equation*}
-\sum_{k\geq 0}\int_{2^{k-1}}^{2^k}\Proba(Z_1>t)dt\leq \int_{0}^{\infty}\Proba(Z_1>t)dt=\Espe[Z_1],
-\end{equation*}
+        \begin{equation*}
+            \sum_{k\geq 0}\int_{2^{k-1}}^{2^k}\Proba(Z_1>t)dt\leq \int_{0}^{\infty}\Proba(Z_1>t)dt=\Espe[Z_1],
+        \end{equation*}
 %-------------------
-d'autre part
+        d'autre part
 %-------------------
-\begin{eqnarray*}
-\lefteqn{\sum_{k\geq 0}2^{-k}\Espe[Z_1^2\1_{[0,2^k]}(Z_1)]}\\
-&=&\Espe[Z_1^2\sum_{k\geq 0}2^{-k}\1_{[0,2^k]}(Z_1)]\\
-&=&\Espe[\sum_{\ell\geq 0} (Z_1^2\sum_{k\geq 0}2^{-k}\1_{[0,2^k]}(Z_1))\1_{Z_1\in]2^{\ell},2^{\ell+1}]}+(Z_1^2\sum_{k\geq 0}2^{-k}\1_{[0,2^k]}(Z_1))\1_{Z_1\in[0,1]}].
-\end{eqnarray*}
+        \begin{align*}
+            \sum_{k\geq 0}2^{-k}\Espe\bigg[Z_1^2\1_{[0,2^k]}(Z_1)\bigg]
+            &= \Espe\bigg[Z_1^2\sum_{k\geq 0}2^{-k}\1_{[0,2^k]}(Z_1)\bigg]\\
+    &= \Espe\bigg[\sum_{\ell\geq 0} (Z_1^2\sum_{k\geq 0}2^{-k}\1_{[0,2^k]}(Z_1))\1_{Z_1\in]2^{\ell},2^{\ell+1}]}\\
+    & \qquad \qquad +(Z_1^2\sum_{k\geq 0}2^{-k}\1_{[0,2^k]}(Z_1))\1_{Z_1\in[0,1]}\bigg].
+\end{align*}
 %-------------------
 Pour le premier terme, on a
 %-------------------
-\begin{eqnarray*}
+\begin{align*}
 \sum_{\ell\geq 0} (Z_1^2\sum_{k\geq 0}2^{-k}\1_{[0,2^k]}(Z_1))\1_{Z_1\in]2^{\ell},2^{\ell+1}]}
-&\leq&\sum_{\ell\geq 0}\1_{Z_1\in]2^{\ell},2^{\ell+1}]}(2^{2\ell+2}\sum_{k\geq \ell+1}2^{-k}\1_{[0,2^k]}(Z_1))\\
-&\leq &\sum_{\ell\geq 0}\1_{Z_1\in]2^{\ell},2^{\ell+1}]}(2^{2\ell+2}2^{-\ell})\\
-&= &4\sum_{\ell\geq 0}\1_{Z_1\in]2^{\ell},2^{\ell+1}]}(2^{\ell})\\
-&\leq&4Z_1\sum_{\ell\geq 0}\1_{Z_1\in]2^{\ell},2^{\ell+1}]}\\
-\end{eqnarray*}
+&\leq \sum_{\ell\geq 0}\1_{Z_1\in]2^{\ell},2^{\ell+1}]}(2^{2\ell+2}\sum_{k\geq \ell+1}2^{-k}\1_{[0,2^k]}(Z_1))\\
+&\leq \sum_{\ell\geq 0}\1_{Z_1\in]2^{\ell},2^{\ell+1}]}(2^{2\ell+2}2^{-\ell})\\
+&= 4\sum_{\ell\geq 0}\1_{Z_1\in]2^{\ell},2^{\ell+1}]}(2^{\ell})\\
+&\leq 4Z_1\sum_{\ell\geq 0}\1_{Z_1\in]2^{\ell},2^{\ell+1}]}\\
+\end{align*}
 %-------------------
 Pour le deuxième terme
 %-------------------
-\begin{eqnarray*}
+\begin{align*}
 Z_1^2\sum_{k\geq 0}2^{-k}\1_{[0,2^k]}(Z_1))\1_{Z_1\in[0,1]}
-&= &Z_1^2(\sum_{k\geq 0}2^{-k})\1_{Z_1\in[0,1]}\\
-&= &2Z_1^2\1_{Z_1\in[0,1]}\\
-&\leq & 2Z_1\1_{Z_1\in[0,1]}\\
-&\leq & 4Z_1\1_{Z_1\in[0,1]}.
-\end{eqnarray*}
+&= Z_1^2(\sum_{k\geq 0}2^{-k})\1_{Z_1\in[0,1]}\\
+&= 2Z_1^2\1_{Z_1\in[0,1]}\\
+&\leq  2Z_1\1_{Z_1\in[0,1]}\\
+&\leq  4Z_1\1_{Z_1\in[0,1]}.
+\end{align*}
 %-------------------
 Donc en recollant les deux termes
 %-------------------
 \begin{equation*}
-\sum_{k\geq 0}2^{-k}\Espe[Z_1^2\1_{[0,2^k]}(Z_1)]\leq 4\Espe[Z_1].
+    \sum_{k\geq 0}2^{-k}\Espe[Z_1^2\1_{[0,2^k]}(Z_1)]\leq 4\Espe[Z_1].
 \end{equation*}
 %-------------------
 Ainsi, on obtient 
 %-------------------
-\begin{eqnarray*}
-\sum_k\Proba(\max_{2^k<n\leq 2^{k+1}}\frac{1}{n}\sum_{i=I}^nZ_i\geq 2\Espe[Z_1]+\delta)
-\leq 4(1+2\delta^{-2})\Espe[Z].
-\end{eqnarray*}
+\[
+    \sum_k\Proba\bigg(\max_{2^k<n\leq 2^{k+1}}\frac{1}{n}\sum_{i=I}^nZ_i\geq 2\Espe[Z_1]+\delta\bigg)
+    \leq 4(1+2\delta^{-2})\Espe[Z].
+\]
 %-------------------
 La série converge, donc le lemme de Borel Cantelli donne presque sûrement pour $k$ assez grand
 %-------------------
-\begin{eqnarray*}
-\max_{2^k<n\leq 2^{k+1}}\frac{1}{n}\sum_{i=I}^nZ_i< 2\Espe[Z]+\delta,
-\end{eqnarray*}
+\[
+    \max_{2^k<n\leq 2^{k+1}}\frac{1}{n}\sum_{i=I}^nZ_i< 2\Espe[Z]+\delta,
+\]
 %-------------------
 et puisque $\delta$ est arbitraire, on en déduit la limite ps
 %-------------------
-\begin{eqnarray*}
-\limsup_{n\rightarrow\infty}\frac{1}{n}\sum_{i=I}^nZ_i\leq 2\Espe[Z].
-\end{eqnarray*}
+\[
+    \limsup_{n\rightarrow\infty}\frac{1}{n}\sum_{i=I}^nZ_i\leq 2\Espe[Z].
+\]
+\end{enumerate}
 %-------------------
 Si on revient maintenant à notre démonstration, on a 
  %-------------------
-\begin{eqnarray*}
-\limsup_{n\rightarrow\infty}\frac{1}{n}|S_n|&\leq& \limsup_{n\rightarrow\infty}\frac{1}{n}\sum_{k=1}^n|X_i-Y_i|+\limsup_{n\rightarrow\infty}\frac{1}{n}|T_n|\\
-&\leq&2\Espe[|X-Y|]\leq2\epsilon.
-\end{eqnarray*}
+\begin{align*}
+\limsup_{n\rightarrow\infty}\frac{1}{n}|S_n|&\leq \limsup_{n\rightarrow\infty}\frac{1}{n}\sum_{k=1}^n|X_i-Y_i|+\limsup_{n\rightarrow\infty}\frac{1}{n}|T_n|\\
+&\leq2\Espe[|X-Y|]\leq2\varepsilon.
+\end{align*}
 %-------------------
-On a la conclusion voulue puisque $\epsilon$ est arbitraire.
-\findemo\\
+On a la conclusion voulue puisque $\varepsilon$ est arbitraire.
+\end{proof}
 %=========================
 
 %=========================-
-\exe 
+\begin{exem} 
 Soit $(X_n)$ une suite de variables aléatoires indépendantes de même loi de Bernoulli de paramètre $p$. On pose $S_n=\sum_{k=1}^n X_k$. On a déjà vu que $S_n/n$ converge en probabilité vers $p$, on a maintenant la convergence presque sure puisque les variables de Bernouilli sont intégrables. Une façon de trouver une valeur approchée du paramètre $p$ est donc de calculer $S_n/n$ pour $n$ assez grand.
-\finexe
+\end{exem}
 %=========================
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Application de la loi des grands nombres à l'estimation ponctuelle}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Pour \'etudier un certain caract\`ere d'une population donn\'ee (taille des Fran\c cais, poids des plaques de chocolat d'une usine, intentions de vote), on fait l'hypoth\`ese que ce caract\`ere suit une certaine loi de probabilit\'e $\Proba_X$.\\
+Pour étudier un certain caractère d'une population donnée (taille des Français, poids des plaques de chocolat d'une usine, intentions de vote), on fait l'hypothèse que ce caractère suit une certaine loi de probabilité $\Proba_X$.
 
 %=========================
 \begin{defi}
-On appelle \emph{\'echantillon al\'eatoire} de taille $n$ de la loi $\Proba_X$ une suite $(X_1,\ldots, X_n)$ de $n$ variables al\'eatoire ind\'ependantes identiquement distribu\'ees de loi $\Proba_X$. On appelle \emph{\'echantillon} une r\'ealisation particuli\`ere d'un \'echantillon al\'eatoire: $(x_1,\ldots,x_n)=(X_1(\omega),\ldots,X_n(\omega))$.
+On appelle \emph{échantillon aléatoire} de taille $n$ de la loi $\Proba_X$ une suite $(X_1,\ldots, X_n)$ de $n$ variables aléatoires indépendantes identiquement distribuées de loi $\Proba_X$. On appelle \emph{échantillon} une réalisation particulière d'un échantillon aléatoire: $(x_1,\ldots,x_n)=(X_1(\omega),\ldots,X_n(\omega))$.
 \end{defi}
 %=========================
 
-Le travail du statisticien ou de la statisticienne est de retrouver la loi $\Proba_X$ ou certaines de ses caract\'eristiques, \`a partir d'un ou plusieurs \'echantillons. En estimation paramétrique, étant donn\'e un param\`etre inconnu $\theta$ (proportion, moyenne, variance, \ldots) de la loi $\Proba_X$, on cherche \`a donner une valeur num\'erique pour $\theta$ \`a partir d'un \'echantillon.
+Le travail du statisticien ou de la statisticienne est de retrouver la loi $\Proba_X$ ou certaines de ses caractéristiques, à partir d'un ou plusieurs échantillons. En estimation paramétrique, étant donné un paramètre inconnu $\theta$ (proportion, moyenne, variance, \ldots) de la loi $\Proba_X$, on cherche à donner une valeur numérique pour $\theta$ à partir d'un échantillon.
 
 %=========================
 \begin{defi}
-Un \emph{estimateur} $T_n$ du param\`etre $\theta$ associ\'e \`a un \'echantillon al\'eatoire $(X_1,\ldots, X_n)$ de taille $n$ est une fonction du vecteur al\'eatoire $(X_1,\ldots, X_n)$
+Un \emph{estimateur} $T_n$ du paramètre $\theta$ associé à un échantillon aléatoire $(X_1,\ldots, X_n)$ de taille $n$ est une fonction du vecteur aléatoire $(X_1,\ldots, X_n)$
  %-------------------
 \begin{equation*}
 T_n=h(X_1,\ldots, X_n).
 \end{equation*}
  %-------------------
-L'\emph{erreur d'estimation} est la diff\'erence entre l'estimateur $T_n$ et le param\`etre \`a estimer $\theta$. C'est la variable al\'eatoire $T_n-\theta$.
+L'\emph{erreur d'estimation} est la différence entre l'estimateur $T_n$ et le paramètre à estimer $\theta$. C'est la variable aléatoire $T_n-\theta$.
 L'\emph{erreur quadratique moyenne} est le moment d'ordre 2 de l'erreur d'estimation: $\Espe[(T_n-\theta)^2].$
 \end{defi}
 %=========================
 
+% \begin{exem}\label{exem.vote}
+%     Avant une élection, un institut de sondage cherche à estimer la proportion de personnes susceptibles de voter pour un candidat donné. On interroge $n$ personnes à ce propos, et on note $X_i$ l'indicatrice de l'événement ``\textit{la $i$-ème personne va voter pour le candidat}'', $i_1,\cdots,n$. On modélise les $X_i$ par des Bernoulli de paramètre $0<p<1$ indépendantes. On cherche donc à estimer $p$ et on pose 
+%     \[
+%         \hat p_n = \frac 1 n \left( X_1 + \cdots + X_n \right).
+%     \]
+% \end{exem}
+
 %=========================
-\begin{prop} Si $T_n$ est de carré intégrable, l'erreur quadratique se d\'ecompose en un terme de \emph{biais} et un terme de variance:
+\begin{prop} Si $T_n$ est de carré intégrable, l'erreur quadratique se décompose en un terme de \emph{biais} et un terme de variance:
  %-------------------
 \begin{equation*}
 \Espe[(T_n-\theta)^2]=(\Espe[T_n]-\theta)^2+\Var(T_n).
@@ -814,31 +863,31 @@ L'\emph{erreur quadratique moyenne} est le moment d'ordre 2 de l'erreur d'estima
 %=========================
 
 %=========================
-\demo 
+\begin{proof} 
 On a 
 %-------------------
-\begin{eqnarray*}
+\begin{align*}
 \Espe[(T_n-\theta)^2]
-&=&\Espe[(T_n-\Espe[T_n]+\Espe[T_n]-\theta)^2]\\
-&=&\Espe[(T_n-\Espe[T_n])^2]+(\Espe[T_n]-\theta)^2+2(\Espe[T_n]-\theta)\Espe[T_n-\Espe[T_n]]\\
-&=&\Var(T_n)+(\Espe[T_n]-\theta)^2+0,
-\end{eqnarray*}
+&=\Espe[(T_n-\Espe[T_n]+\Espe[T_n]-\theta)^2]\\
+&=\Espe[(T_n-\Espe[T_n])^2]+(\Espe[T_n]-\theta)^2+2(\Espe[T_n]-\theta)\Espe[T_n-\Espe[T_n]]\\
+&=\Var(T_n)+(\Espe[T_n]-\theta)^2+0,
+\end{align*}
  %-------------------
  d'où le résultat.
-\findemo\\
+\end{proof}
 %=========================
 
-Plus l'erreur quadratique sera faible, plus l'estimateur sera consid\'er\'e comme satisfaisant.
+Plus l'erreur quadratique sera faible, plus l'estimateur sera considéré comme satisfaisant.
 
 %=========================
 \begin{defi}
-Un estimateur est dit \emph{centr\'e} ou \emph{sans biais} si $\mathbb{E}[T_n]=\theta$. Un estimateur est \emph{asymptotiquement sans biais} si 
+Un estimateur est dit \emph{centré} ou \emph{sans biais} si $\mathbb{E}[T_n]=\theta$. Un estimateur est \emph{asymptotiquement sans biais} si 
  %-------------------
 \begin{equation*}
 \lim_{n\rightarrow\infty}\mathbb{E}[T_n]=\theta.
 \end{equation*}
  %-------------------
-Un estimateur est dit \emph{convergent} s'il converge en probabilit\'e vers $\theta$:
+Un estimateur est dit \emph{convergent} s'il converge en probabilité vers $\theta$:
  %-------------------
 \begin{equation*}
 \forall\varepsilon>0,\quad \lim_{n\rightarrow+\infty}\mathbb{P}(|T_n-\theta|\geq\varepsilon)=0.
@@ -847,16 +896,20 @@ Un estimateur est dit \emph{convergent} s'il converge en probabilit\'e vers $\th
 \end{defi}
 %=========================
 
+% \begin{exem}
+%     Dans l'exemple \ref{exem.vote}, la moyenne empirique est un estimateur sans biais: $\Espe(\hat p_n) = p$.
+% \end{exem}
+
 %=========================
-\exe
-Soit $(X_1,\ldots,X_n)$ un \'echantillon al\'eatoire de taille $n$.
+\begin{exem}
+Soit $(X_1,\ldots,X_n)$ un échantillon aléatoire de taille $n$.
 La moyenne empirique
  %-------------------
 \begin{equation*}
 \overline{X}_n=\frac{X_1+\cdots+X_n}{n}
 \end{equation*}
  %-------------------
-est un estimateur sans biais de l'esp\'erance car $\mathbb{E}[\overline{X}_n]=\mathbb{E}[X_1]$. C'est un es\-ti\-ma\-teur convergent d'apr\`es la loi des grands nombres.\\
+est un estimateur sans biais de l'espérance car $\mathbb{E}[\overline{X}_n]=\mathbb{E}[X_1]$. C'est un es\-ti\-ma\-teur convergent d'après la loi des grands nombres.
 
 La variance empirique
  %-------------------
@@ -864,16 +917,16 @@ La variance empirique
 \overline{V}_n=\frac{1}{n}\sum_{i=1}^n(X_i-\overline{X}_n)^2
 \end{equation*}
  %-------------------
-est un estimateur biais\'e de la variance car $\mathbb{E}[\overline{V}_n]=\frac{n}{n-1}\Var(X_1)$.
+est un estimateur biaisé de la variance car $\mathbb{E}[\overline{V}_n]=\frac{n}{n-1}\Var(X_1)$.
 En effet, on a
 %-------------------
-\begin{eqnarray*}
+\begin{align*}
 \mathbb{E}[\overline{V}_n]
-&=&\frac{1}{n}\sum_{i=1}^n\mathbb{E}[(X_i-\overline{X}_n)^2]\\
-&=&\frac{1}{n}\sum_{i=1}^n\mathbb{E}[(X_i-\Espe[X_i]+\Espe[X_i]-\overline{X}_n)^2]\\
-&=&\frac{1}{n}\sum_{i=1}^n\mathbb{E}[(X_i-\Espe[X_i])^2]+\Espe[(\Espe[X_i]-\overline{X}_n)^2]+2\mathbb{E}[(X_i-\Espe[X_i])(\Espe[X_i]-\overline{X}_n)]\\
-&=&\Var(X_1)+\Var(\overline{X}_n)-\frac{2}{n}\sum_{i=1}^n\Cov(X_i,\overline{X}_n).
-\end{eqnarray*}
+&=\frac{1}{n}\sum_{i=1}^n\mathbb{E}[(X_i-\overline{X}_n)^2]\\
+&=\frac{1}{n}\sum_{i=1}^n\mathbb{E}[(X_i-\Espe[X_i]+\Espe[X_i]-\overline{X}_n)^2]\\
+&=\frac{1}{n}\sum_{i=1}^n\mathbb{E}[(X_i-\Espe[X_i])^2]+\Espe[(\Espe[X_i]-\overline{X}_n)^2]+2\mathbb{E}[(X_i-\Espe[X_i])(\Espe[X_i]-\overline{X}_n)]\\
+&=\Var(X_1)+\Var(\overline{X}_n)-\frac{2}{n}\sum_{i=1}^n\Cov(X_i,\overline{X}_n).
+\end{align*}
  %-------------------
 Or on a par indépendance
 %-------------------
@@ -885,21 +938,21 @@ Or on a par indépendance
  %-------------------
  et
 %-------------------
-\begin{eqnarray*}
+\begin{align*}
 \Cov(X_i,\overline{X}_n)
-&=&\Espe[X_i\overline{X}_n]-\Espe[X_1]^2\\
-&=&\frac{n-1}{n}\Espe[X_1]^2+\frac{1}{n}\Espe[X_1^2]-\Espe[X_1]^2\\
-&=&\frac{1}{n}\Var(X_1),
-\end{eqnarray*}
+&=\Espe[X_i\overline{X}_n]-\Espe[X_1]^2\\
+&=\frac{n-1}{n}\Espe[X_1]^2+\frac{1}{n}\Espe[X_1^2]-\Espe[X_1]^2\\
+&=\frac{1}{n}\Var(X_1),
+\end{align*}
 %-------------------
 Donc finalement on a bien
 %-------------------
-\begin{eqnarray*}
+\begin{align*}
 \mathbb{E}[\overline{V}_n]
-&=&\Var(X_1)+\Var(\overline{X}_n)-\frac{2}{n}\sum_{i=1}^n\Cov(X_i,\overline{X}_n)\\
-&=&\Var(X_1)+\frac{1}{n}\Var(X_1)-\frac{2}{n}\Var(X_1)\\
-&=&\frac{n}{n-1}\Var(X_1)
-\end{eqnarray*}
+&=\Var(X_1)+\Var(\overline{X}_n)-\frac{2}{n}\sum_{i=1}^n\Cov(X_i,\overline{X}_n)\\
+&=\Var(X_1)+\frac{1}{n}\Var(X_1)-\frac{2}{n}\Var(X_1)\\
+&=\frac{n}{n-1}\Var(X_1)
+\end{align*}
  %-------------------
 Cependant cet estimateur est asymptotiquement sans biais et convergent. 
 On utilise plutôt sa version sans biais
@@ -908,11 +961,10 @@ On utilise plutôt sa version sans biais
 {S}_n^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\overline{X}_n)^2
 \end{equation*}
  %-------------------
-\finexe\\
+\end{exem}
 %=========================
 
 On va voir dans le chapitre suivant comment évaluer la précision de ces estimateurs.
 
-\newpage
 %
 

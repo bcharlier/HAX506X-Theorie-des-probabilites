@@ -37,6 +37,7 @@
 \usepackage[caption=false]{subfig}
 \usepackage{xcolor,colortbl}
 \usepackage{diagbox,calc,soul,graphicx}
+\usepackage[ruled,linesnumbered]{algorithm2e}
 
 \usepackage{tikz}
 \usetikzlibrary{3d,calc,fadings,decorations.pathreplacing,matrix,arrows,decorations.text}
@@ -65,7 +66,9 @@
 
 \newcommand\chideux[1]{#1<=0||(#1!=int(#1))?1/0:x<=0?0.0:exp((0.5*#1-1.0)*log(x)-0.5*x-lgamma(0.5*#1)-#1*0.5*log(2))}
 \newcommand\gauss[2]{1/(#2*sqrt(2*pi))*exp(-((x-#1)^2)/(2*#2^2))} 
+\newcommand\ga[2]{(#2^#1)*(x^(#1-1))*exp(-x*#2)/gamma(#1)} 
 \newcommand\expo[1]{#1*exp(-x*#1)} 
+\newcommand\cauchy[1]{1/(pi * (1 + (x-#1)^2))} 
 \newcommand\student[1]{gamma(.5*(#1+1))/(sqrt(#1*pi)*gamma(.5*#1))*((1+x^2/#1)^(-.5*(#1+1)))}
 
 % display dices

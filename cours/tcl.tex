@@ -26,12 +26,12 @@ Pour tout $n\geq 1$, soit $X_n$ une variable aléatoire définie sur l'espace pr
 %=========================
 
 Cette notion n'est pas relative aux variables aléatoires comme fonctions mais concerne uniquement leur loi. 
-Par abus de langage, on pourra dire aussi que $(X_n)$ converge en loi vers la variable aléatoire $X$ pour toute variable aléatoire de loi $\mu$. On notera alors $X_n\xrightarrow{\cL}X$ ou $X_n\xrightarrow{\cL}\Proba_X$ qui correspond alors à $ \lim_{n\rightarrow\infty}\Espe[\phi(X_n)]=\Espe[\phi(X)]$ pour toute fonction $\phi$ continue bornée.\\
+Par abus de langage, on pourra dire aussi que $(X_n)$ converge en loi vers la variable aléatoire $X$ pour toute variable aléatoire de loi $\mu$. On notera alors $X_n\xrightarrow{\cL}X$ ou $X_n\xrightarrow{\cL}\Proba_X$ qui correspond alors à $ \lim_{n\rightarrow\infty}\Espe[\phi(X_n)]=\Espe[\phi(X)]$ pour toute fonction $\phi$ continue bornée.
 
 %=========================
-\exe
+\begin{exem}
 Soit $X$ une variable aléatoire de loi normale centrée réduite et $X_n=(-1)^nX$. Alors la loi de $X_n$ est encore la loi $\cN(0,1)$ puisqu'elle est symétrique, donc la suite $(X_n)$ converge en loi vers la loi $\cN(0,1)$.
-\finexe
+\end{exem}
 %=========================
 
 %=========================
@@ -47,17 +47,19 @@ Pour tout $n\geq 1$, soit $X_n$ une variable aléatoire définie sur l'espace pr
 %=========================
 
 %=========================
-\demo 
-1. La partie réelle et la partie imaginaire de $x\mapsto\exp(i<t,x>)$ sont $x\mapsto\cos(<t,x>)$ et $x\mapsto\sin(<t,x>)$ respectivement. Ces deux fonctions sont continues bornées, donc si $(X_n)$ converge en loi vers $\mu$, on a pour $t$ fixé
+\begin{proof} 
+    \begin{enumerate}
+        \item  La partie réelle et la partie imaginaire de $x\mapsto\exp(i\prs{t,x})$ sont $x\mapsto\cos(\prs{t,x})$ et $x\mapsto\sin(\prs{t,x})$ respectivement. Ces deux fonctions sont continues bornées, donc si $(X_n)$ converge en loi vers $\mu$, on a pour $t$ fixé
  %-------------------
- \begin{eqnarray*}
- \lim_{n\rightarrow\infty}\int \cos(<t,x>) d\Proba_{X_n}(x)&=&\int\cos(<t,x>) d\mu(x),\\
-  \lim_{n\rightarrow\infty}\int \sin(<t,x>) d\Proba_{X_n}(x)&=&\int \sin(<t,x>) d\mu(x),
- \end{eqnarray*}
+            \begin{align*}
+                \lim_{n\rightarrow\infty}\int \cos(\prs{t,x}) d\Proba_{X_n}(x)&=\int \cos(\prs{t,x}) d\mu(x),\\
+                \lim_{n\rightarrow\infty}\int \sin(\prs{t,x}) d\Proba_{X_n}(x)&=\int \sin(\prs{t,x}) d\mu(x),
+            \end{align*}
  %-------------------
- d'où la convergence simple des fonctions caractéristiques.\\
- 2. On fait la démonstration en 3 étapes détaillées dans les lemmes suivants. 
- \findemo
+            d'où la convergence simple des fonctions caractéristiques.
+        \item  On fait la démonstration en 3 étapes détaillées dans les lemmes suivants. 
+    \end{enumerate}
+ \end{proof}
 %=========================
 
 %=========================
@@ -75,16 +77,15 @@ Soit $(\Proba_n)$ une suite de lois de probabilités et $\mu$ une mesure bornée
 }
 
 %=========================
-\demo
+\begin{proof}
 Soit $\phi$ une fonction continue bornée et $g_a$ la fonction réelle définie par
 %-------------------
 \begin{equation*}
-g_a(t)=\left\{
-\begin{array}{ll}
+g_a(t)=
+\begin{cases}
 0&\text{ si } |t|\geq a+1,\\
 1&\text{ si } |t|\leq a,
-\end{array}
-\right.
+\end{cases}
 \end{equation*} 
 %------------------- 
 et prolongée linéairement entre $-(a+1)$ et $-a$ et entre $a$ et $a+1$, et soit $h_a$ la fonction de $\bbR^d$ dans $\bbR$ qui a $(t_1,\ldots,t_d)$ associe $g_a(t_1)\times\cdots\times g_a(t_d)$, voir figure \ref{fig:ga}. 
@@ -107,7 +108,7 @@ On a
 \end{eqnarray*}
 %-------------------
 Comme $(\Proba_n)$ est tendue, et $\mu$ est bornée donc tendue, pour tout $\epsilon>0$ il existe $a$ tel que $\sup|\phi|\Proba_{n}(([-a,a]^d)^c)+\sup|\phi|\mu(([-a,a]^d)^c)\leq\epsilon/2$. Comme la suite est vaguement convergente, il existe $N$ tel que pour tout $n\geq N$ on ait $\Big|\int \phi \times  h_ad\Proba_{n}-\int \phi\times  h_a d\mu\Big|\leq\epsilon/2$. On a donc pour tout $n\geq N$, $\Big|\int \phi d\Proba_{n}-\int \phi d\mu\Big|\leq\epsilon$ et la convergence voulue.
-\findemo\\
+\end{proof}
 %=========================
 
 Il nous suffit donc de montrer que notre suite de probabilités converge vaguement et qu'elle est tendue. Pour montrer la tension, on a d'abord besoin du lemme de Cramer.
@@ -125,7 +126,7 @@ où $\Re$ désigne la partie réelle.
 %=========================
 
 %=========================
-\demo 
+\begin{proof} 
 Comme $\mu$ est une probabilité et $1-\Re(\Phi_\mu(t)\geq 0$, on peut utiliser le théorème de Fubini Tonelli pour obtenir
  %-------------------
  \begin{eqnarray*}
@@ -190,7 +191,7 @@ en posant le changement de variable $y_k=x_k/a$. Il reste à montrer que la born
 \end{equation*}
 %-------------------
 pour $y\in([-1,1]^d)^c$ d'où $\Re\Big(1-\prod_{k=1}^d(\exp(iy_k)-1)/(iy_k)\Big)\geq 1-\alpha>0$ pour $y\in([-1,1]^d)^c$. La borne inférieure est donc strictement positive. Elle ne dépend ni de $a$ ni de $\mu$. On pose $C$ égale à son inverse et on a le résultat.
-\findemo\\
+\end{proof}\\
 %=========================
 
 On peut maintenant prouver que si on a convergence des fonctions caractéristiques alors la suite est tendue.
@@ -204,7 +205,7 @@ Pour tout $n\geq 1$, soit $X_n$ une variable aléatoire définie sur l'espace pr
 Notons que par convergence dominée, toute fonction caractéristiques est continue en $0$.\\
  
 %=========================
-\demo 
+\begin{proof} 
 Soit la famille de fonctions $t\mapsto 1-\Re\Phi(t/a)$ indexée par $a>0$. Par passage à la limite des $\Phi_{X_n}$, on a $|\Phi|\leq 1$, donc $1-\Re\Phi(t/a)$ est majoré en module indépendamment de $a$ pour $t\in[0,1]^d$. De plus, par continuité de $\Phi$ en $0$, on a $1-\Re\Phi(t/a)$ tend vers $1-\Re\Phi(0)=0$ lorsque $a$ tend vers l'infini (car $\Phi_{X_n}(0)=0$ + convergence simple). On peut donc appliquer le théorème de convergence dominée pour obtenir
 %-------------------
 \begin{equation*}
@@ -231,7 +232,7 @@ Soit $a>a_1$ et $n\geq N(a)$. Alors
 \end{equation*} 
 %------------------- 
 Par le lemme de Cramer, on en déduit que $\Proba_{X_n}(([-a,a]^d)^c)\leq C\epsilon$ pour $n\geq N(a)$. Comme les autres sont en nombre fini, on peut trouver $a_2\geq a_1$ tel que pour tout $a\geq a_2$, $\Proba_{X_n}(([-a,a]^d)^c)\leq C\epsilon$ pour tout $n$. Donc le sup sur $n$ est inférieur à $C\epsilon$ et la suite est tendue.
-\findemo\\
+\end{proof}\\
 %=========================
 
 On recolle maintenant les morceaux pour démontrer la réciproque du théorème de Lévy.\\
@@ -239,7 +240,7 @@ On recolle maintenant les morceaux pour démontrer la réciproque du théorème 
 %}
   
 %=========================
-\demo du théorème de Lévy\\
+\begin{proof} du théorème de Lévy\\
 Soit $\OFP$ un espace probabilisé sur lequel on définit des variables aléatoires $(Z_n)$, $Z$ et $Y$ telles que $Z_n$ a la même loi que $X_n$ pour tout $n$, $Y$ suit la loi $\cN(0,I_d)$, $Z$ suit la loi $\mu$, et $Y$ est indépendante de $(Z_n)$ et de $Z$.
 Soit $\sigma$ un réel strictement positif. Pour toute fonction $h$ continue à support compact, on a
 %-------------------
@@ -338,11 +339,11 @@ et enfin on fait tendre $\epsilon$ vers $0$ pour obtenir le résultat voulu $\li
 %\end{equation*} 
 %%------------------- 
 %On en déduit que $\int \exp(i<t,x>)d\mu=\Phi(t)$, qui ne dépend pas de la suite extraite choisie. En particulier, pour $t=0$ on en déduit que $\mu(\bbR^d)=1$ donc $\mu$ est une loi de probabilité et $\Phi$ est sa fonction caractéristique. On a donc une unique valeur d'adhérence pour la convergence vague. Comme $\cM(b)$ est métrisable pour la topologie vague, on a que $(\Proba_{X_n})$ converge vers $\mu$ vaguement. On utilise encore que $(\Proba_{X_n})$ est tendue pour en déduire que $(\Proba_{X_n})$ converge en loi vers $\mu$.
-\findemo\\
+\end{proof}\\
 %=========================
 %
 %%=========================
-%\exe
+%\begin{exem}
 %Soit $(X_n)$ une suite de variables aléatoires de loi binomiale de paramètres respectifs $(n,p)$, et $Z_n=(X_n-np)/\sqrt{np(1-p)}$. La fonction caractéristique de $Z_n$ est 
 %%-------------------
 %\begin{eqnarray*}
@@ -363,11 +364,11 @@ et enfin on fait tendre $\epsilon$ vers $0$ pour obtenir le résultat voulu $\li
 %\end{eqnarray*}
 %%-------------------
 %en faisant un DL de log à l'ordre 2 (en $\sqrt{n}$). On reconnaît la fonction caractéristique de la loi normale centrée réduite. Donc la suite $(X_n)$ converge en loi vers $\cN(0,1)$.
-%\finexe\\
+%\end{exem}\\
 %%=========================
 
 %=========================
-\exe
+\begin{exem}
 Soit $(X_n)_{n\geq 1}$ une suite de variables aléatoires indépendantes de même loi de Bernoulli de paramètre $p$ et $S_n=\sum_{k=1}^n X_k$. On sait que $S_n$ suit la loi binomiale $(n,p)$ et $\Phi_{S_n}(t)=(1-p+pe^{it})^n$. Donc 
 %-------------------
 \begin{align*}
@@ -386,167 +387,167 @@ Soit $(X_n)_{n\geq 1}$ une suite de variables aléatoires indépendantes de mêm
 \end{align*}
 %-------------------
 donc $(S_n-np)/\sqrt{n}$ converge en loi vers $\cN(0,p(1-p))$.
-\finexe\\
+\end{exem}\\
 %=========================
  
 %=========================
-\exe
+\begin{exem}
 Soit $X_n$ et $X$ des variables aléatoires à valeurs dans $\bbR^d$. Alors $X_n\xrightarrow{\cL}X$ si et seulement si pour tout $u\in\bbR^d$, $<u,X_n>\xrightarrow{\cL}<u,X>$. En particulier en prenant pour $u$ un vecteur de la base canonique, si $X_n\xrightarrow{\cL}X$ alors les coordonnées de $X_n$ convergent en loi vers les coordonnées de $X$.
-\finexe\\
+\end{exem}\\
 %=========================
 
 %=========================
-\cex
+\begin{cexem}
 La convergence des coordonnées n'implique pas la convergence en loi du vecteur (de même que la loi des coordonnées ne suffit pas à définir la loi du vecteur). Soit $X$ une variable aléatoire de loi normale centrée réduite et $X_n=(-1)^nX$. On a vu que la loi de $X_n$ est encore la loi $\cN(0,1)$ puisqu'elle est symétrique, donc la suite $(X_n)$ converge en loi vers $X$, la suite constante $X$ converge en loi vers $X$. Or $(X_n,X)=((-1)^nX,X)=((-1)^n,1)X$ ne converge pas en loi vers $(X,X)$. En effet, sinon, par l'exemple précédent on aurait pour $u=(1,1)$, $X_n-X=((-1)^n+1)X$ qui converge en loi vers $2X$. Or $X_{2n}+X=2X$ mais $X_{2n+1}-X=0$ donc la suite ne converge pas. On constate aussi au passage (et pour les mêmes raisons) que si deux suites convergent en loi, alors la suite somme ne converge pas nécessairement.
-\fincex\\
+\end{cexem}\\
 %=========================
 
-On peut quand même faire converger une fonction d'une suite convergente, dans certains cas. On démontre d'abord un autre critère technique de convergence en loi.
-
-%=========================
-\begin{lem}
-Soit $(\mu_n)$ une suite de lois de probabilités et $\mu$ une loi de probabilité sur $\bbR$ ou $\bbR^d$. Alors les assertions suivantes sont équivalentes
-%-------------------
-\begin{enumerate}
-\item La suite $(\mu_n)$ converge en loi vers $\mu$.
-\item Pour tout fermé $F$ de $\bbR$ ou $\bbR^d$ on a $\limsup\mu_n(F)\leq\mu(F)$.
-\item Pour tout ouvert $O$ de $\bbR$ ou $\bbR^d$ on a $\liminf\mu_n(O)\geq\mu(O)$.
-\end{enumerate}
-%-------------------
-\end{lem}
-%=========================
-
-\rappel{La $\liminf$ d'une suite réelle est définie par 
-%-------------------
-\begin{equation*}
-\liminf_{n\rightarrow\infty} x_n=\lim_{m\rightarrow\infty} \inf_{n\geq m} x_n.
-\end{equation*}
-%-------------------
-C'est la plus petite limite d'une sous-suite convergente extraite de $(x_n)$. La $\limsup$ d'une suite réelle est définie par 
-%-------------------
-\begin{equation*}
-\limsup_{n\rightarrow\infty} x_n=\lim_{m\rightarrow\infty} \sup_{n\geq m} x_n.
-\end{equation*}
-%-------------------
-C'est la plus grande limite d'une sous-suite convergente extraite de $(x_n)$. De plus, une suite réelle est convergente si et seulement si elle a une unique valeur d'adhérence donc si et seulement si $\liminf=\limsup$.
-}
-
-%=========================
-\demo
-$1\Rightarrow 2$ Pour tout entier $k$, on définit la fonction $\phi_k$ continue bornée de $\bbR$ dans $\bbR$ par 
-%-------------------
-\begin{equation*}
-\phi_k(t)=\1_{t\leq 0}+(1-kt)\1_{0<t<1/k}.
-\end{equation*} 
-%------------------- 
-C'est une suite de fonctions décroissante qui convergent simplement vers $\1_{\bbR_-}$. Soit $F$ un fermé. On définit la fonction $g_k$ continue bornée par $g_k(x)=\phi_k(d(x,F))$. Alors pour tout $x\in\bbR^d$, $\lim g_k(x)=\1_F(x)$ limite décroissante. Les fonctions $g_k$ sont bornées par $1$ et $\mu$ est une probabilité, donc on peut appliquer le théorème de convergence monotone pour obtenir $\lim\int g_kd\mu=\mu(F)$. Soit $\epsilon>0$. Il existe $k_0$ tel que 
-%-------------------
-\begin{equation*}
-\mu(F)\leq\int g_{k_0}d\mu\leq\mu(F)+\epsilon.
-\end{equation*} 
-%------------------- 
-On utilise maintenant la convergence en loi et la continuité/bornée de $g_{k_0}$ pour obtenir
-%-------------------
-\begin{equation*}
-\lim_n\int g_{k_0}d\mu_n=\int g_{k_0}d\mu\leq\mu(F)+\epsilon.
-\end{equation*} 
-%------------------- 
-Or, pour tout $n$ on a $\mu_n(F)\leq \int g_{k_0}d\mu_n$. D'où
-%-------------------
-\begin{equation*}
-\limsup\mu_n(F)\leq \limsup\int g_{k_0}d\mu_n\leq \mu(F)+\epsilon.
-\end{equation*} 
-%------------------- 
-Comme ceci est valable pour tout $\epsilon>0$, on en déduit la condition voulue.\\
-$2\Leftrightarrow 3$ On passe au complémentaire.\\
-$2,3\Rightarrow 1$ Soit $g$ une fonction continue bornée et positive. En utilisant le théorème de Fubini Tonelli, on a
-%-------------------
-\begin{eqnarray*}
-\int_0^{\|g\|}\mu(\{x;g(x)\geq t\})dt
-&=&\int_0^{\|g\|}\int_{\bbR^d}\1_{(g(x)\geq t)}d\mu(x)dt\\
-&=&\int_{\bbR^d}\int_0^{\|g\|}\1_{(g(x)\geq t)}dtd\mu(x)\\
-&=&\int_{\bbR^d}g(x)d\mu(x),
-\end{eqnarray*} 
-%------------------- 
-et de même avec l'inégalité stricte et avec $\mu_n$. Comme la mesure de Lebesgue est bornée sur $[0,\|g\|]$, le lemme de Fatou donne
-%-------------------
-\begin{eqnarray*}
-\limsup\int gd\mu_n=\limsup\int_{\bbR^d}g(x)d\mu_n(x)&=&\limsup\int_0^{\|g\|}\mu_n(\{x;g(x)\geq t\})dt\\
-&\leq&\int_0^{\|g\|}\limsup\mu_n(\{x;g(x)\geq t\})dt,
-\end{eqnarray*} 
-%------------------- 
-en utilisant la propriété Le lemme de Fatou. Comme $g$ est continue et $[t,+\infty[$ est fermé, $\{x;g(x)\geq t\}=g^{-1}([t,+\infty[)$ est un ensemble fermé, donc par (2) on obtient
-%-------------------
-\begin{eqnarray*}
-\limsup\int gd\mu_n\leq\int_0^{\|g\|}\mu(\{x;g(x)\geq t\})dt=\int gd\mu.
-\end{eqnarray*} 
-%------------------- 
-De même, en utilisant que $(\{x;g(x)> t\})$ est ouvert, on a
-%-------------------
-\begin{eqnarray*}
-\liminf\int gd\mu_n&=&\liminf\int_0^{\|g\|}\mu_n(\{x;g(x)> t\})dt\\
-&\geq&\int_0^{\|g\|}\liminf\mu_n(\{x;g(x)> t\})dt\\
-&\geq&\int_0^{\|g\|}\liminf\mu(\{x;g(x)> t\})dt\\
-&=&\int gd\mu.
-\end{eqnarray*} 
-%------------------- 
-Donc pour tout fonction continue bornée et positive on a $\int gd\mu_n$ converge vers $\int gd\mu$. On passe à toute fonction continue bornée quelconque en séparant partie positive et partie négative. On a donc bien la convergence en loi.
-\findemo
-%=========================
-
-%=========================
-\begin{prop}
-Pour tout $n\geq 1$, soit $X_n$ une variable aléatoire définie sur l'espace probabilisé $(\Om_n,\Tribu_n,\Proba_n)$ et $X$ une variable aléatoire définie sur $\OFP$. Soit $h$ une application mesurable de $\bbR^d$ dans $\bbR^p$ telle que $h$ est $\Proba_X$ presque sûrement continue. Si la suite $(X_n)$ converge en loi vers $X$, alors $h(X_n)$ converge en loi vers $h(X)$.
-\end{prop}
-%=========================
-
-%=========================
-\demo
-Soit $A\in\cB(\bbR^d)$ tel que $\Proba(X\in A)=1$ et $h$ est continue sur $A$. Soit $F$ un fermé de $\bbR^p$. On a, pour tout entier $n$
-%-------------------
-\begin{equation*}
-\Proba_n(h(X_n)\in F)=(\Proba_n)_{X_n}(h^{-1}(F))\leq (\Proba_n)_{X_n}(\overline{h^{-1}(F)})
-\end{equation*} 
-%------------------- 
-par croissance, où $\overline{B}$ désigne l'adhérence de $B$. Le lemme donne donc
-%-------------------
-\begin{equation*}
-\limsup \Proba_n(h(X_n)\in F)\leq \limsup (\Proba_n)_{X_n}(\overline{h^{-1}(F)})\leq\Proba_X(\overline{h^{-1}(F)}).
-\end{equation*} 
-%------------------- 
-De plus, montrons qu'on a les inclusions 
-%-------------------
-\begin{equation*}
-h^{-1}(F)\subset\overline{h^{-1}(F)}\subset A^c\cup h^{-1}(F).
-\end{equation*} 
-%------------------- 
-Soit $x\in \overline{h^{-1}(F)}$. Soit $x\in A^c$, soit $x\in A$ et il existe une suite $(x_n)$ de points de $h^{-1}(F)$ qui converge vers $x$. Comme $x\in A$, $f$ est continue en x, donc $h(x_n)\in F$ implique $h(x)=\lim h(x_n)\in F$ car $F$ est fermé. D'où les inclusions.\\
-Comme $\Proba_X(A^c)=0$, on a
-%-------------------
-\begin{equation*}
-\Proba_X(h^{-1}(F))=\Proba_X(\overline{h^{-1}(F)}),
-\end{equation*} 
-%------------------- 
-d'où 
-%-------------------
-\begin{equation*}
-\limsup \Proba_n(h(X_n)\in F)\leq\Proba_X({h^{-1}(F)}),
-\end{equation*} 
-%------------------- 
-et la convergence en loi par le lemme.
-\findemo\\
-%=========================
-
-%=========================
-\exe
-Soit $(X_n,Y_n)$ une suite de vecteurs aléatoires qui converge en loi (comme vecteur) vers $(X,Y)$. Alors $X_n,Y_n$ converge en loi vers $XY$. Si de plus $\Proba(Y=0)=0$ alors $X_n/Y_n$ converge en loi vers $X/Y$.
-\finexe\\
-%=========================
-
-%=========================
-\exe
-Soit $(X_n)_{n\geq 1}$ une suite de variables aléatoires indépendantes de même loi de Bernoulli de paramètre $p$ et $S_n=\sum_{k=1}^n X_k$. On a vu que  $(S_n-np)/\sqrt{n}$ converge en loi vers $\cN(0,p(1-p))$. Soit $h(x)=x/\sqrt{p(1-p)}$ qui est continue. Alors $(S_n-np)/\sqrt{np(1-p)}$ converge en loi vers la loi $\cN(0,1)$.
-\finexe
+% On peut quand même faire converger une fonction d'une suite convergente, dans certains cas. On démontre d'abord un autre critère technique de convergence en loi.
+% 
+% %=========================
+% \begin{lem}
+% Soit $(\mu_n)$ une suite de lois de probabilités et $\mu$ une loi de probabilité sur $\bbR$ ou $\bbR^d$. Alors les assertions suivantes sont équivalentes
+% %-------------------
+% \begin{enumerate}
+% \item La suite $(\mu_n)$ converge en loi vers $\mu$.
+% \item Pour tout fermé $F$ de $\bbR$ ou $\bbR^d$ on a $\limsup\mu_n(F)\leq\mu(F)$.
+% \item Pour tout ouvert $O$ de $\bbR$ ou $\bbR^d$ on a $\liminf\mu_n(O)\geq\mu(O)$.
+% \end{enumerate}
+% %-------------------
+% \end{lem}
+% %=========================
+% 
+% \rappel{La $\liminf$ d'une suite réelle est définie par 
+% %-------------------
+% \begin{equation*}
+% \liminf_{n\rightarrow\infty} x_n=\lim_{m\rightarrow\infty} \inf_{n\geq m} x_n.
+% \end{equation*}
+% %-------------------
+% C'est la plus petite limite d'une sous-suite convergente extraite de $(x_n)$. La $\limsup$ d'une suite réelle est définie par 
+% %-------------------
+% \begin{equation*}
+% \limsup_{n\rightarrow\infty} x_n=\lim_{m\rightarrow\infty} \sup_{n\geq m} x_n.
+% \end{equation*}
+% %-------------------
+% C'est la plus grande limite d'une sous-suite convergente extraite de $(x_n)$. De plus, une suite réelle est convergente si et seulement si elle a une unique valeur d'adhérence donc si et seulement si $\liminf=\limsup$.
+% }
+% 
+% %=========================
+% \begin{proof}
+% $1\Rightarrow 2$ Pour tout entier $k$, on définit la fonction $\phi_k$ continue bornée de $\bbR$ dans $\bbR$ par 
+% %-------------------
+% \begin{equation*}
+% \phi_k(t)=\1_{t\leq 0}+(1-kt)\1_{0<t<1/k}.
+% \end{equation*} 
+% %------------------- 
+% C'est une suite de fonctions décroissante qui convergent simplement vers $\1_{\bbR_-}$. Soit $F$ un fermé. On définit la fonction $g_k$ continue bornée par $g_k(x)=\phi_k(d(x,F))$. Alors pour tout $x\in\bbR^d$, $\lim g_k(x)=\1_F(x)$ limite décroissante. Les fonctions $g_k$ sont bornées par $1$ et $\mu$ est une probabilité, donc on peut appliquer le théorème de convergence monotone pour obtenir $\lim\int g_kd\mu=\mu(F)$. Soit $\epsilon>0$. Il existe $k_0$ tel que 
+% %-------------------
+% \begin{equation*}
+% \mu(F)\leq\int g_{k_0}d\mu\leq\mu(F)+\epsilon.
+% \end{equation*} 
+% %------------------- 
+% On utilise maintenant la convergence en loi et la continuité/bornée de $g_{k_0}$ pour obtenir
+% %-------------------
+% \begin{equation*}
+% \lim_n\int g_{k_0}d\mu_n=\int g_{k_0}d\mu\leq\mu(F)+\epsilon.
+% \end{equation*} 
+% %------------------- 
+% Or, pour tout $n$ on a $\mu_n(F)\leq \int g_{k_0}d\mu_n$. D'où
+% %-------------------
+% \begin{equation*}
+% \limsup\mu_n(F)\leq \limsup\int g_{k_0}d\mu_n\leq \mu(F)+\epsilon.
+% \end{equation*} 
+% %------------------- 
+% Comme ceci est valable pour tout $\epsilon>0$, on en déduit la condition voulue.\\
+% $2\Leftrightarrow 3$ On passe au complémentaire.\\
+% $2,3\Rightarrow 1$ Soit $g$ une fonction continue bornée et positive. En utilisant le théorème de Fubini Tonelli, on a
+% %-------------------
+% \begin{eqnarray*}
+% \int_0^{\|g\|}\mu(\{x;g(x)\geq t\})dt
+% &=&\int_0^{\|g\|}\int_{\bbR^d}\1_{(g(x)\geq t)}d\mu(x)dt\\
+% &=&\int_{\bbR^d}\int_0^{\|g\|}\1_{(g(x)\geq t)}dtd\mu(x)\\
+% &=&\int_{\bbR^d}g(x)d\mu(x),
+% \end{eqnarray*} 
+% %------------------- 
+% et de même avec l'inégalité stricte et avec $\mu_n$. Comme la mesure de Lebesgue est bornée sur $[0,\|g\|]$, le lemme de Fatou donne
+% %-------------------
+% \begin{eqnarray*}
+% \limsup\int gd\mu_n=\limsup\int_{\bbR^d}g(x)d\mu_n(x)&=&\limsup\int_0^{\|g\|}\mu_n(\{x;g(x)\geq t\})dt\\
+% &\leq&\int_0^{\|g\|}\limsup\mu_n(\{x;g(x)\geq t\})dt,
+% \end{eqnarray*} 
+% %------------------- 
+% en utilisant la propriété Le lemme de Fatou. Comme $g$ est continue et $[t,+\infty[$ est fermé, $\{x;g(x)\geq t\}=g^{-1}([t,+\infty[)$ est un ensemble fermé, donc par (2) on obtient
+% %-------------------
+% \begin{eqnarray*}
+% \limsup\int gd\mu_n\leq\int_0^{\|g\|}\mu(\{x;g(x)\geq t\})dt=\int gd\mu.
+% \end{eqnarray*} 
+% %------------------- 
+% De même, en utilisant que $(\{x;g(x)> t\})$ est ouvert, on a
+% %-------------------
+% \begin{eqnarray*}
+% \liminf\int gd\mu_n&=&\liminf\int_0^{\|g\|}\mu_n(\{x;g(x)> t\})dt\\
+% &\geq&\int_0^{\|g\|}\liminf\mu_n(\{x;g(x)> t\})dt\\
+% &\geq&\int_0^{\|g\|}\liminf\mu(\{x;g(x)> t\})dt\\
+% &=&\int gd\mu.
+% \end{eqnarray*} 
+% %------------------- 
+% Donc pour tout fonction continue bornée et positive on a $\int gd\mu_n$ converge vers $\int gd\mu$. On passe à toute fonction continue bornée quelconque en séparant partie positive et partie négative. On a donc bien la convergence en loi.
+% \end{proof}
+% %=========================
+% 
+% %=========================
+% \begin{prop}
+% Pour tout $n\geq 1$, soit $X_n$ une variable aléatoire définie sur l'espace probabilisé $(\Om_n,\Tribu_n,\Proba_n)$ et $X$ une variable aléatoire définie sur $\OFP$. Soit $h$ une application mesurable de $\bbR^d$ dans $\bbR^p$ telle que $h$ est $\Proba_X$ presque sûrement continue. Si la suite $(X_n)$ converge en loi vers $X$, alors $h(X_n)$ converge en loi vers $h(X)$.
+% \end{prop}
+% %=========================
+% 
+% %=========================
+% \begin{proof}
+% Soit $A\in\cB(\bbR^d)$ tel que $\Proba(X\in A)=1$ et $h$ est continue sur $A$. Soit $F$ un fermé de $\bbR^p$. On a, pour tout entier $n$
+% %-------------------
+% \begin{equation*}
+% \Proba_n(h(X_n)\in F)=(\Proba_n)_{X_n}(h^{-1}(F))\leq (\Proba_n)_{X_n}(\overline{h^{-1}(F)})
+% \end{equation*} 
+% %------------------- 
+% par croissance, où $\overline{B}$ désigne l'adhérence de $B$. Le lemme donne donc
+% %-------------------
+% \begin{equation*}
+% \limsup \Proba_n(h(X_n)\in F)\leq \limsup (\Proba_n)_{X_n}(\overline{h^{-1}(F)})\leq\Proba_X(\overline{h^{-1}(F)}).
+% \end{equation*} 
+% %------------------- 
+% De plus, montrons qu'on a les inclusions 
+% %-------------------
+% \begin{equation*}
+% h^{-1}(F)\subset\overline{h^{-1}(F)}\subset A^c\cup h^{-1}(F).
+% \end{equation*} 
+% %------------------- 
+% Soit $x\in \overline{h^{-1}(F)}$. Soit $x\in A^c$, soit $x\in A$ et il existe une suite $(x_n)$ de points de $h^{-1}(F)$ qui converge vers $x$. Comme $x\in A$, $f$ est continue en x, donc $h(x_n)\in F$ implique $h(x)=\lim h(x_n)\in F$ car $F$ est fermé. D'où les inclusions.\\
+% Comme $\Proba_X(A^c)=0$, on a
+% %-------------------
+% \begin{equation*}
+% \Proba_X(h^{-1}(F))=\Proba_X(\overline{h^{-1}(F)}),
+% \end{equation*} 
+% %------------------- 
+% d'où 
+% %-------------------
+% \begin{equation*}
+% \limsup \Proba_n(h(X_n)\in F)\leq\Proba_X({h^{-1}(F)}),
+% \end{equation*} 
+% %------------------- 
+% et la convergence en loi par le lemme.
+% \end{proof}\\
+% %=========================
+% 
+% %=========================
+% \begin{exem}
+% Soit $(X_n,Y_n)$ une suite de vecteurs aléatoires qui converge en loi (comme vecteur) vers $(X,Y)$. Alors $X_n,Y_n$ converge en loi vers $XY$. Si de plus $\Proba(Y=0)=0$ alors $X_n/Y_n$ converge en loi vers $X/Y$.
+% \end{exem}\\
+% %=========================
+% 
+% %=========================
+% \begin{exem}
+% Soit $(X_n)_{n\geq 1}$ une suite de variables aléatoires indépendantes de même loi de Bernoulli de paramètre $p$ et $S_n=\sum_{k=1}^n X_k$. On a vu que  $(S_n-np)/\sqrt{n}$ converge en loi vers $\cN(0,p(1-p))$. Soit $h(x)=x/\sqrt{p(1-p)}$ qui est continue. Alors $(S_n-np)/\sqrt{np(1-p)}$ converge en loi vers la loi $\cN(0,1)$.
+% \end{exem}
 %=========================
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -568,7 +569,7 @@ Pour tout $n\geq 1$, soit $X_n$ une variable aléatoire définie sur l'espace pr
 %=========================
 
 %=========================
-\demo
+\begin{proof}
 $1\Rightarrow 2$ Supposons que la suite converge en loi.
 Pout tout $\epsilon>0$, $t\in\bbR$ et $x\in\bbR$, on a (voir Figure \ref{fig:indic})
 %-------------------
@@ -639,74 +640,74 @@ $3\Rightarrow 1$ Soit $\phi$ une fonction continue bornée. Comme elle est born�
 \end{eqnarray*}
 %-------------------
 d'où la convergence en loi.
-\findemo\\
+\end{proof}\\
 %=========================
 
 Attention : on a changé d'espace et de variables aléatoires pour obtenir la convergence ps. La convergence en loi n'implique pas la convergence ps des variables a aléatoires d'origine. Celle-ci n'a même pas de sens si elles sont définies sur des espaces différents.
 
 %=========================
-\begin{prop}[Lemme de Scheffé]
-Pour tout $n\geq 1$, soit $X_n$ une variable aléatoire définie sur l'espace probabilisé $(\Om_n,\Tribu_n,\Proba_n)$ admettant une densité $f_n$. Si la suite $(f_n)$ converge $\lambda$-ps (Lebesgue) vers une fonction $f$ telle que $\int f d\lambda=1$, alors la suite $(X_n)$ converge en loi vers la loi de densité $f$. De plus
-%-------------------
-\begin{equation*}
-\lim_n\sup_{A\in\cB(\bbR^d)}\Big|\Proba_{X_n}(A)-\int_A fd\lambda\Big|=0.
-\end{equation*} 
-%------------------- 
-\end{prop}
-%=========================
-
-%=========================
-\demo
-Pour tout $A\in\cB(\bbR^d)$, on a
-%-------------------
-\begin{eqnarray*}
-\Big|\Proba_{X_n}(A)-\int_A fd\lambda\Big|
-&=&\Big|\int_A (f_n-f)d\lambda\Big|\\
-&\leq&\int_{\bbR^d} |f_n-f|d\lambda
-\end{eqnarray*} 
-%-------------------
-et de même avec le $\sup$ sur $A$. On rappelle que $|a-b|=a+b-2\min\{a,b\}$. On a donc, en utilisant le fait que $f_n$ et $f$ sont des densités
-%-------------------
-\begin{eqnarray*}
-\int_A |f_n-f|d\lambda
-&=&\int_{\bbR^d} f_n d\lambda+\int_{\bbR^d} f d\lambda-2\int_{\bbR^d} \min\{f_n,f\}d\lambda\\
-&=&2-2\int_{\bbR^d} \min\{f_n,f\}d\lambda.
-\end{eqnarray*} 
-%-------------------
-Or $0\leq \min\{f_n,f\}\leq f$, et $\lim_n\min\{f_n,f\}=f$ $\lambda$-ps. Par le théorème de convergence dominée, on a ainsi
-%-------------------
-\begin{eqnarray*}
-\lim_n\int_A |f_n-f|d\lambda
-=2-2\int_{\bbR^d} \lim\min\{f_n,f\}d\lambda=0.
-\end{eqnarray*} 
-%-------------------
-On a le résultat en utilisant encore le lemme de caractérisation de la convergence en loi par les ouverts et les fermés.
-\findemo\\
-%=========================
-
-%=========================
-\exe
-Soit $(X_n)$ une suite de variables aléatoires de loi exponentielle de paramètre respectif $\lambda_n$ tel que $\lambda_n\rightarrow\lambda>0$.
-Alors la suite $X_n$ converge en loi vers une loi exponentielle de paramètre $\lambda$.
-\finexe\\
-%=========================
-
-%=========================
-\cex
-La réciproque du lemme de Scheffé est fausse : la convergence en loi de variables à densité n'entraine pas la convergence des densités ps. Soit $(X_n)$ une suite de variables aléatoires de densité respective
-%-------------------
-\begin{equation*}
-f_n(x)=\1_{]0,1]}(x)(1-\cos(2\pi nx)).
-\end{equation*} 
-%------------------- 
-La suite $f_n$ diverge en tout point de $]0,1[$. Or la fonction de répartition de $X_n$ est pour $t\in]0,1[$
-%-------------------
-\begin{equation*}
-F_n(t)=\int_0^t(1-\cos(2\pi nx))dx=t-\frac{\sin(2\pi nt)}{2\pi n},
-\end{equation*} 
-%------------------- 
-qui converge pour $t\in]0,1[$ vers $t$. On reconnaît la fonction de répartition de la loi uniforme sur $]0,1[$, donc la suite $X_n$ converge en loi vers la loi uniforme sur $]0,1[$ qui est bien une loi à densité.
-\fincex\\
+% \begin{prop}[Lemme de Scheffé]
+% Pour tout $n\geq 1$, soit $X_n$ une variable aléatoire définie sur l'espace probabilisé $(\Om_n,\Tribu_n,\Proba_n)$ admettant une densité $f_n$. Si la suite $(f_n)$ converge $\lambda$-ps (Lebesgue) vers une fonction $f$ telle que $\int f d\lambda=1$, alors la suite $(X_n)$ converge en loi vers la loi de densité $f$. De plus
+% %-------------------
+% \begin{equation*}
+% \lim_n\sup_{A\in\cB(\bbR^d)}\Big|\Proba_{X_n}(A)-\int_A fd\lambda\Big|=0.
+% \end{equation*} 
+% %------------------- 
+% \end{prop}
+% %=========================
+% 
+% %=========================
+% \begin{proof}
+% Pour tout $A\in\cB(\bbR^d)$, on a
+% %-------------------
+% \begin{eqnarray*}
+% \Big|\Proba_{X_n}(A)-\int_A fd\lambda\Big|
+% &=&\Big|\int_A (f_n-f)d\lambda\Big|\\
+% &\leq&\int_{\bbR^d} |f_n-f|d\lambda
+% \end{eqnarray*} 
+% %-------------------
+% et de même avec le $\sup$ sur $A$. On rappelle que $|a-b|=a+b-2\min\{a,b\}$. On a donc, en utilisant le fait que $f_n$ et $f$ sont des densités
+% %-------------------
+% \begin{eqnarray*}
+% \int_A |f_n-f|d\lambda
+% &=&\int_{\bbR^d} f_n d\lambda+\int_{\bbR^d} f d\lambda-2\int_{\bbR^d} \min\{f_n,f\}d\lambda\\
+% &=&2-2\int_{\bbR^d} \min\{f_n,f\}d\lambda.
+% \end{eqnarray*} 
+% %-------------------
+% Or $0\leq \min\{f_n,f\}\leq f$, et $\lim_n\min\{f_n,f\}=f$ $\lambda$-ps. Par le théorème de convergence dominée, on a ainsi
+% %-------------------
+% \begin{eqnarray*}
+% \lim_n\int_A |f_n-f|d\lambda
+% =2-2\int_{\bbR^d} \lim\min\{f_n,f\}d\lambda=0.
+% \end{eqnarray*} 
+% %-------------------
+% On a le résultat en utilisant encore le lemme de caractérisation de la convergence en loi par les ouverts et les fermés.
+% \end{proof}\\
+% %=========================
+% 
+% %=========================
+% \begin{exem}
+% Soit $(X_n)$ une suite de variables aléatoires de loi exponentielle de paramètre respectif $\lambda_n$ tel que $\lambda_n\rightarrow\lambda>0$.
+% Alors la suite $X_n$ converge en loi vers une loi exponentielle de paramètre $\lambda$.
+% \end{exem}\\
+% %=========================
+% 
+% %=========================
+% \begin{cexem}
+% La réciproque du lemme de Scheffé est fausse : la convergence en loi de variables à densité n'entraine pas la convergence des densités ps. Soit $(X_n)$ une suite de variables aléatoires de densité respective
+% %-------------------
+% \begin{equation*}
+% f_n(x)=\1_{]0,1]}(x)(1-\cos(2\pi nx)).
+% \end{equation*} 
+% %------------------- 
+% La suite $f_n$ diverge en tout point de $]0,1[$. Or la fonction de répartition de $X_n$ est pour $t\in]0,1[$
+% %-------------------
+% \begin{equation*}
+% F_n(t)=\int_0^t(1-\cos(2\pi nx))dx=t-\frac{\sin(2\pi nt)}{2\pi n},
+% \end{equation*} 
+% %------------------- 
+% qui converge pour $t\in]0,1[$ vers $t$. On reconnaît la fonction de répartition de la loi uniforme sur $]0,1[$, donc la suite $X_n$ converge en loi vers la loi uniforme sur $]0,1[$ qui est bien une loi à densité.
+% \end{cexem}\\
 %=========================
 
 %=========================
@@ -715,7 +716,7 @@ qui converge pour $t\in]0,1[$ vers $t$. On reconnaît la fonction de répartitio
 %=========================
 
 %=========================
-\demo
+\begin{proof}
 Comme on est en dimension $1$, on peut utiliser la caractérisation de la convergence en loi par les fonctions de répartition. Pour tout $0<\epsilon<1$ et $k\in\bbZ$, $k+\epsilon$ est un point de continuité de $F_X$ et $F_X(k+\epsilon)=F_X(k)$. On a donc
 %-------------------
 \begin{eqnarray*}
@@ -739,13 +740,13 @@ d'où la convergence. Pour la réciproque, tout point de continuité de $F_X$ es
 \end{eqnarray*} 
 %-------------------
 On a pu intervertir limite et séries par convergence monotone.
-\findemo\\
+\end{proof}\\
 %=========================
 
 %=========================
-\exe
+\begin{exem}
 La loi Binomiale de paramètres $(n,\lambda/n)$ converge en loi vers la loi de Poisson de paramètre $\lambda$.
-\finexe
+\end{exem}
 %=========================
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -760,7 +761,7 @@ Soit $(X_n)$ une suite de variables aléatoires définies sur le même espace pr
 %=========================
 
 %=========================
-\demo
+\begin{proof}
 Soit $\phi$ une fonction continue bornée. Pour tout $\epsilon>0$, on a 
 %-------------------
 \begin{eqnarray*}
@@ -770,13 +771,13 @@ Soit $\phi$ une fonction continue bornée. Pour tout $\epsilon>0$, on a
 \end{eqnarray*} 
 %-------------------
 par convergence dominée.
-\findemo\\
+\end{proof}\\
 %=========================
 
 %=========================
-\cex
+\begin{cexem}
 Soit $X$ une variable aléatoire de loi normale centrée réduite et $X_n=(-1)^nX$. Alors la loi de $X_n$ est encore la loi $\cN(0,1)$ puisqu'elle est symétrique, donc la suite $(X_n)$ converge en loi vers $X$, mais $(X_n)$ ne converge pas ps vers $X$.
-\fincex
+\end{cexem}
 %=========================
 
 %=========================
@@ -786,7 +787,7 @@ Soit $(X_n)$ une suite de variables aléatoires définies sur le même espace pr
 %=========================
 
 %=========================
-\demo
+\begin{proof}
 Soit $\phi$ une fonction continue bornée. Pour tout $\epsilon>0$, on a 
 %-------------------
 \begin{eqnarray*}
@@ -797,13 +798,13 @@ Soit $\phi$ une fonction continue bornée. Pour tout $\epsilon>0$, on a
 \end{eqnarray*} 
 %-------------------
 Comme $X_n\xrightarrow{\Proba}X$ et que $\phi$ est continue, $\phi(X_n)\xrightarrow{\Proba}\phi(X)$ et le dernier terme de l'inégalité est plus petit que $2\epsilon$ pour $n$ assez grand. Comme $\epsilon$ est arbitraire, on a bien la convergence en loi de $(X_n)$ vers $X$.
-\findemo\\
+\end{proof}\\
 %=========================
 
 %=========================
-\cex
+\begin{cexem}
 La réciproque est fausse. Soit $X$ une variable aléatoire de loi de Bernoulli de paramètre $1/2$. Pour tout $n$, on pose $X_n=X$. On a donc $X_n\xrightarrow{\cL}X$. La variable aléatoire $Y=1-X$ suit encore une loi de Bernoulli de paramètre $1/2$, donc on a aussi $X_n\xrightarrow{\cL}Y$. Or $|X_n-Y|=|2X-1|=1$ ps, donc pour tout $0<\epsilon<1$, $\Proba(|X_n-Y|>\epsilon)=1$ et la suite ne converge pas en proba vers $Y$.
-\fincex\\
+\end{cexem}\\
 %=========================
 
 On a une réciproque partielle dans le cas particulier où la limite n'est pas aléatoire.
@@ -815,51 +816,51 @@ Soit $(X_n)$ une suite de variables aléatoires définies sur le même espace pr
 %=========================
 
 %=========================
-\demo
+\begin{proof}
 Soit $B_f(a,\epsilon)$ la boule fermé de centre $a$ et de rayon $\epsilon$. On a $\delta_a(\partial B_f(a,\epsilon))=0$, donc d'après le lemme $\lim\Proba_{X_n}(B_f(a,\epsilon))=\delta_a(B_f(a,\epsilon))=1$, donc $\lim\Proba(|X_n-a|>\epsilon)=0$, d'où la convergence en proba.
-\findemo
+\end{proof}
 %=========================
 
 %=========================
-\begin{prop}[Lemme de Slutsky] 
-Soit $(X_n)_{n\geq 0}$, $(Y_n)_{n\geq 0}$ et $X$ des variables aléatoires toutes définies sur le même espace probabilisé $\OFP$.
-Si $(X_n)$ converge en loi vers $X$ et  $(Y_n)$ converge en loi vers une constante $Y=y$, alors $(X_n,Y_n)$ converge en loi vers $(X,y)$.
-\end{prop}
-%=========================
-
-%=========================
-\demo
-On utilise le fait que la convergence en loi vers une contante $y$ entraine la convergence en probabilité. Pour toutes fonctions $f$ et $g$ continues bornées, on a
-%-------------------
-\begin{eqnarray*}
-\lefteqn{\big|\Espe[f(X_n)g(Y_n)]-\Espe[f(X)g(y)]\big|}\\
-&\leq &\big|\Espe[(f(X_n)-f(X))g(y)]\big|+\big|\Espe[f(X_n)(g(Y_n)-g(y))]\big|
-\end{eqnarray*}
-%-------------------
-Comme $Y_n$ converge en probabilité vers $y$ et $g$ est continue, on a $g(Y_n)$ qui converge en probabilité vers $g(y)$. Pour le premier terme, on a
-%-------------------
-\begin{equation*}
-\big|\Espe[(f(X_n)-f(X))g(y)]\big|
-\leq |g(y)|\big|\Espe[(f(X_n)-f(X))]\big|
-\end{equation*}
-%-------------------
-qui tend vers $0$ lorsque $n$ tend vers l'infini. Pour le deuxième terme, on a, pour tout $\epsilon>0$
-%-------------------
-\begin{eqnarray*}
-\lefteqn{\big|\Espe[f(X_n)(g(Y_n)-g(y))]\big|}\\
-&\leq &\sup |f|\Espe[|g(Y_n)-g(y)|]\\
-&\leq&\sup |f|\Espe[|g(Y_n)-g(y)|\1_{|g(Y_n)-g(y)|\leq\epsilon}]+\sup |f|\Espe[|g(Y_n)-g(y)|\1_{|g(Y_n)-g(y)|>\epsilon}]\\
-&\leq&\sup |f|\epsilon+\sup |f|2\sup|g|\Proba(|g(Y_n)-g(y)|>\epsilon).
-\end{eqnarray*}
-%-------------------
-Le dernier terme tend vers $0$ lorsque $n$ tend vers l'infini. Il reste ensuite à faire tendre $\epsilon$ vers $0$.
-\findemo\\
-%=========================
-
-%=========================
-\exe
-Soit $(X_n)_{n\geq 1}$ une suite de variables aléatoires indépendantes de même loi de Bernoulli de paramètre $p$ et $S_n=\sum_{k=1}^n X_k$. On a vu que  $(S_n-np)/\sqrt{np(1-p)}=\sqrt{n}(S_n/n-p)/\sqrt{p(1-p)}$ converge en loi vers la loi $\cN(0,1)$ et $S_n/n$ converge presque sûrement vers $p$. Donc on a aussi $S_n/n$ qui converge en loi vers la constante $p$. On peut appliquer le lemme de Slutsky : $(\sqrt{n}(S_n/n-p)/\sqrt{p(1-p)}, S_n/n)$ converge en loi vers $(\cN(0,1),p)$. On utilise ensuite la fonction $(\cN(0,1),p)$-ps continue $h(x,y)=h(x)\sqrt{p(1-p)}/\sqrt{y(1-y)}$ pour obtenir que $\sqrt{n}(S_n/n-p)/\sqrt{S_n/n(1-S_n/n)}$ converge encore en loi vers $\cN(0,1)$.
-\finexe
+% \begin{prop}[Lemme de Slutsky] 
+% Soit $(X_n)_{n\geq 0}$, $(Y_n)_{n\geq 0}$ et $X$ des variables aléatoires toutes définies sur le même espace probabilisé $\OFP$.
+% Si $(X_n)$ converge en loi vers $X$ et  $(Y_n)$ converge en loi vers une constante $Y=y$, alors $(X_n,Y_n)$ converge en loi vers $(X,y)$.
+% \end{prop}
+% %=========================
+% 
+% %=========================
+% \begin{proof}
+% On utilise le fait que la convergence en loi vers une contante $y$ entraine la convergence en probabilité. Pour toutes fonctions $f$ et $g$ continues bornées, on a
+% %-------------------
+% \begin{eqnarray*}
+% \lefteqn{\big|\Espe[f(X_n)g(Y_n)]-\Espe[f(X)g(y)]\big|}\\
+% &\leq &\big|\Espe[(f(X_n)-f(X))g(y)]\big|+\big|\Espe[f(X_n)(g(Y_n)-g(y))]\big|
+% \end{eqnarray*}
+% %-------------------
+% Comme $Y_n$ converge en probabilité vers $y$ et $g$ est continue, on a $g(Y_n)$ qui converge en probabilité vers $g(y)$. Pour le premier terme, on a
+% %-------------------
+% \begin{equation*}
+% \big|\Espe[(f(X_n)-f(X))g(y)]\big|
+% \leq |g(y)|\big|\Espe[(f(X_n)-f(X))]\big|
+% \end{equation*}
+% %-------------------
+% qui tend vers $0$ lorsque $n$ tend vers l'infini. Pour le deuxième terme, on a, pour tout $\epsilon>0$
+% %-------------------
+% \begin{eqnarray*}
+% \lefteqn{\big|\Espe[f(X_n)(g(Y_n)-g(y))]\big|}\\
+% &\leq &\sup |f|\Espe[|g(Y_n)-g(y)|]\\
+% &\leq&\sup |f|\Espe[|g(Y_n)-g(y)|\1_{|g(Y_n)-g(y)|\leq\epsilon}]+\sup |f|\Espe[|g(Y_n)-g(y)|\1_{|g(Y_n)-g(y)|>\epsilon}]\\
+% &\leq&\sup |f|\epsilon+\sup |f|2\sup|g|\Proba(|g(Y_n)-g(y)|>\epsilon).
+% \end{eqnarray*}
+% %-------------------
+% Le dernier terme tend vers $0$ lorsque $n$ tend vers l'infini. Il reste ensuite à faire tendre $\epsilon$ vers $0$.
+% \end{proof}\\
+% %=========================
+% 
+% %=========================
+% \begin{exem}
+% Soit $(X_n)_{n\geq 1}$ une suite de variables aléatoires indépendantes de même loi de Bernoulli de paramètre $p$ et $S_n=\sum_{k=1}^n X_k$. On a vu que  $(S_n-np)/\sqrt{np(1-p)}=\sqrt{n}(S_n/n-p)/\sqrt{p(1-p)}$ converge en loi vers la loi $\cN(0,1)$ et $S_n/n$ converge presque sûrement vers $p$. Donc on a aussi $S_n/n$ qui converge en loi vers la constante $p$. On peut appliquer le lemme de Slutsky : $(\sqrt{n}(S_n/n-p)/\sqrt{p(1-p)}, S_n/n)$ converge en loi vers $(\cN(0,1),p)$. On utilise ensuite la fonction $(\cN(0,1),p)$-ps continue $h(x,y)=h(x)\sqrt{p(1-p)}/\sqrt{y(1-y)}$ pour obtenir que $\sqrt{n}(S_n/n-p)/\sqrt{S_n/n(1-S_n/n)}$ converge encore en loi vers $\cN(0,1)$.
+% \end{exem}
 %=========================
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -886,22 +887,22 @@ converge en loi vers $\cN(0,1)$.
 %=========================
 
 %=========================
-\demo
+\begin{proof}
 Commençons par calculer la fonction caractéristique de $\Var(X_1)^{1/2}Y$ en utilisant la symétrie de $\Var(X_1)$
 %-------------------
 \begin{align*}
-\Phi_{\Var(X_1)^{1/2}Y}(u)&=\Espe[e^{i<u,\Var(X_1)^{1/2}Y>}]=\Espe[e^{i<\Var(X_1)^{1/2}u,Y>}]\\
-&=e^{-\frac{1}{2}<\Var(X_1)^{1/2}u,\Var(X_1)^{1/2}u>}=e^{-\frac{1}{2}<\Var(X_1)u,u>}.
+    \Phi_{\Var(X_1)^{1/2}Y}(u)&=\Espe[e^{i\prs{u,\Var(X_1)^{1/2}Y}}]=\Espe[e^{i\prs{\Var(X_1)^{1/2}u,Y}}]\\
+    &=e^{-\frac{1}{2}\prs{\Var(X_1)^{1/2}u,\Var(X_1)^{1/2}u}}=e^{-\frac{1}{2}\prs{\Var(X_1)u,u}}.
 \end{align*} 
 %------------------- 
 On utilise le théorème de Lévy et le développement limité à l'ordre $2$ des fonctions caractéristiques de loi de carré intégrable.
 Comme les $X_n$ sont indépendantes et de même loi, la fonction caractéristique de $Y_n$ est
 %-------------------
 \begin{equation*}
-\Phi_{Y_n}(t)=\prod_{k=1}^n\Phi_{X_k-\Espe[X_k]}(t/\sqrt{n})=\big(\Phi_{X_1-\Espe[X_1]}(t/\sqrt{n})\big)^n=\big(\Phi_{<X_1-\Espe[X_1],t>}(1/\sqrt{n})\big)^n
+    \Phi_{Y_n}(t)=\prod_{k=1}^n\Phi_{X_k-\Espe[X_k]}(t/\sqrt{n})=\big(\Phi_{X_1-\Espe[X_1]}(t/\sqrt{n})\big)^n=\big(\Phi_{\prs{X_1-\Espe[X_1],t}}(1/\sqrt{n})\big)^n
 \end{equation*} 
 %------------------- 
-La variable réelle centrée $Z=<X_1-\Espe[X_1],t>$ a un moment d'ordre $2$. On peut donc faire un développement limité de sa fonction caractéristique. On a
+La variable réelle centrée $Z=\prs{X_1-\Espe[X_1],t}$ a un moment d'ordre $2$. On peut donc faire un développement limité de sa fonction caractéristique. On a
 %-------------------
 \begin{eqnarray*}
 \Phi_{Y_n}(t)
@@ -912,11 +913,11 @@ La variable réelle centrée $Z=<X_1-\Espe[X_1],t>$ a un moment d'ordre $2$. On 
 \end{eqnarray*} 
 %-------------------
 Or $\Espe[Z^2]=\Espe[<X_1-\Espe[X_1],t>^2]=<t,\Var(X_1)t>$. On reconnaît la fonction caractéristique de $\Var(X_1)^{1/2}Y$. D'où la convergence en loi par le théorème de Lévy.
-\findemo\\
+\end{proof}\\
 %=========================
 
 %=========================
-\exe
+\begin{exem}
 Ce résultat donne un ordre de grandeur de la vitesse de convergence de la loi des grands nombres, même s'il s'agit ici d'une convergence plus faible puisque seulement en loi. En effet, la loi de grands nombres dit que $S_n/n$ converge vers $\Espe[X_1]$ et on peut récrire $Y_n$ comme
 %-------------------
 \begin{equation*}
@@ -927,143 +928,15 @@ Y_n
 \end{equation*} 
 %------------------- 
 La vitesse de convergence est donc de l'ordre de $\sqrt{n}$, avec une constante proportionnelle à l'écart-type.
-\finexe\\
+\end{exem}
 %=========================
 
 %=========================
-\exe
+\begin{exem}
 On peut donc dire que $Y_n'$ suit approximativement la loi $\cN(0,1)$ dans le cas réel, ou bien que $S_n/n$ suit approximativement la loi $\cN(\Espe[X_1],1/n)$. Comme la loi $\cN(0,1)$ est tabulée, ce résultat permet de faire de nombreux calculs approximatifs.
-\finexe\\
+\end{exem}
 %=========================
 
-On a vu que la convergence en loi passe à travers une fonction continue. On aimerait donc aussi pouvoir directement passer d'un TCL sur une suite $(X_n)$ à un TCL sur une suite $h(X_n)$. C'est possible avec une condition de régularité supplémentaire sur $h$.
-%
-%=========================
-\begin{theo}[Delta méthode]
-Soit $(X_n)$ une suite de variables aléatoires et $X$ une variable aléatoire définies sur le même espace probabilisé $\OFP$. Supposons qu'il existe $x\in\bbR^d$ et une suite $(a_n)$ qui converge vers $+\infty$ tels que
-%-------------------
-\begin{equation*}
-a_n(X_n-x)\xrightarrow[n\rightarrow\infty]{\cL}X.
-\end{equation*} 
-%------------------- 
-Alors pour toute fonction $h=(h_1,\ldots,h_q)$ de $\bbR^d$ dans $\bbR^q$ de classe $C^1$ au voisinage de $x$, on a 
-%-------------------
-\begin{equation*}
-a_n(h(X_n)-h(x))\xrightarrow[n\rightarrow\infty]{\cL} D_h(x)X
-\end{equation*} 
-%------------------- 
-où $D_h$ est la matrice de taille $q\times d$ définie par $(D_h(y))_{i,j}=\frac{\partial h_i}{\partial x_j}(y)$.
-\end{theo}
-%=========================
-
-
-%=========================
-\demo
-Posons $Z_n=a_n(X_n-x)$. On a donc
-%-------------------
-\begin{align*}
-a_n(h(X_n)-h(x))-D_h(x)X
-&=a_n(h(X_n)-h(x))-D_h(x) Z_n + D_h(x) Z_n-D_h(x) X.
-\end{align*} 
-%-------------------
-On sait par hypothèse que $Z_n$ converge en loi vers $X$. 
-Comme $D_h(x)$ est déterministe et $z\mapsto D_h(x) z$ est une application continue, on a aussi que $D_h(x)Z_n$ converge en loi vers $D_h(x) X$. Par le lemme de Slutsky, il suffit donc de montrer que $\Delta_n=a_n(h(X_n)-h(x))-D_h(x) Z_n$ converge en probabilité vers $0$.\\
-Soit $\epsilon>0$ et $c>0$. On choisit $\delta=\delta(\epsilon,c)>0$ tel que $h$ soit de classe $C^1$ sur la boule $B(x,\delta)$ et que
-%-------------------
-\begin{equation*}
-\sup_{y\in B(x,\delta)}|D_h(x)-D_h(y)|\leq \epsilon c^{-1}.
-\end{equation*} 
-%------------------- 
-Pour $u\in  B(x,\delta)$, et $1\leq i\leq q$, on définit l'application $g_{i,x,u}$ de $[0,1]$ dans $\bbR$ par 
-%-------------------
-\begin{equation*}
-g_{i,x,u}(t)=h_i(x+t(u-x)).
-\end{equation*} 
-%------------------- 
-Alors $g_{i,x,u}$ est de classe $C^1$ et sa dérivée vaut
-%-------------------
-\begin{equation*}
-g_{i,x,u}'(t)=\sum_{j=1}^d\frac{\partial h_i}{\partial x_j}(x+t(u-x))(u_j-x_j)=<\nabla h_i(x+t(u-x)),u-x>.
-\end{equation*} 
-%------------------- 
-En particulier, on a
-%-------------------
-\begin{equation*}
-g_{i,x,u}(1)=g_{i,x,u}(0)+\int_0^1g_{i,x,u}'(t)dt, 
-\end{equation*} 
-%------------------- 
-ce qui se traduit par
-%-------------------
-\begin{equation*}
-h_{i}(u)=h_{i}(x)+\int_0^1\sum_{j=1}^d\frac{\partial h_i}{\partial x_j}(x+t(u-x))(u_j-x_j)dt, 
-\end{equation*} 
-%------------------- 
-ce qui implique, en utilisant l'inégalité de Cauchy-Schwartz
-%-------------------
-\begin{align*}
-\lefteqn{\big|h_{i}(u)-h_{i}(x)-\sum_{j=1}^d\frac{\partial h_i}{\partial x_j}(x)(u_j-x_j)\big|}\\
-&=\Big|\int_0^1\sum_{j=1}^d\Big(\frac{\partial h_i}{\partial x_j}(x+t(u-x))-\frac{\partial h_i}{\partial x_j}(x)\Big)(u_j-x_j)dt\Big|\\
-&\leq \Big|\int_0^1\Big(\sum_{j=1}^d\Big(\frac{\partial h_i}{\partial x_j}(x+t(u-x))-\frac{\partial h_i}{\partial x_j}(x)\Big)^2\Big)^{1/2}\Big(\sum_{j=1}^d(u_j-x_j)^2\Big)^{1/2}dt\Big|\\
-&\leq |u-x|\sup_{y\in B(x,\delta)}|D_h(x)-D_h(y)|\\
-&\leq |u-x|\epsilon c^{-1}.
-\end{align*} 
-%-------------------
-Ainsi, si $|X_n(\omega)-x|<\delta$, alors 
-%-------------------
-\begin{align*}
-|\Delta_n(\omega)|
-=|a_n||(h(X_n(\omega))-h(x))-D_h(x) (X_n-x)(\omega)|
-\leq |a_n||X_n(\omega)-x|\epsilon c^{-1}.
-\end{align*} 
-%-------------------
-Alors
-%-------------------
-\begin{align*}
-\Proba(|\Delta_n(\omega)|\geq \epsilon)
-&=\Proba(|\Delta_n(\omega)|\geq \epsilon, |X_n(\omega)-x|<\delta)+\Proba(|\Delta_n(\omega)|\geq \epsilon, |X_n(\omega)-x|\geq \delta)\\
-&\leq \Proba(|a_n||X_n(\omega)-x|\epsilon c^{-1}\geq \epsilon)+\Proba(|X_n(\omega)-x|\geq \delta)\\
-&\leq \Proba(|a_n||X_n(\omega)-x|\geq c)+\Proba(|a_n||X_n(\omega)-x|\geq |a_n|\delta).
-\end{align*} 
-%-------------------
-Comme $a_n$ tend vers l'infini, cette suite dépasse $c$ à partir d'un certain rang. Donc pour $n$ assez grand, on a 
-%-------------------
-\begin{align*}
-\lim\sup\Proba(|\Delta_n(\omega)|\geq \epsilon)
-&\leq 2\lim\sup\Proba(|Z_n|\geq c)\\
-&=2\lim\sup\Proba(|X|\geq c)
-\end{align*} 
-%-------------------
-puisque $(Z_n)$ converge en moi vers $X$. On fait tendre $c$ vers l'infini pour conclure.
-\findemo\\
-%=========================
-
-%=========================
-\exe 
-soit $(X_n)$ une suite de variables aléatoires, indépendantes, de même loi, ayant un moment d'ordre $4$.
-Reprenons l'estimateur (biaisé) de la moyenne empirique $\wb V_n$. On peut le récrire comme
-\begin{align*}
-\wb V_n&=
-\frac{1}{n}\sum_{k=1}{n}(X_k-\wb X_n)^2\\
-&=\frac{1}{n}\sum_{k=1}{n}\big(X_k^2+\wb X_n^2-2X_k\wb X_n\big)\\
-&=\frac{1}{n}\sum_{k=1}{n}X_k^2+\wb X_n^2-2\wb X_n\frac{1}{n}\sum_{k=1}{n}X_k\\
-&=\frac{1}{n}\sum_{k=1}{n}X_k^2-\wb X_n^2\\
-&=\wb{X_n^2}-\wb X_n^2.
-\end{align*}
-On pose $Z_n=(X_n,X^2_n)$. Alors la suite $(Z_n)$ est encore indépendante, de même loi de carré intégrable. Soit $\Sigma$ sa matrice de variance-covariance. En posant $m_k=\Espe[X^k]$ pour $1\leq k\leq 4$, on a
-\begin{align*}
-\Sigma&
-=\left(\begin{array}{cc}
-\Var(X_1)&\Cov(X_1,X_1^2)\\\Cov(X_1,X_1^2)&\Var(X_1^2)
-\end{array}\right)
-=\left(\begin{array}{cc}
-m_2-m_1^2&m_3-m_1m_2\\m_3-m_1m_2&m^4-m^2_2
-\end{array}\right).
-\end{align*}
-On peut appliquer le théorème central limite qui donne la convergence en loi de $\sqrt{n}(\wb Z_n-(m_1,m^2)^t)$ vers $\Sigma^{1/2}\cN(0,I_2)$. 
-On pose maintenant $h(x,y)=y-x^2$. On a alors $h(Z_n)=\wb V_n$, $h$ est bien de classe $C^1$ de différentielle $(-x/2,1)$. La Delta-méthode nous donne donc la convergence en loi de $\sqrt{n}(\wb V_n-h(m_1,m_2))=\sqrt{n}(\wb V_n-\sigma^2)$ vers la loi
-$$D_{h(m_1,m_2)}\Sigma^{1/2}\cN(0,I_2)=\cN(0,D_{h(m_1,m_2)}\Sigma D_{h(m_1,m_2)}^T)=\cN(0,-m_1^4-m_2^2+8m_1^2m_2-4m_1m_3+m_4).$$
-\finexe
-%=========================
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Application du théorème central limite à l'estimation par intervalles}
@@ -1096,13 +969,13 @@ où $F^{\leftarrow}_{\cN(0,1)}$ est la fonction quantile de la loi $\cN(0;1)$.  
 %=========================
 
 %=========================
-\demo
+\begin{proof}
 Il suffit d'appliquer le TCL pour obtenir que $\overline{X}_n-\theta$ suit approximativement la loi $\cN(0,\Var(X_1)/n)$, et le lemme de Slutsky pour remplacer la variance par un estimateur convergent.
-\findemo\\
+\end{proof}\\
 %=========================
 
 %=========================
-\exe
+\begin{exem}
 Un sondage Elabe pour \emph{Le Figaro} réalisé du 28 au 31 mars 2019 auprès d'un échantillon représentatif des résident·e·s parisien·ne·sde $999$ personnes donnait les intentions de votes suivantes pour le premier tour des élections municipales de 2020, pour un des scénarios proposés
 %------------------- 
 \begin{center}
@@ -1148,7 +1021,7 @@ Julien Bayou (EELV)&8,5$\%$&[6,7\%; 10,2\%]\\
 \end{center}
 %------------------- 
 A $95\%$ de chance, le sondage ne permet pas ici de départager les deux candidat·e·s de tête, malgré un écart de $4$ points de l'estimation ponctuelle.
-\finexe
+\end{exem}
 %=========================
 %
 \newpage

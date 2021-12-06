@@ -146,7 +146,7 @@ $\Proba(X_2\in A)$&$\Proba(\emptyset)=0$&$\Proba(\{PF,FF\})=\frac 1 2$&$\Proba(\
 %-------------------
 $\Proba_{X_1}$ et $\Proba_{X_2}$ sont donc toutes les deux la loi uniforme sur $(\{0,1\},\cP(\{0,1\})$. Remarquons que les lois de $X_1$ et $X_2$ sont égales mais $X_1\neq X_2$.
 
-La variable aléatoire $Y$ est à valeurs dans $(G,\cG)=(\{0,1\}^2,\cP(\{0,1\}^2)$. On a
+    La variable aléatoire $Y$ est à valeurs dans $(G,\cG)=(\{0,1\}^2,\cP(\{0,1\}^2))$. On a
 %-------------------
 \begin{center}
     {\small
@@ -162,7 +162,7 @@ $\Proba(Y= A)$&$\Proba(\{FF\})=\frac 1 4$&$\Proba(\{FP\})=\frac 1 4$&$\Proba(\{P
 %-------------------
 Il s'agit encore de la loi uniforme sur $E$.
 
-Pour $Z$, elle est à valeurs dans $(H,\cH)=(\{0,1,2\},\cP(\{0,1,2\})$
+Pour $Z$, elle est à valeurs dans $(H,\cH)=(\{0,1,2\},\cP(\{0,1,2\}))$
 %-------------------
 \begin{center}
     {\small
@@ -182,16 +182,21 @@ On a donc complètement décrit la loi de $Z$.\renewcommand{\arraystretch}{1}
 
 %=========================-
 \begin{exem}\label{ex.exp}
-Soit $\Om=]0,1]$ muni de la tribu des boréliens et de la mesure de Lebesgue $\Leb$ et $X$ la variable aléatoire $X(\omega)=-\log(\omega)$. Elle est à valeurs dans $\bbR_+$. Soit $A$ un borélien de $\bbR_+$, on a
+Soit $\Om=]0,1]$ muni de la tribu des boréliens et de la mesure de Lebesgue $\Leb$ et $X$ la variable aléatoire $X(\omega)=-\log(\omega)$. %
 %-------------------
+\sld{
+Elle est à valeurs dans $\bbR_+$. Soit $A$ un borélien de $\bbR_+$, on a
 \begin{align*}
-\Proba(X\in A)&=\Proba(\{\omega; -log(\omega)\in A\})\\
-&=\Leb\{\omega; -log(\omega)\in A\}\\
-&=\int_{\{\omega; -log(\omega)\in A\}}d\omega\\
+\Proba(X\in A)&=\Proba(\{\omega\in]0,1]; -\log(\omega)\in A\})\\
+&=\Leb\{\omega\in]0,1]; -\log(\omega)\in A\}\\
+&=\int_{\{\omega\in]0,1]; -\log(\omega)\in A\}}d\omega\\
 &=\int_A e^{-u}du,
 \end{align*}
 %-------------------
-en faisant le changement de variable $u=-log(\omega)$.
+en faisant le changement de variable $u=-\log(\omega)$.
+}\pl{
+    \rep{6cm}
+}
 \end{exem}
 %=========================
 
@@ -219,18 +224,21 @@ Les variables aléatoires $X_1$, $X_2$, $Y$ et $Z$ de l'exemple de pile ou face 
 \end{exem}
 
 \begin{exem}
-Soit $\Om=]0,1]$ muni de la tribu des boréliens et de la mesure de Lebesgue $\Leb$ et $X$ la variable aléatoire $X(\omega)=-\log(\omega)$ de l'exemple \ref{ex.exp}. On a vu que
+Soit $\Om=]0,1]$ muni de la tribu des boréliens et de la mesure de Lebesgue $\Leb$ et $X$ la variable aléatoire $X(\omega)=-\log(\omega)$ de l'exemple \ref{ex.exp}. \sld{On a vu que
 %-------------------
 \begin{equation*}
 \Proba(X\in A)
 =\int_{A} e^{-u}du,
 \end{equation*}
 %-------------------
-pour tout $A$ borélien de $\bbR_+$. On en déduit que la loi de $X$ a pour densité $e^{-u}\1_{u\geq 0}$ par rapport à la mesure de Lebesgue. $X$ est donc une variable aléatoire absolument continue.
+pour tout $A$ borélien de $\bbR_+$. On en déduit que la loi de $X$ a pour densité $e^{-u}\1_{u\geq 0}$ par rapport à la mesure de Lebesgue. $X$ est donc une variable aléatoire absolument continue.}\pl{
+    \rep{5cm}
+}
 \end{exem}
 
 \begin{cexem}\label{ex.min}
-    Toujours avec les notations de l'Exemple \ref{ex.exp}, on pose $Y=\min\{X,1\} = X \wedge 1$. On note de plus $\left\{ 1\in A \right\} = \left\{ \omega \in \Omega; 1 \in A \right\} = \begin{cases}\Omega, \text{ si } 1 \in A \\ \emptyset, \text{ si } 1 \notin A\end{cases}$. Calculons la loi de $Y$. On a 
+    Toujours avec les notations de l'Exemple \ref{ex.exp}, on pose $Y=\min\{X,1\} = X \wedge 1$. On note de plus $\left\{ 1\in A \right\} = \left\{ \omega \in \Omega; 1 \in A \right\} = \begin{cases}\Omega, \text{ si } 1 \in A \\ \emptyset, \text{ si } 1 \notin A\end{cases}$. Calculons la loi de $Y$. %
+\sld{On a 
 %-------------------
     \begin{align*}% TODO: debug this!
 \Proba(Y\in A)&=\Proba(X \wedge 1\in A)\\
@@ -252,7 +260,9 @@ On a en particulier
     \Proba(Y=1)=\Proba(X\geq 1)=e^{-1}>0.
 \end{equation*}
 %-------------------
-La variable aléatoire $Y$ a donc une partie densité sur $]0,1[$ et une partie discrète en $1$. Ce n'est ni une variable aléatoire absolument continue ni une variable aléatoire discrète.
+La variable aléatoire $Y$ a donc une partie densité sur $]0,1[$ et une partie discrète en $1$. Ce n'est ni une variable aléatoire absolument continue ni une variable aléatoire discrète.}\pl{
+    \rep{9cm}
+}
 \end{cexem}
 %=========================
 %
@@ -393,7 +403,7 @@ On donne maintenant une liste des lois les plus courantes ainsi que quelques une
 %	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
         \end{axis}
     \end{tikzpicture}
-    \caption{Loi uniforme $\cU({0,1,2,3})$, $\cU({2,4,6,8})$ et $\cU(\{-1,0,1,\cdots, 10\})$}
+    \caption{Loi uniforme $\cU(\{0,1,2,3\})$, $\cU(\{2,4,6,8\})$ et $\cU(\{-1,0,1,\cdots, 10\})$}
 \end{figure}
 \item[Loi Binomiale $\cB(n,p)$] $X$ représente le nombre de tirages favorables lors de $n$ tirages avec remise  dans une urne contenant une proportion $p$ de boules favorables et $1-p$ de boules défavorables, $X(\Om)=\{0,1,\cdots,n\}$,
 %-------------------
@@ -453,7 +463,7 @@ On donne maintenant une liste des lois les plus courantes ainsi que quelques une
 %	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
         \end{axis}
     \end{tikzpicture}
-    \caption{Loi Binomiale de paramètre $\cB(5,0.1)$, $\cB(5,0.5)$ et $\cB(5,0.7)$}
+    \caption{Loi Binomiale de paramètre $\cB(15,0.1)$, $\cB(15,0.5)$ et $\cB(15,0.7)$}
 \end{figure}
 
 %-------------------
@@ -618,7 +628,7 @@ La loi binomiale de paramètres $(n,p_n)$ avec $p_n=\lambda/n$ converge vers la 
             ]
             \addplot gnuplot [name path =f, smooth, very thick,mark=none,domain=\dinf:\dsup,samples=60] {1}; 
             \path[name path=axiis1] (axis cs:\dinf,0) -- (axis cs:\dsup,0);
-            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinf:\dsup}];
+            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinf+.001:\dsup}];
         \end{axis}
     \end{tikzpicture}
     \begin{tikzpicture}[]
@@ -637,7 +647,7 @@ La loi binomiale de paramètres $(n,p_n)$ avec $p_n=\lambda/n$ converge vers la 
             ]
             \addplot gnuplot [name path =f, smooth, very thick,mark=none,domain=\dinf:\dsup,samples=60] {.2}; 
             \path[name path=axiis1] (axis cs:\dinf,0) -- (axis cs:\dsup,0);
-            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinf:\dsup}];
+            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinf+.001:\dsup}];
         \end{axis}
     \end{tikzpicture}
     \begin{tikzpicture}[]
@@ -658,11 +668,11 @@ La loi binomiale de paramètres $(n,p_n)$ avec $p_n=\lambda/n$ converge vers la 
             ]
             \addplot gnuplot [name path =f, smooth, very thick,mark=none,domain=\dinf:\dsup,samples=60] {.5}; 
             \path[name path=axiis1] (axis cs:\dinf,0) -- (axis cs:\dsup,0);
-            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinf:\dsup}];
+            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinf+.001:\dsup}];
 
             \addplot gnuplot [blue,name path =f, smooth, very thick,mark=none,domain=\dinfs:\dsups,samples=60] {.5}; 
             \path[name path=axiis1] (axis cs:\dinfs,0) -- (axis cs:\dsups,0);
-            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinfs:\dsups}];
+            \addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinfs+.001:\dsups}];
         \end{axis}
     \end{tikzpicture}
     \caption{Loi uniforme $\cU([0,1])$, $\cU([2,7])$ et $\cU([1,2]\cup [3,4])$}
@@ -837,23 +847,27 @@ On a donc montré que $\Tribu_X$ est une tribu sur $\Om$.
 
 %=========================-
 \begin{exem}
-Reprenons l'exemple des deux lancers de pièce. On a 
+Reprenons l'exemple des deux lancers de pièce. \sld{On a 
 %-------------------
-\begin{eqnarray*}
-\sigma(X_1)&=&\{(X_1\in\emptyset),(X_1=0),(X_1=1),(X_1\in\{0,1\})\}= \{\emptyset,\{FP,FF\},\{PP,PF\},\Om\},\\
-\sigma(X_2)&=&\{(X_2\in\emptyset),(X_2=0),(X_2=1),(X_2\in\{0,1\})\}= \{\emptyset,\{PF,FF\},\{PP,FP\},\Om\}.
-\end{eqnarray*}
+\begin{align*}
+\sigma(X_1)&=\{(X_1\in\emptyset),(X_1=0),(X_1=1),(X_1\in\{0,1\})\}\\
+           &=\{\emptyset,\{FP,FF\},\{PP,PF\},\Om\},\\
+\sigma(X_2)&=\{(X_2\in\emptyset),(X_2=0),(X_2=1),(X_2\in\{0,1\})\}\\
+           &=\{\emptyset,\{PF,FF\},\{PP,FP\},\Om\}.
+\end{align*}
 %-------------------
 Si une famille $\cA$ engendre la tribu $\cE$, alors $\sigma(X)=\sigma\{X^{-1}(A), A\in\cA\}$. Donc 
 %-------------------
-\begin{eqnarray*}
-\sigma(Y)&=&\sigma\{(Y=(0,0)),(Y=(0,1)),(Y=(1,0)),(Y=(1,1))\}\\
-&=&\sigma\{\{FF\},\{FP\},\{PF\},\{FF\}\}=\POm\\
-\sigma(Z)&=&\sigma\{(Z=0),(Z=1),(Z=2)\}=\sigma\{\{FF\},\{PF,FP\},\{PP\}\}\\
-&=&\{\emptyset,\{PP\},\{FF\},\{PP,FF\},\{PF,FP\},\{PP,PF,FP\},\{PF,FP,FF\},\Om\}.
-\end{eqnarray*}
+\begin{align*}
+\sigma(Y)&=\sigma\{(Y=(0,0)),(Y=(0,1)),(Y=(1,0)),(Y=(1,1))\}\\
+         &=\sigma\{\{FF\},\{FP\},\{PF\},\{FF\}\}=\POm\\
+\sigma(Z)&=\sigma\{(Z=0),(Z=1),(Z=2)\}=\sigma\{\{FF\},\{PF,FP\},\{PP\}\}\\
+         &=\{\emptyset,\{PP\},\{FF\},\{PP,FF\},\{PF,FP\},\{PP,PF,FP\},\{PF,FP,FF\},\Om\}.
+\end{align*}
 %-------------------
-Remarquons que les quatre tribus $\Tribu_{X_1}$, $\Tribu_{X_2}$,  $\Tribu_{Y}$ et $\Tribu_{Z}$ sont différentes. On a vu que $X_1$ et $X_2$ ont la même loi, mais elles n'engendrent pas la même tribu.
+Remarquons que les quatre tribus $\Tribu_{X_1}$, $\Tribu_{X_2}$,  $\Tribu_{Y}$ et $\Tribu_{Z}$ sont différentes. On a vu que $X_1$ et $X_2$ ont la même loi, mais elles n'engendrent pas la même tribu.}\pl{
+    \rep{10cm}
+}
 \end{exem}
 %=========================
 %
@@ -869,14 +883,16 @@ Même si $X$ et $Y$ ne prennent pas leurs valeurs dans les mêmes ensembles, les
 \begin{exem} %et \cex
 Reprenons l'exemple des deux lancers de pièce. On a vu
 %-------------------
-\begin{eqnarray*}
-\sigma(X_1)&=&\{(X_1\in\emptyset),(X_1=0),(X_1=1),(X_1\in\{0,1\})\}= \{\emptyset,\{FP,FF\},\{PP,PF\},\Om\},\\
-\sigma(X_2)&=&\{(X_2\in\emptyset),(X_2=0),(X_2=1),(X_2\in\{0,1\})\}= \{\emptyset,\{PF,FF\},\{PP,FP\},\Om\},\\
-\sigma(Y)&=&\POm,\\
-\sigma(Z)&=&\{\emptyset,\{PP\},\{FF\},\{PP,FF\},\{PF,FP\},\{PP,PF,FP\},\{PF,FP,FF\},\Om\}.
-\end{eqnarray*}
+\begin{align*}
+\sigma(X_1)&= \{(X_1\in\emptyset),(X_1=0),(X_1=1),(X_1\in\{0,1\})\}= \{\emptyset,\{FP,FF\},\{PP,PF\},\Om\},\\
+\sigma(X_2)&= \{(X_2\in\emptyset),(X_2=0),(X_2=1),(X_2\in\{0,1\})\}= \{\emptyset,\{PF,FF\},\{PP,FP\},\Om\},\\
+\sigma(Y)&= \POm,\\
+\sigma(Z)&= \{\emptyset,\{PP\},\{FF\},\{PP,FF\},\{PF,FP\},\{PP,PF,FP\},\{PF,FP,FF\},\Om\}.
+\end{align*}
 %-------------------
-$X_1$ et $X_2$ sont indépendantes, $X_1$ et $Y$, $X_1$ et $Z$, $Y$ et $Z$ ne sont pas indépendantes car $\Proba(\{FP,FF\}\cap\{PP\})=0\neq\Proba(\{FP,FF\})\Proba(\{PP\})$.
+\sld{$X_1$ et $X_2$ sont indépendantes, $X_1$ et $Y$, $X_1$ et $Z$, $Y$ et $Z$ ne sont pas indépendantes car $\Proba(\{FP,FF\}\cap\{PP\})=0\neq\Proba(\{FP,FF\})\Proba(\{PP\})$.}\pl{
+    \rep{5cm}
+}
 \end{exem}
 %=========================
 
@@ -896,10 +912,10 @@ Soit $A\in\sigma(Y)$. Alors il existe un événement $B\in\cG$ tel que $A=Y^{-1}
 \begin{exem}
 Reprenons l'exemple des deux lancers de pièce. On a vu
 %-------------------
-\begin{eqnarray*}
-\sigma(Y)&=&\POm,\\
-\sigma(Z)&=&\{\emptyset,\{PP\},\{FF\},\{PP,FF\},\{PF,FP\},\{PP,PF,FP\},\{PF,FP,FF\},\Om\}.
-\end{eqnarray*}
+\begin{align*}
+\sigma(Y)&=\POm,\\
+\sigma(Z)&=\{\emptyset,\{PP\},\{FF\},\{PP,FF\},\{PF,FP\},\{PP,PF,FP\},\{PF,FP,FF\},\Om\}.
+\end{align*}
 %-------------------
 $Z=Y_1+Y_2$ et on a bien $\sigma(Z)\subset\sigma(Y)$.
 \end{exem}
@@ -959,10 +975,10 @@ Soit $X$ et $Y$ deux variables aléatoires sur $\OFP$ à valeurs dans $(E_1,\cE_
 \begin{proof} 
     Par définition, $X$ et $Y$ sont indépendantes si et seulement si pour tous $A\in \cE_1$ et $B\in\cE_2$ on a $\Proba(\{X\in A\}\cap\{Y\in B\})=\Proba(X\in A)\Proba(Y\in B)$. Or
 %-------------------
-\begin{eqnarray*}
-    \Proba(\{X\in A\}\cap\{Y\in B\})&=&\Proba((X,Y)\in A\times B)=\Proba_{(X,Y)}(A\times B),\\
-\Proba(X\in A)\Proba(Y\in B)&=&\Proba_X(A)\Proba_Y(B).
-\end{eqnarray*}
+\begin{align*}
+    \Proba(\{X\in A\}\cap\{Y\in B\})&=\Proba((X,Y)\in A\times B)=\Proba_{(X,Y)}(A\times B),\\
+\Proba(X\in A)\Proba(Y\in B)&=\Proba_X(A)\Proba_Y(B).
+\end{align*}
 %-------------------
 Donc  $X$ et $Y$ sont indépendantes si et seulement si pour tous $A\in \cE_1$ et $B\in\cE_2$ on a $\Proba_{(X,Y)}(A\times B)=\Proba_X(A)\Proba_Y(B)$. 
 \rappel{[Théorème de caractérisation des mesures sur un $\pi$-système] Soit $\mu_1$ et $\mu_2$ deux mesures positives sur l'espace probabilisable $\OF$ telles que $\mu_1(A)=\mu_2(A)$ pour tout $A\in\cC$ où $\cC$ est une famille de parties de $\Om$ stable par intersection finie (i.e. un $\pi$-système) qui engendre $\Tribu$. Si $\mu_1(\Om)=\mu_2(\Om)<\infty$, alors $\mu_1=\mu_2$.}
@@ -989,7 +1005,7 @@ F_X(t)=\Proba_X(]-\infty,t])=\Proba(X\leq t).
 
 %=========================-
 \begin{exem}
-La fonction de répartition de la masse de Dirac en $x$ est $F(t)=\1_{[x,+\infty[}(t)$. 
+    \sld{La fonction de répartition de la masse de Dirac en $x$ est $F(t)=\1_{[x,+\infty[}(t)$.}\pl{\rep{5cm}}
     \end{exem}
 %=========================
 
@@ -1026,13 +1042,16 @@ ce qui entraine $F'=f$ puisque l'égalité est valable pour tout réel $t$.
 
 %=========================-
 \begin{exem}
-    Reprenons l'exemple \ref{ex.pieces} du lancer de 2 pièces. On a 
+    Reprenons l'exemple \ref{ex.pieces} du lancer de 2 pièces. \sld{On a 
 %-------------------
 \begin{align*}
-F_{X_1}(t)&=1/2\1_{[0,+\infty[}(t)+1/2\1_{[1,+\infty[}(t)\\
-&=1/2\1_{[0,1[}(t)+\1_{[1,+\infty[}(t).
+F_{X_1}(t)&=\tfrac 1 2 \1_{[0,+\infty[}(t)+ \tfrac 1 2 \1_{[1,+\infty[}(t)\\
+&=\tfrac 1 2 \1_{[0,1[}(t)+\1_{[1,+\infty[}(t).
 \end{align*}
 %-------------------
+}\pl{\rep{5cm}}
+\end{exem}
+\begin{exem}
 Pour l'exemple \ref{ex.exp}, on a
 %-------------------
 \begin{align*}
@@ -1042,7 +1061,10 @@ F_X(t)
 &=1-e^{-t},
 \end{align*}
 %-------------------
-qu'on avait déjà calculé directement. Revenons maintenant à l'exemple \ref{ex.min} où $Y=X\wedge 1$. On a vu que $\Proba(Y\in A)=\1_A(1)e^{-1}+\int_{A\cap[0,1[}e^{-u}du$, donc on a
+qu'on avait déjà calculé directement.
+\end{exem}
+\begin{exem}
+Revenons maintenant à l'exemple \ref{ex.min} où $Y=X\wedge 1$. \sld{ On a vu que $\Proba(Y\in A)=\1_A(1)e^{-1}+\int_{A\cap[0,1[}e^{-u}du$, donc on a
 %-------------------
 \begin{align*}
 F_Y(t)
@@ -1051,7 +1073,7 @@ F_Y(t)
         &=(1-e^{-t})\1_{[0,1[}(t)+\1_{[1,+\infty[}(t),
 \end{align*}
 %-------------------
-qui n'est pas dérivable en $1$, voir Figure \ref{fig:melange}.
+qui n'est pas dérivable en $1$, voir Figure \ref{fig:melange}.}\pl{\rep{8cm}}
 \end{exem}
 %=========================
 %-------------------
@@ -1199,14 +1221,16 @@ Soit $X$ et $Y$ des variables aléatoires réelles indépendantes de même fonct
 %-------------------
 En effet, on peut calculer cette probabilité
  %-------------------
-\begin{align*}
-\Proba(X>t+s \ |\ X>s)
-&=\frac{\Proba(X>t+s,X>s)}{\Proba(X>s)}\\
-&=\frac{\Proba(X>t+s)}{\Proba(X>s)}\\
-&=\frac{e^{-\alpha(t+s)}}{e^{-\alpha s}}\\
-&=e^{-\alpha t}\\
-&=\Proba(X>t).
-\end{align*}
+\sld{
+    \begin{align*}
+        \Proba(X>t+s \ |\ X>s)
+        &=\frac{\Proba(X>t+s,X>s)}{\Proba(X>s)}\\
+        &=\frac{\Proba(X>t+s)}{\Proba(X>s)}\\
+        &=\frac{e^{-\alpha(t+s)}}{e^{-\alpha s}}\\
+        &=e^{-\alpha t}\\
+        &=\Proba(X>t).
+    \end{align*}
+}\pl{\rep{6cm}}
 %-------------------
 De plus, ce résultat admet la réciproque suivante: si $X$ est une variable aléatoire sans mémoire, alors elle suit une loi exponentielle. La propriété d'absence de mémoire peut se récrire de façon équivalente avec la fonction de survie comme
  %-------------------
@@ -1493,14 +1517,14 @@ on dit que $X$ est intégrable et alors $\int_\Om X(\omega)d\Proba(\omega)$ s'ap
 Reprenons l'exemple des deux lancers de pièce. Comme $X_1$, $X_2$, $Y$ et $Z$ sont à valeurs positives, on a 
 %-------------------
 \begin{align*}
-\Espe[X_1]
-&=\int_\Om X_1(\omega)d\Proba(\omega)\\
-&=X_1(PP)\Proba(PP)+X_1(PF)\Proba(PF)+X_1(FP)\Proba(FP)+X_1(FF)\Proba(FF)\\
-&=1\times \frac{1}{4}+1\times \frac{1}{4}+0\times \frac{1}{4}+0\times \frac{1}{4}\\
-&=\frac{1}{2}.
-\end{align*}
+        \Espe[X_1]
+        &=\int_\Om X_1(\omega)d\Proba(\omega)\\
+        &=X_1(PP)\Proba(PP)+X_1(PF)\Proba(PF)+X_1(FP)\Proba(FP)+X_1(FF)\Proba(FF)\\
+        &=1\times \frac{1}{4}+1\times \frac{1}{4}+0\times \frac{1}{4}+0\times \frac{1}{4}\\
+        &=\frac{1}{2}.
+    \end{align*}
 %-------------------
-On montre de la même façon que $\Espe[X_2]=1/2$, $\Espe[Z]=\Espe[X_1]+\Espe[X_2]=1$ par linéarité de l'intégrale. On a aussi, en choisissant le norme $1$ par exemple
+On montre de la même façon que $\Espe[X_2]=1/2$, $\Espe[Z]=\Espe[X_1]+\Espe[X_2]=1$ par linéarité de l'intégrale. On a aussi, en choisissant la norme $1$ par exemple
 %-------------------
 \begin{equation*}
 \Espe[|Y|]
@@ -1525,6 +1549,7 @@ le dernier résultat étant une conséquence directe des propriétés de l'inté
 \end{exem}
 %=========================
 
+
 %=========================-
 \begin{exem}
 Reprenons l'exemple logarithmique. La variable aléatoire $X$ est positive et
@@ -1544,7 +1569,7 @@ par intégration par partie. Donc $X$ est intégrable et son espérance vaut $1$
 %=========================
 \begin{prop}
 L'espérance est linéaire: si $X$ et $Y$ sont des variables aléatoires intégrables, alors pour tous $a$ et $b$ dans $\bbR$ la variable aléatoire $Z=aX+bY$ est intégrable et $\Espe[Z]=a\Espe[X]+b\Espe[Y]$.
-Un vecteur $X=(X_1,\cdots X_d)$ est intégrable si et seulement si chacune de ses coordonnées est intégrable, et dans ce cas $\Espe[X]=(\Espe[X_1],\cdots,\Espe[X_d])$.
+Un vecteur $X=(X_1,\cdots, X_d)$ est intégrable si et seulement si chacune de ses coordonnées est intégrable, et dans ce cas $\Espe[X]=(\Espe[X_1],\cdots,\Espe[X_d])$.
 \end{prop}
 %=========================
 
@@ -1674,16 +1699,18 @@ Soit $X$ une variable aléatoire réelle de carré intégrable. Alors
 
 %=========================
 \begin{proof} 
-En développant le carré, on obtient
+    \sld{
+        En développant le carré, on obtient
 %-------------------
-\begin{eqnarray*}
-\Var(X)&=&\Espe[(X-\Espe[X])^2]\\
-&=&\Espe[X^2+\Espe[X]^2-2X\Espe[X]]\\
-&=&\Espe[X^2]+\Espe[X]^2-2\Espe[X]\Espe[X]\\
-&=&\Espe[X^2]-(\Espe[X])^2,
-\end{eqnarray*}
+        \begin{eqnarray*}
+            \Var(X)&=&\Espe[(X-\Espe[X])^2]\\
+            &=&\Espe[X^2+\Espe[X]^2-2X\Espe[X]]\\
+            &=&\Espe[X^2]+\Espe[X]^2-2\Espe[X]\Espe[X]\\
+            &=&\Espe[X^2]-(\Espe[X])^2,
+        \end{eqnarray*}
 %-------------------
-qui est bien la formule annoncée.
+        qui est bien la formule annoncée.
+    }\pl{\rep{7cm}}
 \end{proof}
 %=========================
 
@@ -1714,21 +1741,23 @@ La variance est une fonction quadratique: pour tout réel $a$ on a $\Var(aX)=a^2
 
 %=========================
 \begin{proof} 
-On a 
+    \sld{
+        On a 
 %-------------------
-\begin{align*}
-\Var(aX)&=\Espe[(aX-\Espe[aX])^2]\\
-&= a^2\Espe[(X-\Espe[X])^2],
-\end{align*}
+        \begin{align*}
+            \Var(aX)&=\Espe[(aX-\Espe[aX])^2]\\
+            &= a^2\Espe[(X-\Espe[X])^2],
+        \end{align*}
 %-------------------
-De plus, on a
+        De plus, on a
 %-------------------
-\begin{align*}
-\Var(X+a)&=\Espe[(X+a-\Espe[X+a])^2]\\
-&=\Espe[(X-\Espe[X])^2],
-\end{align*}
+        \begin{align*}
+            \Var(X+a)&=\Espe[(X+a-\Espe[X+a])^2]\\
+            &=\Espe[(X-\Espe[X])^2],
+        \end{align*}
 %-------------------
-qui est bien égal à $\Var(X)$.
+        qui est bien égal à $\Var(X)$.
+    }\pl{\rep{7cm}}
 \end{proof}
 %=========================
 
@@ -1765,15 +1794,17 @@ Soit $X$ et $Y$ deux variables aléatoires réelles de carré intégrable.  Alor
 
 %=========================
 \begin{proof} 
-On a 
+    \sld{
+        On a 
 %-------------------
-\begin{align*}
-\Cov(X,Y)
-&=\Espe[(X-\Espe[X])(Y-\Espe[Y])]\\
-&=\Espe[XY-X\Espe[Y]-\Espe[X]Y+\Espe[X]\Espe[Y]]\\
-&=\Espe[XY]-\Espe[X]\Espe[Y].
-\end{align*}
+        \begin{align*}
+            \Cov(X,Y)
+            &=\Espe[(X-\Espe[X])(Y-\Espe[Y])]\\
+            &=\Espe[XY-X\Espe[Y]-\Espe[X]Y+\Espe[X]\Espe[Y]]\\
+            &=\Espe[XY]-\Espe[X]\Espe[Y].
+        \end{align*}
 %-------------------
+    }\pl{\rep{6cm}}
 \end{proof}
 %=========================
 
@@ -1790,39 +1821,43 @@ Soit $X$ et $Y$ deux variables aléatoires réelles de carré intégrable.  Alor
 
 %=========================
 \begin{proof} 
-On a 
+    \sld{
+        On a 
 %-------------------
-\begin{align*}
-\Var(X+Y)
-&=\Espe[(X+Y-\Espe[X+Y])^2]\\
-&=\Espe[((X-\Espe[X])+(Y-\Espe[Y]))^2]\\
-&=\Espe[(X-\Espe[X])^2]+\Espe[(Y-\Espe[Y])^2]+2\Espe[(X-\Espe[X])(Y-\Espe[Y])]\\
-&=\Var(X)+\Var(Y)+2\Cov(X,Y),
-\end{align*}
+        \begin{align*}
+            \Var(X+Y)
+            &=\Espe[(X+Y-\Espe[X+Y])^2]\\
+            &=\Espe[((X-\Espe[X])+(Y-\Espe[Y]))^2]\\
+            &=\Espe[(X-\Espe[X])^2]+\Espe[(Y-\Espe[Y])^2]+2\Espe[(X-\Espe[X])(Y-\Espe[Y])]\\
+            &=\Var(X)+\Var(Y)+2\Cov(X,Y),
+        \end{align*}
 %-------------------
-qui est bien la formule annoncée.
+        qui est bien la formule annoncée.
+    }\pl{\rep{6cm}}
 \end{proof}
 %=========================
 
 %=========================-
 \begin{exem}
-Soit le vecteur $X=(X_1,X_2)$ de loi donnée par le tableau suivant
+    \sld{
+        Soit le vecteur $X=(X_1,X_2)$ de loi donnée par le tableau suivant
 %-------------------
-\begin{center}
-    \begin{tabular}{cc|c|c|c|}
-        \cline{3-5} & &\multicolumn{3}{c|}{$X_1$}\\
-        \cline{3-5} & &$-1$&0&1\\
-        \cline{1-5}
-        \multicolumn{1}{ |c| }{\multirow{3}{*}{$X_2$}}&$-1$&0&$1/4$&0\\
-        \cline{2-5}
-        \multicolumn{1}{ |c| }{}&0&$1/4$&0&$1/4$\\
-        \cline{2-5}
-        \multicolumn{1}{ |c| }{}&1&0&$1/4$&0\\
-        \hline
-    \end{tabular}
-\end{center}
+        \begin{center}
+            \begin{tabular}{cc|c|c|c|}
+                \cline{3-5} & &\multicolumn{3}{c|}{$X_1$}\\
+                \cline{3-5} & &$-1$&0&1\\
+                \cline{1-5}
+                \multicolumn{1}{ |c| }{\multirow{3}{*}{$X_2$}}&$-1$&0&$1/4$&0\\
+                \cline{2-5}
+                \multicolumn{1}{ |c| }{}&0&$1/4$&0&$1/4$\\
+                \cline{2-5}
+                \multicolumn{1}{ |c| }{}&1&0&$1/4$&0\\
+                \hline
+            \end{tabular}
+        \end{center}
 %-------------------
-On a $\Espe[X_1]=\Espe[X_2]=0$ et $\Espe[X_1X_2]=0$, donc $\Cov(X_1,X_2)=0$.
+        On a $\Espe[X_1]=\Espe[X_2]=0$ et $\Espe[X_1X_2]=0$, donc $\Cov(X_1,X_2)=0$.
+    }\pl{\rep{9cm}}
 \end{exem}
 %=========================
 
@@ -2259,10 +2294,10 @@ On a ainsi tous les moments.
 \begin{prop}
 Soit $X$ et $Y$ deux variables aléatoires indépendantes. Alors la loi de la somme $X+Y$ est donnée par le produit de convolution $\Proba_X*\Proba_Y$ défini pour toute fonction $\varphi$ mesurable bornée par
 %-------------------
-\begin{eqnarray*}
-\int_\bbR \varphi d(\Proba_X*\Proba_Y)&=&\int_\bbR\Big(\int_\bbR\varphi(x+y)d\Proba_Y(y)\Big)d\Proba_X(x)\\
-&=&\int_\bbR\Big(\int_\bbR\varphi(x+y)d\Proba_X(x)\Big)d\Proba_Y(y).
-\end{eqnarray*}
+\begin{align*}
+\int_\bbR \varphi d(\Proba_X*\Proba_Y)&= \int_\bbR\Big(\int_\bbR\varphi(x+y)d\Proba_Y(y)\Big)d\Proba_X(x)\\
+                                      &= \int_\bbR\Big(\int_\bbR\varphi(x+y)d\Proba_X(x)\Big)d\Proba_Y(y).
+\end{align*}
 %-------------------
 \end{prop}
 %=========================
@@ -2270,11 +2305,11 @@ Soit $X$ et $Y$ deux variables aléatoires indépendantes. Alors la loi de la so
 %=========================
 \begin{proof} Soit $U(x,y)=x+y$. On a, par le théorème de transfert et les propriétés de l'indépendance
 %-------------------
-\begin{eqnarray*}
+\begin{align*}
 \int_\bbR \varphi d\Proba_{X+Y}
-&=&\int_{\bbR^2}\varphi(x+y)d\Proba_X(x)d\Proba_Y(y)\\
-&=&\int_\bbR \varphi d(\Proba_X*\Proba_Y),
-\end{eqnarray*}
+&= \int_{\bbR^2}\varphi(x+y)d\Proba_X(x)d\Proba_Y(y)\\
+&= \int_\bbR \varphi d(\Proba_X*\Proba_Y),
+\end{align*}
 %-------------------
 qui est le résultat attendu.
 \end{proof}
@@ -2292,22 +2327,25 @@ Si $X$ et $Y$ sont deux variables aléatoires indépendantes, alors la fonction 
 %=========================
 
 %=========================
-\begin{proof} Pour tout réel ou vecteur $t$ on a 
+\begin{proof} 
+    \sld{
+        Pour tout réel ou vecteur $t$ on a 
 %-------------------
-\begin{align*}
-    \Phi_{X+Y}(t)&=\Espe[e^{i\prs{t,(X+Y)}}]\\
-    &=\Espe[e^{i\prs{t,X}} e^{i\prs{t,Y}}]\\
-    &=\Espe[e^{i\prs{t,X}}]\Espe[e^{i\prs{t,Y}}]\\
-&=\Phi_X(t)\Phi_Y(t),
-\end{align*}
+        \begin{align*}
+            \Phi_{X+Y}(t)&=\Espe[e^{i\prs{t,(X+Y)}}]\\
+            &=\Espe[e^{i\prs{t,X}} e^{i\prs{t,Y}}]\\
+            &=\Espe[e^{i\prs{t,X}}]\Espe[e^{i\prs{t,Y}}]\\
+            &=\Phi_X(t)\Phi_Y(t),
+        \end{align*}
 %-------------------
-en utilisant l'indépendance de $X$ et $Y$.
+        en utilisant l'indépendance de $X$ et $Y$.
+    }\pl{\rep{6cm}}
 \end{proof}
 %=========================
 
 %=========================-
 \begin{exem} 
-Soit $X$ et $Y$ indépendantes de loi de Poisson de paramètre respectif $\lambda$ et $\mu$. Alors $X+Y$ suit la loi de Poisson de paramètre $\lambda+\mu$. En effet, on a 
+Soit $X$ et $Y$ indépendantes de loi de Poisson de paramètre respectif $\lambda$ et $\mu$. Alors $X+Y$ suit la loi de Poisson de paramètre $\lambda+\mu$. \sld{En effet, on a 
 %-------------------
 \begin{align*}
 \Phi_{X+Y}(t)&=\Phi_X(t)\Phi_Y(t)\\
@@ -2315,7 +2353,7 @@ Soit $X$ et $Y$ indépendantes de loi de Poisson de paramètre respectif $\lambd
 &=e^{(\lambda+\mu)(e^{it}-1)},
 \end{align*}
 %-------------------
-et on reconnaît la fonction caractéristique de la loi de Poisson.
+et on reconnaît la fonction caractéristique de la loi de Poisson.}\pl{\rep{8cm}}
 \end{exem}
 %=========================
 
@@ -2327,5 +2365,4 @@ La fonction génératrice des moments ou transformée de Laplace est une variant
 \end{defi}
 %=========================
 
-\newpage
 
