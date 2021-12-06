@@ -1,0 +1,355 @@
+\documentclass[11pt, a4paper]{tp_um}
+
+\usepackage[paperwidth=210mm, paperheight=297mm,hmargin=25mm,bmargin=25mm]{geometry}
+\input{../../common/header.tex}
+\newcommand{\miniscule}{\@setfontsize\miniscule{5}{6}}
+%-----------------------------------------------------------------------------
+
+\def\version{cor}
+%\def\version{eno}
+
+
+
+\title{\Large \sffamily\bfseries TD 4}
+\ue{HAX506X}
+
+\begin{document}
+
+
+\maketitle
+
+
+\bigskip
+
+Les exercices marqués d'une étoile ne sont pas prioritaires.
+
+%\addtocounter{section}{4}
+%
+%=========================
+\exo{}  %def cv en loi et/ou Levy
+Soit $(X_n)$ une suite de variables aléatoires telle que pour tout $n\geq 1$, $X_n$ suit la loi uniforme sur $\{k/n,\ 1\leq k\leq n\}$. Montrer que la suite $(X_n)$ converge en loi vers la loi uniforme sur $[0,1]$.
+%--------------------------------------------
+\cor{ 
+Avec la définition de la convergence en loi : soit $f$ continue bornée. On a
+\begin{align*}
+\int f d\Proba_{X_n}
+&=\frac{1}{n}\sum_{k=1}^nf(k/n)\\
+&=\sum_{k=1}^n\int_{k/n}^{(k+1)/n}f(k/n)dx\xrightarrow[n\rightarrow\infty]{}\int_0^1f(x)dx
+\end{align*}
+par la convergence des sommes de Riemann (on peut mettre $f(k/n)-f(x)+f(x)$ et utiliser continue donc uniformément continue sur le compact $[0,1]$.)\\
+
+Avec les fonctions caractéristiques. On a 
+\begin{align*}
+\Espe[\exp(itX_n)]
+&= \frac{1}{n}\sum_{k=1}^n\exp(itk/n)\\
+&=\frac{1}{n}\sum_{k=1}^n\big(\exp(it/n)\big)^k\\
+&=\frac{1}{n}\frac{\exp(nit/n)-1}{\exp(it/n)-1}
+\end{align*}
+Le numérateur converge vers $\exp(it)-1$. Le dénominateur est équivalent à $it/n$, donc multiplié par $n$ il converge vers $it$. On a donc
+\begin{equation*}
+\Espe[\exp(itX_n)]\xrightarrow[n\rightarrow\infty]{}\frac{\exp(it)-1}{it}
+\end{equation*}
+qui est bien la fonction caractéristique de la loi uniforme sur $[0,1]$.\\
+
+Avec la fonction de répartition : si $0\leq t\leq 1$, $F_{X_n}(t)=\frac{1}{n}\sum_{k=1}^n\1_{(t\geq k/n)}=\frac{1}{n}\sum_{k=1}^n\1_{(tn\geq k)}=[tn]/n$ qui converge vers $t$ lorsque $n$ tend vers l'infini.
+}
+%--------------------------------------------
+
+%=========================
+\exo{} %  Levy 
+Soit $\lambda>0$. On considère pour tout entier $n$ une variable aléatoire $T_n$ de loi géométrique de paramètre $p_n=\lambda/n$. Montrer que $T_n/n$ converge en loi vers une variable aléatoire de loi exponentielle de paramètre $\lambda$.
+%--------------------------------------------
+\cor{ 
+On rappelle que la fonction caractéristique de la loi géométrique de paramètre $p$ est $\Phi(t)=\frac{p\exp(it)}{1-(1-p)\exp(it)}$. La fonction caractéristique de $T_n/n$ est donc
+\[
+    \Phi_n(t)=\frac{\frac{\lambda}{n}\exp(it/n)}{1-(1-\frac{\lambda}{n})\exp(it/n)}.
+\]
+On fait un développement limité des exponentielles à l'ordre $1$ pour obtenir
+\[\Phi_n(t)=\frac{\frac{\lambda}{n}(1+it/n+o(1/n))}{1-(1-\frac{\lambda}{n})(1+it/n+o(1/n))}=\frac{\lambda (1+it/n+o(1/n))}{\lambda-it+o(1)}\]
+qui tend vers $\lambda/(\lambda-it)$ qui est bien la fonction caractéristique de la loi exponentielle de paramètre $\lambda$.
+}
+%--------------------------------------------
+
+%=========================
+\exo[*]{} % Levy
+Soit $(U_n)$ une suite de variables aléatoires indépendantes et de même loi uniforme sur $[0,1]$. Soit $A$ et $B$ deux boréliens de $\bbR_+$ disjoints et de mesure de Lebesgue respective finie et strictement positive. On définit les deux suites de variables aléatoires discrètes par
+\begin{equation*}
+X_n=\sum_{k=1}^n\1_{A}(nU_k),\qquad
+Y_n=\sum_{k=1}^n\1_{B}(nU_k).
+\end{equation*}
+\begin{enumerate}
+    \item Montrer que la suite $(X_n)$ converge en loi vers une loi de Poisson dont on précisera le paramètre.
+%--------------------------------------------
+        \cor{ 
+            Calculons la fonction caractéristique de $X_n$. On a
+            \begin{eqnarray*}
+                \Espe[\exp(itX_n)]
+                &=&\Espe[\exp\big(it\sum_{k=1}^n\1_{A}(nU_k)\big)]\\
+                &=&\Espe[\prod_{k=1}^n\exp\big(it\1_{A}(nU_k)\big)]
+            \end{eqnarray*}
+            On utilise l'indépendance des $U_k$.
+            \begin{eqnarray*}
+                \Espe[\exp(itX_n)]
+                &=&\prod_{k=1}^n\Espe[\exp\big(it\1_{A}(nU_k)\big)]\\
+                &=&\Big(\int_0^1\exp(it\1_{A}(nu))du\Big)^n\\
+                &=&\Big(\frac{1}{n}\int_0^n\exp(it\1_{A}(v))dv\Big)^n\\
+                &=&\Big(\frac{1}{n}\int_{[0,n]\cap A}\exp(it)dv+\frac{1}{n}\int_{[0,n]\cap A^c}dv\Big)^n\\
+                &=&\big(\exp(it)\frac{\lambda([0,n]\cap A)}{n}+\frac{\lambda([0,n]\cap A^c)}{n}\big)^n\\
+                &=&\big(1+(\exp(it)-1)\frac{\lambda([0,n]\cap A)}{n}\big)^n
+            \end{eqnarray*}
+            où $\lambda$ est la mesure de Lebesgue sur $\bbR$. Cette quantité converge quand $n$ tend vers l'infini vers 
+            $\exp\big((\exp(it)-1)\lambda(A)\big)$ qui est la fonction caractéristique de la loi de Poisson de paramètre $\lambda(A)$.
+        }
+%--------------------------------------------
+    \item Montrer que le couple $(X_n,Y_n)$ converge en loi vers un couple de variables aléatoires indépendantes.
+%--------------------------------------------
+        \cor{ 
+            Comme $(Y_n)$ est construit de la même façon que $(X_n)$, on a également la convergence en loi de $Y_n$ vers la loi de Poisson de paramètre $\lambda(B)$. Calculons la fonction caractéristique du couple $(X_n,Y_n)$. On a
+            \begin{eqnarray*}
+                \Espe[\exp(itX_n+isY_n)]
+                &=&\Espe[\exp\big(it\sum_{k=1}^n\1_{A}(nU_k)+is\sum_{k=1}^n\1_{B}(nU_k)\big)]\\
+                &=&\Espe[\prod_{k=1}^n\exp\big(it\1_{A}(nU_k)+is1_{B}(nU_k)\big)]
+            \end{eqnarray*}
+            On utilise l'indépendance des $U_k$, et leur identité en loi.
+            \begin{eqnarray*}
+                \lefteqn{\Espe[\exp(itX_n+isY_n)]}\\
+                &=&\prod_{k=1}^n\Espe[\exp\big(it\1_{A}(nU_k)+is1_{B}(nU_k)\big)]\\
+                &=&\Big(\int_0^1\exp(it\1_{A}(nu))\exp(is\1_{B}(nu))du\Big)^n\\
+                &=&\Big(\frac{1}{n}\int_0^n\exp(it\1_{A}(v))\exp(is\1_{B}(v))dv\Big)^n\\
+                &=&\Big(\frac{1}{n}\int_{[0,n]\cap A}\exp(it)\exp(is\1_{B}(v))dv+\frac{1}{n}\int_{[0,n]\cap A^c}\exp(it\1_{B}(v))dv\Big)^n
+            \end{eqnarray*}
+            On utilise maintenant que $A$ et $B$ sont disjoints
+            \begin{eqnarray*}
+                \lefteqn{\Espe[\exp(itX_n+isY_n)]}\\
+                &=&\Big(\frac{1}{n}\int_{[0,n]\cap A}\exp(it)dv+\frac{1}{n}\int_{[0,n]\cap B}\exp(is)dv+\frac{1}{n}\int_{[0,n]\cap A^c\cap B^c}dv\Big)^n\\
+                &=&\big(\exp(it)\frac{\lambda([0,n]\cap A)}{n}+\exp(is)\frac{\lambda([0,n]\cap B)}{n}+\frac{\lambda([0,n]\cap A^c\cap B^c)}{n}\big)^n\\
+                &=&\Big(1+(\exp(it)-1)\frac{\lambda([0,n]\cap A)}{n}+(\exp(is)-1)\frac{\lambda([0,n]\cap B)}{n}\Big)^n
+            \end{eqnarray*}
+            Cette quantité converge quand $n$ tend vers l'infini vers 
+    $\exp\big((\exp(it)-1)\lambda(A))+(\exp(is)-1)\lambda(B))\big)=\exp\big((\exp(it)-1)\lambda(A)\big)\exp\big((\exp(is)-1)\lambda(B)\big)$ qui est le produit des fonctions caractéristique de la loi de Poisson de paramètre $\lambda(A)$ et de celle de paramètre $\lambda(B)$. D'où la convergence du couple vers un couple de lois de Poisson indépendantes, puisque la fonction caractéristique est de forme produit.
+}
+\end{enumerate}
+%--------------------------------------------
+
+%=========================
+\exo{} % cv en loi via la fonction de répartition
+Soit $(X_n)$ une suite de variables aléatoires indépendantes de même loi uniforme sur l'intervalle $[0,1]$. Soit $Y_n=\min\{X_1,\cdots,X_n\}$.
+\begin{enumerate}
+        \item  Calculer la fonction de survie de $Y_n$. En déduire sa fonction de répartition. 
+%--------------------------------------------
+        \cor{
+            $\Proba(Y_n>t)=\Proba(\min\{X_1,\cdots,X_n\}>t)=\Proba(X_1>t,\cdots,X_n>t)=\Proba(X_1>t)^n=(1-t)^n$ pour $0\leq t\leq 1$ en utilisant l'indépendance et l'identité en loi.
+            La fonction de répartition est donc $\Proba(Y_n\leq t)=1-\Proba(Y_n>t)=1-(1-t)^n$ pour $0\leq t\leq 1$.
+        }
+%--------------------------------------------
+        \item  Montrer que $nY_n$ converge en loi vers la loi exponentielle de paramètre $1$.
+%--------------------------------------------
+        \cor{ 
+            On utilise la caractérisation de la convergence en loi par les fonctions de répartition. On a\\ 
+            $\Proba(nY_n\leq t)=\Proba(Y_n\leq t/n)=1-(1-t/n)^n$ qui converge vers $1-\exp(-t)$, la fonction de répartition de la loi exponentielle de paramètre $1$.
+        }
+%--------------------------------------------
+\end{enumerate}
+
+        Soit $(N_n)$ une suite de variables aléatoires indépendantes de loi binomiale de paramètre respectifs $(n,p)$ avec $0<p<1$, indépendante de la suite $(X_n)$. Soit $Z_n=nY_{N_n}$.
+        \begin{enumerate}[resume]
+        \item  Calculer la fonction de répartition de $Z_n$.
+%--------------------------------------------
+        \cor{ 
+            On a \\
+            $\Proba(Z_n\leq t)=\Proba(nY_{N_n}\leq t)=\Proba(Y_{N_n}\leq t/n)=\sum_{k=0}^n\Proba(N_n=k,Y_k\leq t/n)$.
+            On utilise l'indépendance de $(N_n)$ et $(X_n)$ pour avoir\\
+            $\Proba(Z_n\leq t)=\sum_{k=0}^n\Proba(N_n=k)\Proba(Y_k\leq t/n)=\sum_{k=0}^nC_n^kp^k(1-p)^{n-k}\big(1-(1-t/n)^k\big)$\\
+            $=1-\sum_{k=0}^nC_n^k\big(p(1-t/n)\big)^k(1-p)^{n-k}$\\
+            $=1-\big(p(1-t/n)+1-p)^n=1-(1-tp/n)^n.$
+        }
+%--------------------------------------------
+        \item Montrer que $Z_n$ converge en loi vers la loi exponentielle de paramètre $p$.
+%--------------------------------------------
+        \cor{ 
+            La fonction de répartition de $Z_n$ converge vers $1-\exp(-tp)$ qui est la fonction de répartition de la loi exponentielle de paramètre $p$.
+        }
+\end{enumerate}
+%--------------------------------------------
+
+%=========================
+\exo[*]{}  % Levy + lien cv loi cv ps
+Soit $(X_n)$ et $(Y_n)$ deux suites de variables aléatoires réelles définies sur le même espace et convergeant en loi respectivement vers les variables aléatoires $X$ et $Y$.
+\begin{enumerate}
+        \item On suppose que pour tout $n$, $X_n$ est indépendant de $Y_n$ et que $X$ est indépendant de $Y$. Montrer que $X_n+Y_n$ converge en loi vers $X+Y$.
+%--------------------------------------------
+        \cor{ 
+            Par indépendance, on a $\Phi_{X_n+Y_n}=\Phi_{X_n}\Phi_{Y_n}$ qui tend vers $\Phi_X\Phi_Y=\Phi_{X+Y}$.
+        }
+%--------------------------------------------
+        \item Soit $X$ et $Y$ deux variables aléatoires indépendantes de même loi de Bernoulli de paramètre $1/2$. On pose, pour tout $n\geq 1$, $X_n=X+1/n$ et $Y_n=(1-X)-1/n$. Montrer que les suites $(X_n)$ et $(Y_n)$ convergent en loi respectivement vers $X$ et $Y$ mais que le couple $(X_n,Y_n)$ ne converge pas en loi vers $(X,Y)$.
+%--------------------------------------------
+        \cor{ 
+            Les suites $(X_n)$ et $(Y_n)$ convergent presque sûrement vers $X$ et $1-X$ respectivement, d'où la convergence en loi en remarquant que $Y$ et $1-X$ ont la même loi. \\
+            La suite $X_n+Y_n$ est constante égale à $1$, donc elle converge en loi vers $1$ qui n'est pas la loi de $X+Y$. donc le couple ne converge pas en loi.
+        }
+\end{enumerate}
+%--------------------------------------------
+
+%=========================
+\exo[*]{} % fonctions répartition
+Soit $(X_n)$ une suite de variables aléatoires réelles définies sur le même espace probabilisé, indépendantes et de même loi de fonction de répartition $F$. On définit pout tout $n\geq 1$ les variables $I_n=\min_{1\leq i\leq n}\{X_i\}$ et  $M_n=\max_{1\leq i\leq n}\{X_i\}$.
+\begin{enumerate}
+        \item Exprimer la fonction de répartition de $I_n$ et $M_n$ en fonction de $F$.
+%--------------------------------------------
+        \cor{ 
+            Par indépendance et identité en loi, on a
+            $\Proba(I_n>t)=\Proba(X_1>t,\ldots,X_n>t)=(1-F(t))^n$. Donc $F_{I_n}(t)=1-(1-F(t))^n$.\\
+            $\Proba(M_n\leq t)=\Proba(X_1\leq t,\ldots,X_n\leq t)=F(t)^n$. Donc $F_{M_n}(t)=F(t)^n$.
+        }
+%--------------------------------------------
+        \item Etudier la convergence simple des fonctions de répartition de $I_n$ et $M_n$.
+%--------------------------------------------
+        \cor{ 
+            $F_{I_n}(t)=1-(1-F(t))^n$ tend vers $0$ si $F(t)=0$ et vers $1$ si $0<F(t)\leq 1$.\\
+            $F_{M_n}(t)=F(t)^n$ tend vers $0$ si $0\leq F(t)<1$ et vers $1$ si $F(t)= 1$.
+        }
+%--------------------------------------------
+        \item  Soit $t_-=\inf\{t; F(t)>0\}$. Que dire de la convergence en loi de $I_n$ si $t_->-\infty$, si $t_-=-\infty$ ?
+%--------------------------------------------
+        \cor{ 
+            Si $t_->-\infty$, alors $F_{I_n}$ converge vers $\1_{[t_-, +\infty[}$ en tout point de continuité de cette fonction. C'est la fonction de répartition de la masse de Dirac en $t_-$, donc $(I_n)$ converge en loi vers $\delta_{t_-}$.\\
+                    Si $t_-=-\infty$, alors $F_{I_n}$ converge vers $1$ en tout point. Ce n'est pas une fonction de répartition, donc il n'y a pas de convergence en loi de la suite $(I_n)$.
+                }
+%--------------------------------------------
+                \item  Soit $t_+=\inf\{t; F(t)=1\}$. Que dire de la convergence en loi de $M_n$ si $t_+<+\infty$, si $t_+=+\infty$ ?
+%--------------------------------------------
+                \cor{ 
+                    Si $t_+<+\infty$, alors $F_{M_n}$ converge vers $\1_{[t_+, +\infty[}$ en tout point de continuité de cette fonction. C'est la fonction de répartition de la masse de Dirac en $t_+$, donc $(M_n)$ converge en loi vers $\delta_{t_+}$.\\
+                            Si $t_+=+\infty$, alors $F_{M_n}$ converge vers $0$ en tout point. Ce n'est pas une fonction de répartition, donc il n'y a pas de convergence en loi de la suite $(M_n)$.
+                        }
+                \end{enumerate}
+%--------------------------------------------
+
+%=========================
+\exo{} 
+Soit $(X_n)$ une suite de variables aléatoires réelles définies sur le même espace probabilisé, indépendantes et de même loi de fonction de répartition $F$. On appelle mesure empirique de $(X_1,\ldots,X_n)$ la loi de probabilité (aléatoire)
+\begin{equation*}
+\Proba_n=\frac{1}{n}\sum_{k=1}^n\delta_{X_k}.
+\end{equation*}
+\begin{enumerate}
+\item  Calculer $\Proba_n(]-\infty,t])$ pour tout $t\in\bbR$.
+%--------------------------------------------
+\cor{ 
+$\Proba_n(]-\infty,t])=n^{-1}\sum_{k=1}^n\delta_{X_k}(]-\infty,t])=n^{-1}\sum_{k=1}^n\1_{]-\infty,t]}(X_k)$.
+}
+%--------------------------------------------
+\item Montrer que $\Proba_n(]-\infty,t])$ converge lorsque $n$ tend vers l'infini et donner sa limite.
+%--------------------------------------------
+\cor{ 
+Les variables aléatoires $\1_{]-\infty,t]}(X_k)$ sont indépendantes, de même loi et intégrables d'espérance $\Espe[\1_{]-\infty,t]}(X_k)]=\Proba(X_k\leq t)=F(t)$, à $t$ fixé. La loi des grands nombres dit que $\Proba_n(]-\infty,t])=n^{-1}\sum_{k=1}^n\1_{]-\infty,t]}(X_k)$ converge $\Proba$-presque sûrement quand $n$ tend vers l'infini vers $F(t)$.
+}
+%--------------------------------------------
+\item En déduire que $\Proba$-presque sûrement la suite $(\Proba_n)$ converge en loi vers la loi de fonction de répartition $F$.
+%--------------------------------------------
+\cor{ 
+On a pour tout $t$, $\Proba(\Proba_n(]-\infty,t])\rightarrow F(t))=1$. On veut \\
+$\Proba(\forall t\in\bbR \text{ point de continuité de }F, \Proba_n(]-\infty,t])\rightarrow F(t))=1$.
+Pour conclure, il faut montrer qu'on peut choisir l'ensemble de mesure pleine sur lequel on a la convergence indépendamment de $t$. On a $\Proba(\forall t\in\bbQ \text{ point de continuité de }F, \Proba_n(]-\infty,t])\rightarrow F(t))=1$ car l'union d'ensembles de mesure nulle reste de mesure nulle, et c'est suffisant pour avoir le résultat par continuité à droite de $F$ et $\Proba_n(]-\infty,t])$.
+}
+\end{enumerate}
+%--------------------------------------------
+
+
+%=========================
+\exo{} % TCL
+Quel est le nombre minimum de lancers nécessaires avec une pièce équilibrée pour que la fréquence de ``Pile'' observées soit comprise entre $0.4$ et $0.6$ avec probabilité $0.95$ ?
+%--------------------------------------------
+\cor{ 
+Soit $X_n$ le résultat du $n$-ème lancer : $X_n=1$ si on a obtenu pile, $0$ sinon. La fréquence observée de pile est $S_n/n=1/n\sum_{k=1}^nX_k$. Les $(X_n)$ sont des variables aléatoires indépendantes et de même loi de Bernoulli de paramètre $p=1/2$ qui admet un moment d'ordre 2 et a pour variance $1/4$. On peut donc utiliser le théorème central limite et utiliser l'approbation normale. Soit $Y\sim\cN(0,1)$, on a
+\begin{align*}
+\Proba(0.4\leq S_n/n\leq 0.6)
+&=\Proba(|S_n/n-1/2|\leq 0.1)\\
+&=\Proba(\sqrt{n/\Var(X)}|S_n/n-1/2|\leq 0.1\sqrt{n/\Var(X)})\\
+&\simeq\Proba(|Y|\leq 0.2\sqrt{n})\\
+&=2\Pi(0.2\sqrt{n})-1.
+\end{align*}
+Donc $0.2\sqrt{n}=1.96$ et $n=(1.96/0.2)^2=96.04$. Il faut donc $97$ lancers.
+}
+%--------------------------------------------
+
+%=========================
+\exo{} % IC
+Le jour d'une élection, on effectue un sondage à la sortie des urnes sur un échantillon de $1000$ personnes, $52\%$ répondent avoir voté pour $A$ et $48\%$ avoir voté pour $B$.
+\begin{enumerate}
+        \item Donner un intervalle de confiance à $95\%$ de la proportion de votes en faveur de $A$
+%--------------------------------------------
+        \cor{ 
+            Soit $p$ la probabilité de votes pour un candidat et $\wb{X}_n$ la fréquence observée des votes sur une population de taille $n$. On a vu en cours que l'intervalle de confiance de niveau $\alpha$ est
+%------------------- 
+            \begin{equation*}
+                \Bigg[\wb{X}_n-\Pi^{-1}\Big(\frac{1+\alpha}{2}\Big)\sqrt{\frac{\wb{X}_n(1-\wb{X}_n)}{n}};\wb{X}_n+\Pi^{-1}\Big(\frac{1+\alpha}{2}\Big)\sqrt{\frac{\wb{X}_n(1-\wb{X}_n)}{n}}\Bigg]
+            \end{equation*} 
+%------------------- 
+            Pour $A$, on obtient $[0.52-1.96\sqrt{0.52\times0.48/1000}; 0.52+1.96\sqrt{0.52\times0.48/1000}]=[0.489,0.551]$
+        }
+%--------------------------------------------
+        \item Donner un intervalle de confiance à $95\%$ de la proportion de votes en faveur de $B$
+%--------------------------------------------
+        \cor{ 
+            Pour $B$, on obtient\\
+            $[0.48-1.96\sqrt{0.52\times0.48/1000}; 0.48+1.96\sqrt{0.52\times0.48/1000}]=[0.449,0.511]$
+        }
+%--------------------------------------------
+        \item Le sondage permet-il d'annoncer la victoire de $A$ avec $95\%$ de certitude ?
+%--------------------------------------------
+        \cor{ 
+            Non car les intervalles de confiance se recoupent.
+        }
+%--------------------------------------------
+        \item Quel est le nombre minimal de personnes à sonder pour pouvoir annoncer la victoire de $A$ avec $95\%$ de certitude, en supposant toujours $52\%$ de réponses favorables ?
+%--------------------------------------------
+        \cor{ 
+            On doit avoir des intervalles disjoints, donc \\
+            $0.48+1.96\sqrt{0.52\times0.48/n}<0.52-1.96\sqrt{0.52\times0.48/n}$\\
+            $\Leftrightarrow 2\times1.96\sqrt{0.52\times0.48/n}<0.52-0.48$\\
+            $\Leftrightarrow \sqrt{0.52\times0.48/n}<(0.52-0.48)/(2\times1.96)$\\
+            $\Leftrightarrow n>0.52\times0.48((2\times1.96)/(0.52-0.48))^2$\\
+            $\Leftrightarrow n>2397.1$
+            Le nombre minimum est $2398$.
+        }
+\end{enumerate}
+%--------------------------------------------
+
+%=========================
+\exo[*]{} % TCL+IC
+Quand une machine mettant des médicaments en sachets est bien réglée, le poids d'un sachet suit une loi de moyenne $m=2.5g$ et d'écart-type $\sigma=0.1$g. Lors d'un contrôle de fabrication, le poids d'un lot de 100 sachets s'est élevé à $242$g. Peut-on conclure, avec $95\%$ de certitude, à un dérèglement de la machine ?
+%--------------------------------------------
+\cor{ 
+On fait une approximation normale pour la loi d'un lot de 100 sachets en utilisant le TCL. Soit $X_k$ le poids du $k$-ème sachet. Le poids total est $S_{100}=\sum_{k=1}^{100}X_k$. Les $X_k$ sont indépendants et de même loi admettant un moment d'ordre 2, donc on peut utiliser le TCL. On obtient que $(\wb{X}_{100}-\Espe[X_1])\sqrt{100/\sigma^2}$ suit approximativement une loi normale centrée réduite. Un intervalle de confiance à $95\%$ pour la moyenne est 
+%------------------- 
+\begin{eqnarray*}
+\lefteqn{\Bigg[\wb{X}_{100}-1.96\sqrt{\frac{\sigma^2}{100}};\wb{X}_{100}+1.96\sqrt{\frac{\sigma^2}{100}}\Bigg]}\\
+&=&[2.42-0.0196; 2.42+0.0196]\\
+&=&[2.40; 2.44]
+\end{eqnarray*} 
+%------------------- 
+$m$ n'est pas dans cet intervalle, donc on peut affirmer avec $95\%$ de certitude que la machine est déréglée.
+}
+%--------------------------------------------
+
+%=========================
+\exo{}  % IC
+En France métropolitaine en 2014 on a recensé $399284$ naissances de garçons et $381883$ naissances de filles. Ces chiffres sont-ils compatibles avec l'hypothèse d'équi-probabilité des naissances avec $95\%$ de certitude ?
+%--------------------------------------------
+\cor{ 
+Soit $X_n=1$ si la $n$-ème naissance est une fille, $0$ si c'est un garçon. Les $X_n$ sont indépendantes et de même loi de Bernoulli de paramètre $p$. On peut utiliser l'approximation normale pour obtenir un intervalle de confiance à $95\%$ pour $p$. Soit $n=399284+381883=781167$ et $\wb{X}_n=381883/n$. L'intervalle de confiance est
+%------------------- 
+\begin{eqnarray*}
+\lefteqn{\Bigg[\wb{X}_n-\Pi^{-1}\Big(\frac{1+\alpha}{2}\Big)\sqrt{\frac{\wb{X}_n(1-\wb{X}_n)}{n}};\wb{X}_n+\Pi^{-1}\Big(\frac{1+\alpha}{2}\Big)\sqrt{\frac{\wb{X}_n(1-\wb{X}_n)}{n}}\Bigg]}\\
+&=&[0.4889-1.96*0.00057; 0.4889+1.96*0.00057]\quad\quad\\
+&=&[0.4883; 0.4894].
+\end{eqnarray*} 
+%------------------- 
+Cet intervalle ne contient pas $1/2$, donc à $95\%$ de certitude on peut rejeter l'hypothèse d'équi-probabilité des naissances.
+}
+%--------------------------------------------
+
+%=========================
+
+\end{document}
