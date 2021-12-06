@@ -1,0 +1,485 @@
+\documentclass[11pt, a4paper]{tp_um}
+
+\usepackage[paperwidth=210mm, paperheight=297mm,hmargin=25mm,bmargin=25mm]{geometry}
+\input{../../common/header.tex}
+\newcommand{\miniscule}{\@setfontsize\miniscule{5}{6}}
+%-----------------------------------------------------------------------------
+
+\def\version{cor}
+%\def\version{eno}
+
+
+
+\title{\Large \sffamily\bfseries TD 3}
+\ue{HAX506X}
+
+\begin{document}
+
+
+\maketitle
+
+
+\bigskip
+
+Les exercices marqués d'une étoile ne sont pas prioritaires.
+
+\addtocounter{section}{3}
+\subsection{Loi du 0-1}
+
+% 01 et Borel Cantelli
+%=========================
+\exo{} 
+Soit $X$ une variable al\'eatoire de loi $\cN(m,\sigma^2)$. Comparer les probabilit\'es $\Proba(|X-m|\geq c\sigma)$ lues dans la table et les majorations obtenues par l'in\'egalit\'e de Tchebychev pour
+\begin{equation*}
+c=0.5,\quad c=1,\quad c=1.5,\quad c=2,\quad c=2.5.
+\end{equation*}
+%--------------------------------------------
+\cor{ 
+On a $\Proba(|X-m|\geq c\sigma)=\Proba(|Y|\geq c)$ avec $Y\sim\cN(0,1)$, d'où 
+\[
+    \Proba(|X-m|\geq c\sigma)=\Proba(Y\geq c)+\Proba(Y\leq -c)=2\Proba(Y\geq c)=2-2\Proba(Y\leq c),
+\]
+qu'on calcule par lecture dans la table. Par ailleurs l'inégalité de Tchébychev donne 
+\[
+    \Proba(|X-m|\geq c\sigma)\leq \sigma^2/(c\sigma)^2=c^{-2}.
+\]
+On obtient
+\begin{center}
+    \begin{tabular}{|c|ccccc|}
+        \hline
+        c&0.5&1&1.5&2&2.5\\
+        \hline
+        $\Proba(|X-m|\geq c\sigma)$&0.6170&0.3174&0.1336&0.0456&0.0124\\
+        \hline
+        $c^{-2}$&4&1&0.4444&0.25&0.16
+        \\ \hline
+    \end{tabular}
+\end{center}
+}
+%--------------------------------------------
+
+%=========================
+\exo[*]{} 
+Soit $(X_n)_{n\in\bbN^*}$ une suite de variables aléatoires réelles indépendantes, $\cF_n=\sigma(X_n)$, et soit $(a_n)_{n\in\bbN^*}$ une suite de réels strictement positifs tels que $\lim a_n=+\infty$. Montrer que l'ensemble des $\omega\in\Om$ pour lesquels la suite $u_n(\omega)=\frac{1}{a_n}\sum_{k=1}^nX_k(\omega)$ converge est  dans la tribu terminale de la suite $(\cF_n)_{n\in\bbN}$. En déduire que c'est un événement certain ou impossible.
+%--------------------------------------------
+\cor{ 
+Soit $\cF_n=\sigma(X_n)$ la tribu engendrée par $X_n$. La famille de tribus $(\cF_n)$ est indépendante puisque les $(X_n)$ le sont. 
+Remarquons que $u_n(\omega)=\frac{1}{a_n}\sum_{k=1}^nX_k(\omega)=\frac{1}{a_n}\sum_{k=1}^{j-1}X_k(\omega)+\frac{1}{a_n}\sum_{k=j}^nX_k(\omega)$ pour tout $j$ fixé. Comme 
+la suite $(a_n)$ tend vers l'infini, à $j$ fixé on a donc $u_n$ converge ssi $\frac{1}{a_n}\sum_{k=j}^nX_k(\omega)$ converge.\\
+L'événement $A=\{\omega\in\Om; u_n(\omega) \text{ converge })\}$ peut donc se récrire pour tout $j$ comme
+\begin{eqnarray*}
+A&=&\{\omega\in\Om; \frac{1}{a_n}\sum_{k=j}^nX_k(\omega)\text{ converge }\}
+\end{eqnarray*}
+$A$ est donc un événement de $\overline{\cF}_j=\sigma(\cF_k, k\geq j)$ pour tout $j$, donc de $\cap \overline{\cF}_j=\overline{\cF}_{\infty}$ la tribu terminale de la famille $(\cF_n)$. Par la loi du $0-1$, $A$ est donc un événement de probabilité $0$ ou $1$.
+}
+%--------------------------------------------
+
+%=========================
+\exo{} 
+Soit $\OFP=([0,1],\cB([0,1]),\lambda)$ où $\lambda$ est la mesure de Lebesgue sur $[0,1]$. Pour tout entier $n\geq 1$, on pose $A_n=]0,1/n]$.
+\begin{enumerate}
+    \item Expliciter l'événement $(A_n \text{ is})$.
+%--------------------------------------------
+        \cor{ 
+$(A_n \text{ is})=\bigcap_{n\in\bbN}\bigcup_{m\geq n}A_m=\bigcap_{n\in\bbN}\bigcup_{m\geq n}]0,1/m]=\bigcap_{n\in\bbN}]0,1/n]=\emptyset$
+}
+%--------------------------------------------
+\item Calculer $\sum_n\Proba(A_n)$.
+%--------------------------------------------
+\cor{ 
+    $\sum_n\Proba(A_n)=\sum_n1/n=\infty$.
+}
+%--------------------------------------------
+\item Qu'en pensez-vous ?
+%--------------------------------------------
+\cor{ 
+    On a $\sum_n\Proba(A_n)=\infty$ mais $\Proba(A_n \text{ is})=0$. On voit que le réciproque du lemme de Borel Cantelli est fausse sans l'hypothèse d'indépendance des $(A_n)$.
+}
+\end{enumerate}
+%--------------------------------------------
+
+%=========================
+\exo[*]{} Soit $(x_n)$ une suite (déterministe) de réels. On définit sa limite supérieure et sa limite inférieure respectivement par
+%-------------------
+\begin{eqnarray*}
+\limsup_{n\rightarrow\infty} x_n&=&\lim_{m\rightarrow\infty} \sup_{n\geq m} x_n,\\
+\liminf_{n\rightarrow\infty} x_n&=&\lim_{m\rightarrow\infty} \inf_{n\geq m} x_n.
+\end{eqnarray*}
+\begin{enumerate}
+%-------------------
+        \item Montrer que $\limsup x_n$ est bien définie dans $\bbR\cup\{\pm\infty\}$ et  $\liminf x_n$ est bien définie dans $\bbR\cup\{\pm\infty\}$ pour toute suite réelle $(x_n)$.
+%--------------------------------------------
+        \cor{ 
+            La suite $(\sup_{n\geq m} x_n)$ est décroissante et à valeurs dans $\bbR\cup\{\pm\infty\}$, la suite  $(\inf_{n\geq m} x_n)$ est croissante et à valeurs dans $\bbR\cup\{\pm\infty\}$, donc elles convergent dans $\bbR\cup\{\pm\infty\}$.
+        }
+%--------------------------------------------
+        \item  Montrer que la suite $(x_n)$ converge dans $\bbR\cup\{\pm\infty\}$ si et seulement si on a  $\limsup x_n\leq \liminf x_n$.
+%--------------------------------------------
+        \cor{ 
+            Si $x_n$ converge vers $x$, alors $\sup_{n\geq m} x_n$ et $\inf_{n\geq m} x_n$ convergent également vers $x$, donc $\limsup x_n= \liminf x_n$.\\
+            Réciproquement, si $\limsup x_n\leq \liminf x_n$ alors nécessairement ces deux quantités sont égales et à valeurs dans $\bbR\cup\{\pm\infty\}$. Soit $x$ leur valeur commune.\\
+            Supposons que $x\in\bbR$.
+            On a donc que pour tout $\epsilon>0$ il existe un rang $M_1$ et un rang $M_2$ tels que 
+%-------------------
+            \begin{eqnarray*}
+                0\leq &x- \sup_{n\geq M_1} x_n&\leq \epsilon\\
+                0\leq & \inf_{n\geq M_2} x_n-x&\leq \epsilon,
+            \end{eqnarray*}
+%-------------------
+            autrement dit, pour tout $n\geq \max\{M_1,M_2\}$, on a $|x_n-x|\leq \epsilon$, donc la suite $(x_n)$ converge vers $x$.\\
+            Supposons que $x=+\infty$. Alors pour tout $A>0$ il existe un rang $M_1$ et un rang $M_2$ tels que 
+%-------------------
+            \begin{eqnarray*}
+                \sup_{n\geq M_1} x_n&\geq& A\\
+                \inf_{n\geq M_2} x_n&\geq& A,
+            \end{eqnarray*}
+%-------------------
+            autrement dit, pour tout $n\geq \max\{M_1,M_2\}$, on a $x_n\geq A$, donc la suite $(x_n)$ converge vers $+\infty$. On fait de même avec $-\infty$.
+        }
+\end{enumerate}
+%--------------------------------------------
+
+%=========================
+
+\subsection{Convergence presque sure et en probabilité}
+%=========================
+\exo{} 
+Soit $(X_n)_{n\in\bbN^*}$ une suite de variables aléatoires réelles et $M$ un réel.
+\begin{enumerate}
+        \item  Montrer que $$(\limsup_{n\rightarrow\infty} X_n< M)\subset \bigcup _m\bigcap_{n\geq m}(X_n< M)\subset (\limsup_{n\rightarrow\infty} X_n\leq M).$$
+%--------------------------------------------
+        \cor{  Par définition, on a 
+            $(\limsup_{n\rightarrow\infty} X_n< M)=(\lim_m \sup_{n\geq m} X_n< M)$.\\
+            Or $(\sup_{n\geq m} X_n)$ est une suite décroissante, donc si sa limite est $<M$ alors la suite est $<M$ à partir d'un certain rang.
+            On a donc\\
+            $(\limsup_{n\rightarrow\infty} X_n< M)\Rightarrow \exists m;\  \forall n\geq m\  (X_n<M)$.\\
+            Réciproquement, si $\exists m;\ \forall n\geq m\ (X_n<M)$, alors $\sup_{n\geq m} X_n\leq M$ et par décroissance de la suite des $\sup$, on obtient $(\limsup_{n\rightarrow\infty} X_n\leq M)$.
+        }
+%--------------------------------------------
+        \item  Montrer que s'il existe un réel $M$ pour lequel $\sum \Proba(X_n\geq M)<\infty$, alors on a $\limsup_{n\rightarrow\infty} X_n\leq M$ presque sûrement.  
+%--------------------------------------------
+        \cor{ 
+            Soit $A_n=(X_n\geq M)$. Par le lemme de Borel Cantelli, $\sum \Proba(X_n\geq  M)<\infty$ implique que $\Proba(A_n\text{ is})=0$ ce qui se traduit par passage au complémentaire par $\bigcup_{m\in\bbN}\bigcap_{n\geq m}A_n^c$ a lieu presque sûrement, autrement dit ps, $\exists m$, $\forall n\geq m$, $(X_n< M)$. Comme cet événement est inclus dans $(\limsup_{n\rightarrow\infty} X_n\leq M)$, on a $(\limsup_{n\rightarrow\infty} X_n\leq M)$ presque sûrement. 
+        }
+%--------------------------------------------
+        \item  En déduire que si $(Y_n)_{n\ge 1}$ et $Y$ sont des variables aléatoires à valeurs dans $\bbR^d$, et que pour tout $\epsilon>0$ on a $\sum\Proba(|Y_n-Y|>\epsilon)<\infty$ alors $(Y_n)$ converge presque sûrement vers $Y$. 
+%--------------------------------------------
+        \cor{ 
+            On pose $X_n=|Y_n-Y|$ qui est bien une suite réelle. Comme elle est positive, il est clair que $X_n$ tend vers $0$ ps ssi $\lim\sup X_n\leq \epsilon$ pour tout $\epsilon>0$. Il suffit donc d'appliquer la question 2.
+        }
+%--------------------------------------------
+        \item   Montrer que si $\limsup_{n\rightarrow\infty} X_n< M$ presque sûrement et que les variables aléatoires $(X_n)_{n\in\bbN^*}$ sont indépendantes alors on a $\sum \Proba(X_n\geq  M)<\infty$.  
+%--------------------------------------------
+        \cor{ 
+            Supposons que  $\limsup_{n\rightarrow\infty} X_n< M$ presque sûrement et $\sum \Proba(X_n\geq M)=\infty$.
+            Soit $A_n=(X_n\geq M)$. Par le lemme de Borel Cantelli, $\sum \Proba(X_n\geq M)=\infty$ implique que $\Proba(A_n\text{ is})=1$ puisqu'on a indépendance, ce qui se traduit par passage au complémentaire par $\bigcup_{m\in\bbN}\bigcap_{n\geq m}A_n^c$ est impossible, ce qui est une contradiction. Donc $\sum \Proba(X_n\geq M)<\infty$.
+        }
+\end{enumerate}
+%--------------------------------------------
+
+%=========================
+\exo[*]{} 
+Soit $(X_n)_{n\in\bbN^*}$ une suite de variables aléatoires réelles indépendantes et de même loi. 
+\begin{enumerate}
+        \item  Montrer que $\int_\Om|X_1|d\Proba=\int_{\bbR_+}\Proba(|X_1|>t)dt$.
+%--------------------------------------------
+        \cor{ 
+            On a déjà vu ce résultat avec la fonction de survie d'une variable positive. Par le théorème de Fubini Tonelli, on a
+            \begin{eqnarray*}
+        \int_{\bbR_+}\Proba(|X_1]>t)dt&=&\int_{\bbR_+}\Espe[\1_{|X_1]>t}]dt\\
+        &=&\Espe\Big[\int_{\bbR_+}\1_{|X_1|>t}dt\Big]\\
+        &=&\Espe[|X_1|].
+    \end{eqnarray*}
+}
+%--------------------------------------------
+\item  Montrer que pour tout $\epsilon>0$ on a 
+    $$\epsilon\sum_{n=0}^\infty\Proba(|X_1|>(n+1)\epsilon)\leq\sum_{n=0}^\infty\int_{n\epsilon}^{(n+1)\epsilon}\Proba(|X_1|>t)dt\leq\epsilon\sum_{n=0}^\infty\Proba(|X_1|>n\epsilon).$$
+
+%--------------------------------------------
+\cor{ 
+    Comme la fonction de survie est décroissante, on a directement les inégalités voulues :\\
+    $\int_{n\epsilon}^{(n+1)\epsilon}\Proba(|X_1|>(n+1)\epsilon)dt\leq\int_{n\epsilon}^{(n+1)\epsilon}\Proba(|X_1|>t)dt\leq \int_{n\epsilon}^{(n+1)\epsilon}\Proba(|X_1|>n\epsilon)dt$ donc\\
+    $\epsilon\sum_{n=0}^\infty\Proba(|X_1|>(n+1)\epsilon)\leq\sum_{n=0}^\infty\int_{n\epsilon}^{(n+1)\epsilon}\Proba(|X_1|>t)dt\leq\epsilon\sum_{n=0}^\infty\Proba(|X_1|>n\epsilon).$
+}
+%--------------------------------------------
+\item  En déduire que pour tout $\epsilon>0$ on a $\Espe[|X_1|]<\infty\Longleftrightarrow\sum_{n=1}^\infty\Proba(|X_1]>n\epsilon)<\infty$.
+%--------------------------------------------
+\cor{ 
+On a $\Espe[|X_1|]=\int_{\bbR_+}\Proba(|X_1|>t)dt=\sum_{n=0}^\infty\int_{n\epsilon}^{(n+1)\epsilon}\Proba(|X_1|>t)dt$. Donc par ce qui précède $\Espe[|X_1|]<\infty\Longleftrightarrow\sum_{n=1}^\infty\Proba(|X_1]>n\epsilon)<\infty$.
+}
+%--------------------------------------------
+\item  En utilisant l'exercice 4, montrer que $\Proba\Big(\frac{X_n}{n}\rightarrow 0\Big)=1$ implique $\Espe[|X_1|]<\infty$.
+%--------------------------------------------
+\cor{ 
+    Si on a $\Proba\Big(\frac{X_n}{n}\rightarrow 0\Big)=1$, alors $\limsup X_n/n=0$ ps, donc $\Proba(\limsup |X_n|/n>1)=0$, ou bien $\Proba(\limsup |X_n|/n\leq 1)=1$,  et par l'exercice précédent (puisqu'on a indépendance) $\sum\Proba(|X_n|>n)=\Espe[|X_1|]<\infty$
+}
+%--------------------------------------------
+\item  Montrer de la même façon que $\Espe[|X_1|]<\infty$ implique $\Proba\Big(\frac{X_n}{n}\rightarrow 0\Big)=1$.
+%--------------------------------------------
+\cor{ 
+    Si $\Espe[|X_1|]<\infty$, on a pour tout $\epsilon>0$\\
+    $\Espe[|X_1|]=\sum_{n=0}^\infty\int_{n\epsilon}^{(n+1)\epsilon}\Proba(|X_1|>t)dt\geq\epsilon\sum_{n=0}^\infty\Proba(|X_1|>(n+1)\epsilon)$.\\
+    Par identité en loi, on a $\sum_{n=0}^\infty\Proba(|X_n|>(n+1)\epsilon)<\infty$ et le lemme de Borel Cantelli donne
+    $\Proba(|X_n|>(n+1)\epsilon \text{ is})=0$ pour tout $\epsilon>0$. Comme une union d'ensembles de mesure nulle est de mesure nulle, on a 
+    $\Proba(\cup_{\epsilon\in\bbQ_+}(|X_n|>(n+1)\epsilon \text{ is}))=0$. Or $\Proba\Big(\frac{X_n}{n}\rightarrow 0\Big)\geq \Proba\big(\cap_{\epsilon\in\bbQ_+}\cup_{n}\cap{m\geq n}(|X_m|/(m+1)>\epsilon \text{ is})\big)=1-\Proba(\cup_{\epsilon\in\bbQ_+}(|X_n|>(n+1)\epsilon \text{ is}))=1$.
+}
+\end{enumerate}
+%--------------------------------------------
+
+%=========================
+\exo{} 
+Soit $(X_n)$ une suite de variables aléatoires indépendantes de loi exponentielle de même paramètre $1$, et $M_n=\max_{k\leq n}\{X_k\}$.
+\begin{enumerate}
+        \item  Calculer la fonction de répartition de $M_n$.
+%--------------------------------------------
+        \cor{ 
+            $\Proba(M_n\leq t)=\Proba(X_1\leq t, \cdots X_n\leq t)=(1-\exp(-t))^n$ par indépendance.
+        }
+%--------------------------------------------
+        \item Montrer que la série $\sum_n\Proba(M_n/\log n\leq 1-\epsilon)$ converge pour tout $0<\epsilon<1$.
+%--------------------------------------------
+        \cor{ 
+            On a\\
+        $\Proba(M_n\leq (1-\epsilon)\log n)=(1-n^{-1+\epsilon})^n=\exp(n\log(1-n^{-1+\epsilon}))=\exp(-n^{\epsilon}(1+o(1)))$, donc la série converge.}
+%--------------------------------------------
+        \item  En déduire que $\liminf M_n/\log n\geq 1-\epsilon$ presque sûrement.
+%--------------------------------------------
+        \cor{ 
+            Le lemme de Borel Cantelli donne $\Proba(M_n/\log n\leq 1-\epsilon \text{ is})=0$ ce qui se traduit par passage au complémentaire par $\bigcup_{n\in\bbN}\bigcap_{m\geq n}(M_m/\log m\leq 1-\epsilon)^c$ a lieu presque sûrement, autrement dit ps, $\exists n$, $\forall m\geq n$, $(M_m/\log m> 1-\epsilon)$, ce qui est exactement la définition de $\liminf M_n/\log n\geq 1-\epsilon$ presque sûrement. 
+        }
+%--------------------------------------------
+        \item  Montrer que $\Proba(M_n> (1+\epsilon)\log n)=n^{-\epsilon}(1+o(1))$.
+%--------------------------------------------
+        \cor{ 
+            On a \\
+            $\Proba(M_n> (1+\epsilon)\log n)=1-\Proba(M_n\leq (1+\epsilon)\log n)=1-\exp(-n^{\epsilon}(1+o(1)))=n^{-\epsilon}(1+o(1))$.
+        }
+%--------------------------------------------
+        \item  En déduire que pour la sous-suite $(n_k)$ définie par $n_k=[(k+1)^\delta]$ pour $\delta>1/\epsilon$, $\limsup M_{n_k}/\log {n_k}\leq 1+\epsilon$ presque sûrement.
+%--------------------------------------------
+        \cor{ 
+            Pour cette sous-suite, $\Proba(M_{n_k}> (1+\epsilon)\log {n_k})=n_k^{-\epsilon}(1+o(1))\leq (k+1)^{-\delta\epsilon}$, terme générique d'une suite sommable. Par le lemme de Borel Cantelli, on obtient donc $\limsup M_{n_k}/\log {n_k}\leq 1+\epsilon$ presque sûrement.
+        }
+%--------------------------------------------
+        \item Utiliser la croissance de la suite $(M_n)$ pour en déduire que $\limsup M_{n}/\log {n}\leq 1+\epsilon$ presque sûrement.
+%--------------------------------------------
+        \cor{ 
+            $(M_n)$ est une suite croissante par construction. Pour tout $n$, il existe $k$ tel que $n_k\leq n<n_{k+1}$, d'où
+            $\frac{M_n}{\log n}\leq \frac{M_{n_{k+1}}}{\log n_{k+1}}\frac{\log n_{k+1}}{\log n_{k}}$. La limite de la dernière fraction est $1$, on a donc le résultat voulu.
+        }
+%--------------------------------------------
+        \item  En déduire que $M_n/\log n$ converge vers $1$ presque sûrement.
+%--------------------------------------------
+        \cor{ 
+            On a \\
+            $1-\epsilon\leq\liminf\frac{M_n}{\log n}\leq \limsup\frac{M_n}{\log n}\leq 1+\epsilon$ ps. En faisant tendre $\epsilon$ vers $0$ le long s'une suite dénombrable (pour garder un ensemble de mesure pleine), on obtient le résultat voulu.
+        }
+\end{enumerate}
+%--------------------------------------------
+
+% convergence ps et proba
+%=========================
+\exo{} 
+Soit $(X_n)$ une suite de variables aléatoires indépendantes. Montrer que $X_n$ tend vers $0$ presque sûrement si et seulement si $\sum\Proba(|X_n|\geq \epsilon)<\infty$ pour tout $\epsilon>0$.
+%--------------------------------------------
+\cor{ 
+Supposons que $X_n$ tend vers $0$ presque sûrement. Alors, pour presque tout $\omega$, pour tout $\epsilon>0$ il existe $n_0$ tel que pour tout $n\geq n_0$, $|X_n(\omega)|< \epsilon$. Autrement dit, $\Proba(\cap_{\epsilon\in\bbQ_+^*}\cup_{n_0}\cap_{n\geq n_0}|X_n|< \epsilon)=1$. On en déduit que pour tout $\epsilon>0$ (rationnel, puis quelconque par croissance de la probabilité),  $\Proba(\cup_{n_0}\cap_{n\geq n_0}|X_n|< \epsilon)=1$. Par passage au complémentaire, on a $\Proba(\cap_{n_0}\cup_{n\geq n_0}|X_n|\geq \epsilon)=0=\Proba(|X_n|\geq \epsilon\text{ is})$. Le lemme de Borel Cantelli réciproque (puisqu'on a indépendance) donne alors $\sum\Proba(|X_n|\geq \epsilon)<\infty$.\\
+
+Si on suppose $\sum\Proba(|X_n|\geq \epsilon)<\infty$, on applique le lemme de Borel Cantelli pour obtenir $\Proba(\cap_{n_0}\cup_{n\geq n_0}|X_n|< \epsilon)=0=\Proba(|X_n|< \epsilon\text{ is})$ et remonter à $\Proba(\cap_{\epsilon\in\bbQ_+^*}\cup_{n_0}\cap_{n\geq n_0}|X_n|< \epsilon)=1$, qui est exactement $X_n$ tend vers $0$ presque sûrement.
+}
+%--------------------------------------------
+
+%=========================
+\exo{} 
+Soit $(X_n)$ une suite de variables aléatoires indépendantes de loi de Bernoulli de paramètre respectif $p_n$.
+\begin{enumerate}
+        \item  Montrer que la suite $(X_n)$ converge en probabilité vers $0$ si et seulement si $\lim p_n=0$.
+%--------------------------------------------
+        \cor{ 
+            Soit $0<\epsilon<1$ on a $\Proba(|X_n|\geq \epsilon)=\Proba(X_n=1)=p_n$. Donc la suite $(X_n)$ converge en probabilité vers $0$ si et seulement si $\lim p_n=0$.
+        }
+%--------------------------------------------
+        \item  Montrer que la suite $(X_n)$ converge presque sûrement vers $0$ si et seulement si $\sum p_n<\infty$.
+%--------------------------------------------
+        \cor{ 
+            C'est une application de l'exercice précédent : $X_n$ tend vers $0$ presque sûrement si et seulement si pour tout $\epsilon>0$, $\sum\Proba(|X_n|\geq \epsilon)=\sum p_n<\infty$.
+        }
+\end{enumerate}
+%--------------------------------------------
+
+%=========================
+\exo[*]{Il n'y a pas de lemme de Cesaro pour la convergence en probabilité} Soit $(X_n)$ une suite de variables aléatoires réelles indépendantes, avec $X_n$ de fonction de répartition
+\begin{equation*}
+F_n(t)=(1-(t+n)^{-1})\1_{[0,+\infty[}(t).
+\end{equation*}
+On  note $S_n=\sum_{k=1}^nX_k$, $M_n=\max\{X_1,\cdots,X_n\}$ et $Y_n=S_n/n$.
+\begin{enumerate}
+        \item  Vérifier que $F_n$ est bien une fonction de répartition.
+%--------------------------------------------
+        \cor{ 
+            $F_n$ est à valeurs dans $[0,1]$, croissante, continue à droite avec limite à gauche (en fait continue partout sauf en $0$), nulle sur $\bbR_-$ donc avec une limite nulle en $-\infty$ et avec limite $1$ en $+\infty$. C'est donc bien une fonction de répartition.
+        }
+%--------------------------------------------
+        \item  Montrer que la suite $(X_n)$ converge vers $0$ en probabilité.
+%--------------------------------------------
+        \cor{ 
+            Pour tout $\epsilon>0$, on a $\Proba(|X_n|>\epsilon)=1-F_n(\epsilon)=(\epsilon+n)^{-1}$ donc $\lim \Proba(|X_n|>\epsilon)=0$ et la suite converge en probabilité vers $0$.
+        }
+%--------------------------------------------
+        \item Calculer la fonction de répartition de $M_n$.
+%--------------------------------------------
+        \cor{ 
+            $\Proba(M_n\leq t)=\Proba(X_1\leq t,\cdots,X_n\leq t)=\prod_{k=1}^n(1-(t+k)^{-1})$ par indépendance.
+        }
+%--------------------------------------------
+        \item  Montrer que $\Proba(Y_n>\epsilon)\geq \Proba(M_n>n\epsilon)$.
+%--------------------------------------------
+        \cor{ 
+            $\Proba(M_n>n\epsilon)=\Proba(\max\{X_i\}/n>\epsilon)\leq\Proba(Y_n>\epsilon)$ car $\max\leq\sum$.
+        }
+%--------------------------------------------
+        \item En déduire que la suite $(Y_n)$ ne converge pas vers $0$ en probabilité.
+%--------------------------------------------
+        \cor{ 
+            $\liminf\Proba(Y_n>\epsilon)\geq \liminf \Proba(M_n>n\epsilon)=\liminf (1-\Proba(M_n\leq n\epsilon))$\\
+            $\geq \liminf 1-\big((1-(\epsilon n+n)^{-1})\big)^{n}=1-\exp(-1/(1+\epsilon))>0$
+        }
+\end{enumerate}
+%--------------------------------------------
+
+%=========================
+\subsection{Convergence dans $L^p$}
+%=========================
+\exo{} 
+\begin{enumerate}
+        \item  Montrer qu'une famille finie $(X_1,\cdots,X_n)$ de variables aléatoires intégrables est équi-intégrable.
+%--------------------------------------------
+        \cor{ 
+            $\lim_{c\rightarrow\infty}\sup_{1\leq i\leq n}\int_{|X_i|>c}|X_i|d\Proba=\lim_{c\rightarrow\infty}\max_{1\leq i\leq n}\Espe[\1_{|X_i|>c}|X_i|]$ qui tend vers $0$ par convergence dominée (on peut majorer le max par la somme).
+        }
+%--------------------------------------------
+        \item  Montrer qu'une famille de variables aléatoires $(X_i)_{i\in I}$ dominées par $Y$ intégrable ($|X_i|\leq |Y|$ pour tout $i$) est équi-intégrable.
+%--------------------------------------------
+        \cor{ 
+            $\lim_{c\rightarrow\infty}\sup_{i\in I}\int_{|X_i|>c}|X_i|d\Proba=\lim_{c\rightarrow\infty}\sup_{i\in I}\Espe[\1_{|X_i|>c}|X_i|]$\\
+            $\leq \lim_{c\rightarrow\infty}\Espe[\1_{|Y|>c}||Y|]$ qui tend encore vers $0$ par convergence dominée.
+        }
+%--------------------------------------------
+        \item  Soit $(X_i)_{i\in I}$ une famille équi-intégrable et $X$ une variable aléatoire intégrable. Montrer que la famille $(X_i)\cup \{X\}$  est encore équi-intégrable.
+%--------------------------------------------
+        \cor{ 
+            Notons $X=X_0$ et $J=I\cup\{0\}$.\\
+            $\lim_{c\rightarrow\infty}\sup_{j\in J}\int_{|X_j|>c}|X_j|d\Proba\leq \lim_{c\rightarrow\infty}\sup_{i\in I}\int_{|X_i|>c}|X_i|d\Proba+\lim_{c\rightarrow\infty}\int_{|X|>c}|X|d\Proba=0$ car une famille finie est équi-intégrable.
+        }
+\end{enumerate}
+%--------------------------------------------
+
+%=========================
+\subsection{Loi des grands nombres}
+%=========================
+\exo{} 
+Soit $(X_n)$ une suite de variables aléatoires réelles indépendantes de même loi uniforme sur l'intervalle $[0,1]$. Calculer la limite de 
+\begin{equation*}
+\Espe\Big[\frac{X_1^2+\cdots X_n^2}{X_1+\cdots+X_n}\Big].
+\end{equation*}
+%--------------------------------------------
+\cor{ 
+La loi uniforme est une loi intégrable, on peut donc utiliser la loi des grands nombres pour avoir $(X_1+\cdots+X_n)/n$ converge ps vers $\Espe[X_1]=1/2$ et  $(X_1^2+\cdots X_n^2)/n$ converge ps vers $\Espe[X_1^2]=\int_0^1x^2dx=1/3.$ En faisant le rapport (ce qui est possible pour la convergence ps), on en déduit que $\frac{X_1^2+\cdots X_n^2}{X_1+\cdots+X_n}$ converge ps vers $2/3$. De plus, comme les $X_k$ sont à valeurs dans $[0,1]$, on a $X_k^2\leq X_k$ ps, donc $\frac{X_1^2+\cdots X_n^2}{X_1+\cdots+X_n}\leq 1$. Par convergence dominée (ou en utilisant qu'une suite bornée est équi-intégrable) on en déduit que $\Espe\Big[\frac{X_1^2+\cdots X_n^2}{X_1+\cdots+X_n}\Big]$ converge également vers $2/3$.
+}
+%--------------------------------------------
+
+%=========================
+\subsection{Application de a loi des grands nombres à l'estimation ponctuelle}
+%=========================
+\exo{} 
+Pour estimer la proportion $p$ des foyers disposant d'une tablette dans une population de grande taille, on tire au sort deux \'echantillons ind\'ependants de $n_1$ et $n_2$ foyers respectivement. A chaque foyer $i$ on associe la variable al\'eatoire $X_i$ qui vaut $1$ si le foyer a une tablette, et $0$ sinon. On  note $F_1$ et $F_2$ les moyennes empiriques de chaque \'echantillon.
+\begin{enumerate}
+        \item  Donner la loi de $X_i$ pour tout $i$.
+%--------------------------------------------
+        \cor{ 
+            $X_i$ suit la loi de Bernoulli de paramètre $p$.
+        }
+%--------------------------------------------
+        \item  Calculer l'espérance et la variance de $F_1$ et $F_2$.
+%--------------------------------------------
+        \cor{ 
+            $\Espe[F_1]=\Espe[(X_1+\cdots+X_{n_1})/n_1]=n_1\Espe[X_1]/n_1=\Espe[X_1]=p$\\
+            $\Var(F_1)=\Var((X_1+\cdots+X_{n_1})/n_1)=(\Var(X_1)+\cdots+\Var(X_{n_1}))/n_1^2=n_1p(1-p)/n_1^2=p(1-p)/n_1$ par indépendance. On a des résultats analogues pour $F_2$.
+        }
+%--------------------------------------------
+        \item L'estimateur $F=\frac{F_1+F_2}{2}$ est-il sans biais? Calculer sa variance.
+%--------------------------------------------
+        \cor{ 
+            L'estimateur de la moyenne empirique est sans biais, donc $\Espe[F]=(\Espe[F_1]+\Espe[F_2])/2=(p+p)/2=p$. Donc $F$ est encore sans biais.
+            Comme les échantillons sont indépendants, $F_1$ et $F_2$ qui en sont les moyennes empiriques sont également indépendants. Donc
+            $\Var(F)=(\Var(F_1)+\Var(F_2))/4=p(1-p)(1/n_1+1/n_2)/4$.
+        }
+%--------------------------------------------
+        \item Comparer les variances respectives de $F$, $F_1$ et $F_2$ en supposant $n_1>n_2$. A quelles conditions la variance de $F$ est-elle inf\'erieure \`a celles de $F_1$ et $F_2$?
+%--------------------------------------------
+        \cor{ 
+            $\Var(F_1)=p(1-p)/n_1$, $\Var(F_2)=p(1-p)/n_2$, $\Var(F)=p(1-p)(1/n_1+1/n_2)/4$. Si $n_1>n_2$, alors $\Var(F_1)<\Var(F_2)$. \\
+            On a
+            $\Var(F)<\Var(F_1)\Leftrightarrow(1/n_1+1/n_2)/4<1/n_1\Leftrightarrow n_1<3n_2$.
+        }
+%--------------------------------------------
+        \item D\'eterminer les coefficients r\'eels $a$ et $b$ pour que $F^*=aF_1+bF_2$ soit un estimateur de $p$ sans biais et de variance minimale.
+%--------------------------------------------
+        \cor{ 
+            $\Espe[F^*]=(a+b)p$, donc on doit avoir $a+b=1$.\\
+            $\Var(F^*)=(a^2/n_1+b^2/n_2)p(1-p)$, on cherche donc à minimiser $f(a)=a^2/n_1+(1-a)^2/n_2=a^2(1/n_1+1/n_2)-2a/n_2+1/n^2$ sur l'intervalle $[0,1]$. Il s'agit d'une fonction quadratique qui tend vers l'infini en $\pm\infty$, son minimum est donc atteint en l'unique point où sa dérivée s'annule $f'(a)=0\Leftrightarrow a=n_1/(n_1+n_2)$. On a donc $F^*=n_1/(n_1+n_2)F_1+n_2/(n_1+n_2)F_2$ qui est exactement l'estimateur de la moyenne empirique de l'échantillon complet de taille $n_1+n_2$.
+        }
+\end{enumerate}
+%--------------------------------------------
+
+%=========================
+\exo[*]{} 
+Soit $(X_1,\cdots,X_n)$ un \'echantillon al\'eatoire d'une loi normale d'esp\'erance $\theta$ et de variance $\theta(1-\theta)$, o\`u $\theta$ est un param\`etre inconnu de $]0;1[$.
+    \begin{enumerate}
+            \item Montrer que les estimateurs
+                \begin{equation*}
+                    T_1=\frac{1}{n}\sum_{i=1}^nX_i,\qquad T_2=\frac{1}{n}\sum_{i=1}^nX_i^2
+                \end{equation*}
+            sont sans biais et convergents.
+%--------------------------------------------
+            \cor{ 
+                La convergence est donnée par la loi des grands nombres.\\
+                $\Espe[T_1]=\sum\Espe[X_i]/n=n\theta/n=\theta$ donc $T_1$ est sans biais.\\
+                $\Espe[T_2]=\sum\Espe[X_i^2]/n=n(\Var(X)+\Espe[X]^2)/n=\theta(1-\theta)+\theta^2=\theta$ donc $T_2$ est également sans biais.
+            }
+%--------------------------------------------
+            \item  Pour $Y$ de loi normale normale $\mathcal{N}(m,\sigma^2)$ calculer $\Espe[Y^4]$. 
+%--------------------------------------------
+            \cor{ 
+                On peut calculer directement l'intégrale, mais on peut aussi faire une développement limité de la fonction caractéristique à l'ordre $4$
+                \begin{eqnarray*}
+                    \Phi(t)&=&\exp(imt-\sigma^2t^2/2)\\
+                    &=&1+imt-\sigma^2t^2/2+(imt-\sigma^2t^2/2)^2/2+(imt-\sigma^2t^2/2)^3/6\\
+                    &&+(imt-\sigma^2t^2/2)^4/24+o(t^4)\\
+                    &=&1+imt-\sigma^2t^2/2+(-m^2t^2-im\sigma^2t^3+\sigma^4t^4/4)/2\\
+                    &&+(-im^3t^3+3m^2\sigma^2t^4/2)/6+m^4t^4/24+o(t^4)\\
+                    &=&1+imt+i^2(m^2+\sigma^2)/t^2/2+i^3(3m\sigma^2+m^3)t^3/6\\
+                    &&+i^4(3\sigma^4+6m^2\sigma^2+m^4)t^4/24+o(t^4)
+                \end{eqnarray*}
+                On identifie donc $\Espe[Y]=m$, $\Espe[Y^2]=m^2+\sigma^2$, $\Espe[Y^3]=3m\sigma^2+m^3$ et $\Espe[Y^4]=3\sigma^4+6m^2\sigma^2+m^4$.
+            }
+%--------------------------------------------
+            \item  Quel estimateur choisir? 
+%--------------------------------------------
+            \cor{ 
+                On choisit celui qui a la variance la plus petite. Par indépendance, on a\\
+                $\Var(T_1)=n\Var(X_i)/n^2=\Var(X_i)/n=\theta(1-\theta)/n$
+                \begin{eqnarray*}
+                    \Var(T_2)&=&n\Var(X_i^2)/n^2\\
+                    &=&\Var(X_i^2)/n\\
+                    &=&(\Espe[X_i^4]-\Espe[X_i^2]^2)/n\\
+                    &=&(3\theta^2(1-\theta)^2+6\theta^2\theta(1-\theta)+\theta^4-(\theta^2+\theta(1-\theta))^2)/n\\
+                    &=&2\theta^2(1-\theta)(1+\theta)
+                \end{eqnarray*}
+                Donc $\Var(T_2)<\Var(T_1)\Leftrightarrow2\theta^2(1-\theta)(1+\theta)<\theta(1-\theta)\Leftrightarrow2\theta(1+\theta)<1\Leftrightarrow \theta<(-1+\sqrt{3})/2$. Donc on choisit $T_1$ si $\theta\geq(-1+\sqrt{3})/2$, $T_2$ sinon.
+            }
+    \end{enumerate}
+%--------------------------------------------
+
+
+\end{document}
