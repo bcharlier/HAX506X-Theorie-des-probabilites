@@ -1,0 +1,127 @@
+\documentclass[11pt, a4paper]{tp_um}
+
+\usepackage[paperwidth=210mm, paperheight=297mm,hmargin=25mm,bmargin=25mm]{geometry}
+\input{../../common/header.tex}
+\newcommand{\miniscule}{\@setfontsize\miniscule{5}{6}}
+%-----------------------------------------------------------------------------
+
+\def\version{cor}
+%\def\version{eno}
+
+
+
+\title{\Large \sffamily\bfseries CC1}
+\ue{HAX506X}
+
+\begin{document}
+
+
+\maketitle
+\bigskip
+\bigskip
+
+\textit{Durée 1h00. Les documents, la calculatrice, les téléphones portables, tablettes, ordinateurs ne sont pas autorisés. La qualité de la rédaction sera prise en compte.} 
+
+
+\bigskip
+\exo{}
+Soit $\left(U_{n}\right)_{n \geq 1}$ une suite de variables aléatoires indépendantes toutes de loi uniforme sur l'intervalle $[0,1]$. Soit $f:[0,1] \rightarrow \mathbb{R}$ une fonction continue. Que peut-on dire de
+\[
+\frac{f\left(U_{1}\right)+\ldots+f\left(U_{n}\right)}{n}
+\]
+lorsque $n$ tend vers $+\infty$ ?
+
+\cor{
+La fonction $f$, continue sur le segment $[0,1]$, y est bornée. Ainsi, les variables aléatoires $\left(f\left(U_{n}\right)\right)_{n \geq 1}$ sont indépendantes, de même loi et admettent un moment d'ordre 1. On peut leur appliquer la loi forte des grands nombres (puisque la fonction $f$ est bornée, les variables admettent un moment d'ordre 2 et on est même dans le cas dont on a étudié la démonstration en cours) pour trouver que $\frac{f\left(U_{1}\right)+\ldots+f\left(U_{n}\right)}{n}$ converge presque sûrement, lorsque $n$ tend vers l'infini, vers
+\[
+\mathbb{E}\left[f\left(U_{1}\right)\right]=\int_{0}^{1} f(t) d t .
+\]
+Cette méthode est parfois utilisée pour calculer des valeurs approchées d'intégrales et s'appelle la méthode de Monte-Carlo.
+}
+
+\exo{}
+On considère une suite de jets indépendants d'un dé équilibré. On désigne par $X_{k}$ le résultat du $k$-ème jet et par $Y_{n}$ le plus grand résultat observé au cours des $n$ premiers jets.
+\[
+Y_{n}=\max _{1 \leq k \leq n} X_{k}
+\]
+
+\begin{enumerate}
+        \begin{enumerate}
+            \item Que peut-on dire des propriétés de convergence de la suite $\left(Y_{n}\right)_{n}$ ?
+                \cor{
+                Il est assez évident que la suite va converger presque sûrement vers $6$: $Y_{n}$ vaut $6$ à partir de la première observation d'un $6$, et la probabilité qu'on ne fasse aucun $6$ est nulle. Formalisons ceci
+                \[
+                    \mathbb{P}\left(\exists k \in \mathbb{N}: X_{k}=6\right)=1
+                \]
+                Or $\left(\omega: \exists k \in \mathbb{N}: X_{k}(\omega)=6\right) \subset\left(\omega: \lim _{n \rightarrow \infty} Y_{n}(\omega)=6\right)$, d'où
+                \[
+                    \mathbb{P}\left(\lim _{n \rightarrow \infty} Y_{n}=6\right)=1
+                \]
+                et la convergence presque sure de $Y_{n}$ vers 6 .
+            }
+        \item On pose: $N_{n}=\operatorname{Card}\left\{k \leq n: X_{k}=6\right\}$ pour tout $n \in \mathbb{N}^{*}$. 
+
+            \begin{enumerate}
+                \item Écrire $M_n$ comme une somme de variables aléatoires indépendantes et identiquement distribuées et donner sa loi.
+                    \cor{
+$N_{n}$ la variable aléatoire qui compte le nombre de 6 peut se réécrire $N_{n}=\sum_{k=1}^{n} \mathbb{1}_{X_{k}=6}$. La suite de variables aléatoires $\left(Z_{k}:=\mathbb{1}_{\left(X_{k}=6\right)}\right)$ est indépendante identiquement distribuée. Et $\mathbb{I}_{\left(X_{1}=6\right)}$ suit une loi de Bernoulli de paramètre $\mathbb{P}\left(X_{1}=6\right)=\frac{1}{6}$, elle possède donc une espérance.
+}
+                \item Etablir alors la convergence presque sûre de la suite $\left(\frac{N_{n}}{n}\right)_{n \in \mathbb{N}^{*}}$.
+ \cor{
+D'après la loi forte des grands nombres, on a
+\[
+\frac{N_{n}}{n}=\frac{Z_{1}+\ldots+Z_{n} \stackrel{p . s .}{\rightarrow} \frac{1}{6}}{n}
+\]
+
+ }
+            \end{enumerate}
+    \end{enumerate}
+\end{enumerate}
+
+\exo{}
+À l'approche des élections, un institut de sondage contacte successivement des individus. Notre modèle est le suivant: les appels sont indépendants et chaque individu répond qu'il va voter pour le candidat $A$ avec probabilité $p_{A}$ (et pour le candidat $B$ avec probabilité $p_{B}=1-p_{A}$). Le but est d'estimer le paramètre $p_{A}$ du modèle.
+
+\begin{enumerate}
+\item  Soit $N_{A}(n)$ le nombre de réponses en faveur du candidat $A$ collectées en $n$ appels. Que dire de la convergence de la suite $\frac{N_{A}(n)}{n}$ ?
+\cor{
+    Introduisons une suite $X_{k}$ de Bernoullis indépendantes de paramètre $p_{A}$ telle que $X_{k}$ prend la valeur 1 si le $k$-ème individu appelé se prononce pour le candidat $A$, et 0 dans le cas contraire.
+On note que $N_{A}(n)=\sum_{k=1}^{n} X_{k}$ et donc d'après la loi forte des grands nombres,
+\[
+\frac{N_{A}(n)}{n}=\frac{X_{1}+X_{2}+\ldots+X_{n}}{n} \stackrel{p . s}{\rightarrow} p_{A}
+\]
+car la suite $\left(X_{k}\right)$ est iid et que $X_{1}$ admet pour espérance $p_{A}$.}
+\item  L'application de l'inégalité de Tchebychev à la variable aléatoire $\frac{N_{A}(n)}{n}$ permet-elle de retrouver ce résultat?
+\cor{
+On a
+\[
+\begin{aligned}
+& \mathbb{E}\left[\frac{N_{A}(n)}{n}\right]=p_{A} \\
+\operatorname{Var}\left[\frac{N_{A}(n)}{n}\right] &=\frac{1}{n^{2}} n \operatorname{Var}\left(X_{1}\right)=\frac{p_{A}\left(1-p_{A}\right)}{n}
+\end{aligned}
+\]
+donc l'inégalité de Tchebychev appliquée à la variable aléatoire $\frac{N_{A}(n)}{n}$ donne, pour tout $\varepsilon>0$,
+\[
+\mathbb{P}\left(\left|\frac{N_{A}(n)}{n}-p_{A}\right| \geq \varepsilon\right) \leq \frac{p_{A}\left(1-p_{A}\right)}{n \varepsilon^{2}}
+\]
+Si on avait $\sum_{t=0}^{\infty} \mathbb{P}\left(\left|\frac{N_{A}(n)}{n}-p_{A}\right| \geq \varepsilon\right)<\infty$ par application du lemme de BorelCantelli (cf exercice 5 TD 8 ), on obtiendrait la convergence presque sûre de $\frac{N_{A}(n)}{n}$ vers $p_{A}$. Mais l'inégalité obtenue par l'inégalité obtenue ne nous donne pas une majoration par le terme général d'une série convergente, donc n'est pas suffisante pour obtenir la convergence presque sûre...
+}
+\item  Déduire de cette même inégalité un intervalle $I(n, \delta)$ tel que
+\[
+    \mathbb{P}\left(p_{A} \in I(n, \delta)\right) \geq 1-\delta
+\]
+Un tel intervalle est appelé intervalle de confiance pour le paramètre $p_{A}$.
+\cor{
+Utiliser l'inégalité de Tchebychev va toutefois nous permettre de construire un intervalle de confiance de niveau $1-\delta$ pour $p_{A}$, c'est-à-dire une région qui contienne $p_{A}$ avec probabilité au moins $1-\delta$. Pour cela on choisit dans l'inégalité de Tchebychev ci-dessus $\varepsilon$ tel que $\frac{p_{A}\left(1-p_{A}\right)}{n \varepsilon}=\delta$. Pour cette valeur de $\varepsilon$ on a alors
+\[
+\mathbb{P}\left(\left|\frac{N_{A}(n)}{n}-p_{A}\right| \leq \varepsilon\right) \geq 1-\delta
+\]
+En remarquant que $\varepsilon=\frac{1}{\sqrt{n}} \sqrt{\frac{p_{A}\left(1-p_{A}\right)}{\delta}}$, on peut poser
+\[
+I(n, \delta)=\left[\frac{N_{A}(n)}{n}-\frac{1}{\sqrt{n}} \sqrt{\frac{p_{A}\left(1-p_{A}\right)}{\delta}} ; \frac{N_{A}(n)}{n}+\frac{1}{\sqrt{n}} \sqrt{\frac{p_{A}\left(1-p_{A}\right)}{\delta}}\right]
+\]
+
+}
+\end{enumerate}
+\end{document}
+
+
