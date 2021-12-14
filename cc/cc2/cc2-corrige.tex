@@ -45,28 +45,27 @@ On considère une suite de jets indépendants d'un dé équilibré. On désigne 
 Y_{n}=\max _{1 \leq k \leq n} X_{k}
 \]
 
-\begin{enumerate}
-        \begin{enumerate}
-            \item Que peut-on dire des propriétés de convergence de la suite $\left(Y_{n}\right)_{n}$ ?
-                \cor{
-                Il est assez évident que la suite va converger presque sûrement vers $6$: $Y_{n}$ vaut $6$ à partir de la première observation d'un $6$, et la probabilité qu'on ne fasse aucun $6$ est nulle. Formalisons ceci
-                \[
-                    \mathbb{P}\left(\exists k \in \mathbb{N}: X_{k}=6\right)=1
-                \]
-                Or $\left(\omega: \exists k \in \mathbb{N}: X_{k}(\omega)=6\right) \subset\left(\omega: \lim _{n \rightarrow \infty} Y_{n}(\omega)=6\right)$, d'où
-                \[
-                    \mathbb{P}\left(\lim _{n \rightarrow \infty} Y_{n}=6\right)=1
-                \]
-                et la convergence presque sure de $Y_{n}$ vers 6 .
-            }
-        \item On pose: $N_{n}=\operatorname{Card}\left\{k \leq n: X_{k}=6\right\}$ pour tout $n \in \mathbb{N}^{*}$. 
+    \begin{enumerate}
+        \item Que peut-on dire des propriétés de convergence de la suite $\left(Y_{n}\right)_{n}$ ?
+            \cor{
+            Il est assez évident que la suite va converger presque sûrement vers $6$: $Y_{n}$ vaut $6$ à partir de la première observation d'un $6$, et la probabilité qu'on ne fasse aucun $6$ est nulle. Formalisons ceci
+            \[
+                \mathbb{P}\left(\exists k \in \mathbb{N}: X_{k}=6\right)=1
+            \]
+            Or $\left(\omega: \exists k \in \mathbb{N}: X_{k}(\omega)=6\right) \subset\left(\omega: \lim _{n \rightarrow \infty} Y_{n}(\omega)=6\right)$, d'où
+             \[
+                \mathbb{P}\left(\lim _{n \rightarrow \infty} Y_{n}=6\right)=1
+            \]
+            et la convergence presque sûre de $Y_{n}$ vers 6 .
+        }
+    \item On pose: $N_{n}=\operatorname{Card}\left\{k \leq n: X_{k}=6\right\}$ pour tout $n \in \mathbb{N}^{*}$. 
 
-            \begin{enumerate}
-                \item Écrire $M_n$ comme une somme de variables aléatoires indépendantes et identiquement distribuées et donner sa loi.
-                    \cor{
-$N_{n}$ la variable aléatoire qui compte le nombre de 6 peut se réécrire $N_{n}=\sum_{k=1}^{n} \1_{X_{k}=6}$. La suite de variables aléatoires $\left(Z_{k}:=\1_{\left(X_{k}=6\right)}\right)$ est indépendante identiquement distribuée. Et $\1_{\left(X_{1}=6\right)}$ suit une loi de Bernoulli de paramètre $\mathbb{P}\left(X_{1}=6\right)=\frac{1}{6}$, elle possède donc une espérance.
+        \begin{enumerate}
+            \item Écrire $M_n$ comme une somme de variables aléatoires indépendantes et identiquement distribuées et donner sa loi.
+                \cor{
+$N_{n}$ est la variable aléatoire qui compte le nombre de 6 peut se réécrire $N_{n}=\sum_{k=1}^{n} \1_{(X_{k}=6)}$. La suite de variables aléatoires $\left(Z_{k}:=\1_{\left(X_{k}=6\right)}\right)$ est indépendante et identiquement distribuée. Et $\1_{\left(X_{1}=6\right)}$ suit une loi de Bernoulli de paramètre $\mathbb{P}\left(X_{1}=6\right)=\frac{1}{6}$, elle possède donc une espérance. Donc $N_{n}$ suit une loi binomiale de paramètres $n$ et $p=1/6$.
 }
-                \item Etablir alors la convergence presque sûre de la suite $\left(\frac{N_{n}}{n}\right)_{n \in \mathbb{N}^{*}}$.
+            \item Établir alors la convergence presque sûre de la suite $\left(\frac{N_{n}}{n}\right)_{n \in \mathbb{N}^{*}}$.
  \cor{
 D'après la loi forte des grands nombres, on a
 \[
@@ -74,9 +73,8 @@ D'après la loi forte des grands nombres, on a
 \]
 
  }
-            \end{enumerate}
+        \end{enumerate}
     \end{enumerate}
-\end{enumerate}
 
 \exo{}
 À l'approche des élections, un institut de sondage contacte successivement des individus. Notre modèle est le suivant: les appels sont indépendants et chaque individu répond qu'il va voter pour le candidat $A$ avec probabilité $p_{A}$ (et pour le candidat $B$ avec probabilité $p_{B}=1-p_{A}$). Le but est d'estimer le paramètre $p_{A}$ du modèle.
@@ -84,7 +82,7 @@ D'après la loi forte des grands nombres, on a
 \begin{enumerate}
 \item  Soit $N_{A}(n)$ le nombre de réponses en faveur du candidat $A$ collectées en $n$ appels. Que dire de la convergence de la suite $\frac{N_{A}(n)}{n}$ ?
 \cor{
-    Introduisons une suite $X_{k}$ de Bernoullis indépendantes de paramètre $p_{A}$ telle que $X_{k}$ prend la valeur 1 si le $k$-ème individu appelé se prononce pour le candidat $A$, et 0 dans le cas contraire.
+    Introduisons une suite $X_{k}$ de variables aléatoires de Bernoulli indépendantes de paramètre $p_{A}$ telle que $X_{k}$ prend la valeur 1 si le $k$-ème individu appelé se prononce pour le candidat $A$, et 0 dans le cas contraire.
 On note que $N_{A}(n)=\sum_{k=1}^{n} X_{k}$ et donc d'après la loi forte des grands nombres,
 \[
 \frac{N_{A}(n)}{n}=\frac{X_{1}+X_{2}+\ldots+X_{n}}{n} \stackrel{p . s}{\rightarrow} p_{A}
@@ -103,7 +101,7 @@ donc l'inégalité de Tchebychev appliquée à la variable aléatoire $\frac{N_{
 \[
 \mathbb{P}\left(\left|\frac{N_{A}(n)}{n}-p_{A}\right| \geq \varepsilon\right) \leq \frac{p_{A}\left(1-p_{A}\right)}{n \varepsilon^{2}}
 \]
-Si on avait $\sum_{t=0}^{\infty} \mathbb{P}\left(\left|\frac{N_{A}(n)}{n}-p_{A}\right| \geq \varepsilon\right)<\infty$ par application du lemme de BorelCantelli (cf exercice 5 TD 8 ), on obtiendrait la convergence presque sûre de $\frac{N_{A}(n)}{n}$ vers $p_{A}$. Mais l'inégalité obtenue par l'inégalité obtenue ne nous donne pas une majoration par le terme général d'une série convergente, donc n'est pas suffisante pour obtenir la convergence presque sûre...
+Si on avait $\sum_{n=0}^{\infty} \mathbb{P}\left(\left|\frac{N_{A}(n)}{n}-p_{A}\right| \geq \varepsilon\right)<\infty$ par application du lemme de Borel-Cantelli (cf exercice 5 TD 8), on obtiendrait la convergence presque sûre de $\frac{N_{A}(n)}{n}$ vers $p_{A}$. Mais l'inégalité obtenue par l'inégalité obtenue ne nous donne pas une majoration par le terme général d'une série convergente, donc n'est pas suffisante pour obtenir la convergence presque sûre...
 }
 \item  Déduire de cette même inégalité un intervalle $I(n, \delta)$ tel que
 \[
@@ -111,7 +109,7 @@ Si on avait $\sum_{t=0}^{\infty} \mathbb{P}\left(\left|\frac{N_{A}(n)}{n}-p_{A}\
 \]
 Un tel intervalle est appelé intervalle de confiance pour le paramètre $p_{A}$.
 \cor{
-Utiliser l'inégalité de Tchebychev va toutefois nous permettre de construire un intervalle de confiance de niveau $1-\delta$ pour $p_{A}$, c'est-à-dire une région qui contienne $p_{A}$ avec probabilité au moins $1-\delta$. Pour cela on choisit dans l'inégalité de Tchebychev ci-dessus $\varepsilon$ tel que $\frac{p_{A}\left(1-p_{A}\right)}{n \varepsilon}=\delta$. Pour cette valeur de $\varepsilon$ on a alors
+Utiliser l'inégalité de Tchebychev va toutefois nous permettre de construire un intervalle de confiance de niveau $1-\delta$ pour $p_{A}$, c'est-à-dire une région qui contienne $p_{A}$ avec probabilité au moins $1-\delta$. Pour cela on choisit dans l'inégalité de Tchebychev ci-dessus $\varepsilon$ tel que $\frac{p_{A}\left(1-p_{A}\right)}{n \varepsilon^2}=\delta$. Pour cette valeur de $\varepsilon$ on a alors
 \[
 \mathbb{P}\left(\left|\frac{N_{A}(n)}{n}-p_{A}\right| \leq \varepsilon\right) \geq 1-\delta
 \]
