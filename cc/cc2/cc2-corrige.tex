@@ -47,13 +47,13 @@ Cette méthode est parfois utilisée pour calculer des valeurs approchées d'int
 }
 
 \exo{(6 points)}
-On considère une suite de jets indépendants d'un dé équilibré. On désigne par $X_{k}$ le résultat du $k$-ème jet et par $Y_{n}$ le plus grand résultat observé au cours des $n$ premiers jets.
+On considère une suite de jets indépendants d'un dé équilibré. On désigne par $X_{k}$ le résultat du $k$-ème jet et par $Y_{n}$ le plus grand résultat observé au cours des $n$ premiers jets :
 \[
 Y_{n}=\max _{1 \leq k \leq n} X_{k}
 \]
 
     \begin{enumerate}
-        \item Montrer que $(Y_{n})_{n}$ converge presque surement vers une constance $c$ à préciser ?
+        \item Montrer que $(Y_{n})_{n}$ converge presque surement vers une constance $c$ à préciser.
             \cor{
             Il est assez évident que la suite va converger presque sûrement vers $6$: $Y_{n}$ vaut $6$ à partir de la première observation d'un $6$, et la probabilité qu'on ne fasse aucun $6$ est nulle. Formalisons ceci
             \[
@@ -68,7 +68,7 @@ Y_{n}=\max _{1 \leq k \leq n} X_{k}
     \item On pose: $N_{n}=\operatorname{Card}\left\{k \leq n: X_{k}=6\right\}$ pour tout $n \in \mathbb{N}^{*}$. 
 
         \begin{enumerate}
-            \item Écrire $M_n$ comme une somme de variables aléatoires indépendantes et identiquement distribuées et donner sa loi.
+            \item Écrire $N_n$ comme une somme de variables aléatoires indépendantes et identiquement distribuées et donner sa loi.
                 \cor{
 $N_{n}$ est la variable aléatoire qui compte le nombre de 6 peut se réécrire $N_{n}=\sum_{k=1}^{n} \1_{(X_{k}=6)}$. La suite de variables aléatoires $\left(Z_{k}:=\1_{\left(X_{k}=6\right)}\right)$ est indépendante et identiquement distribuée. Et $\1_{\left(X_{1}=6\right)}$ suit une loi de Bernoulli de paramètre $\mathbb{P}\left(X_{1}=6\right)=\frac{1}{6}$, elle possède donc une espérance. Donc $N_{n}$ suit une loi binomiale de paramètres $n$ et $p=1/6$.
 }
@@ -87,7 +87,7 @@ D'après la loi forte des grands nombres, on a
 À l'approche des élections, un institut de sondage contacte successivement des individus. Notre modèle est le suivant: les appels sont indépendants et chaque individu répond qu'il va voter pour le candidat $A$ avec probabilité $p_{A}$ (et pour le candidat $B$ avec probabilité $p_{B}=1-p_{A}$). Le but est d'estimer le paramètre $p_{A}$ du modèle. Soit $N_{A}(n)$ le nombre de réponses en faveur du candidat $A$ collectées en $n$ appels.
 
 \begin{enumerate}
-    \item Montrer la converge en probabilité de la variable aléatoire $\frac{N_{A}(n)}{n}$ vers une constante à déterminer en utilisant l'inégalité de Tchebychev.
+    \item En utilisant l'inégalité de Tchebychev, montrer la convergence en probabilité de la variable aléatoire $\frac{N_{A}(n)}{n}$ vers une constante à déterminer.
 \cor{
     Introduisons une suite $X_{k}$ de variables aléatoires de Bernoulli indépendantes de paramètre $p_{A}$ telle que $X_{k}$ prend la valeur 1 si le $k$-ème individu appelé se prononce pour le candidat $A$, et 0 dans le cas contraire. On note que $N_{A}(n)=\sum_{k=1}^{n} X_{k}$ et on a
 \[
@@ -102,7 +102,7 @@ donc l'inégalité de Tchebychev appliquée à la variable aléatoire $\frac{N_{
 \]
 Si on avait $\sum_{n=0}^{\infty} \mathbb{P}\left(\left|\frac{N_{A}(n)}{n}-p_{A}\right| \geq \varepsilon\right)<\infty$ par application du lemme de Borel-Cantelli (cf exercice 5 TD 8), on obtiendrait la convergence presque sûre de $\frac{N_{A}(n)}{n}$ vers $p_{A}$. Mais l'inégalité obtenue par l'inégalité obtenue ne nous donne pas une majoration par le terme général d'une série convergente, donc n'est pas suffisante pour obtenir la convergence presque sûre...
 }
-\item  Montrer que la suite $\frac{N_{A}(n)}{n}$ converge en fait presque surement vers cette constante.
+\item  Montrer que $\frac{N_{A}(n)}{n}$ converge en fait presque sûrement vers cette constante.
 \cor{
 D'après la loi forte des grands nombres,
 \[
