@@ -76,7 +76,7 @@ $N_{n}$ est la variable aléatoire qui compte le nombre de 6 peut se réécrire 
  \cor{
 D'après la loi forte des grands nombres, on a
 \[
-\frac{N_{n}}{n}=\frac{Z_{1}+\ldots+Z_{n}}{n} \stackrel{p . s .}{\rightarrow} \frac{1}{6}
+\frac{N_{n}}{n}=\frac{Z_{1}+\ldots+Z_{n}}{n} \stackrel{p . s .}{\rightarrow} \frac{1}{6}.
 \]
 
  }
@@ -98,9 +98,11 @@ D'après la loi forte des grands nombres, on a
 \]
 donc l'inégalité de Tchebychev appliquée à la variable aléatoire $\frac{N_{A}(n)}{n}$ donne, pour tout $\varepsilon>0$,
 \[
-\mathbb{P}\left(\left|\frac{N_{A}(n)}{n}-p_{A}\right| \geq \varepsilon\right) \leq \frac{p_{A}\left(1-p_{A}\right)}{n \varepsilon^{2}}
+\mathbb{P}\left(\left|\frac{N_{A}(n)}{n}-p_{A}\right| \geq \varepsilon\right) \leq \frac{p_{A}\left(1-p_{A}\right)}{n \varepsilon^{2}}.
 \]
-Si on avait $\sum_{n=0}^{\infty} \mathbb{P}\left(\left|\frac{N_{A}(n)}{n}-p_{A}\right| \geq \varepsilon\right)<\infty$ par application du lemme de Borel-Cantelli (cf exercice 5 TD 8), on obtiendrait la convergence presque sûre de $\frac{N_{A}(n)}{n}$ vers $p_{A}$. Mais l'inégalité obtenue par l'inégalité obtenue ne nous donne pas une majoration par le terme général d'une série convergente, donc n'est pas suffisante pour obtenir la convergence presque sûre...
+Cette dernière quantité tend vers $0$ quand $n$ tend vers l'infini. On en déduit que $\frac{N_{A}(n)}{n}$ converge en probabilité vers $p_{A}$.
+
+Si on avait $\sum_{n=0}^{\infty} \mathbb{P}\left(\left|\frac{N_{A}(n)}{n}-p_{A}\right| \geq \varepsilon\right)<\infty$ par application du lemme de Borel-Cantelli (cf exercice 5 TD 8), on obtiendrait la convergence presque sûre de $\frac{N_{A}(n)}{n}$ vers $p_{A}$. Mais l'inégalité obtenue précédemment ne nous donne pas une majoration par le terme général d'une série convergente, donc n'est pas suffisante pour obtenir la convergence presque sûre...
 }
 \item  Montrer que $\frac{N_{A}(n)}{n}$ converge en fait presque sûrement vers cette constante.
 \cor{
@@ -113,11 +115,11 @@ car la suite $\left(X_{k}\right)$ est iid et que $X_{1}$ admet pour espérance $
 \cor{
 Utiliser l'inégalité de Tchebychev va toutefois nous permettre de construire un intervalle de confiance de niveau $1-\delta$ pour $p_{A}$, c'est-à-dire une région qui contienne $p_{A}$ avec probabilité au moins $1-\delta$. Pour cela on choisit dans l'inégalité de Tchebychev ci-dessus $\varepsilon$ tel que $\frac{p_{A}\left(1-p_{A}\right)}{n \varepsilon^2}=\delta$. Pour cette valeur de $\varepsilon$ on a alors
 \[
-\mathbb{P}\left(\left|\frac{N_{A}(n)}{n}-p_{A}\right| \leq \varepsilon\right) \geq 1-\delta
+\mathbb{P}\left(\left|\frac{N_{A}(n)}{n}-p_{A}\right| \leq \varepsilon\right) \geq 1-\delta.
 \]
 En remarquant que $\varepsilon=\frac{1}{\sqrt{n}} \sqrt{\frac{p_{A}\left(1-p_{A}\right)}{\delta}}$, on peut poser
 \[
-I(n, \delta)=\left[\frac{N_{A}(n)}{n}-\frac{1}{\sqrt{n}} \sqrt{\frac{p_{A}\left(1-p_{A}\right)}{\delta}} ; \frac{N_{A}(n)}{n}+\frac{1}{\sqrt{n}} \sqrt{\frac{p_{A}\left(1-p_{A}\right)}{\delta}}\right]
+I(n, \delta)=\left[\frac{N_{A}(n)}{n}-\frac{1}{\sqrt{n}} \sqrt{\frac{p_{A}\left(1-p_{A}\right)}{\delta}} ; \frac{N_{A}(n)}{n}+\frac{1}{\sqrt{n}} \sqrt{\frac{p_{A}\left(1-p_{A}\right)}{\delta}}\right].
 \]
 }
 %\item Dans ce sondage, on a interrogé $n=1000$ personnes et la proportion de personnes déclarant voter pour $A$ est de $40\%$. 
