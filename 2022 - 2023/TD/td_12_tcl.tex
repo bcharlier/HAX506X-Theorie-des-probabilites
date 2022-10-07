@@ -1,0 +1,330 @@
+% !TEX encoding = UTF-8 Unicode
+\documentclass[11pt]{article}
+%------------------------------Dimensions
+\setlength{\textheight}{220mm}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{0mm}
+\setlength{\evensidemargin}{0mm}
+\setlength{\topmargin}{5mm}
+\setlength{\headheight}{0mm}
+\setlength{\voffset}{-5mm}
+\setlength{\headsep}{0mm}
+\setlength{\unitlength}{1mm}
+%------------------------------Packages langues et encodage
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+%------------------------------Packages mise en page
+\usepackage{fancyhdr}
+\usepackage{wallpaper}
+\usepackage{comment}
+\usepackage{perpage}
+\usepackage{color}
+\pagestyle{empty}
+%------------------------------ Packages mathsf
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage[g]{esvect}
+\usepackage[mathscr]{eucal}
+\usepackage{stmaryrd}
+\usepackage[all]{xy} % diagramme avec fleches, etc.
+\usepackage{amscd} % idem
+\usepackage{enumitem} % enumeration et item
+%------------------------------Packages graphiques/tableaux
+\usepackage{graphicx}
+\usepackage{epsfig} 
+\usepackage{pict2e}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{array,multirow,multicol,makecell}
+%------------------------------Autres packages
+\usepackage{xspace} % gestion des espaces apres les macros
+\usepackage{dsfont}
+%------------------------------
+%------------------------------ EXERCICES
+%------------------------------
+\theoremstyle{definition}
+\newcounter{numeroexo}
+\newcommand{\exo}{\vspace{8mm}\par\noindent\stepcounter{numeroexo}
+	\hspace{-0.15cm}\hbox{\bf{\scshape{Exercice \arabic{numeroexo}} }}}
+%------------------------------
+%------------------------------DEFINITION DES COMMANDES
+%------------------------------
+%------------------------------Ensembles mathematiques
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+%------------------------------Operateurs
+\DeclareMathOperator{\card}{Card}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\e}{e} % exponentielle
+\newcommand{\indic}{\mathds{1}} % fonction indicatrice
+%------------------------------Probabilites
+\renewcommand{\P}{\mathbb{P}} % proba
+\newcommand{\E}{\mathbb{E}} % esperance
+\DeclareMathOperator{\var}{Var} % variance
+\DeclareMathOperator{\cov}{Cov} % covariance
+\DeclareMathOperator{\corr}{corr} % corrélation
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\nor}{\mathcal{N}}
+%------------------------------Raccourcis clavier
+% xspace permet de gerer automatiquement les espaces post macros
+\newcommand{\va}{variable aléatoire\xspace} 
+\newcommand{\vas}{variables aléatoires\xspace}
+\newcommand{\evs}{événements\xspace}
+\newcommand{\ev}{événement\xspace}
+\newcommand{\fdr}{fonction de répartition\xspace} 
+%------------------------------Multiversioning
+\usepackage{ifthen}
+\newcommand{\eno}[1]{%
+	\ifthenelse{\equal{\version}{eno}}{#1}{}%
+}
+\newcommand{\cor}[1]{%
+	\ifthenelse{\equal{\version}{cor}}{
+		{\color{blue} #1} 
+	}{}
+}
+%------------------------------
+%------------------------------
+%\def\version{cor}
+\def\version{eno}
+%------------------------------
+%------------------------------
+
+%-------------------------------DEBUT DU DOCUMENT
+\begin{document}
+%-------------------------------En-tete
+\begin{center}
+	\textbf{Université de Montpellier - Faculté des Sciences}\\
+	\vspace{3mm}
+	Année Universitaire 2022-2023\\
+	\vspace{3mm}
+	\large
+	\textbf{HAX506X - Théorie des probabilités}\\
+	\vspace{3mm}
+	\normalsize
+	Nicolas Meyer\\
+	\smallskip
+	\texttt{nicolas.meyer@umontpellier.fr}
+\end{center}
+\smallskip
+\hrule
+\smallskip
+%-------------------------------
+\begin{center}
+	\Large
+	\eno{\textbf{\textsf{TD 12 - Théorème central limite}} \\}
+	\cor{\textbf{\textsf{\textcolor{black}{Solutions du TD 12 - Théorème central limite}}} \\}
+\end{center}
+\eno{
+\bigskip
+Les exercices étoilés sont à préparer à l'avance.}
+
+
+\cor{Dans tout le corrigé et sauf mention explicite du contraire, $N$ désigne une \va de loi normale centrée réduite et $\Phi$ sa fonction de répartition.}
+
+
+\begin{exo}\eno{($\star$)}
+	Soit $(X_n)_{n \geq 1}$ une suite de variables aléatoires indépendantes de même loi de Poisson de paramètre $1$. On pose $S_n = \sum_{k=1}^n X_k$.
+	\begin{enumerate}
+		\item Calculer la fonction caractéristique d’une loi de Poisson de paramètre $1$.
+		
+		\cor{Soit $X$ une \va suivant une loi de Poisson de paramètre $1$. Pour tout $t \in \R$,
+			\[
+			\phi_X
+			= \E[\e^{itX}]
+			= \sum_{k=0}^\infty \dfrac{\e^{-1} \e^{itk}}{k!}
+			= \e^{-1} \sum_{k=0}^\infty \dfrac{(\e^{it})^k}{k!}
+			= \e^{-1} \exp(\e^{it})
+			= \exp(\e^{it}-1)\,.
+			\]}
+		\item En déduire que la \va $S_n$ suit une Poisson de paramètre $n$ et calculer $\E[S_n]$.
+		
+		\cor{On sait que la fonction caractéristique d'une somme de \vas indépendantes est égale au produit des fonctions caractéristique de ces \vas. Ainsi,
+			\[
+			\phi_{S_n}(t) = \phi_{X_1}(t) \cdots \phi_{X_n}(t) = (\phi_{X_1})^n(t) = \exp(n(\e^{it}-1))\,.
+			\]}
+		\item À l'aide du théorème central limite, déterminer la limite de $\P(S_n / n \leq 1)$.
+		
+		\cor{Les \vas $X_k$ étant iid de variance finie $1$, on peut appliquer le théorème central limite qui donne la convergence en loi
+			\[
+			\sqrt{n} \Big(\dfrac{S_n}{n} - 1\Big) \xrightarrow[n \to \infty]{\mathcal{L}} N\,.
+			\]
+			Par continuité de $\Phi$ en $0$, on en déduit que
+			\[
+			\P\Big( \sqrt{n} \Big(\dfrac{S_n}{n} - 1\Big) \in [0, \infty[ \Big)
+			\xrightarrow[n \to \infty]{}
+			\P(N \in [0, \infty[)
+			= \dfrac{1}{2}\,,
+			\]
+			ce qui se réécrit
+			\[
+			\P\Big( \frac{S_n}{n} \leq 1\Big)
+			\to
+			\dfrac{1}{2}\,, \quad n \to \infty\,.
+			\]
+		}
+		\item En déduire la limite de la suite $(u_n)_{n \geq 1}$ définie par
+		\[
+		u_n = \e^{-n} \sum_{k=0}^n \dfrac{n^k}{k!}\,, \quad n \geq 1\,.
+		\]
+		
+		\cor{Comme $S_n$ suit une loi de Poisson de paramètre $n$, on a l'égalité $u_n = \P(S_n \leq n)$. Ainsi, la question précédente donne $u_n \to \frac{1}{2}$ quand $n \to \infty$.}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}\eno{($\star$)}
+	Après une soirée arrosée, vous vous retrouvez au milieu de la rue de la Loge, en plein centre-ville de Montpellier, mais vous êtes incapable de savoir quelle direction prendre pour rentrer chez vous. Vous errez donc dans la rue en parcourant un pas d'un mètre dans un sens ou dans l'autre de manière aléatoire. Au bout de 100 pas, dans un rayon de combien de mètres autour de votre point de départ allez-vous vous trouver avec 90\% de chances ?
+	
+	\cor{Pour faciliter la correction, on assimile la rue de la Loge à une droite graduée et on suppose que vous partez du point d'abscisse $0$. Votre déplacement peut alors être modélisé par des \vas $Y_k$ telles que $Y_k=1$ si vous vous déplacez dans un sens et $Y_k=-1$ si vous vous déplacez dans l'autre sens. Au bout de $n$ pas, vous vous trouvez au point d'abscisse $S_n = Y_1 + \cdots + Y_n$. L'objectif est alors de déterminer $d > 0$ tel que
+		\[
+		\P(-d \leq S_{100} \leq d) = 0.90\,.
+		\]
+		Les $X_k$ sont d'espérance nulle et de variance $1$ donc $\E[S_n] = 0$ et $\var(S_n) = n$. On peut alors appliquer le théorème central limite :
+		\[
+		\dfrac{S_n}{\sqrt{n}} \xrightarrow[n \to \infty]{\mathcal{L}} N\,.
+		\]
+		En particulier, pour tout $a \leq b$,
+		\[
+		\P\Big( a \leq \dfrac{S_n}{\sqrt{n}} \leq b\Big) \xrightarrow[n \to \infty]{} \P(a \leq N \leq b)\,.
+		\]
+		On considère cette convergence comme une approximation pour $n=100$, ce qui donne
+		\[
+		\P(-10 x \leq S_{100} \leq 10 x) \approx\P(-x \leq N \leq x) = 2\Phi(x)-1\,.
+		\]
+		Il s'agit donc de trouver $d > 0$ tel que
+		\[
+		0.90
+		= \P(-d \leq S \leq d)
+		= 2\Phi\Big(\frac{x}{10}\Big) - 1\,.
+		\]
+		ce qui revient à $\Phi(\frac{x}{10}) = 0.95$. La table de la loi normale donne alors $\frac{d}{10} = 1.64$ (ou $1.65$, ou bien prendre la moyenne des deux), d'où $d = 16.4$m. Ainsi, il y a $95$\% de chances que vous vous trouviez dans un rayon de 16.4m autour de votre point de départ.}
+\end{exo}
+
+
+\begin{exo}
+	Avant une élection, un institut de sondage contacte des individus pour connaître leur intention de vote entre deux candidats $A$ et $B$. On suppose que les appels sont indépendants et que chaque individu répond qu'il va voter $A$ avec une probabilité $p_A$ (et donc $B$ avec une probabilité $1-p$). Le but est d'étudier le paramètre inconnu $p_A$ du modèle. Soit $n$ le nombre de réponses en faveur de $A$ collectées en $n$ appels.
+	\begin{enumerate}
+		\item Exprimer $Z_n$ comme une somme de \vas iid de loi de Bernoulli dont on précisera le paramètre.
+		
+		\cor{Pour un individu $k$ interrogé, on note $X_k$ la \va définie par $X_k = 1$ si l'individu a l'intention de voter pour $A$ et $X_k = 0$ sinon. Ainsi, $X_k$ suit une loi de Bernoulli de paramètre $p_A$ et les \vas $X_1, X_2, \ldots$ sont indépendantes. On a alors $Z_n =  \sum_{k=1}^n X_k$.
+		}
+		
+		\item Étudier la convergence presque sûre de la suite $(Z_n/n)_{n \geq 1}$.
+		
+		\cor{Les \vas $X_k$ sont iid d'espérance finie égale à $p_A$. On peut donc appliquer la loi des grands nombres qui donne
+		\[
+		\dfrac{Z_n}{n}
+		= \dfrac{\sum_{k=1}^n X_k}{n}
+		\xrightarrow[n \to \infty]{p.s.}
+		p_A\,.
+		\]
+		En résumé, plus l'institut de sondage interroge de personnes, plus il se rapproche de la vraie proportion de votes pour $A$.}
+	
+		\item Soit $\delta > 0$ un paramètre (petit). En utilisant l'inégalité de Bienaymé-Tchebychev, donner un intervalle aléatoire (appelé intervalle de confiance) $I = I(Z_n, \delta)$ pour $p_A$, c'est-à-dire un intervalle tel que
+		\[
+		\P(p_A \in I) \geq 1 - \delta\,.
+		\]
+		On prendra garde au fait que $I$ ne doit pas dépendre de $p_A$ qui est inconnu.
+		
+		\cor{Un calcul direct donne $\E[Z_n] = np_A$ et $\var(Z_n) = np_A(1-p_A)$. L'inégalité de Bienaymé-Tchebychev appliquée à la \va $\frac{Z_n}{n}$ donne alors, pour tout $\epsilon>0$,
+		\[
+		\P\Big( \Big|\dfrac{Z_n}{n} - p_A\Big| \geq \epsilon\Big)
+		\leq \dfrac{p_A(1-p_A)}{n \epsilon^{2}}\,.
+		\]
+		Mais cette borne dépend de $p_A$ que l'on ne connaît pas. On majore $p_A (1-p_A)$ par $\frac{1}{4}$ et on obtient alors
+		\[
+		\P\Big( \Big|\dfrac{Z_n}{n} - p_A\Big| \geq \epsilon\Big)
+		\leq \dfrac{1}{4 n \epsilon^{2}}\,.
+		\]
+		En passant au complémentaire, on peut réécrire cette inégalité sous la forme
+		\[
+		\P\Big( \dfrac{Z_n}{n} - \epsilon \leq p_A \leq \dfrac{Z_n}{n} + \epsilon\Big)
+		\geq 1- \dfrac{1}{ 4n \epsilon^{2}}\,.
+		\]
+		On choisit alors $\epsilon$ de sorte que $\frac{1}{4n \epsilon^{2}} = \delta$, c'est-à-dire $\epsilon = \frac{1}{\sqrt{4 n \delta}}$. Ainsi, on a montré que
+		\[
+		\P\bigg( \dfrac{Z_n}{n} - \dfrac{1}{\sqrt{4 n \delta}} \leq p_A \leq \dfrac{Z_n}{n} + \dfrac{1}{\sqrt{4 n \delta}} \bigg)
+		\geq 1- \delta\,.
+		\]
+		L'intervalle de confiance recherché est donc
+		\[
+		I = I(Z_n, \delta) = \bigg[\dfrac{Z_n}{n} - \dfrac{1}{\sqrt{4 n \delta}}, \dfrac{Z_n}{n} + \dfrac{1}{\sqrt{4 n \delta}} \bigg]\,.
+		\]
+		
+		Notons que c'est un intervalle de confiance aléatoire : si on effectue un sondage auprès d'autres personnes, les bornes ne seront pas forcément les mêmes. On remarque que la longueur de l'intervalle est $\frac{2}{\sqrt{4 n \delta}}$ qui diminue quand $n$ augmente.
+		}
+	
+		\item Répondre à la question en utilisant cette fois-ci le théorème central limite.
+		
+		\cor{D'après le théorème central limite,
+		\[
+		\dfrac{Z_n - n p_A}{\sqrt{n p_A (1-p_A)}} \xrightarrow[n \to \infty]{\mathcal{L}} N\,,
+		\]
+		ce qui donne
+		\[
+		\P\Big( -q \leq \dfrac{Z_n - n p_A}{\sqrt{n p_A (1-p_A)}} \leq q \Big) \xrightarrow[n \to \infty]{} \Phi(q) - \Phi(-q)\,.
+		\]
+		ou encore, par symétrie de $\Phi$,
+		\[
+		\P\Big( \dfrac{Z_n}{n} - \dfrac{q \sqrt{p_A (1-p_A)} }{\sqrt n} \leq p_A \leq \dfrac{Z_n}{n} + \dfrac{q \sqrt{p_A (1-p_A)} }{\sqrt n} \Big) \xrightarrow[n \to \infty]{} 2\Phi(q) - 1\,.
+		\]
+		Ici aussi, le paramètre $p_A$ étant inconnu, on utilise la majoration $p_A(1-p_A) \leq \frac{1}{4}$, et on en déduit alors une borne supérieure :
+		\[
+		\lim_{n\to \infty}
+		\P\Big( p_A \in \Big[ \dfrac{Z_n}{n} - \dfrac{q}{4\sqrt n}, \dfrac{Z_n}{n} + \dfrac{q}{4 \sqrt n}\Big] \Big) \geq 2\Phi(q) - 1\,.
+		\]
+	
+		Avec par exemple, $q=1.96$, ce qui correspond à $2 \Phi(q) - 1 = 0.95$, on obtient l'intervalle
+		\[
+		\Big[ \dfrac{Z_n}{n} - \dfrac{1.96}{4\sqrt n}, \dfrac{Z_n}{n} + \dfrac{1.96}{4 \sqrt n}\Big]
+		\]
+		tandis qu'avec l'inégalité de Bienaymé-Tchebvychev on obtient, avec $\delta = 0.05$,
+		\[
+		\Big[\dfrac{Z_n}{n} - \dfrac{1}{\sqrt{0.2 n}}, \dfrac{Z_n}{n} + \dfrac{1}{\sqrt{0.2 n}} \Big]
+		\]
+		Comme $\frac{1.96}{4} = 0.49 \leq \frac{1}{\sqrt{0.2}} \approx 2.24$, on en déduit que l'intervalle de confiance donné par le théorème central limite est meilleur car de longueur plus petite. Cependant, il n'est valable que pour $n$ grand puisqu'il s'obtient avec un résultat asymptotique.}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}
+	Quel est le nombre minimum de lancers nécessaires d'une pièce équilibrée pour que la fréquence de Pile soit comprise entre $0.4$ et $0.6$ avec une probabilité de $0.95$ ?
+	
+	\cor{Soit $X_k$ le résultat du $k$-ème lancer : $X_k = 1$ si on obtient Pile et $X_k = 0$ sinon. Les $X_k$ forment une suite de \vas iid de loi de Bernoulli de paramètre $p=1/2$. En particulier $\E[X_k] = p$ et $\var(X_k) = p (1-p)$. La fréquence de Pile au bout de $n$ lancers est donnée par $S_n / n$, où $S_n = \sum_{k=1}^n X_k$, et on cherche à déterminer la valeur minimale de $n$ telle que
+	\[
+	\P(0.4 \leq S_n/n \leq 0.6) \geq 0.95\,.
+	\]
+	Cette probabilité peut se réécrire
+	\[
+	\P(0.4 \leq S_n/n \leq 0.6) 
+	= \P(|S_n/n - 1/2| \leq 0.1)
+	= \P\big( 2\sqrt{n} | S_n/n - 1/2 | \leq 0.2 \sqrt{n} \big)\,.
+	\]
+	
+	Les \vas $X_k$ étant iid de variance finie, on peut appliquer le théorème central limite qui assure alors que
+	\[
+	\sqrt{n} \dfrac{S_n/n - p}{\sqrt{p (1-p)}} \stackrel{\mathcal{L}}{\to} N\,, \quad n \to \infty\,,
+	\]
+	avec ici $p=1/2$. Asymptotiquement, on est donc amené à trouver le plus petit $n$ tel que
+	\[
+	0.95 \geq \P\big( |N| \leq 0.2 \sqrt{n} \big) = 2 \Phi(0.2 \sqrt{n}) -1\,.
+	\]
+	La table de la loi normale donc alors $0.2 \sqrt{n} \geq 1.96$, puis $n \geq 96.04$. Il faut donc au moins $97$ lancers pour être sûr à 95\% que la fréquence de Pile soit comprise entre $0.4$ et $0.6$.
+}
+\end{exo}
+
+
+\bigskip
+\hrule
+\begin{center}
+	\textbf{Pour aller plus loin}
+\end{center}
+
+Révisez votre cours et refaites tous les exercices de TD.
+
+\end{document}
