@@ -1,0 +1,252 @@
+% !TEX encoding = UTF-8 Unicode
+\documentclass[11pt]{article}
+%------------------------------Dimensions
+\setlength{\textheight}{220mm}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{0mm}
+\setlength{\evensidemargin}{0mm}
+\setlength{\topmargin}{5mm}
+\setlength{\headheight}{0mm}
+\setlength{\voffset}{-5mm}
+\setlength{\headsep}{0mm}
+\setlength{\unitlength}{1mm}
+%------------------------------Packages langues et encodage
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+%------------------------------Packages mise en page
+\usepackage{fancyhdr}
+\usepackage{wallpaper}
+\usepackage{comment}
+\usepackage{perpage}
+\usepackage{color}
+\pagestyle{empty}
+%------------------------------ Packages mathsf
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage[g]{esvect}
+\usepackage[mathscr]{eucal}
+\usepackage{stmaryrd}
+\usepackage[all]{xy} % diagramme avec fleches, etc.
+\usepackage{amscd} % idem
+\usepackage{enumitem} % enumeration et item
+%------------------------------Packages graphiques/tableaux
+\usepackage{graphicx}
+\usepackage{epsfig} 
+\usepackage{pict2e}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{array,multirow,multicol,makecell}
+%------------------------------Autres packages
+\usepackage{xspace} % gestion des espaces apres les macros
+\usepackage{dsfont}
+%------------------------------
+%------------------------------ EXERCICES
+%------------------------------
+\theoremstyle{definition}
+\newcounter{numeroexo}
+\newcommand{\exo}{\vspace{8mm}\par\noindent\stepcounter{numeroexo}
+	\hspace{-0.15cm}\hbox{\bf{\scshape{Exercice \arabic{numeroexo}} }}}
+%------------------------------
+%------------------------------DEFINITION DES COMMANDES
+%------------------------------
+%------------------------------Ensembles mathematiques
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+%------------------------------Operateurs
+\DeclareMathOperator{\card}{Card}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\e}{e} % exponentielle
+\newcommand{\indic}{\mathds{1}} % fonction indicatrice
+%------------------------------Probabilites
+\renewcommand{\P}{\mathbb{P}} % proba
+\newcommand{\E}{\mathbb{E}} % esperance
+\DeclareMathOperator{\var}{Var} % variance
+\DeclareMathOperator{\cov}{Cov} % covariance
+\DeclareMathOperator{\corr}{corr} % corrélation
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\nor}{\mathcal{N}}
+%------------------------------Raccourcis clavier
+% xspace permet de gerer automatiquement les espaces post macros
+\newcommand{\va}{variable aléatoire\xspace} 
+\newcommand{\vas}{variables aléatoires\xspace}
+\newcommand{\evs}{événements\xspace}
+\newcommand{\ev}{événement\xspace}
+\newcommand{\fdr}{fonction de répartition\xspace} 
+%------------------------------Multiversioning
+\usepackage{ifthen}
+\newcommand{\eno}[1]{%
+	\ifthenelse{\equal{\version}{eno}}{#1}{}%
+}
+\newcommand{\cor}[1]{%
+	\ifthenelse{\equal{\version}{cor}}{
+		{\color{blue} #1} 
+	}{}
+}
+%------------------------------
+%------------------------------
+%\def\version{cor}
+\def\version{eno}
+%------------------------------
+%------------------------------
+
+%-------------------------------DEBUT DU DOCUMENT
+\begin{document}
+%-------------------------------En-tete
+\begin{center}
+	\textbf{Université de Montpellier - Faculté des Sciences}\\
+	\vspace{3mm}
+	Année Universitaire 2022-2023\\
+	\vspace{3mm}
+	\large
+	\textbf{HAX506X - Théorie des probabilités}\\
+	\vspace{3mm}
+	\normalsize
+	Nicolas Meyer\\
+	\smallskip
+	\texttt{nicolas.meyer@umontpellier.fr}
+\end{center}
+\smallskip
+\hrule
+\smallskip
+%-------------------------------
+\begin{center}
+	\Large
+	\eno{\textbf{\textsf{TD 7 - Lemme de Borel-Cantelli et loi du 0-1}} \\}
+	\cor{\textbf{\textsf{\textcolor{black}{Solutions du TD 7 - Lemme de Borel-Cantelli et loi du 0-1}}} \\}
+\end{center}
+\eno{
+\bigskip
+Les exercices étoilés sont à préparer à l'avance.}
+
+
+\begin{exo}\eno{($\star$)}
+	On considère l'espace probabilisé $([0,1], \mathcal{B}([0,1]), \P)$, où $\P$ est la mesure de Lebesgue, et on pose $A_n = ]0, 1/n]$ pour tout entier $n \geq 1$.
+	
+	\begin{enumerate}
+		\item Expliciter l'\ev $\limsup_{n \to \infty} A_n$.
+		
+		\cor{Rappelons la définition de $\limsup_{n \to \infty} A_n$ :
+		\[
+		\limsup_{n \to \infty} A_n
+		= \bigcap_{n \geq 1} \bigcup_{k \geq n} A_k\,.
+		\]
+		Ici, pour $n \geq 1$ fixé, on a
+		\[
+		\bigcup_{k \geq n} A_k = \bigcup_{k \geq n} \Big]0, \frac{1}{k}\Big] = \Big]0, \frac{1}{n} \Big]\,.
+		\]
+		En prenant l'intersection de ces ensembles pour tout $n \geq 1$, on obtient alors
+		\[
+		\limsup_{n \to \infty} A_n = \emptyset\,.
+		\]}
+		\item Calculer $\sum_{n=1}^\infty \P(A_n)$.
+		
+		\cor{La mesure de Lesbesgue de $A_n$ est $1/n$, donc 
+		\[
+		\sum_{n=1}^\infty \P(A_n) = \sum_{n=1}^\infty \dfrac{1}{n} = \infty\,.
+		\]}
+		\item Commenter.
+		
+		\cor{La suite d'\evs $(A_n)_{n \geq 1}$ vérifie $\sum_{n=1}^\infty \P(A_n) = \infty$ mais $\P(\limsup_{n \to \infty} A_n ) = 0$. C'est un contre-exemple à la réciproque du lemme de Borel-Cantelli dans le cas où les \evs ne sont pas indépendants.}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}\eno{($\star$)}
+	On lance une infinité de fois une pièce de monnaie équilibrée. Montrer qu'avec probabilité $1$, on obtiendra une infinité de fois deux piles consécutifs.
+	
+	\cor{On considère les \evs $A_n$ : "on obtient Pile au $2n$-ème et au $(2n+1)$-ème lancer". Par indépendance des lancers, les \evs $A_n$ sont indépendants. Par ailleurs, $\P(A_n) = 1/4$, donc $\sum_{n=0}^\infty \P(A_n) = \infty$. D'après le lemme de Borel-Cantelli, une infinité d'\evs $A_n$ est réalisée presque sûrement.}
+\end{exo}
+
+
+\begin{exo}
+	Soit $(X_n)_{n \geq 1}$ une suite de \vas réelles indépendantes. On considère les tribus $\mathcal{F}_n = \sigma(X_n)$, pour $n \geq 1$. Montrer que l'ensemble des $\omega \in \Omega$ pour lesquels la suite
+	\[
+	S_n(\omega) = \sum_{k=1}^n X_k(\omega)
+	\]
+	converge est dans la tribu terminale de la suite $(\mathcal{F}_n)_{n \geq 1}$. En déduire que cet \ev est certain ou impossible.
+	
+	\cor{Remarque : l'objectif de l'exercice est de montrer que la convergence d'une somme de \vas est soit presque sûre, soit impossible ; en particulier, on n'a par exemple pas une chance sur deux que la somme converge.
+	
+	On souhaite donc montrer que l'\ev $A$ défini par
+	\[
+	A = \{\omega \in \Omega : S_n(\omega) \text{ converge}\}
+	\]
+	est dans la tribu terminale. Intuitivement, l'ensemble des $\omega$ pour lesquels $A$ est vérifié ne dépend que du comportement asymptotique de $S_n$, ce qui explique pourquoi cet \ev est dans la tribu asymptotique. Justifions ceci.
+
+	La famille de tribus $(\mathcal{F}_n)_{n \geq 1} = (\sigma(X_n))_{n \geq 1}$ est indépendante puisque les \vas $X_n$ le sont. Soit $\omega \in \Omega$. Pour $j \geq 1$ fixé, la suite $S_n(\omega)$ converge si et seulement si la suite tronquée
+	\[
+	\sum_{k=j}^n X_k(\omega)
+	\]
+	converge. En effet, la partie manquante correspond à $S_{j-1} = \sum_{k=1}^{j-1} X_k(\omega)$ qui ne dépend pas de $n$ donc n'a pas d'effet sur la convergence (ou non) de la série. On peut donc écrire
+	\[
+	A = \Big\{\omega \in \Omega : \sum_{k=j}^n X_k(\omega) \text{ converge}\Big\}\,,
+	\]
+	ce qui implique que $A \in \bar{\mathcal{F}_k} = \sigma(\mathcal{F}_k, k \geq j)$. Ceci étant vrai pour tout $j \geq 1$, on obtient $A \in \cap_{j \geq 1} \bar{\mathcal{F}_k} = \mathcal{F}_\infty$, ce qui signifie que $A$ appartient à la tribu terminale de la famille $(\mathcal{F}_n)_{n \geq 1}$.
+	
+	La loi du $0-1$ assure alors que $A$ est un \ev de probabilité $0$ ou $1$.
+	
+	Attention : si la série est convergente presque sûrement, la valeur de la la somme $\sum_{k=1}^\infty X_k(\omega)$ n'est pas dans la tribu terminale $\mathcal{F}_\infty$ ! En effet, cette somme dépend évidemment des premières valeur de la série.
+	}
+\end{exo}
+
+
+\begin{exo}
+	Soit $(X_n)_{n \geq 1}$ une suite de \vas indépendantes telles que pour tout $n \geq 1$, $\P(X_n = 1) = p = 1-\P(X_n=-1)$, avec $p \in ]0,1[$. On pose $S_n = X_1 + \cdots + X_n$ et on considère l'\ev $A_n = \{S_n = 0\}$.
+	\begin{enumerate}
+		\item Déterminer la probabilité de $A_n$. On pourra distinguer suivant la parité de $n$.
+		
+		\cor{L'\ev $A_n= \{S_n = 0\}$ est vérifié si et seulement s'il y a eu autant de $X_k$ prenant la valeur $1$ que de $X_k$ prenant la valeur $-1$. C'est impossible si $n$ est impair : $\P(A_{2k+1})=0$. Dans le cas pair, on obtient le résultat en utilisant l'indépendance des $X_k$ :
+		\begin{align*}
+		\P(A_{2n})
+		&= \P(\exists 1 \leq i_1 < \cdots < i_n \leq n : X_{i_1} = \cdots = X_{i_n} = 1 \text{ et } X_i=0 \text{ pour tout } i \notin \{i_1, \ldots, i_n\})\\
+		&= \dbinom{2n}{n} \P(X_{i_1} = \cdots = X_{i_n} = 1 \text{ et } X_i=0 \text{ pour tout } i \notin \{i_1, \ldots, i_n\})\\
+		&= \dbinom{2n}{n} p^n (1-p)^n\,.
+		\end{align*}
+		}
+		\item À l'aide de la formule de Stirling, déterminer un équivalent de $\P(A_{2n})$.
+		
+		\cor{La formule de Stirling donne
+		\[
+		\dbinom{2n}{n}
+		= \dfrac{(2n)!}{(n!)^2}
+		\sim \dfrac{(2n)^{2n} \sqrt{2\pi 2n}}{\e^{2n}} \times \Big(\dfrac{\e^n\sqrt{2 \pi n}}{n^n}\Big)^2
+		= \dfrac{4^n}{\sqrt{2\pi n}}\,, \quad n \to \infty\,.
+		\]
+		On en déduit alors un équivalent de $\P(A_{2n})$ (on rappelle que $p \in ]0,1[$) :
+		\[
+		\P(A_{2n}) \sim \dfrac{(4 p (1-p))^n}{\sqrt{2\pi n}}\,, \quad n \to \infty\,.
+		\]
+		}
+		\item En déduire que $\P(\limsup_{n \to \infty} A_n)$.
+		
+		\cor{On distingue deux cas.
+			
+		- \underline{Si $p \neq \frac{1}{2}$,} alors la série $\sum \P(A_n)$ est convergente, donc le lemme de Borel-Cantelli assure que
+		\[
+		\P(\limsup_{n \to \infty} A_n) = 0\,.
+		\]
+		Cela signifie que presque sûrement $S_n$ ne repasse qu'un nombre fini de fois par $0$.
+	
+		- \underline{Si $p = \frac{1}{2}$,} alors $\P(A_{2n}) \sim \frac{1}{\sqrt{2\pi n}}$ donc la série $\sum \P(A_n)$ diverge. Le lemme de Borel-Cantelli donne alors
+		\[
+		\P(\limsup_{n \to \infty} A_n) = 1\,,
+		\]
+		ce qui signifie que $S_n$ repasse une infinité de fois par $0$ avec probabilité $1$.}
+	\end{enumerate} 
+\end{exo}
+
+
+\bigskip
+\hrule
+\begin{center}
+	\textbf{Pour aller plus loin}
+\end{center}
+
+
+
+\end{document}
