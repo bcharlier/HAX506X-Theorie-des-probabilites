@@ -1,0 +1,354 @@
+% !TEX encoding = UTF-8 Unicode
+\documentclass[11pt]{article}
+%------------------------------Dimensions
+\setlength{\textheight}{220mm}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{0mm}
+\setlength{\evensidemargin}{0mm}
+\setlength{\topmargin}{5mm}
+\setlength{\headheight}{0mm}
+\setlength{\voffset}{-5mm}
+\setlength{\headsep}{0mm}
+\setlength{\unitlength}{1mm}
+%------------------------------Packages langues et encodage
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+%------------------------------Packages mise en page
+\usepackage{fancyhdr}
+\usepackage{wallpaper}
+\usepackage{comment}
+\usepackage{perpage}
+\usepackage{color}
+\pagestyle{empty}
+%------------------------------ Packages mathsf
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage[g]{esvect}
+\usepackage[mathscr]{eucal}
+\usepackage{stmaryrd}
+\usepackage[all]{xy} % diagramme avec fleches, etc.
+\usepackage{amscd} % idem
+\usepackage{enumitem} % enumeration et item
+%------------------------------Packages graphiques/tableaux
+\usepackage{graphicx}
+\usepackage{epsfig} 
+\usepackage{pict2e}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{array,multirow,multicol,makecell}
+%------------------------------Autres packages
+\usepackage{xspace} % gestion des espaces apres les macros
+\usepackage{dsfont}
+%------------------------------
+%------------------------------ EXERCICES
+%------------------------------
+\theoremstyle{definition}
+\newcounter{numeroexo}
+\newcommand{\exo}{\vspace{8mm}\par\noindent\stepcounter{numeroexo}
+	\hspace{-0.15cm}\hbox{\bf{\scshape{Exercice \arabic{numeroexo}} }}}
+%------------------------------
+%------------------------------DEFINITION DES COMMANDES
+%------------------------------
+%------------------------------Ensembles mathematiques
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+%------------------------------Operateurs
+\DeclareMathOperator{\card}{Card}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\e}{e} % exponentielle
+\newcommand{\indic}{\mathds{1}} % fonction indicatrice
+%------------------------------Probabilites
+\renewcommand{\P}{\mathbb{P}} % proba
+\newcommand{\E}{\mathbb{E}} % esperance
+\DeclareMathOperator{\var}{Var} % variance
+\DeclareMathOperator{\cov}{Cov} % covariance
+\DeclareMathOperator{\corr}{corr} % corrélation
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\nor}{\mathcal{N}}
+%------------------------------Raccourcis clavier
+% xspace permet de gerer automatiquement les espaces post macros
+\newcommand{\va}{variable aléatoire\xspace} 
+\newcommand{\vas}{variables aléatoires\xspace}
+\newcommand{\evs}{événements\xspace}
+\newcommand{\ev}{événement\xspace}
+\newcommand{\fdr}{fonction de répartition\xspace} 
+%------------------------------Multiversioning
+\usepackage{ifthen}
+\newcommand{\eno}[1]{%
+	\ifthenelse{\equal{\version}{eno}}{#1}{}%
+}
+\newcommand{\cor}[1]{%
+	\ifthenelse{\equal{\version}{cor}}{
+		{\color{blue} #1} 
+	}{}
+}
+%------------------------------
+%------------------------------
+%\def\version{cor}
+\def\version{eno}
+%------------------------------
+%------------------------------
+
+%-------------------------------DEBUT DU DOCUMENT
+\begin{document}
+%-------------------------------En-tete
+\begin{center}
+	\textbf{Université de Montpellier - Faculté des Sciences}\\
+	\vspace{3mm}
+	Année Universitaire 2022-2023\\
+	\vspace{3mm}
+	\large
+	\textbf{HAX506X - Théorie des probabilités}\\
+	\vspace{3mm}
+	\normalsize
+	Nicolas Meyer\\
+	\smallskip
+	\texttt{nicolas.meyer@umontpellier.fr}
+	\end{center}
+	\smallskip
+	\hrule
+	\smallskip
+%-------------------------------
+\begin{center}
+	\Large
+	\eno{\textbf{\textsf{TD 6 - Conditionnement et indépendance}} \\}
+	\cor{\textbf{\textsf{\textcolor{black}{Solutions du TD 6 - Conditionnement et indépendance}}} \\}
+\end{center}
+\eno{
+\bigskip
+Les exercices étoilés sont à préparer à l'avance.}
+
+
+\begin{exo}\eno{($\star$)}
+	On dispose de deux urnes, la première contenant 6 boules rouges et 3 noires, et la deuxième contenant 6 boules noires et 3 rouges.
+	\begin{enumerate}
+		\item On choisit une urne au hasard et on y tire deux boules. On obtient deux boules rouges. Quelle est la probabilité qu'on ait choisi la première urne ?
+		
+		\cor{On note $U_1$ (resp. $U_2$) l'\ev la boule tirée provient de la première urne (resp. la deuxième). On note également $RR$ l'\ev "on obtient deux boules rouges". Si la première urne est choisie, la probabilité d’obtenir deux boules rouges vaut $6/9 \times 5/8$ (6 possibilités sur les 9 boules totales pour le premier choix, puis 5 possibilités sur les 8 boules restantes pour le deuxième choix). Ainsi, $\P(RR \mid U_1) = 6/9 \times 5/8 = 5/12$. De même, $\P(RR \mid U_2) = 3/9 \times 2/8 = 1/12$. La formule de Bayes, appliquée avec la partition $(U_1, U_2)$, donne alors
+			\[
+			\P(U_1 \mid RR) = \dfrac{\P(RR \mid U_1) \P(U_1)}{\P(RR \mid U_1) \P(U_1) + \P(RR \mid U_2) \P(U_2)}
+			= \dfrac{\frac{5}{12} \times \frac{1}{2}}{\frac{5}{12} \times\frac{1}{2} + \frac{1}{12} \times \frac{1}{2}} = \dfrac{5}{6}\,.
+			\]
+		}
+		\item On choisit une urne au hasard, on tire une boule, note sa couleur, la remet dans l'urne, puis on tire une deuxième fois dans la même urne. On obtient deux boules rouges. Quelle est la probabilité qu'on ait choisi la première urne ?
+		
+		\cor{On applique le même raisonnement. Désormais, si la première urne est choisie, alors la probabilité d’obtenir deux boules rouges vaut $6/9 \times 6/9$. Ainsi, $\P(RR \mid U_1) = 4/9$. De même, $\P(RR \mid U_2) = 3/9 \times 3/9 = 1/9$. La formule de Bayes permet alors de conclure :
+			\[
+			\P(U_1 \mid RR)
+			= \dfrac{\P(RR \mid U_1) \P(U_1)}{\P(RR \mid U_1) \P(U_1) + \P(RR \mid U_2) \P(U_2)}
+			= \dfrac{\frac{4}{9} \times \frac{1}{2}}{\frac{4}{9} \times \frac{1}{2} + \frac{1}{9} \times \frac{1}{2}}
+			= \dfrac{4}{5}\,.
+			\]
+		}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}\eno{($\star$)}
+	On souhaite transmettre un message d'un point à un autre à travers des canaux successifs. Ce message peut prendre deux valeurs : $0$ ou $1$. Au passage de chaque canal, le message a une probabilité $p \in ]0,1[$ d'être bruité, c'est-à-dire d'être transformé en son contraire, et $1-p$ d'être transmis fidèlement. Les canaux de transmission sont indépendants les uns des autres.
+	\begin{enumerate}
+		\item On considère l'\ev $A_n$ : "après le canal $n$, le message est identique au message initial", et on note $p_n$ sa probabilité. Exprimer $p_{n+1}$ en fonction de $p_n$ et $p$. Que vaut $p_1$ ?
+		
+		\cor{Pour $n \geq 1$ fixé, le couple $(A_n, \bar A_n)$ forme une partition de l'univers (soit le message après le canal $n$ est identique au message initial, soit il a été bruité). Par la formule des probabilités totales, on obtient alors
+			\[
+			p_{n+1}
+			= \P(A_{n+1})
+			= \P(A_{n+1} \mid A_n) \P(A_n) + \P(A_{n+1} \mid \bar A_n) \P(\bar A_n)\,.
+			\]
+			La probabilité de conserver le message dans un canal vaut $1-p$, d'où $\P(A_{n+1} \mid A_n) = 1-p$, tandis que la probabilité que le message soit bruité vaut $p$, d'où $\P(A_{n+1} \mid \bar A_n) =p$. Ainsi
+			\[
+			p_{n+1}
+			= (1-p) p_n + p (1-p_n)
+			= (1-2p)  p_n + p\,.
+			\]
+			La condition initiale est $p_1 = 1-p$, probabilité que le message n'ait pas été bruité dans le premier canal.
+		}
+		\item On définit la suite $(x_n)_{n \geq 1}$ par $x_n = p_n - \frac{1}{2}$. Vérifier que cette suite est géométrique. En déduire une expression pour $p_n$.
+		
+		\cor{Soit $n \geq 1$. Un calcul immédiat donne
+			\[
+			x_{n+1}
+			= p_{n+1} - \dfrac{1}{2}
+			= (1-2p)  p_n + p - \dfrac{1}{2}
+			= (1-2p) (p_n - \dfrac{1}{2})
+			= (1-2p) x_n \,,
+			\]
+			ce qui prouve que la suite $(x_n)_{n \geq 1}$ est géométrique de raison $(1-2p)$, d'où
+			\[
+			x_n = (1-2p)^{n-1} x_1\,.
+			\]
+			Puis, comme $x_1 = p_1 - \frac{1}{2} = \frac{1}{2} - p$, on obtient
+			\[
+			x_n = (1-2p)^{n-1} \Big(\dfrac{1}{2}-p\Big) = \dfrac{1}{2}(1-2p)^n\,,
+			\]
+			d'où
+			\[
+			p_n = x_n + \dfrac{1}{2} = \dfrac{1}{2}(1-2p)^n + \dfrac{1}{2}\,.
+			\]}
+		\item Déterminer $\lim_{n \to \infty} p_n$.
+		
+		\cor{On distingue trois cas.
+		
+		- Si $p = 0$, alors $p_n = 1$ pour tout $n$ : la transmission est fidèle, c'est-à-dire qu'on ne perd pas d'information.
+		
+		- Si $p = 1$, alors $p_{2n} = 1$ et $p_{2n+1} = 0$ : la transmission change le message à chaque canal et l'information dépend de la parité du canal.
+		
+		- Si $0 < p < 1$, alors $1-2p \in ]-1,1[$, ce qui donne $\lim_{n \to +\infty} (1-2p)^n = 0$. Ainsi, $\lim_{n \to +\infty} p_n = 1/2$. Au bout d'un certain temps, on est incapable de retrouver le message initial.}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}
+	Soit $X$ et $Y$ deux \vas indépendantes de loi exponentielle de paramètre respectif $\lambda$ et $\mu$.
+	\begin{enumerate}
+		\item Rappeler la loi du couple $(X,Y)$.
+		
+		\cor{Rappelons tout d'abord que la loi d'un vecteur $(X,Y)$ est donnée de manière générale par
+		\[
+		\P_{(X,Y)}(A \times B) = \P(X \in A, Y \in B)\,, \quad A, B \in \mathcal{B}(\R)\,,
+		\]
+		et cela suffit pour connaître $\P_{(X,Y)}$ car les ensembles de la forme $A \times B$ engendrent la tribu $\mathcal{B}(\R^2)$.
+		
+		Ici, les \vas $X$ et $Y$ sont indépendantes, ce qui implique que la loi du vecteur $(X,Y)$ correspond à la mesure produit $\P_X \otimes \P_Y$ :
+		\[
+		\P_{(X,Y)}(A \times B)
+		= \P(X \in A, Y \in B)
+		= \P(X \in A) \P(Y \in B)\,.
+		\]
+		Enfin, on sait que $X$ et $Y$ sont de densité exponentielle, donc leurs lois vérifient
+		\[
+		\P_X = \lambda \e^{-\lambda x} \indic_{[0,\infty[}(x)\, \text{Leb}(x)
+		\quad \text{et} \quad
+		\P_Y = \mu \e^{-\mu y} \indic_{[0,\infty[}(y)\, \text{Leb}(y)\,,
+		\]
+		où $\text{Leb}$ désigne la mesure de Lebesgue sur $\R$, donc
+		\[
+		\P_{(X,Y)}
+		= \P_X \otimes \P_Y
+		= \lambda \mu \e^{-\lambda x} \e^{-\mu y} \indic_{[0,\infty[}(x) \indic_{[0,\infty[}(y)\, \text{Leb}(x)\, \text{Leb}(y)\,,
+		\]
+		Ainsi, $(X,Y)$ est un vecteur aléatoire à valeurs dans $\R^2$ de densité
+		\[
+		g(x,y)
+		= \lambda \mu \e^{-(\lambda+\mu) x} \indic_{[0,\infty[}(x) \indic_{[0,\infty[}(y)\,, \quad (x,y) \in \R^2\,.
+		\]
+		}
+		\item Calculer $\P(X \leq Y)$.
+		
+		\cor{En notant $A$ l'ensemble $\{(x,y) \in \R^2 : x \leq y\})$, on obtient
+		\begin{align*}
+		\P(X \leq Y)
+		&= \P((X,Y) \in A)\\
+		&= \int_{A} g(x,y) \, \mathrm dx \, \mathrm dy\\
+		&= \int_{\R^2} \lambda \e^{-\lambda x} \mu \e^{-\mu y} \indic_{[0,\infty[}(x) \indic_{[0,\infty[}(y) \indic_{\{x \leq y\}} \, \mathrm dx \, \mathrm dy\\
+		&= \int_0^\infty \int_0^y \lambda \e^{-\lambda x} \mu \e^{-\mu y}\, \mathrm dx \, \mathrm dy\\
+		&= \int_0^\infty \Big[- \e^{-\lambda x}\Big]_0^y \mu \e^{-\mu y} \, \mathrm dy\\
+		&= \int_0^\infty \mu \e^{-\mu y} - \mu \e^{-(\lambda+\mu) y}\, \mathrm dy\\
+		&= \Big[-\e^{-\mu y}\Big]_0^\infty + \Big[ \e^{-(\lambda+\mu) y} \frac{\mu}{\lambda+\mu} \Big]_0^\infty\\
+		&= 1 + \dfrac{\mu}{\lambda+\mu}\\
+		&= \dfrac{\lambda}{\lambda +\mu}\,.
+		\end{align*}
+		}
+		\item Déterminer $\P(X > t)$, pour tout réel $t$. En déduire la fonction de répartition puis la loi de $Z = \min(X,Y)$.
+		
+		\cor{Si $t < 0$, alors $\P(X > t) = 1$. Si $t \geq 0$, alors
+		\[
+		\P(X > t)
+		= \int_t^\infty \lambda \e^{-\lambda x} \indic_{\{x \geq 0\}} \, \mathrm dx
+		= \Big[-\e^{-\lambda x} \Big]_t^\infty
+		= \e^{-\lambda t}\,.
+		\]
+		De manière condensée, $\P(X > t) = \e^{-\lambda \max(t,0)}$, et on a la même formule pour $Y$.
+	
+		Par suite, la \fdr de $Z = \min(X,Y)$ est donnée par
+		\[
+		F_Z(t)
+		= \P(Z \leq t)
+		= \P(\min(X,Y) \leq t)
+		= 1 - \P(\min(X,Y) > t)\,.
+		\]
+		Or, dire que le minimum de $X$ et $Y$ est supérieur à $t$ revient à dire que $X$ et $Y$ sont tous les deux supérieurs à $t$. Par indépendance de $X$ et $Y$ on trouve alors, pour $t \geq 0$,
+		\[
+		F_Z(t)
+		= 1 - \P(X > t, Y > t)
+		= 1 - \P(X > t) \P(Y > t)
+		= 1- \e^{-\lambda t} \e^{-\mu t}
+		= 1- \e^{-(\lambda+\mu) t}\,.
+		\]
+		Par ailleurs, comme $X$ et $Y$ sont à valeurs dans $[0, \infty[$ on trouve $F_Z(t) = \P(\min(X,Y) \leq t) =0$ pour $t < 0$. Ainsi, la \fdr de $Z$ est donnée par
+		\[
+		F_Z(t)=\Big\{ \begin{array}{ll}
+		1- \e^{-(\lambda+\mu) t} & \mbox{si } t \geq 0, \\
+		0 & \mbox{si } t < 0\,. \\
+		\end{array}
+		\]
+		On reconnaît la \fdr d'une loi exponentielle de paramètre $\lambda+\mu$. Comme la \fdr d'une \va caractérise sa loi, on en déduit que $Z$ suit une loi exponentielle de paramètre $\lambda+\mu$.
+		
+		Remarque : on vient de montrer que la loi exponentielle est stable par minimum, c'est-à-dire que le minimum de deux \vas de loi exponentielle suit encore une loi exponentielle.
+		}
+		\item Soit $t \geq 0$. Montrer que les \evs $\{X \leq Y\}$ et $\{Z >t\}$ sont indépendants.
+		
+		\cor{Il s'agit de montrer que $\P(X \leq Y, Z >t) = \P(X \leq Y)\P(Z >t)$. Les deux probabilités du membre de droite ont déjà été calculées dans les questions précédentes :
+		\[
+		\P(X \leq Y) = \dfrac{\lambda}{\mu+\lambda}
+		\quad \text{et} \quad
+		\P(Z >t) = 1 - F_Z(t) = \e^{-(\lambda+\mu) t}\,.
+		\]
+		Calculons la probabilité $\P(X \leq Y, Z >t)$. Cette quantité peut se réécrire
+		\[
+		\P(X \leq Y, Z >t)
+		= \P(X \leq Y, \min(X,Y) >t)
+		= \P(X \leq Y, X >t)\,,
+		\]
+		puisque l'inégalité $X \leq Y$ est équivalente à $\min(X,Y) = X$. Posons $B_t = \{(x,y) \in \R^2 : x \leq y, x >t\}$. On obtient alors
+		\begin{align*}
+		\P(X \leq Y, Z >t)
+		&= \P((X,Y) \in B_t)\\
+		&= \int_{B_t} \lambda \e^{-\lambda x} \mu \e^{-\mu y} \indic_{\{x \geq 0\}} \indic_{\{y \geq 0\}} \, \mathrm dy \, \mathrm dx\\
+		&= \int_0^\infty \lambda \e^{-\lambda x} \indic_{\{x > t\}} \int_x^\infty  \mu \e^{-\mu y} \, \mathrm dy \, \mathrm dx\\
+		&= \int_t^\infty \lambda\e^{-\lambda x} \Big[\e^{-\mu y}\Big]_x^\infty \, \mathrm dx\\
+		&= \int_t^\infty \lambda\e^{-\lambda x} \e^{-\mu x} \, \mathrm dx\\
+		&= \Big[ \dfrac{\lambda}{\lambda+\mu} \e^{-(\lambda+\mu) x} \Big]_t^\infty\\
+		&= \dfrac{\lambda}{\lambda+\mu} \e^{-(\lambda+\mu) t}\,.
+		\end{align*}
+		Ainsi, $\P(X \leq Y, Z >t) = \P(X \leq Y) \P(Z >t)$, ce qui prouve l'indépendance des \evs $\{X \leq Y\}$ et $\{Z >t\}$.}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}
+	Soit $X$ et $Y$ deux \vas indépendantes de densité respective $f_X$ et $f_Y$. Montrer que la \va $\max(X,Y)$ admet une densité à déterminer.
+	
+	\cor{La loi du maximum de deux \vas indépendantes se calcule facilement via la fonction de répartition. En effet, pour un réel $t$ fixé, dire que $\max(X,Y) \leq t$ revient à dire que $X \leq t$ et $Y \leq t$. Par suite, comme $X$ et $Y$ indépendantes, la \fdr de $\max(X,Y)$ s'écrit
+		\[
+		\P(\max(X,Y) \leq t)
+		= \P(X \leq t, Y \leq t)
+		= \P(X \leq t) \P(Y \leq t)
+		= F_X(t) F_Y(t)\,.
+		\]
+		Les \vas $X$ et $Y$ étant à densité, les fonctions $F_X$ et $F_Y$ sont dérivables presque partout de dérivée respective $f_X$ et $f_Y$. Ainsi, la \fdr de $\max(X,Y)$ est dérivable presque partout de dérivée $f_X F_Y + F_X f_Y$, ce qui prouve que $\max(X,Y)$ admet pour densité $f_X F_Y + F_X f_Y$.}
+\end{exo}
+
+
+\bigskip
+\hrule
+\begin{center}
+	\textbf{Pour aller plus loin}
+\end{center}
+Soit $X$ et $Y$ deux \vas réelles indépendantes et de même loi dans $L^2$ de sorte qu'il existe $c > 0$ tel que $X+Y$ et $c X$ ont même loi.
+\begin{enumerate}
+	\item Déterminer $c$, puis $\E[X]$, puis un développement limité à l'ordre $2$ de $\phi_X$. 
+	\item En déduire que pour tout $n \geq 1$ et pour tout $t \in \R$,
+	\[
+	\phi_X(t) = \Big[ \phi_X\Big(\frac{t}{2^{n/2}}\Big) \Big]^{2^n}\,,
+	\]
+	puis conclure que $X$ suit une loi normale.
+\end{enumerate}
+
+
+\end{document}
