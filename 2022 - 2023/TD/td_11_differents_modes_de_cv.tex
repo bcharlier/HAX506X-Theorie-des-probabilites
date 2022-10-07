@@ -1,0 +1,249 @@
+% !TEX encoding = UTF-8 Unicode
+\documentclass[11pt]{article}
+%------------------------------Dimensions
+\setlength{\textheight}{220mm}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{0mm}
+\setlength{\evensidemargin}{0mm}
+\setlength{\topmargin}{5mm}
+\setlength{\headheight}{0mm}
+\setlength{\voffset}{-5mm}
+\setlength{\headsep}{0mm}
+\setlength{\unitlength}{1mm}
+%------------------------------Packages langues et encodage
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+%------------------------------Packages mise en page
+\usepackage{fancyhdr}
+\usepackage{wallpaper}
+\usepackage{comment}
+\usepackage{perpage}
+\usepackage{color}
+\pagestyle{empty}
+%------------------------------ Packages mathsf
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage[g]{esvect}
+\usepackage[mathscr]{eucal}
+\usepackage{stmaryrd}
+\usepackage[all]{xy} % diagramme avec fleches, etc.
+\usepackage{amscd} % idem
+\usepackage{enumitem} % enumeration et item
+%------------------------------Packages graphiques/tableaux
+\usepackage{graphicx}
+\usepackage{epsfig} 
+\usepackage{pict2e}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{array,multirow,multicol,makecell}
+%------------------------------Autres packages
+\usepackage{xspace} % gestion des espaces apres les macros
+\usepackage{dsfont}
+%------------------------------
+%------------------------------ EXERCICES
+%------------------------------
+\theoremstyle{definition}
+\newcounter{numeroexo}
+\newcommand{\exo}{\vspace{8mm}\par\noindent\stepcounter{numeroexo}
+	\hspace{-0.15cm}\hbox{\bf{\scshape{Exercice \arabic{numeroexo}} }}}
+%------------------------------
+%------------------------------DEFINITION DES COMMANDES
+%------------------------------
+%------------------------------Ensembles mathematiques
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+%------------------------------Operateurs
+\DeclareMathOperator{\card}{Card}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\e}{e} % exponentielle
+\newcommand{\indic}{\mathds{1}} % fonction indicatrice
+%------------------------------Probabilites
+\renewcommand{\P}{\mathbb{P}} % proba
+\newcommand{\E}{\mathbb{E}} % esperance
+\DeclareMathOperator{\var}{Var} % variance
+\DeclareMathOperator{\cov}{Cov} % covariance
+\DeclareMathOperator{\corr}{corr} % corrélation
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\nor}{\mathcal{N}}
+%------------------------------Raccourcis clavier
+% xspace permet de gerer automatiquement les espaces post macros
+\newcommand{\va}{variable aléatoire\xspace} 
+\newcommand{\vas}{variables aléatoires\xspace}
+\newcommand{\evs}{événements\xspace}
+\newcommand{\ev}{événement\xspace}
+\newcommand{\fdr}{fonction de répartition\xspace} 
+%------------------------------Multiversioning
+\usepackage{ifthen}
+\newcommand{\eno}[1]{%
+	\ifthenelse{\equal{\version}{eno}}{#1}{}%
+}
+\newcommand{\cor}[1]{%
+	\ifthenelse{\equal{\version}{cor}}{
+		{\color{blue} #1} 
+	}{}
+}
+%------------------------------
+%------------------------------
+%\def\version{cor}
+\def\version{eno}
+%------------------------------
+%------------------------------
+
+%-------------------------------DEBUT DU DOCUMENT
+\begin{document}
+%-------------------------------En-tete
+\begin{center}
+	\textbf{Université de Montpellier - Faculté des Sciences}\\
+	\vspace{3mm}
+	Année Universitaire 2022-2023\\
+	\vspace{3mm}
+	\large
+	\textbf{HAX506X - Théorie des probabilités}\\
+	\vspace{3mm}
+	\normalsize
+	Nicolas Meyer\\
+	\smallskip
+	\texttt{nicolas.meyer@umontpellier.fr}
+\end{center}
+\smallskip
+\hrule
+\smallskip
+%-------------------------------
+\begin{center}
+	\Large
+	\eno{\textbf{\textsf{TD 11 - Différents modes de convergence et théorème central limite}} \\}
+	\cor{\textbf{\textsf{\textcolor{black}{Solutions du TD 11 - Différents modes de convergence et théorème central limite}}} \\}
+\end{center}
+\eno{
+\bigskip
+Les exercices étoilés sont à préparer à l'avance.}
+
+
+\begin{exo}\eno{($\star$)}
+	\begin{enumerate}
+		\item Rappeler les quatre modes de convergence vues en cours, leurs implications, et réciproques (sous certaines hypothèses) éventuelles.
+		\item Énoncer le théorème central-limite. On écrira la convergence en loi qui apparaît dans le théorème sous trois formes différentes : via la définition de la convergence en loi, via les fonctions de répartition, via les fonctions caractéristiques.
+	\end{enumerate}
+\cor{Voir cours}
+\end{exo}
+
+
+\begin{exo}\eno{($\star$)}
+	Pour tout entier $n \geq 1$ on définit la fonction $f_n$ sur $\R$ par
+	\[
+	f_n(x) = \dfrac{n}{\pi (1+n^2 x^2)}\,, \quad x \in \R\,.
+	\]
+	\begin{enumerate}
+		\item Montrer que $f_n$ est une densité pour tout entier $n \geq 1$.
+		
+		\cor{Pour tout $n \geq 1$, $f_n$ est une fonction mesurable (car continue), positive et vérifie
+		\[
+		\int_\R f_n(x) \, \mathrm dx
+		= \int_\R \dfrac{n}{\pi (1+n^2 x^2)} \, \mathrm dx
+		= \int_\R \dfrac{1}{\pi (1+t^2)} \, \mathrm dt
+		=\Big[\dfrac{\arctan(t)}{\pi}\Big]_{-\infty}^\infty
+		= 1\,,
+		\]
+		où on a utilisé le changement de variable $t = nx$ à la deuxième égalité. Ainsi, $f_n$ est bien une densité.}
+		\item Soit $(X_n)_{n \geq 1}$ une suite de \vas telle que $X_n$ admet pour densité $f_n$. Les \vas $X_n$ admettent-elles des moments ?
+		
+		\cor{Pour $n \geq 1$, on a l'équivalent $x f_n(x) \sim \frac{1}{\pi n x}$ quand $x \to \infty$, et cette quantité n'est pas intégrable en $\pm \infty$. Donc $X_n$ n'admet pas d'espérance et a fortiori pas de moments pour tout $p \geq 1$.}
+		\item Étudier la convergence en loi, puis la convergence en probabilité de la suite $(X_n)_{n \geq 1}$.
+		
+		\cor{Un calcul d'intégrale similaire à celui de la question 1. donne la fonction de répartition $F_n$ de $X_n$ :
+		\[
+		F_n(x)
+		= \int_{-\infty}^x \dfrac{n}{\pi (1+n^2 y^2)} \, \mathrm dy
+		= \int_{-\infty}^{nx} \dfrac{1}{\pi (1+t^2)} \, \mathrm dt
+		= \Big[\dfrac{\arctan(t)}{\pi}\Big]_{-\infty}^{nx}
+		= \dfrac{\arctan(nx)}{\pi} + \dfrac{1}{2}\,.
+		\]
+		- Si $x < 0$, alors $\arctan(nx) \to -\pi/2$, donc $F_n(x) \to 0$ quand $n \to \infty$.
+	
+		- Si $x > 0$, alors $\arctan(nx) \to \pi/2$, donc $F_n(x) \to 1$ quand $n \to \infty$.
+		
+		- Enfin, $F_n(0) = 1/2$.
+		
+		Soit $X$ \va de loi de Dirac en $0$, c'est à dire que $X$ est identiquement nulle. Sa fonction de répartition est donnée par $F_X(x) = \indic_{[0,\infty[}(x)$ et $F_X$ est continue partout sauf en $0$. On vient de prouve qu'en tout point de continuité de $F_X$, on a $F_{X_n}(x) \to F_X(x)$ quand $n \to \infty$. Ceci prouve la convergence en loi $X_n \stackrel{\mathcal{L}}{\to} X$. Autrement dit, la suite $(X_n)_{n \geq 1}$ converge en loi vers une masse de Dirac en $0$.
+		
+		On a vu en cours que la convergence en loi vers une loi de Dirac était équivalente à la convergence en probabilité. Donc la suite $(X_n)_{n \geq 1}$ converge en probabilité vers $0$.
+		}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}
+	On considère deux suites de \vas $(X_n)_{n \geq 1}$ et $(Y_n)_{n \geq 1}$ définies sur le même espace probabilisé et qui convergent en loi respectivement vers les \vas $X$ et $Y$.
+	\begin{enumerate}
+		\item On suppose que pour tout $n \geq 1$, $X_n$ est indépendant de $Y_n$ et que $X$ est indépendant de $Y$. Montrer que $X_n + Y_n$ converge en loi vers $X +Y$.
+		
+		\cor{Soit $\phi_X$ la fonction caractéristique de $X$ (et de même pour $Y$, $X_n$, $Y_n$). On rappelle que la fonction caractéristique d'une somme de \vas est égale au produit des fonctions caractéristiques des \vas considérées. Ainsi,
+		\[
+		\phi_{X_n+Y_n}
+		= \phi_{X_n} \phi_{Y_n}
+		\]
+		La convergence en loi de $X_n$ vers $X$ et de $Y_n$ vers $Y$ implique alors que
+		\[
+		\phi_{X_n} \phi_{Y_n}
+		\xrightarrow[n \to \infty]{} \phi_{X} \phi_{Y}\,.
+		\]
+		Or, $X$ et $Y$ sont indépendants ce qui donne $\phi_{X} \phi_{Y} =  \phi_{X+Y}$. On a donc prouvé que $\phi_{X_n+Y_n} \to \phi_{X+Y}$, ce qui implique la convergence en loi de $X_n + Y_n$ vers $X+Y$.
+		}
+		\item On considère deux \vas indépendantes $X$ et $Y$ de loi de Bernoulli de paramètre $1/2$. Pour tout entier $n \geq 1$, on pose $X_n = X + \frac{1}{n}$ et $Y_n = (1-X) - \frac{1}{n}$. Montrer que $X_n$ et $Y_n$ convergent respectivement en loi vers $X$ et $Y$, mais que $X_n + Y_n$ ne converge pas vers $X+Y$.
+		
+		\cor{Les suites $(X_n)$ et $(Y_n)$ convergent presque sûrement vers $X$ et $1-X$ respectivement, d'où la convergence en loi en remarquant que $Y$ et $1-X$ ont la même loi (une loi de Bernoulli de paramètre $\frac{1}{2}$). Cependant, la suite $(X_n+Y_n)$ est constante égale à $1$, donc elle converge en loi vers $1$ qui n'est pas la loi de $X+Y$.
+		
+		Par rapport à la question 1, il manque l'hypothèse d'indépendance de $X_n$ et $Y_n$.}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}
+	Soit $X_1, X_2, \ldots$ une suite i.i.d. de \vas telle que
+	\[
+	\P(X_1 = 1) = \P(X_1 = -1) = 1/2\,.
+	\]
+	On pose $S_n = X_1 + \cdots + X_n$. Déterminer la limite de $\P(S_n \geq 0)$ quand $n \to \infty$.
+	
+	\cor{Un calcul direct donne $\E[S_n] = n \E[X_1] = 0$ et $\var(S_n) = n \var(X_1) = n$. Le théorème central limite donne alors la convergence en loi suivante :
+	\[
+	\dfrac{S_n - n \E[X_1]}{\sqrt{n \var(X_1)}}
+	= \dfrac{S_n}{\sqrt n} 
+	\xrightarrow[n \to \infty]{\mathcal{L}} N\,,
+	\]
+	où $N$ désigne une \va gaussienne centrée réduite. Comme la \fdr de la loi normale centrée réduite est continue en tout point, la convergence précédente est équivalente à
+	\[
+	\P\Big( \dfrac{S_n}{\sqrt n}\leq x \Big) \xrightarrow[n \to \infty]{} \P(N \leq x)\,, \quad x \in \R\,.
+	\]
+	Ainsi, en choisissant $x=0$, on en déduit que
+	\[
+	\P(S_n \leq 0) = \P\Big( \dfrac{S_n}{\sqrt n} \leq 0 \Big) \xrightarrow[n \to \infty]{} \P(N \leq 0) = \dfrac{1}{2}\,.
+	\]}
+\end{exo}
+
+
+%\begin{exo}
+%	La loi de Gumbel est définie par la densité
+%	\[
+%	f(x) = \exp(-\e^{-x})\, \quad x \in \R\,.
+%	\]
+%	\begin{enumerate}
+%		\item Montrer que $f$ est bien une densité.
+%		\item Soit $(X_n)_{n \geq 1}$ une suite de \vas iid de loi exponentielle de paramètre $1$. On pose $M_n = \max(X_1, \ldots, X_n)$. Montrer que $M_n - \ln(n)$ converge en loi vers une loi de Gumbel.
+%	\end{enumerate}
+%\end{exo}
+
+
+\bigskip
+\hrule
+\begin{center}
+	\textbf{Pour aller plus loin}
+\end{center}
+
+
+\end{document}
