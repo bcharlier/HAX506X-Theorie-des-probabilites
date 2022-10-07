@@ -1,0 +1,285 @@
+% !TEX encoding = UTF-8 Unicode
+\documentclass[11pt]{article}
+%------------------------------Dimensions
+\setlength{\textheight}{220mm}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{0mm}
+\setlength{\evensidemargin}{0mm}
+\setlength{\topmargin}{5mm}
+\setlength{\headheight}{0mm}
+\setlength{\voffset}{-5mm}
+\setlength{\headsep}{0mm}
+\setlength{\unitlength}{1mm}
+%------------------------------Packages langues et encodage
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+%------------------------------Packages mise en page
+\usepackage{fancyhdr}
+\usepackage{wallpaper}
+\usepackage{comment}
+\usepackage{perpage}
+\usepackage{color}
+\pagestyle{empty}
+%------------------------------ Packages mathsf
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage[g]{esvect}
+\usepackage[mathscr]{eucal}
+\usepackage{stmaryrd}
+\usepackage[all]{xy} % diagramme avec fleches, etc.
+\usepackage{amscd} % idem
+\usepackage{enumitem} % enumeration et item
+%------------------------------Packages graphiques/tableaux
+\usepackage{graphicx}
+\usepackage{epsfig} 
+\usepackage{pict2e}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{array,multirow,multicol,makecell}
+%------------------------------Autres packages
+\usepackage{xspace} % gestion des espaces apres les macros
+\usepackage{dsfont}
+%------------------------------
+%------------------------------ EXERCICES
+%------------------------------
+\theoremstyle{definition}
+\newcounter{numeroexo}
+\newcommand{\exo}{\vspace{8mm}\par\noindent\stepcounter{numeroexo}
+	\hspace{-0.15cm}\hbox{\bf{\scshape{Exercice \arabic{numeroexo}} }}}
+%------------------------------
+%------------------------------DEFINITION DES COMMANDES
+%------------------------------
+%------------------------------Ensembles mathematiques
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+%------------------------------Operateurs
+\DeclareMathOperator{\card}{Card}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\e}{e} % exponentielle
+\newcommand{\indic}{\mathds{1}} % fonction indicatrice
+%------------------------------Probabilites
+\renewcommand{\P}{\mathbb{P}} % proba
+\newcommand{\E}{\mathbb{E}} % esperance
+\DeclareMathOperator{\var}{Var} % variance
+\DeclareMathOperator{\cov}{Cov} % covariance
+\DeclareMathOperator{\corr}{corr} % corrélation
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\nor}{\mathcal{N}}
+%------------------------------Raccourcis clavier
+% xspace permet de gerer automatiquement les espaces post macros
+\newcommand{\va}{variable aléatoire\xspace} 
+\newcommand{\vas}{variables aléatoires\xspace}
+\newcommand{\evs}{événements\xspace}
+\newcommand{\ev}{événement\xspace}
+\newcommand{\fdr}{fonction de répartition\xspace} 
+%------------------------------Multiversioning
+\usepackage{ifthen}
+\newcommand{\eno}[1]{%
+	\ifthenelse{\equal{\version}{eno}}{#1}{}%
+}
+\newcommand{\cor}[1]{%
+	\ifthenelse{\equal{\version}{cor}}{
+		{\color{blue} #1} 
+	}{}
+}
+%------------------------------
+%------------------------------
+%\def\version{cor}
+\def\version{eno}
+%------------------------------
+%------------------------------
+
+%-------------------------------DEBUT DU DOCUMENT
+\begin{document}
+%-------------------------------En-tete
+\begin{center}
+	\textbf{Université de Montpellier - Faculté des Sciences}\\
+	\vspace{3mm}
+	Année Universitaire 2022-2023\\
+	\vspace{3mm}
+	\large
+	\textbf{HAX506X - Théorie des probabilités}\\
+	\vspace{3mm}
+	\normalsize
+	Nicolas Meyer\\
+	\smallskip
+	\texttt{nicolas.meyer@umontpellier.fr}
+\end{center}
+\smallskip
+\hrule
+\smallskip
+%-------------------------------
+\begin{center}
+	\Large
+	\eno{\textbf{\textsf{TD 9 - Loi des grands nombres}} \\}
+	\cor{\textbf{\textsf{\textcolor{black}{Solutions du TD 9 - Loi des grands nombres}}} \\}
+\end{center}
+\eno{
+\bigskip
+Les exercices étoilés sont à préparer à l'avance.}
+
+
+\begin{exo}\eno{($\star$)}
+	Rappeler les hypothèses et les conclusions de la loi faible des grands nombres puis de la loi forte.
+	Démontrer la loi faible des grands nombres.
+	
+	\cor{Soit $X_1, \ldots, X_n$ des \vas iid.
+		
+		- \underline{Loi faible des grands nombres :} si les $X_k$ admettent une variance $\sigma^2$ finie, alors
+		\[
+		\bar X_n = \dfrac{1}{n} \sum_{k=1}^n X_k \xrightarrow[n \to \infty]{\P} \mu\,.
+		\]
+		où $\mu = \E[X_1]$. Autrement dit, pour tout $\epsilon > 0$, $\P\big( | \bar X_n - \mu | \geq \epsilon \big) \to 0$.
+		
+		- \underline{Loi forte des grands nombres :} si les $X_k$ sont intégrables d'espérance $\mu = \E[X_1]$, alors
+		\[
+		\bar X_n = \dfrac{1}{n} \sum_{k=1}^n X_k \xrightarrow[n \to \infty]{p.s.}  \mu\,, \quad n \to \infty\,.
+		\]
+		Autrement dit, $\P\big( \bar X_n \to \mu \big) = 1$.
+		
+		La loi forte des grands nombres requiert uniquement l'intégrabilité des $X_k$ et donne une conclusion plus forte puisque la convergence p.s. implique la convergence en probabilité. Cependant la loi faible est souvent suffisante pour obtenir des résultats intéressants et surtout elle se prouve en une ligne avec l'inégalité de Markov. En effet, la variance de $\bar X_n$ vaut $\sigma^2/n$ donc l'inégalité de Markov donne pour $\epsilon > 0$,
+		\[
+		\P\big( |\bar X_n - \mu| \geq \epsilon \big)
+		\leq \dfrac{\E[|\bar X_n - \mu|^2]}{\epsilon^2}
+		\leq \dfrac{\sigma^2}{n \epsilon^2}
+		\to 0\,, \quad n \to \infty\,,
+		\]
+		ce qui prouve la convergence en probabilité.
+		}
+\end{exo}
+
+
+\begin{exo}\eno{($\star$)}
+	Soit $(X_n)_{n \geq 1}$ une suite de variables iid de loi $\mathcal{N}(0,1)$. Montrer que la suite de terme général $\frac{1}{n} \sum_{k=1}^n X_k \e^{X_k}$ converge presque sûrement lorsque $n$ tend vers l’infini vers une limite que l’on précisera.
+	
+	\cor{Les \vas $X_k \e^{X_k}$ sont iid puisque les $X_k$ le sont. De plus, la fonction $x \mapsto x \e^{x} \dfrac{\e^{-\frac{x^2}{2}}}{\sqrt{2 \pi}}$ est intégrable en $\pm \infty$, ce qui assure l'existence de l'espérance de $X_1 \e^{X_1}$. Un calcul d'intégrale donne alors
+	\[
+	\E[X_1 \e^{X_1}]
+	= \int_\R x \e^{x} \dfrac{\e^{-\frac{x^2}{2}}}{\sqrt{2 \pi}} \, \mathrm d x
+	= \e^{1/2}\int_\R x \dfrac{\e^{-\frac{(x-1)^2}{2}}}{\sqrt{2 \pi}}\, \mathrm d x
+	= \sqrt{\e} \int_\R (t+1) \dfrac{\e^{-\frac{t^2}{2}}}{\sqrt{2 \pi}}\, \mathrm d t\,,
+	\]
+	où la dernière égalité résulte du changement de variable $t=x-1$. On en déduit que
+	\[
+	\E[X_1 \e^{X_1}]
+	= \sqrt{\e} \int_\R t \dfrac{\e^{-\frac{t^2}{2}}}{\sqrt{2 \pi}}\, \mathrm d t
+	+ \sqrt{\e} \int_\R \dfrac{\e^{-\frac{t^2}{2}}}{\sqrt{2 \pi}}\, \mathrm d t
+	= \sqrt{\e} \E[X_1] + \sqrt{\e}
+	= \sqrt{\e}\,.
+	\]
+	On peut alors appliquer la loi forte des grands nombres aux \vas $X_k \e^{X_k}$ :
+	\[
+	\dfrac{1}{n} \sum_{k=1}^n X_k \e^{X_k}
+	\xrightarrow[n \to \infty]{p.s.} \sqrt{\e}\,.
+	\]
+	}
+\end{exo}
+
+
+\begin{exo}\eno{($\star$)}
+	On considère une suite de lancers d'un dé équilibré et on désigne par $X_k$ le résultat du $k$-ème lancer.
+	\begin{enumerate}
+		\item On note $Y_n$ la \va donnant le plus grand résultat observé au cours des $n$ premiers lancers. Étudier la convergence de la suite $(Y_n)_{n \geq 1}$.
+		
+		\cor{On écrit $Y_n = \max_{k=1, \ldots, n} X_k$. Remarquons tout d'abord que s'il existe $k \geq 1$ tel que $X_k = 6$, alors $Y_k = 6$ et la suite $(Y_n)_{n \geq 1}$ est alors constante égale à $6$ à partir du rang $k$, donc converge presque sûrement vers $6$. Ceci entraîne l'inclusion d'\evs
+		\[
+		\{\exists k \geq 1 : X_k = 6\} \subset \big\{\lim_{n \to \infty} Y_n = 6\big\}
+		\]
+		
+		Il suffit donc de montrer que l'\ev $A = \{\exists k \geq 1 : X_k = 6\}$ est de probabilité $1$. On considère les \evs $A_n = \{X_1 \neq 6, \ldots, X_n \neq 6\}$ pour $n \geq 1$. Par indépendance des $X_k$, on a
+		\[
+		\P(A_n) = \P(X_1 \neq 6) \cdots \P(X_n \neq 6) = \Big(\dfrac{5}{6}\Big)^n\,.
+		\]
+		Par ailleurs, la suite $(A_n)_{n \geq 1}$ est formée d'\evs décroissants pour l'inclusion ce qui implique que
+		\[
+		\P\Big( \bigcap_{n\geq 1} A_n \Big)
+		= \lim_{n \to \infty} \P(A_n)
+		= 0\,.
+		\]
+		On conclut alors en écrivant
+		\[
+		\P(A)
+		= 1 - \P\Big( \bigcap_{n\geq 1} A_n \Big)
+		\xrightarrow[n \to \infty]{} 1\,.
+		\]
+		On a donc montré que la suite $(Y_n)$ converge presque sûrement vers $6$.}
+		\item On note $N_n$ la \va donnant le nombre de $6$ obtenus lors des $n$ premiers lancers. Étudier la convergence de la suite $(N_n/n)_{n \geq 1}$.
+		
+		\cor{Il suffit de remarquer que
+		\[
+		N_n = \sum_{k=1}^n \indic_{\{X_k=6\}}\,.
+		\]
+		Les \vas $\indic_{\{X_k=6\}}$ sont indépendantes car les $X_k$ le sont et de loi de Bernoulli de paramètre $\P(X_1 = 6) = \frac{1}{6}$. Leur espérance est donc finie égale à $1/6$. La loi des grands nombres assure alors la convergence presque sûre
+		\[
+		\dfrac{N_n}{n} \xrightarrow[n \to \infty]{p.s.} \E[\indic_{\{X_1=6\}}] = \dfrac{1}{6}\,.
+		\]
+		C'est assez cohérent : si on répète un grand nombre de fois l'expérience, la fréquence d'apparition de $6$ se rapproche de $\frac{1}{6}$.}
+	
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}
+	Soit $(U_n)_{n \geq 1}$ une suite de \vas iid de loi uniforme sur $[0,1]$ et $f : [0,1] \to \R$ une fonction continue. Montrer que $\frac{f(U_1) + \cdots + f(U_n)}{n}$ convergence presque sûrement quand $n \to \infty$ vers une limite à déterminer. En déduire une méthode pour calculer approximativement des intégrales.
+	
+	\cor{Les \vas $(f(U_n))_{n \geq 1}$ sont iid puisque les \vas $(U_n)_{n \geq 1}$ le sont. De plus, la fonction $f$ étant continue sur le segment $[0,1]$, elle est bornée, ce qui assure l'intégrabilité de $f(U_n)$. On peut alors appliquer la loi forte des grands nombres :
+		\[
+		\dfrac{f(U_1) + \cdots + f(U_n)}{n}
+		\xrightarrow[n \to \infty]{p.s.}
+		\E[f(U_1)] = \int_0^1 f(t)\, \mathrm dt\,.
+		\]
+		
+		Si on souhaite calculer la valeur approchée d'une intégrale de la forme $\int_0^1 f(t)\, \mathrm dt$, on peut simuler des \vas $U_1, \ldots, U_n$ indépendantes de loi uniforme sur $[0,1]$ et calculer le ratio $\frac{f(U_1) + \cdots + f(U_n)}{n}$. La convergence précédente assure que lorsque $n$ est grand, ce ratio est proche de la valeur de l'intégrale.}
+\end{exo}
+
+
+\begin{exo}
+	On suppose que le sexe d'un nouveau-né est équiréparti entre fille et garçon. Un pays propose la politique de natalité suivante : tous les couples ont des enfants jusqu'à obtenir un garçon. 
+	
+	\begin{enumerate}
+		\item Soit $X$ le nombre d'enfants d'un couple pris au hasard dans la population. Donner la loi de la \va $X$ et son espérance.
+		
+		\cor{L'expérience aléatoire consiste à répéter une épreuve de Bernoulli (ici, avoir un enfant) de paramètre $p=1/2$ jusqu'à arriver au premier "succès" (avoir un garçon). Ainsi, $X$ suit une loi géométrique de paramètre $p=1/2$. Cela signifie que $X$ est à valeurs dans $\N^*$ avec $p_k = \P(X=k) = 2^{-k}$. L'espérance de $X$ est donnée par $\E[X] = \frac{1}{p} = 2$.}
+		\item On considère une génération en âge de procréer constituée de $n$ couples et on note $X_1, \ldots, X_n$ le nombre d'enfants respectif de chaque couple. On désigne par $P_n$ la \va donnant la proportion de garçons issus de cette génération. Exprimer $P_n$ en fonction de $X_n, \ldots, X_n$, puis déterminer la limite de $P_n$ quand $n$ tend vers l'infini. La politique de natalité du pays a-t-elle un effet ?
+		
+		\cor{Le nombre total d'enfants est $X_1 + \cdots + X_n$ et chaque couple a un seul garçon donc il y a $n$ garçons en tout. La proportion de garçons est donc
+		\[
+		P_n = \dfrac{n}{X_1 + \cdots + X_n}\,.
+		\]
+		Les \vas $X_k$ sont iid de loi géométrique donc admettent une espérance égale à $2$. On peut donc appliquer la loi des grands nombres qui donne
+		\[
+		\dfrac{X_1 + \cdots + X_n}{n} \xrightarrow[n \to \infty]{p.s.} \E[X_1] = 2\,.
+		\]
+		En passant à l'inverse on obtient
+		\[
+		P_n = \dfrac{n}{X_1 + \cdots + X_n} \xrightarrow[n \to \infty]{p.s.} \dfrac{1}{2}\,.
+		\]
+		La politique de natalité ne change rien : quand la taille de la population est grande, la proportion de garçons est d'environ $1/2$, soit la même qu'en l'absence de politique de natalité.
+		}
+	\end{enumerate}
+	
+\end{exo}
+
+\bigskip
+\hrule
+\begin{center}
+	\textbf{Pour aller plus loin}
+\end{center}
+
+On considère une suite iid $(X_n)_{n \geq 1}$ de \vas réelles et on pose $S_n = X_1 + \cdots + X_n$.
+\begin{enumerate}
+	\item Montrer que
+	\[
+	\E[|X_1|] \leq 1 + \sum_{n \geq 1} \P(|X_n| \geq n)\,.
+	\]
+	\item En déduire que si $X_1$ n'est pas intégrable, alors la suite $(S_n/n)_{n \geq 1}$ diverge presque sûrement.
+\end{enumerate}
+
+
+
+\end{document}
