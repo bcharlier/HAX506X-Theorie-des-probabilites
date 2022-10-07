@@ -1,0 +1,469 @@
+% !TEX encoding = UTF-8 Unicode
+\documentclass[11pt]{article}
+%------------------------------Dimensions
+\setlength{\textheight}{220mm}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{0mm}
+\setlength{\evensidemargin}{0mm}
+\setlength{\topmargin}{5mm}
+\setlength{\headheight}{0mm}
+\setlength{\voffset}{-5mm}
+\setlength{\headsep}{0mm}
+\setlength{\unitlength}{1mm}
+%------------------------------Packages langues et encodage
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+%------------------------------Packages mise en page
+\usepackage{fancyhdr}
+\usepackage{wallpaper}
+\usepackage{comment}
+\usepackage{perpage}
+\usepackage{color}
+\pagestyle{empty}
+%------------------------------ Packages mathsf
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage[g]{esvect}
+\usepackage[mathscr]{eucal}
+\usepackage{stmaryrd}
+\usepackage[all]{xy} % diagramme avec fleches, etc.
+\usepackage{amscd} % idem
+\usepackage{enumitem} % enumeration et item
+%------------------------------Packages graphiques/tableaux
+\usepackage{graphicx}
+\usepackage{epsfig} 
+\usepackage{pict2e}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{array,multirow,multicol,makecell}
+%------------------------------Autres packages
+\usepackage{xspace} % gestion des espaces apres les macros
+\usepackage{dsfont}
+%------------------------------
+%------------------------------ EXERCICES
+%------------------------------
+\theoremstyle{definition}
+\newcounter{numeroexo}
+\newcommand{\exo}{\vspace{8mm}\par\noindent\stepcounter{numeroexo}
+	\hspace{-0.15cm}\hbox{\bf{\scshape{Exercice \arabic{numeroexo}} }}}
+%------------------------------
+%------------------------------DEFINITION DES COMMANDES
+%------------------------------
+%------------------------------Ensembles mathematiques
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+%------------------------------Operateurs
+\DeclareMathOperator{\card}{Card}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\e}{e} % exponentielle
+\newcommand{\indic}{\mathds{1}} % fonction indicatrice
+%------------------------------Probabilites
+\renewcommand{\P}{\mathbb{P}} % proba
+\newcommand{\E}{\mathbb{E}} % esperance
+\DeclareMathOperator{\var}{Var} % variance
+\DeclareMathOperator{\cov}{Cov} % covariance
+\DeclareMathOperator{\corr}{corr} % corrélation
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\nor}{\mathcal{N}}
+%------------------------------Raccourcis clavier
+% xspace permet de gerer automatiquement les espaces post macros
+\newcommand{\va}{variable aléatoire\xspace} 
+\newcommand{\vas}{variables aléatoires\xspace}
+\newcommand{\evs}{événements\xspace}
+\newcommand{\ev}{événement\xspace}
+\newcommand{\fdr}{fonction de répartition\xspace} 
+%------------------------------Multiversioning
+\usepackage{ifthen}
+\newcommand{\eno}[1]{%
+	\ifthenelse{\equal{\version}{eno}}{#1}{}%
+}
+\newcommand{\cor}[1]{%
+	\ifthenelse{\equal{\version}{cor}}{
+		{\color{blue} #1} 
+	}{}
+}
+%------------------------------
+%------------------------------
+%\def\version{cor}
+\def\version{eno}
+%------------------------------
+%------------------------------
+
+%-------------------------------DEBUT DU DOCUMENT
+\begin{document}
+%-------------------------------En-tete
+\begin{center}
+	\textbf{Université de Montpellier - Faculté des Sciences}\\
+	\vspace{3mm}
+	Année Universitaire 2022-2023\\
+	\vspace{3mm}
+	\large
+	\textbf{HAX506X - Théorie des probabilités}\\
+	\vspace{3mm}
+	\normalsize
+	Nicolas Meyer\\
+	\smallskip
+	\texttt{nicolas.meyer@umontpellier.fr}
+\end{center}
+\smallskip
+\hrule
+\smallskip
+%-------------------------------
+\begin{center}
+	\Large
+	\eno{\textbf{\textsf{TD 8 - Convergence de \vas}} \\}
+	\cor{\textbf{\textsf{\textcolor{black}{Solutions du TD 8 - Convergence de \vas}}} \\}
+\end{center}
+\eno{
+\bigskip
+Les exercices étoilés sont à préparer à l'avance.}
+
+
+\begin{exo}\eno{($\star$)}
+	\begin{enumerate}
+		\item Soit $(X_n)_{n \geq 1}$ une suite de \vas indépendantes. Montrer que $(X_n)$ converge vers $0$ presque sûrement si et seulement si la série $\sum \P(|X_n| \geq \epsilon)$ est convergente pour tout $\epsilon > 0$.
+		
+		\cor{Supposons tout d'abord que la série $\sum \P(|X_n| \geq \epsilon)$ est convergente pour tout $\epsilon > 0$. Le lemme de Borel-Cantelli implique alors que
+		\[
+		\P\Big(\limsup_{n \to \infty} \{|X_n| \geq \epsilon\}\Big)
+		= \P\Big(\bigcap_{k \geq 1} \bigcup_{n \geq k} \{|X_n| \geq \epsilon\} \Big)
+		= 0\,.
+		\]
+		Par passage au complémentaire, on obtient que pour tout $\epsilon > 0$,
+		\[
+		\P\Big(\bigcup_{k \geq 1} \bigcap_{n \geq k} \{|X_n| < \epsilon\} \Big)
+		= 1\,.
+		\]
+		On choisit alors des $\epsilon > 0$ rationnels et on utilise le fait qu'une intersection dénombrable d'\evs presque sûrs est encore presque sûr :
+		\[
+		\P\Big(\bigcap_{\epsilon \in \Q_+^*} \bigcup_{k \geq 1} \bigcap_{n \geq k} \{|X_n| < \epsilon\} \Big) = 1\,.
+		\]
+		Ceci correspond à la convergence presque sûre $X_n \to 0$.\\
+			
+		Supposons maintenant que $(X_n)$ converge vers $0$ presque sûrement :
+		\[
+		\P\Big(\bigcap_{\epsilon \in \Q_+^*} \bigcup_{n_0 \geq 1} \bigcap_{n \geq n_0} \{|X_n| < \epsilon\} \Big) = 1\,,
+		\]
+		où on a encore une fois choisi des $\epsilon$ rationnels pour avoir un nombre dénombrable d'\evs. En passant au complémentaire on obtient
+		\[
+		\P\Big(\bigcup_{\epsilon \in \Q_+^*} \bigcap_{n_0 \geq 1} \bigcup_{n \geq n_0} \{|X_n| \geq \epsilon\} \Big) = 0\,.
+		\]
+		et donc pour tout $\epsilon \in \Q_+^*$ fixé,
+		\[
+		\P\Big(\limsup_{n \to \infty} \{|X_n| \geq \epsilon\}\Big)
+		= \P\Big(\bigcap_{n_0 \geq 1} \bigcup_{n \geq n_0} \{|X_n| \geq \epsilon\} \Big)
+		\leq \P\Big(\bigcup_{\epsilon \in \Q_+^*} \bigcap_{n_0 \geq 1} \bigcup_{n \geq n_0} \{|X_n| \geq \epsilon\} \Big)
+		= 0\,.
+		\]
+		Maintenant, si $\epsilon > 0$ on peut l'encadrer entre deux rationnels $\epsilon_1 \leq \epsilon \leq \epsilon_2$, d'où
+		\[
+		\{|X_n| \geq \epsilon_2\}
+		\subset \{|X_n| \geq \epsilon\}
+		\subset \{|X_n| \geq \epsilon_1\}\,.
+		\]
+		Par croissance de la limite supérieure d'ensembles et par croissance de la probabilité, on en déduit que
+		\[
+		\P\Big(\limsup_{n \to \infty} \{|X_n| \geq \epsilon_2\}\Big)
+		\leq \P\Big(\limsup_{n \to \infty} \{|X_n| \geq \epsilon\}\Big)
+		\leq \P\Big(\limsup_{n \to \infty} \{|X_n| \geq \epsilon_1\}\Big)\,.
+		\]
+		et cette dernière probabilité est nulle car $\epsilon_1\in \Q_+^*$.
+		
+		Ainsi, pour tout $\epsilon > 0$, $\P(\limsup_{n \to \infty} \{|X_n| \geq \epsilon\}) = 0$. Or les \evs $\{|X_n| \geq \epsilon\} $ sont indépendants car les \vas $X_n$ le sont, donc le lemme de Borel-Cantelli implique que la série $\sum \P(|X_n| \geq \epsilon)$ est convergente.
+		}
+		\item On suppose maintenant $X_n$ suit une loi de Bernoulli de paramètre $p_n$.
+		\begin{enumerate}
+			\item Montrer que la suite $(X_n)$ converge vers $0$ en probabilité si et seulement si $p_n \to 0$ quand $n \to \infty$.
+			
+			\cor{Comme la \va $X_n$ suit une loi de Bernoulli, elle prend les valeurs $0$ et $1$, donc pour tout $\epsilon > 0$, on a l'inégalité
+				\[
+				\P(|X_n| \geq \epsilon) \leq \P(X_n=1) = p_n\,,
+				\]
+			avec égalité si $\epsilon \leq 1$.
+			
+			Ainsi, si $p_n \to 0$, alors $\P(|X_n| \geq \epsilon) \to 0$ pour tout $\epsilon >0$, donc $X_n \xrightarrow{\P} 0$. Et réciproquement, si $X_n \xrightarrow{\P} 0$ alors avec $\epsilon = 1$, on obtient $\P(|X_n| \geq 1) = \P(X_n=1) \to 0$, donc $p_n \to 0$.
+			}
+			\item Montrer que la suite $(X_n)$ converge vers $0$ dans $L^p$ si et seulement si $p_n \to 0$ quand $n \to \infty$.
+			
+			\cor{Les moments d'ordre $p$ de la \va positive $X_n$ sont
+				\[
+				\E[X_n^p] = 1^p\times p_n + 0^p\times (1-p_n) = p_n\,.
+				\]
+				Donc $X_n \xrightarrow{L^p} 0$ si et seulement si $p_n \to 0$.}
+			\item On suppose que les $X_n$ sont indépendantes. Montrer que la suite $(X_n)$ converge vers $0$ presque sûrement si et seulement si la série $\sum p_n$ converge.
+			
+			\cor{On part de l'inégalité $\P(|X_n| \geq \epsilon) \leq \P(X_n=1) = p_n$ établie plus haut. Si la série $\sum p_n$ converge, alors la série $\sum \P(|X_n| \geq \epsilon)$ converge pour tout $epsilon > 0$ et la question 1. permet de conclure.
+			
+			De même, si la suite $(X_n)$ converge presque sûrement vers $0$, alors la question 1. assure la convergence de la série $\sum \P(|X_n| \geq \epsilon)$ pour tout $\epsilon > 0$. En particulier pour $\epsilon = 1$, on obtient la convergence de la série $\sum p_n$.}
+		\end{enumerate}
+	
+	\item Soit $(X_n)_{n \geq 1}$ une suite de \vas indépendantes telles que $X_n \sim \mathcal{E}(n)$. Montrer que $X_n \to 0$ presque sûrement. Y a-t-il convergence dans $L^p$ ?
+	
+	\cor{On applique le résultat de la question 1 de l'exercice précédent. Pour $\epsilon > 0$ et $n \geq 1$, on a
+		\[
+		\P(X_n \geq \epsilon)
+		= \int_{\epsilon}^\infty n \e^{-nt} \, \mathrm dt
+		= \e^{-n \epsilon}\,.
+		\]
+		La série de terme général $\e^{-n \epsilon}$ étant convergente pour tout $\epsilon > 0$, l'exercice précédent permet de conclure.
+	
+		On rappelle que les moments d'ordre $p$ d'une \va $X$ de loi exponentielle de paramètre $\lambda$ sont donnés par $\E[X^p] = \frac{p!}{\lambda^p}$. Ici, on obtient donc
+		\[
+		\E[X_n^p] = \frac{p!}{n^p} \to 0\,, \quad n \to \infty\,,
+		\]
+		ce qui implique la convergence vers $0$ dans $L^p$.
+		}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}\eno{($\star$)}
+	Soit $(X_n)_{n \geq 1}$ une suite de \vas iid de loi exponentielle de paramètre $1$. On pose $M_n = \max_{1 \leq k \leq n} X_k$.
+	\begin{enumerate}
+		\item Déterminer la \fdr de $M_n$.
+		
+		\cor{Les $X_n$ étant iid, on obtient
+		\[
+		F_{M_n}(x)
+		= \P(M_n \leq x)
+		= \P(X_1 \leq x, \ldots, X_n \leq x)
+		= \P(X_1 \leq x)^n
+		= (1- \e^{-x})^n\,,
+		\]
+		pour $x > 0$. Par ailleurs, $\P(M_n \leq x) = 0$ si $x < 0$.}
+		\item En déduire que $M_n / \ln (n)$ converge vers $1$ en probabilité.
+		
+		\cor{Soit $\epsilon > 0$. Il s'agit de montrer que
+		\[
+		\P\Big( \Big| \dfrac{M_n}{\ln(n)} - 1 \Big| \geq \epsilon \Big) \xrightarrow[n \to \infty]{} 0\,.
+		\]
+		Cette probabilité se décompose en
+		\begin{align*}
+		\P\Big( \Big| \dfrac{M_n}{\ln(n)} - 1 \Big| \geq \epsilon \Big)
+		&= 1 - \P\Big( \dfrac{M_n}{\ln(n)} - 1 \leq \epsilon \Big)
+		+ \P\Big( \dfrac{M_n}{\ln(n)} - 1 \leq -\epsilon \Big)\\
+		&= 1 - [1-\exp(-(1+\epsilon)\ln(n))]^n + [1-\exp(-(1-\epsilon)\ln(n))]^n\\
+		&= 1 - \Big(1-\dfrac{1}{n^{1+\epsilon}}\Big)^n + \Big(1-\dfrac{1}{n^{1-\epsilon}}\Big)^n\,.
+		\end{align*}
+		Or,
+		\[
+		\Big(1-\dfrac{1}{n^{1+\epsilon}}\Big)^n \sim \e^{-n^{-\epsilon}} \to 1
+		\quad \text{et} \quad
+		\Big(1-\dfrac{1}{n^{1-\epsilon}}\Big)^n \sim \e^{-n^{\epsilon}} \to 0\,,
+		\]
+		où la dernière équivalence est vraie pour $\epsilon < 1$, ce que l'on suppose.
+		
+		Ainsi, on a montré que
+		\[
+		\P\Big( \Big| \dfrac{M_n}{\ln(n)} - 1 \Big| \geq \epsilon \Big) \xrightarrow[n \to \infty]{} 0\,,
+		\]
+		ce qui prouve la convergence en probabilité de $M_n/\ln(n)$ vers $1$.}
+	
+		\item On veut montrer que la convergence a en fait lieu presque sûrement. Pour cela on se fixe $\epsilon \in ]0,1[$ et on va montrer que presque sûrement
+		\[
+		\liminf_{n \to \infty} \dfrac{M_n}{\ln(n)} \geq 1-\epsilon
+		\quad \text{et} \quad
+		\limsup_{n \to \infty} \dfrac{M_n}{\ln(n)} \leq 1+\epsilon\,.
+		\]
+		\emph{Attention à bien comprendre la première inégalité au sens de "la limite inférieure de la suite de \vas $\frac{M_n}{\ln(n)}$ est plus grande que $1- \epsilon$" (et idem pour la deuxième inégalité). En particulier, il n'est pas question de limite inférieure d'\evs, même si de tels objets vont apparaître au cours de l'exercice.}
+		\begin{enumerate}
+			\item Montrer que $\P(M_n \leq (1-\epsilon) \ln(n)) = \exp(-n^\epsilon + o(n^\epsilon))$.
+			
+			\cor{Une calcul similaire à la question précédente donne
+			\[
+			\P(M_n \leq (1-\epsilon) \ln(n))
+			= \Big(1-\dfrac{1}{n^{1-\epsilon}}\Big)^n
+			= \exp\Big( n \ln\big(1-\dfrac{1}{n^{1-\epsilon}}\big) \Big)
+			= \exp(-n^\epsilon + o(n^\epsilon))\,.
+			\]}
+			\item En utilisant le lemme de Borel-Cantelli, en déduire que
+			\[
+			\P\Big(\liminf_{n \to \infty} \dfrac{M_n}{\ln(n)} \geq 1-\epsilon\Big) = 1\,.
+			\]
+			
+			\cor{D'après la question précédente la série $\sum \P(M_n \leq (1-\epsilon) \ln(n))$ est convergente. Le lemme de Borel-Cantelli implique alors que
+			\[
+			\P(\limsup_{n \to \infty} \{M_n \leq (1-\epsilon) \ln(n)\}) = 0\,.
+			\]
+			En passant au complémentaire et en utilisant la relation $(\limsup A_n)^c = \liminf A_n^c$, on obtient alors
+			\[
+			\P(\liminf_{n \to \infty} \{M_n > (1-\epsilon) \ln(n)\}) = 1\,.
+			\]
+			Il s'agit alors de passer d'une limite inférieure d'\evs à une limite inférieure de \vas. Par définition de la limite inférieure d'\evs, l'égalité précédente se réécrit
+			\[
+			\P\big(\exists n \geq 1,\, \forall k \geq n,\, M_k > (1-\epsilon) \ln(k)\big) = 1\,.
+			\]
+			Or,
+			\begin{align*}
+			\P\big(\exists n \geq 1,\, \forall k \geq n,\, M_k > (1-\epsilon) \ln(k)\big)
+			&\leq \P\Big(\exists n \geq 1,\, \inf_{k \geq n} \frac{M_k}{\ln(k)} \geq (1-\epsilon)\Big)\\
+			&\leq \P\Big(\liminf_{n \to \infty} \frac{M_n}{\ln(n)} \geq (1-\epsilon)\Big)\,,
+			\end{align*}
+			ce qui donne
+			\[
+			\P\Big(\liminf_{n \to \infty} \frac{M_n}{\ln(n)} > (1-\epsilon)\Big) = 1\,.
+			\]}
+			
+			\item Montrer que $\P(M_n > (1+\epsilon) \ln(n)) = n^{-\epsilon} + o(n^{-\epsilon})$. Est-ce suffisant pour conclure ?
+			
+			\cor{On utilise la question (a) qui donne
+			\[
+			\P(M_n > (1+\epsilon) \ln(n))
+			= 1 - \P(M_n \leq (1+\epsilon) \ln(n))
+			= 1 - \e^{-n^{-\epsilon} + o(n^{-\epsilon})}\,,
+			\]
+			ce qui conduit bien à $\P(M_n > (1+\epsilon) \ln(n)) = n^{-\epsilon} + o(n^{-\epsilon})$.
+		
+			Cependant, on ne peut pas appliquer le lemme de Borel-Cantelli directement car on ne connaît pas le comportement de la série de terme général $n^{-\epsilon} + o(n^{-\epsilon})$.}
+		
+			\item Montrer que $\P(M_{2^k} > (1+\epsilon) \ln(2^k)) = 2^{-k\epsilon} + o(2^{-k\epsilon})$. En déduire que
+			\[
+			\P\Big(\limsup_{k \to \infty} \dfrac{M_{2^k}}{\ln(2^k)} \leq (1+\epsilon) \Big) = 1\,.
+			\]
+			On a donc l'inégalité voulue pour la limite supérieure mais uniquement le long d'une sous-suite de la forme $2^k$.
+			
+			\cor{L'égalité demandée n'est rien d'autre que celle de la question précédente avec la sous-suite $2^k$. Cela implique que la série de terme général $\P(M_{2^k} > (1+\epsilon) \ln(2^k))$ est convergente et le lemme de Borel-Cantelli assure alors que
+			\[
+			\P \Big(\limsup_{n \to \infty} \{M_{2^k} > (1+\epsilon) \ln(2^k)\} \Big) = 0\,.
+			\]
+			On obtient alors
+			\begin{align*}
+			\P\Big(\limsup_{k \to \infty} \dfrac{M_{2^k}}{\ln(2^k)} > (1+\epsilon) \Big)
+			&= \P \Big(\lim_{n \to \infty} \sup_{k \geq n} M_{2^k} > (1+\epsilon) \ln(2^k) \Big)\\
+			&= \P(\forall n \geq 1,\, \exists k \geq n,\, M_{2^k} > (1+\epsilon) \ln(2^k) )\\
+			&= \P \Big(\bigcap_{n \geq 1} \bigcup_{k \geq n} \{M_{2^k} > (1+\epsilon) \ln(2^k)\} \Big)\\
+			&= \P \Big(\limsup_{n \to \infty} \{M_{2^k} > (1+\epsilon) \ln(2^k)\} \Big)\\
+			& = 0\,.
+			\end{align*}
+			Par passage au complémentaire on obtient le résultat voulu :
+			\[
+			\P\Big(\limsup_{k \to \infty} \dfrac{M_{2^k}}{\ln(2^k)} \leq (1+\epsilon) \Big) = 1\,.
+			\]}
+		
+			\item En déduire que
+			\[
+			\P\Big(\limsup_{n \to \infty} \dfrac{M_n}{\ln(n)} \leq (1+\epsilon) \Big) = 1\,.
+			\]
+			
+			\cor{Pour $n \geq 1$, on choisit $k = k(n)$ tel que $2^{k-1} \leq n \leq 2^k$. Alors, la suite $(M_n)$ étant croissante, on obtient l'inégalité
+			\[
+			\dfrac{M_n}{\ln(n)} \leq \dfrac{M_{2^k}}{\ln(2^k)} \dfrac{\ln(2^k)}{\ln(2^{k-1})}\,,
+			\]
+			puis, en passant à la limite supérieure (qui conserve les inégalités) :
+			\[
+			\limsup_{n \to \infty} \dfrac{M_n}{\ln(n)} \leq
+			\limsup_{k \to \infty} \dfrac{M_{2^k}}{\ln(2^k)} \dfrac{\ln(2^k)}{\ln(2^{k-1})}
+			= \limsup_{k \to \infty} \dfrac{M_{2^k}}{\ln(2^k)}\,.
+			\]
+			On conclut alors avec la question précédente :
+			\[
+			\P\Big(\limsup_{n \to \infty} \dfrac{M_n}{\ln(n)} \leq (1+\epsilon) \Big)
+			\geq \P\Big(\limsup_{k \to \infty} \dfrac{M_{2^k}}{\ln(2^k)} \leq (1+\epsilon) \Big)
+			= 1\,.
+			\]
+			}
+		
+			\item Conclure que $M_n / \ln(n) \to 1$ presque sûrement.
+			
+			\cor{Dans les question précédentes, on a montré que les \evs
+			\[
+			\Big\{\liminf_{n \to \infty} \dfrac{M_n}{\ln(n)} \geq 1-\epsilon\Big\}
+			\quad \text{et} \quad
+			\Big\{\limsup_{n \to \infty} \dfrac{M_n}{\ln(n)} \leq 1+\epsilon \Big\}\,.
+			\]
+			sont presque sûrs.
+			
+			Rappelons que l'intersection d'un nombre \emph{dénombrable} d'\evs presque sûrs est encore de presque sûr. En effet, cela revient à dire que l'union d'\evs de probabilité zéro est encore de probabilité zéro ce qui résulte de l'inégalité
+			\[
+			\P\Big(\bigcup_{n=0}^\infty A_n) \leq \sum_{n=0}^\infty \P(A_n)\,.
+			\]
+			
+			Ainsi, l'intersection des deux \evs précédents est de probabilité $1$ :
+			\[
+			\P\Big((1- \epsilon) \leq \liminf_{n \to \infty} \dfrac{M_n}{\ln(n)} \leq \limsup_{n \to \infty} \dfrac{M_n}{\ln(n)} \leq (1+\epsilon) \Big) = 1\,.
+			\]
+			Ceci est vrai pour tout $\epsilon \in ]0,1[$. En particulier, si on prend une suite $\epsilon$ de rationnels entre $]0,1[$ (pour avoir un nombre dénombrable d'\evs), on en déduit alors que
+			\[
+			\P\Big(\bigcap_{\epsilon \in \Q \cap ]0,1[} \Big\{(1- \epsilon) \leq \liminf_{n \to \infty} \dfrac{M_n}{\ln(n)} \leq \limsup_{n \to \infty} \dfrac{M_n}{\ln(n)} \leq (1+\epsilon) \Big\}\Big)
+			= 1\,.
+			\]
+			Or l'intersection qui apparaît dans la probabilité précédente n'est rien d'autre que l'\ev
+			\[
+			\Big\{\liminf_{n \to \infty} \dfrac{M_n}{\ln(n)} = \limsup_{n \to \infty} \dfrac{M_n}{\ln(n)} = 1\Big\}
+			= \Big\{\lim_{n \to \infty} \dfrac{M_n}{\ln(n)} = 1\Big\}\,.
+			\]
+			
+			On a donc montré que l'\ev $\Big\{\lim_{n \to \infty} \dfrac{M_n}{\ln(n)} = 1\Big\}$ est de probabilité $1$, ce qui signifie que $M_n / \ln(n) \xrightarrow[n \to \infty]{\text{p.s.}} 1$.
+		}
+		\end{enumerate}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}
+	Soit $\alpha >0$. On considère une suite de \vas indépendantes $(Y_n)_{n \geq 1}$ de loi de Bernoulli de paramètre $n^{-\alpha}$. Montrer que $Z_n \to 0$ dans $L^1$ mais que, presque sûrement,
+	\[
+	\limsup_{n \to \infty} Z_n =
+	\Big\{
+	\begin{array}{ll}
+	1 & \mbox{si } \alpha \leq 1, \\
+	0 & \mbox{si } \alpha > 1\,. \\
+	\end{array}
+	\]
+	Pour le deuxième point, on pourra considérer les \evs $A_n = \{Z_n = 1\}$.
+	
+	\cor{Pour la convergence dans $L^1$ cela résulte de
+	\[
+	\E[|Z_n|] = \E[Z_n] = n^{-\alpha} \to 0\,, \quad n \to \infty\,.
+	\]
+
+	On remarque que $\P(A_n) = \P(Z_n = 1) = n^{-\alpha}$. Donc si $\alpha > 1$ alors la série de terme général $\P(A_n)$ converge. Le lemme de Borel-Cantelli assure alors que $\P(\limsup_{n \to \infty} A_n) = 0$. En passant au complémentaire on obtient alors
+	\[
+	\P(\exists n \geq 1,\, \forall k \geq n,\, Z_k = 0) = 1\,,
+	\]
+	et donc $\limsup_{n \to \infty} Z_n = 0$ presque sûrement.
+	
+	À l'inverse, si $\alpha \leq 1$ alors la série de terme général $\P(A_n)$ diverge. Comme les \vas $Z_n$ sont indépendantes, les \evs $A_n$ sont également indépendants et on peut donc appliquer le lemme de Borel-Cantelli qui implique que $\P(\limsup_{n \to \infty} A_n) = 1$. Cela signifie que
+	\[
+	\P(\forall n \geq 1,\, \exists k \geq n,\, Z_k = 1) = 1\,,
+	\]
+	et donc $\P(\limsup_{n \to \infty} Z_n = 1) = 1$.
+	}
+\end{exo}
+
+\bigskip
+\hrule
+\begin{center}
+	\textbf{Pour aller plus loin}
+\end{center}
+Soit $n \geq 1$ et $(X_k)_{k \geq 1}$ une suite de \vas indépendantes uniformément distribuées sur $\{1, \ldots, n\}$. On pose
+\[
+T_n = \inf \{m \geq 1 : \{X_1, \ldots, X_m\} = \{1, \ldots, n\} \}\,.
+\]
+et
+\[
+\tau_n(k) =  \inf \{m \geq 1 : \# \{X_1, \ldots, X_m\} = k \}\,.
+\]
+L'objectif de l'exercice est de déterminer le comportement asymptotique de $T_n$ quand $n$ est grand. Cet exercice est appelé \emph{problème du collectionneur}. Expliquer pourquoi (cela vous aidera en particulier à mieux appréhender les \vas $T_n$ et $\tau_n(k)$).
+\begin{enumerate}
+	\item Montrer que les \vas $(\tau_n(k) - \tau_n(k-1))_{2 \leq k \leq n}$ sont indépendantes et que
+	$\tau_n(k) - \tau_n(k-1)$ suit une loi géométrique de paramètre $(n+1-k)/n$.
+	\item Exprimer $T_n$ en fonction des $\tau_n(k)$ puis en déduire l'espérance et la variance de $T_n$.
+	\item Montrer qu'il existe $C > 0$ tel que pour tout $\epsilon > 0$,
+	\[
+	\P( |T_n - \E[T_n]| \geq \epsilon n \ln(n)) \leq \dfrac{C}{\epsilon^2 \ln(n)^2}\,.
+	\]
+	En déduire que $T_n / (n \ln(n)) \to 1$ en probabilité.
+\end{enumerate}
+
+% On considère un espace probabilisé $(\Omega, \mathcal{F}, \P)$ avec $\Omega$ un univers dénombrable et $\mathcal{F} = \mathcal{P}(\Omega)$. Montrer que sur cet espace les notions de convergence en probabilité et de convergence presque sûre coïncident (pour des \vas à valeurs dans $\R$).
+
+
+
+\end{document}
