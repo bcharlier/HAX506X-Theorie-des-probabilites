@@ -1,0 +1,362 @@
+% !TEX encoding = UTF-8 Unicode
+\documentclass[11pt]{article}
+%------------------------------Dimensions
+\setlength{\textheight}{220mm}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{0mm}
+\setlength{\evensidemargin}{0mm}
+\setlength{\topmargin}{5mm}
+\setlength{\headheight}{0mm}
+\setlength{\voffset}{-5mm}
+\setlength{\headsep}{0mm}
+\setlength{\unitlength}{1mm}
+%------------------------------Packages langues et encodage
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+%------------------------------Packages mise en page
+\usepackage{fancyhdr}
+\usepackage{wallpaper}
+\usepackage{comment}
+\usepackage{perpage}
+\usepackage{color}
+\pagestyle{empty}
+%------------------------------ Packages mathsf
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage[g]{esvect}
+\usepackage[mathscr]{eucal}
+\usepackage{stmaryrd}
+\usepackage[all]{xy} % diagramme avec fleches, etc.
+\usepackage{amscd} % idem
+\usepackage{enumitem} % enumeration et item
+%------------------------------Packages graphiques/tableaux
+\usepackage{graphicx}
+\usepackage{epsfig} 
+\usepackage{pict2e}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{array,multirow,multicol,makecell}
+%------------------------------Autres packages
+\usepackage{xspace} % gestion des espaces apres les macros
+\usepackage{dsfont}
+%------------------------------
+%------------------------------ EXERCICES
+%------------------------------
+\theoremstyle{definition}
+\newcounter{numeroexo}
+\newcommand{\exo}{\vspace{8mm}\par\noindent\stepcounter{numeroexo}
+	\hspace{-0.15cm}\hbox{\bf{\scshape{Exercice \arabic{numeroexo}} }}}
+%------------------------------
+%------------------------------DEFINITION DES COMMANDES
+%------------------------------
+%------------------------------Ensembles mathematiques
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+%------------------------------Operateurs
+\DeclareMathOperator{\card}{Card}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\e}{e} % exponentielle
+\newcommand{\indic}{\mathds{1}} % fonction indicatrice
+%------------------------------Probabilites
+\renewcommand{\P}{\mathbb{P}} % proba
+\newcommand{\E}{\mathbb{E}} % esperance
+\DeclareMathOperator{\var}{Var} % variance
+\DeclareMathOperator{\cov}{Cov} % covariance
+\DeclareMathOperator{\corr}{corr} % corrélation
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\nor}{\mathcal{N}}
+%------------------------------Raccourcis clavier
+% xspace permet de gerer automatiquement les espaces post macros
+\newcommand{\va}{variable aléatoire\xspace} 
+\newcommand{\vas}{variables aléatoires\xspace}
+\newcommand{\evs}{événements\xspace}
+\newcommand{\ev}{événement\xspace}
+\newcommand{\fdr}{fonction de répartition\xspace} 
+%------------------------------Multiversioning
+\usepackage{ifthen}
+\newcommand{\eno}[1]{%
+	\ifthenelse{\equal{\version}{eno}}{#1}{}%
+}
+\newcommand{\cor}[1]{%
+	\ifthenelse{\equal{\version}{cor}}{
+		{\color{blue} #1} 
+	}{}
+}
+%------------------------------
+%------------------------------
+\def\version{cor}
+%\def\version{eno}
+%------------------------------
+%------------------------------
+
+%-------------------------------DEBUT DU DOCUMENT
+\begin{document}
+%-------------------------------En-tete
+\begin{center}
+	\textbf{Université de Montpellier - Faculté des Sciences}\\
+	\vspace{3mm}
+	Année Universitaire 2022-2023\\
+	\vspace{3mm}
+	\large
+	\textbf{HAX506X - Théorie des probabilités}\\
+	\vspace{3mm}
+	\normalsize
+	Nicolas Meyer\\
+	\smallskip
+	\texttt{nicolas.meyer@umontpellier.fr}
+\end{center}
+\smallskip
+\hrule
+\smallskip
+%-------------------------------
+\begin{center}
+	\Large
+	\eno{\textbf{\textsf{TD 10 - Convergence en loi}} \\}
+	\cor{\textbf{\textsf{\textcolor{black}{Solutions du TD 10 - Convergence en loi}}} \\}
+\end{center}
+\eno{
+\bigskip
+Les exercices étoilés sont à préparer à l'avance.}
+
+
+\begin{exo}\eno{($\star$)}
+	\begin{enumerate}
+		\item Rappeler la définition de la convergence en loi, puis sa caractérisation en termes de fonction caractéristique et de \fdr (dans le cas de \vas réelles).
+		
+		\cor{Soit $X, X_1, \ldots, X_n, \ldots$ des \vas définies sur un même espace probabilisé $(\Omega, \mathcal{F}, \P)$ et à valeurs dans $(E, \mathcal{E})$. On dit que la suite $(X_n)_{n \geq 1}$ converge en loi vers $X$ si pour toute fonction $f : E \mapsto \R$ continue bornée,
+			\[
+			\E[f(X_n)] \to \E[f(X)]\,, \quad n \to \infty\,.
+			\]
+			Cette convergence est équivalente à :
+			\begin{enumerate}
+				\item $\phi_{X_n}(t) \to \phi_{X}(t)$, pour tout $t \in \R$, où $\phi_{X_k}$ et $\phi_X$ désignent respectivement la fonction caractéristique de $X_k$ et de $X$.
+				\item Dans le cas réel : $F_{X_n}(t) \to F_X(t)$ pour tout point de continuité $t \in \R$ de $F_X$, où $F_{X_k}$ et $F_X$ désignent respectivement la \fdr de $X_k$ et de $X$.
+		\end{enumerate}}
+	
+		\item On suppose que $X_n \xrightarrow[n \to \infty]{\mathcal{L}} X$, avec $(X_n)$ et $X$ des \vas réelles. Si $f : \R \to \R$ est une fonction continue, a-t-on $f(X_n) \xrightarrow[n \to \infty]{\mathcal{L}} f(X)$ ?
+		
+		\cor{Soit $h : \R \to \R$ une fonction continue bornée. Alors $h \circ f$ est continue et bornée. Comme $(X_n)$ converge en loi vers $X$ on a donc
+		\[
+		\E[h(f(X_n))] \xrightarrow[n \to \infty]{} \E[h(f(X))]\,.
+		\]
+		Ceci étant vrai pour toute fonction $h$ continue bornée on en déduit que $(f(X_n))$ converge en loi vers $f(X)$.}
+		
+		\item Donner un exemple de \vas telles que $X_n \xrightarrow[n \to \infty]{\mathcal{L}} X$ mais $\E[X_n]$ ne converge pas vers $\E[X]$.
+		
+		\cor{Soit $(X_n)$ une suite de \vas discrètes telle que
+			\[
+			\P(X_n = n) = \frac{1}{n} = 1- \P(X_n = 0)\,,
+			\]
+		c'est-à-dire $\P_{X_n} = (1-\frac{1}{n}) \delta_{\{0\}} + \frac{1}{n} \delta_{\{n\}}$. Alors pour tout $h : \R \to \R$ continue bornée,
+		\[
+		\E[h(X_n)]
+		= \Big(1-\dfrac{1}{n}\Big) h(0) + \dfrac{1}{n} h(n)\,.
+		\]
+		Comme $h$ est bornée, disons par une constante $M$, on a
+		\[
+		\Big| \dfrac{1}{n} h(n) \Big| \leq \dfrac{M}{n} \xrightarrow[n \to\infty]{} 0\,.
+		\]
+		Donc $\E[h(X_n)] \to \E[h(0)]$. Ce qui signifie que $X_n$ converge en loi vers la \va $X$ constante égale à $0$ (ou encore que la loi de $X_n$ converge en loi vers une masse de Dirac en $0$).
+		
+		Cependant, $\E[X_n] = n \times \frac{1}{n} = 1$ et $\E[X] = 0$. Donc $\E[X_n]$ ne converge pas vers $\E[X]$.
+		}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}\eno{($\star$)}
+	Soit $(X_n)_{n \geq 1}$ une suite de \vas telle que pour tout $n \geq 1$, $X_n$ suit une loi uniforme sur l'ensemble $\{k/n, \, 1 \leq k \leq n\}$. Montrer de trois manières différentes que $X_n$ converge en loi vers une loi uniforme sur $[0,1]$.
+		
+	\cor{Rappelons tout d'abord que pour tout $n \geq 1$, la loi de $X_n$ est donnée par
+	\[
+	p_{n,k} = \P(X_n = k) = \dfrac{1}{n}\,, \quad k=1, \ldots, n\,.
+	\]
+		
+	\underline{Avec la définition.} Soit $f : \R \mapsto \R$ une fonction continue bornée. On a
+	\[
+	\E[f(X_n)]
+	= \sum_{k=1}^n f(k/n) p_{n,k}
+	= \dfrac{1}{n} \sum_{k=1}^n f(k/n)
+	\to \int_0^1 f(t) \, \mathrm dt\,,
+	\quad n \to \infty\,.
+	\] 
+	d'après la propriété de convergence des sommes de Riemann. Soit $X$ de loi uniforme sur $[0,1]$. On vient donc de montrer que
+	\[
+	\E[f(X_n)] \to \E[f(X)]\,,\quad n \to \infty\,.
+	\]
+	Ainsi, $X_n \stackrel{\mathcal{L}}{\to} X$, ou encore $X_n \stackrel{\mathcal{L}}{\to} \mathcal{U}([0,1])$.
+	
+	\underline{Avec la fonction caractéristique.} La fonction caractéristique de $X_n$ est donnée par
+	\[
+	\phi_{X_n}(t)
+	= \E[\e^{itX_n}]
+	= \sum_{k=1}^n \e^{itk/n} p_{n,k}
+	= \dfrac{1}{n} \sum_{k=1}^n (\e^{it/n})^k
+	= \dfrac{1}{n} \dfrac{1-\e^{it}}{1-\e^{it/n}}\,.
+	\]
+	Le dénominateur vérifie $n(1-\e^{it/n}) \sim -it$ quand $n \to \infty$. On en déduit que pour tout $t \in \R$,
+	\[
+	\phi_{X_n}(t) \to \dfrac{\e^{it}-1}{it}\,.
+	\]
+	Or, la fonction caractéristique d'une \va $X \sim \mathcal{U}([0,1])$ vaut
+	\[
+	\phi_X(t)
+	= \E[\e^{itX}]
+	= \int_0^1 \e^{itu} \, \mathrm du
+	= \Big[\dfrac{\e^{itu}}{it}\Big]_0^1
+	= \dfrac{\e^{it}-1}{it}\,.
+	\]
+	Ainsi, on a montré que pour tout $t \in \R$, $\phi_{X_n}(t) \to \phi_{X}(t)$ quand $n \to \infty$. Ceci implique la convergence en loi $X_n \stackrel{\mathcal{L}}{\to} X$.
+	
+	\underline{Avec la fonction de répartition.} Remarquons tout d'abord que pour tout $n \geq 1$, la \fdr $F_{X_n}$ de $X_n$ est nulle avant $0$ et vaut $1$ après $1$. Par ailleurs, si $t \in [0,1]$, on a
+	\[
+	F_{X_n}(t)
+	= \P(X_n \leq t)
+	= \sum_{k=1}^n (p_{n,1} + \cdots + p_{n,n}) \indic_{\{k/n \leq t\}}
+	= \dfrac{1}{n} \sum_{k=1}^n \indic_{\{k/n \leq t\}}
+	= \dfrac{1}{n} \sum_{k=1}^n \indic_{\{k \leq tn\}}\,.
+	\]
+	La somme $\sum_{k=1}^n \indic_{\{k \leq tn\}}$ compte le nombre d'entiers non nuls plus petits que $tn$, et vaut donc $\lfloor tn \rfloor$. On en déduit que
+	\[
+	F_{X_n}(t) = \dfrac{\lfloor tn \rfloor}{n} \to t\,, \quad n \to \infty\,.
+	\]
+	On a montré que $F_{X_n}(t) \to t \indic_{[0,1]} + \indic_{]1, \infty[} = F_X(t)$ lorsque $n \to \infty$ ce qui prouve la convergence en loi $X_n \stackrel{\mathcal{L}}{\to} X$..
+	}
+\end{exo}
+
+
+\begin{exo}\eno{($\star$)}
+	Pour tout entier $n$ on considère la \va $T_n$ de loi géométrique de paramètre $\lambda /n$, avec $ \lambda > 0$ fixé. Montrer que $T_n/n$ converge en loi vers une limite à déterminer.
+	
+		\cor{On va établir la convergence en loi en utilisant la fonction caractéristique de $T_n/n$ définie pour tout réel $t$ par
+		\[
+		\E[\e^{i t T_n/n}] 
+		= \sum_{k=1}^\infty \e^{i k t/n} \frac{\lambda}{n} \Big(1 - \frac{\lambda}{n}\Big)^{k-1}
+		= \frac{\lambda}{n} \e^{i t/n}  \sum_{k=0}^\infty \Big[\e^{i t/n} \Big(1 - \frac{\lambda}{n} \Big) \Big]^{k}
+		= \dfrac{\lambda \e^{i t/n}}{n\big[1-\e^{i t/n} \big(1 - \frac{\lambda}{n}\big) \big]}\,.
+		\]
+		Quand $n \to \infty$, le numérateur tend vers $\lambda$. Pour le dénominateur on part du développement limité
+		\[
+		\e^{i t/n} \Big(1 - \frac{\lambda}{n}\Big)
+		= \Big(1 + \frac{it}{n} + o(1/n)\Big)\Big(1 - \frac{\lambda}{n}\Big)
+		= 1 + \frac{it}{n} - \frac{\lambda}{n} + o(1/n)\,,
+		\]
+		ce qui donne
+		\[
+		\E[\e^{i t T_n/n}]
+		\sim \dfrac{\lambda }{\lambda - it}\,.
+		\]
+		On reconnaît la fonction caractéristique de la loi exponentielle de paramètre $\lambda$. Redémontrons ce résultat. Soit $X \sim \mathcal{E}(\lambda)$. Pour tout réel $t$,
+		\[
+		\E[\e^{itX}]
+		= \int_0^\infty \e^{itx} \lambda \e^{-\lambda x} \, \mathrm d x
+		= \int_0^\infty\lambda \e^{(it-\lambda) x} \, \mathrm d x
+		= \Big[ \dfrac{\lambda}{it-\lambda} \e^{(it-\lambda) x} \Big]_0^\infty
+		= \dfrac{\lambda}{\lambda-it}\,
+		\]
+		ce qui donne le résultat.
+		
+		Bref, on a montré que $T_n/n \stackrel{\mathcal{L}}{\to} \mathcal{E}(\lambda)$ quand $n \to \infty$.}
+\end{exo}
+
+
+
+\begin{exo}
+	On considère une suite $(X_n)_{n \geq 1}$ de variables aléatoires réelles telle que pour tout $n \in \N$, $X_n$ suit une loi exponentielle de paramètre $\lambda_n > 0$ avec $\lambda_n \to 0$. On pose $Z_n = X_n - \lfloor X_n \rfloor$.
+	\begin{enumerate}
+		\item Déterminer la \fdr de $Z_n$.
+		
+		\cor{Notons $F_{Z_n}$ la \fdr de $Z_n$. On remarque que comme $0 \leq X_n \leq \lfloor X_n \rfloor$, la \va $Z_n$ prend ses valeurs dans $[0,1]$. Ainsi $F_{Z_n}$ est nulle avant $0$ et vaut $1$ après $1$. Enfin pour $t \in [0,1]$, on utilise la formule des probabilités totales avec la partition $\{\lfloor X_n \rfloor = k\}$ pour $k \in \N$, ce qui donne
+		\begin{align*}
+		F_{Z_n}(t)
+		= \P(Z_n \leq t)
+		&= \sum_{k=0}^\infty \P(Z_n \leq t, \lfloor X_n \rfloor = k)\\
+		&= \sum_{k=0}^\infty \P(X_n - \lfloor X_n \rfloor \leq t, k \leq X_n < k+1)\\
+		&= \sum_{k=0}^\infty \P(k \leq X_n < k+t)\,.
+		\end{align*}
+		Puis, comme $X_n$ suit une loi exponentielle de paramètre $\lambda_n > 0$, on obtient
+		\[
+		F_{Z_n}(t)
+		= \sum_{k=0}^\infty \int_k^{k+t} \lambda_n \e^{-\lambda_n x} \, \mathrm dx
+		= \sum_{k=0}^\infty (\e^{-\lambda_n k} -\e^{-\lambda_n (k+t)})
+		= (1-\e^{-\lambda_n t}) \sum_{k=0}^\infty \e^{-\lambda_n k}\,.
+		\]
+		On reconnaît une série géométrique de paramètre $\e^{-\lambda_n}$. Ainsi,
+		\[
+		F_{Z_n}(t)
+		= \dfrac{1-\e^{-\lambda_n t}}{1-\e^{-\lambda_n}}\,.
+		\]
+		}
+	
+		\item En déduire que $Z_n$ converge en loi vers une loi uniforme sur $[0,1]$.
+		
+		\cor{Une \va $Z$ de loi uniforme sur $[0,1]$ a pour fonction de répartition
+		\[
+		F_Z(t) = t \indic_{[0,1]}(t) + \indic_{]1, \infty[}(t)\,, \quad t \in \R\,.
+		\]
+		En reprenant l'expression de $F_{Z_n}$ de la question précédente, on en déduit que pour tout $t \in [0,1]$,
+		\[
+		F_{Z_n}(t)
+		= \dfrac{1-\e^{-\lambda_n t}}{1-\e^{-\lambda_n}}
+		\sim \dfrac{-\lambda_n t}{-\lambda_n}
+		= t\,
+		\]
+		Ainsi, $F_{Z_n}(t) \to F_Z(t)$ pour $t \in [0,1]$ et la convergence est claire pour $t<0$ et $t>1$.
+	
+		On vient donc de montrer que $Z_n \stackrel{\mathcal{L}}{\to} Z$ quand $n \to \infty$, ou encore $Z_n \stackrel{\mathcal{L}}{\to} \mathcal{U}([0,1])$.}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}
+	Soit $(U_n)_{n \geq 1}$ une suite de \vas indépendantes de loi uniforme sur $[0,1]$. On pose $M_n = \max(U_1, \ldots, U_n)$ et $X_n = n(1-M_n)$.
+	\begin{enumerate}
+		\item Déterminer la \fdr de $M_n$, puis celle de $X_n$.
+		
+		\cor{Comme les $U_k$ sont à valeurs dans $[0,1]$, la \va $M_n$ aussi et donc la \fdr de $M_n$ est nulle avant $0$ et vaut $1$ après $1$. Enfin, pour $t \in [0,1]$ on obtient
+		\[
+		\P(M_n \leq t)
+		= \P(U_1 \leq t, \cdots, U_n \leq t)
+		= \P(U_1 \leq t) \cdots \P(U_n \leq t)
+		=t^n\,,
+		\]
+		où on a utilisé l'indépendance des $U_k$ et le fait que les $U_k$ suivent une loi uniforme sur $[0,1]$.
+	
+		La \va $X_n = n(1-M_n)$ est à valeurs dans $[0,n]$ donc sa fonction de répartition est nulle avant $0$ et vaut $1$ après $n$. Pour $t \in [0,n]$, on a
+		\[
+		\P(X_n \leq t)
+		= \P(n(1-M_n) \leq t)
+		= \P( M_n\geq 1-t/n)
+		= 1-\Big( 1 - \dfrac{t}{n} \Big)^n\,.
+		\]
+		Ainsi,
+		\[
+		\P(X_n \leq t) = \Big[1-\Big( 1 - \dfrac{t}{n} \Big)^n\Big] \indic_{[0,n]}(t) + \indic_{]n, \infty[}(t)\,.
+		\] 
+		}
+		\item Étudier la convergence en loi de la suite $(X_n)_{n \geq 1}$.
+		
+		\cor{La \fdr de $X_n$ vérifie pour tout $t \in \R$,
+		\[
+		\P(X_n \leq t)
+		= \Big[1-\Big( 1 - \dfrac{t}{n} \Big)^n\Big] \indic_{[0,n]}(t) + \indic_{]n, \infty[}(t)
+		\to (1 - \e^{-x}) \indic_{[0,\infty[}(t)\,, \quad n \to \infty\,.
+		\]
+		Ceci prouve que $X_n$ converge en loi vers une loi exponentielle de paramètre $1$.}
+	\end{enumerate}
+\end{exo}
+
+\bigskip
+\hrule
+\begin{center}
+	\textbf{Pour aller plus loin}
+\end{center}
+
+
+
+\end{document}
