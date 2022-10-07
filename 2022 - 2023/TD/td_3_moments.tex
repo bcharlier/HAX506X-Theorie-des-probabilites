@@ -1,0 +1,365 @@
+% !TEX encoding = UTF-8 Unicode
+\documentclass[11pt]{article}
+%------------------------------Dimensions
+\setlength{\textheight}{220mm}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{0mm}
+\setlength{\evensidemargin}{0mm}
+\setlength{\topmargin}{5mm}
+\setlength{\headheight}{0mm}
+\setlength{\voffset}{-5mm}
+\setlength{\headsep}{0mm}
+\setlength{\unitlength}{1mm}
+%------------------------------Packages langues et encodage
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+%------------------------------Packages mise en page
+\usepackage{fancyhdr}
+\usepackage{wallpaper}
+\usepackage{comment}
+\usepackage{perpage}
+\usepackage{color}
+\usepackage{pdfpages}
+\pagestyle{empty}
+%------------------------------ Packages mathsf
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage[g]{esvect}
+\usepackage[mathscr]{eucal}
+\usepackage{stmaryrd}
+\usepackage[all]{xy} % diagramme avec fleches, etc.
+\usepackage{amscd} % idem
+\usepackage{enumitem} % enumeration et item
+%------------------------------Packages graphiques/tableaux
+\usepackage{graphicx}
+\usepackage{epsfig} 
+\usepackage{pict2e}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{array,multirow,multicol,makecell}
+%------------------------------Autres packages
+\usepackage{xspace} % gestion des espaces apres les macros
+\usepackage{dsfont}
+%------------------------------
+%------------------------------ EXERCICES
+%------------------------------
+\theoremstyle{definition}
+\newcounter{numeroexo}
+\newcommand{\exo}{\vspace{8mm}\par\noindent\stepcounter{numeroexo}
+	\hspace{-0.15cm}\hbox{\bf{\scshape{Exercice \arabic{numeroexo}} }}}
+%------------------------------
+%------------------------------DEFINITION DES COMMANDES
+%------------------------------
+%------------------------------Ensembles mathematiques
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+%------------------------------Operateurs
+\DeclareMathOperator{\card}{Card}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\e}{e} % exponentielle
+\newcommand{\indic}{\mathds{1}} % fonction indicatrice
+%------------------------------Probabilites
+\renewcommand{\P}{\mathbb{P}} % proba
+\newcommand{\E}{\mathbb{E}} % esperance
+\DeclareMathOperator{\var}{Var} % variance
+\DeclareMathOperator{\cov}{Cov} % covariance
+\DeclareMathOperator{\corr}{corr} % corrélation
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\nor}{\mathcal{N}}
+%------------------------------Raccourcis clavier
+% xspace permet de gerer automatiquement les espaces post macros
+\newcommand{\va}{variable aléatoire\xspace} 
+\newcommand{\vas}{variables aléatoires\xspace}
+\newcommand{\evs}{événements\xspace}
+\newcommand{\ev}{événement\xspace}
+\newcommand{\fdr}{fonction de répartition\xspace} 
+%------------------------------Multiversioning
+\usepackage{ifthen}
+\newcommand{\eno}[1]{%
+	\ifthenelse{\equal{\version}{eno}}{#1}{}%
+}
+\newcommand{\cor}[1]{%
+	\ifthenelse{\equal{\version}{cor}}{
+		{\color{blue} #1} 
+	}{}
+}
+%------------------------------
+%------------------------------
+\def\version{cor}
+%\def\version{eno}
+%------------------------------
+%------------------------------
+
+%-------------------------------DEBUT DU DOCUMENT
+\begin{document}
+%-------------------------------En-tete
+\begin{center}
+	\textbf{Université de Montpellier - Faculté des Sciences}\\
+	\vspace{3mm}
+	Année Universitaire 2022-2023\\
+	\vspace{3mm}
+	\large
+	\textbf{HAX506X - Théorie des probabilités}\\
+	\vspace{3mm}
+	\normalsize
+	Nicolas Meyer\\
+	\smallskip
+	\texttt{nicolas.meyer@umontpellier.fr}
+\end{center}
+\smallskip
+\hrule
+\smallskip
+%-------------------------------
+\begin{center}
+	\Large
+	\eno{\textbf{\textsf{TD 3 - Moments d'une variable aléatoire}} \\}
+	\cor{\textbf{\textsf{\textcolor{black}{Solutions du TD 3 - Moment d'une variable aléatoire}}} \\}
+\end{center}
+\eno{
+\bigskip
+Les exercices étoilés sont à préparer à l'avance.}
+
+
+\begin{exo}\eno{($\star$)} Soit $X$ une \va discrète de loi $\P_X = \sum_{k=0}^\infty p_k \delta_{\{x_k\}}$, avec $(x_k)$ une suite de réels et $p_k$ des réels positifs qui somment à $1$.
+	\begin{enumerate}
+		\item Déterminer, sous réserve d'existence, la valeur de $\E[X^p]$ pour tout entier $p$.
+		
+		\cor{Le calcul des moments se fait via la formule de transfert :
+		\[
+		\E[X^p]
+		= \int_\Omega X(\omega)^p \, \mathrm d\P(\omega)
+		= \int_\R x^p \, \mathrm d\P_X(x)
+		= \int_\R x^p \sum_{k=0}^\infty p_k\, \mathrm d \delta_{\{x_k\}}
+		= \sum_{k=0}^\infty p_k x_k^p\,.
+		\]
+		Rappelons au passage que $\E[X^p]$ est bien définie si $\E[|X|^p] < \infty$ ce qui signifie ici que
+		\[
+		\sum_{k=0}^\infty p_k |x_k|^p < \infty\,.
+		\]}
+		\item En déduire les valeurs de $\E[X]$ pour $X$ suivant respectivement une loi de Bernoulli, binomiale, et de Poisson.
+		
+		\cor{Si $X$ suit une loi de Bernoulli, c'est-à-dire $\P_X = (1-p) \delta_{\{0\}} + p \delta_{\{1\}}$, la formule précédente donne $\E[X] = p$.
+			
+		Si $X$ suit une loi binomiale, alors $\P_X = \sum_{k=0}^n \binom{n}{k} p^k (1-p)^{n-k} \delta_{\{k\}}$. On obtient alors
+		\begin{align*}
+		\E[X]
+		&= \sum_{k=0}^n \binom{n}{k} p^k (1-p)^{n-k} k\\
+		&= \sum_{k=1}^n \dfrac{n!}{(n-k)! (k-1)!} p^k (1-p)^{n-k}\\
+		&= np \sum_{k=1}^n \dfrac{(n-1)!}{((n-1)-(k-1))! (k-1)!}  p^{k-1} (1-p)^{n-k}\,.
+		\end{align*}
+		Le changement de variable $j = k-1$ et la formule de binôme de Newton donnent alors
+		\[
+		\sum_{j=0}^{n-1} \dfrac{(n-1)!}{((n-1)-j)! j!}  p^j (1-p)^{n-1-j}
+		= (p + (1-p))^{n-1}
+		= 1\,.
+		\]
+		Ainsi, $\E[X] = np$.
+		
+		Enfin, si $X$ suit une loi de Poisson de paramètre $\lambda$, alors $\P_X = \sum_{k=0}^\infty \e^{-\lambda} \frac{\lambda^k}{k!}$, et donc
+		\[
+		\E[X]
+		= \sum_{k=0}^\infty k \e^{-\lambda} \dfrac{\lambda^k}{k!}
+		= \e^{-\lambda} \sum_{k=1}^\infty k \dfrac{\lambda^k}{k!}
+		= \e^{-\lambda} \lambda \sum_{k=1}^\infty \dfrac{\lambda^{k-1}}{(k-1)!}
+		= \e^{-\lambda} \lambda \sum_{j=0}^\infty \dfrac{\lambda^j}{j!}
+		= \lambda\,.
+		\]
+		}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}\eno{($\star$)}
+	\begin{enumerate}
+		\item Calculer les moments à tout ordre d'une \va de loi exponentielle de paramètre $\lambda > 0$. On pourra commencer par le cas $\lambda = 1$.
+		
+		\cor{On effectue dans un premier temps le calcul pour $\lambda =1$: soit $X \sim \mathcal{E}(1)$ donc de densité $\e^{-x} \indic_{[0,\infty[}(x)$. On remarque tout d'abord que les moments de $X$ existent à tout ordre puisque
+		$x^k \e^{-x}$ est intégrable en $+\infty$ pour tout entier $k$.
+		
+		Commençons par calculer l'espérance de $X$. Une intégration par parties donne
+		\[
+		\E[X]
+		= \int_0^\infty x \e^{- x} \, \mathrm dx
+		= \Big[ -x \e^{- x}\Big]_0^\infty - \int_0^\infty - \e^{- x} \, \mathrm dx
+		= 0 + \Big[ -\e^{- x}\Big]_0^\infty
+		=1\,.
+		\]
+		Par suite, pour $k \geq 1$, on obtient
+		\[ 
+		\E[X^k]
+		= \int_0^\infty x^k \e^{- x} \, \mathrm dx
+		= \Big[ -x^k \e^{- x}\Big]_0^\infty - \int_0^\infty - k x^{k-1}\e^{- x} \, \mathrm dx
+		= p \E[X^{k-1}]\,.
+		\]
+		En combinant ces deux relations on en déduit que $\E[X^k] = k!$. On peut aussi montrer ce résultat par récurrence sur $k$.
+	
+		Dans le cas général, pour $Y \sim \mathcal{E}(\lambda)$, le changement de variable $t = \lambda y$ donne
+		\[
+		\E[Y^k]
+		= \int_0^\infty y^k \lambda \e^{- \lambda y} \, \mathrm dy
+		= \int_0^\infty \Big(\dfrac{t}{\lambda}\Big)^k  \e^{- t} \, \mathrm dt
+		= \dfrac{1}{\lambda^k} \E[X^k]
+		= \dfrac{k!}{\lambda^k}\,.
+		\] }
+		\item Soit $X$ une \va réelle positive. À l'aide du théorème de Fubini, montrer que pour tout entier $k$,
+		\[
+		\E[X^k] = k \int_0^\infty t^{k-1} \P(X >t) \, \mathrm d t\,.
+		\]
+		
+		\cor{On part de l'égalité de gauche qui peut se réécrire
+		\[
+		k \int_0^\infty t^{k-1} \P(X >t)\, \mathrm d t
+		= k \int_0^\infty t^{k-1} \E[\indic_{\{X >t\}}]\, \mathrm d t
+		= k \int_0^\infty \int_\Omega t^{k-1} \indic_{\{X >t\}} \, \mathrm d \omega \, \mathrm d t\,.
+		\]
+		Le théorème de Fubini appliquée à la fonction positive $(t, \omega) \mapsto k t^{k-1} \indic_{\{X >t\}}$ donne alors
+		\begin{align*}
+		k \int_0^\infty t^{k-1} \P(X >t)\, \mathrm d t
+		&= \int_\Omega \int_0^\infty  k t^{k-1} \indic_{\{X >t\}} \, \mathrm d t \, \mathrm d \omega\\
+		&= \int_\Omega \int_0^{X(\omega)}  k t^{k-1}\, \mathrm d t \, \mathrm d \omega\\
+		&= \int_\Omega \big[ t^k \big]_0^{X(\omega)} \, \mathrm d \omega\\
+		&= \int_\Omega X(\omega)^k \, \mathrm d \omega\\
+		&= \E[X^k]\,,
+		\end{align*}
+		d'où le résultat.}
+		\item En déduire la relation $\Gamma(k) = (k-1)!$ pour tout entier $k \geq 1$, où $\Gamma$ désigne la fonction Gamma d'Euler :
+		\[
+		\Gamma(x) = \int_0^\infty t^{x-1} \e^{-t}\, \mathrm d t\,, \quad x > 0\,.
+		\]
+		
+		\cor{Remarquons tout d'abord que la fonction Gamma d'Euler est bien définie. En effet, on a $t^{x-1} \e^{-t} = o(t^2)$ quand $t \to \infty$ et $t^{x-1} \e^{-t} \sim t^{x-1}$ quand $t \to 0$ avec $x-1 > -1$.
+			
+		En appliquant la relation de la question 2. à une \va positive $X$ de loi exponentielle de paramètre $1$ on obtient, pour tout entier $k \geq 1$,
+		\[
+		k! = k \int_0^\infty t^{k-1} \P(X >t) \, \mathrm d t\,.
+		\]
+		Il reste à calculer la probabilité $\P(X >t)$ :
+		\[
+		\P(X >t) = \int_t^\infty \e^{-x} \, \mathrm dx = \big[ -\e^{-x} \big]_t^\infty = \e^{-t}\,.
+		\]
+		L'intégrale précédente correspond donc, à un facteur $k$ près, à la fonction Gamma d'Euler évaluée en $k$. On en déduit que
+		\[
+		\Gamma(k) = \int_0^\infty t^{k-1} \e^{-t} \, \mathrm d t = (k-1)!\,, \quad k \geq 1\,.
+		\]
+		}
+	\end{enumerate}
+	
+\end{exo}
+
+
+\begin{exo}
+	On jette un dé $360$ fois et on note $S$ la \va donnant le nombre de fois où le chiffre $6$ apparaît.
+	\begin{enumerate}
+		\item Donner la loi de S, son espérance et sa variance.
+		
+		\cor{Pour $k=1, \ldots, 360$, on considère la \va $X_k$ qui vaut $1$ si on obtient un $6$ au $k$-ème lancer et $0$ sinon. Les $X_k$ sont indépendantes et suivent une loi de Bernoulli de paramètre $p=1/6$. Ainsi, $\E[X_k] = p$ et $\var(X_k) = p(1-p)$. La \va $S$ correspond alors à la somme des $X_k$ et suit donc une loi binomiale de paramètre $n=360$ et $p=1/6$. Par linéarité de l'espérance, $\E[S] = 360 \times 1/6 = 60$ et par linéarité de la variance, les $X_k$ étant indépendants, $\var(S) = 360 \times 1/6  \times 5/6 = 50$.}
+		\item On souhaite contrôler la probabilité que $S$ soit strictement compris entre $48$ et $72$. Exprimer cette probabilité sous forme d’une somme, puis la minorer à l’aide de l’inégalité de Bienaymé-Tchebychev.
+		
+	\cor{La probabilité à contrôler s'écrit
+		\[
+		\P(48 < S < 72)
+		= \sum_{k=49}^{71} \P(S = k)
+		= \sum_{k=49}^{71} \dbinom{360}{k} \bigg(\dfrac{1}{6}\bigg)^k \bigg(\dfrac{5}{6}\bigg)^{n-k}\,.
+		\]
+		Le calcul direct de cette quantité étant un peu fastidieux, on va la minorer avec l'inégalité de Bienaymé-Tchebychev :
+		\[
+		\P(48 < S < 72)
+		= \P(-12 < S - \E[S] < 12)
+		= 1 -  \P(|S - \E[S]| \geq 12)
+		\geq 1 - \dfrac{\var(X)}{12^2}\,.
+		\]
+		On obtient alors
+		\[
+		\P(48 < S < 72) \geq 0.65\,.
+		\]
+		Il y a au moins $65$\% de chances que le nombre de $6$ obtenus lors des $120$ lancers soit strictement compris entre $48$ et $72$. Cette borne est en fait très pessimiste : un calcul sur machine donne que la probabilité recherchée vaut approximativement $0.897$.
+	}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}
+	Soit $X$ une \va de loi $\mathcal{N}(\mu, \sigma^2)$. Comparer les probabilités $\P(|X-\mu| \geq c \sigma)$ données dans la table avec les majorations obtenues par l'inégalité de Bienaymé-Tchebychev pour
+	\[
+	c = 0.5\,, \quad c = 1\,, \quad c = 1.5\,, \quad c = 2\,, \quad c = 2.5\,.
+	\]
+	
+	\cor{On pose $U = \frac{X-\mu}{\sigma} \sim \mathcal{N}(0,1)$. La probabilité à majorer s'écrit alors
+	\[
+	\P(|X - \mu| \geq c \sigma)
+	= \P(|U| \geq c)
+	= \P(U \geq c) + \P(U \leq -c)
+	= 2 \P(U \geq c)
+	= 2 (1-\Phi(c))\,,
+	\]
+	où $\Phi$ est la \fdr de la loi normale centrée réduite. Ces quantités s'obtiennent directement par lecture de la table.
+
+	Par ailleurs, l'inégalité de Bienaymé-Tchebychev assure que
+	\[
+	\P(|X - \mu| \geq c \sigma) \leq \dfrac{\sigma^2}{(c \sigma)^2} = \dfrac{1}{c^2}\,.
+	\]
+	
+	On obtient alors
+	\begin{center}
+		\begin{tabular}{c||c|c|c|c|c}
+			$c$ & $0.5$ & $1$ & $1.5$ & $2$ & $2.5$\\
+			\hline
+			$2 (1-\Phi(c))$ & $0.6170$ & $0.3174$ & $0.1336$ & $0.0456$ & $0.0124$\\
+			\hline
+			$1/c^2$ & $4$ & $1$ & $0.444$ & $0.25$ & $0.16$\\
+		\end{tabular}
+	\end{center}
+
+	On remarque que pour des petites valeurs de $c$ l'inégalité Bienaymé-Tchebychev est inutile : elle majore des probabilités par des quantités plus grandes que $1$ ! Pour des valeurs plus grandes de $c$, l'inégalité est plus intéressante mais elle reste grossière.}
+\end{exo}
+
+
+%\begin{exo}
+%	On appelle loi de Cauchy la loi définie sur $\R$ par la densité $f(x) = \frac{1}{\pi(1+x^2)}$.
+%	\begin{enumerate}
+%		\item Montrer que $f$ est bien une densité.
+%		
+%		\cor{La fonction $f$ est mesurable (car continue) positive et vérifie
+%			\[
+%			\int_\R f(x) \, \mathrm dx
+%			= \int_\R \dfrac{1}{\pi(1+x^2)} \, \mathrm dx
+%			= \Big[ \dfrac{\arctan(x)}{\pi} \Big]_{-\infty}^\infty
+%			= \dfrac{\pi/2}{\pi} - \Big(\dfrac{-\pi/2}{\pi}\Big)
+%			=1\,.
+%			\]
+%			Donc $f$ est bien une densité.}
+%		\item On considère une \va $X$ suivant une loi de Cauchy. Cette \va admet-elle une espérance ?
+%		
+%		\cor{Comme $xf(x)$ est équivalent à $1/(\pi x)$ en l'infini cette quantité n'est pas intégrable. Ainsi, $X$ n'admet pas d'espérance et a fortiori aucun moment d'ordre $p \geq 1$.}
+%	\end{enumerate}
+%\end{exo}
+
+\bigskip
+\hrule
+\begin{center}
+	\textbf{Pour aller plus loin}
+\end{center}
+
+Le théorème de Weierstrass dit que toute fonction continue $f : [0,1] \to \R$ est limite uniforme de fonctions polynomiales (et l'énoncé se généralise alors à un segment $[a,b]$ quelconque). On souhaite démontrer ce résultat avec la théorie des probabilités en explicitant une suite de fonctions polynomiales.
+
+Soit donc $f : [0,1] \to \R$ continue. On se fixe $x \in [0,1]$ et on considère une \va $B_n(x)$ de loi binomiale de paramètre $n$ et $x$.
+
+\begin{enumerate}
+	\item Que vaut $\E[f(\frac{S_n}{n})]$ ?
+	\item Soit $\epsilon > 0$. Montrer qu'il existe $\delta > 0$ tel que
+	\[
+	\Big| \E\Big[f\Big(\dfrac{S_n}{n}\Big)\Big] - f(x) \Big|
+	\leq 2 \|f\|_\infty \P\Big(\Big| \dfrac{S_n}{n} - x \Big| \geq \eta\Big) + \epsilon
+	\]
+	\item Conclure grâce à l'inégalité de Bienaymé-Tchebychev.
+\end{enumerate}
+
+\includepdf{../../table_loi_normale.pdf}
+
+
+\end{document}
