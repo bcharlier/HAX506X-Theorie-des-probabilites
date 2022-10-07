@@ -1,0 +1,382 @@
+% !TEX encoding = UTF-8 Unicode
+\documentclass[11pt]{article}
+%------------------------------Dimensions
+\setlength{\textheight}{220mm}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{0mm}
+\setlength{\evensidemargin}{0mm}
+\setlength{\topmargin}{5mm}
+\setlength{\headheight}{0mm}
+\setlength{\voffset}{-5mm}
+\setlength{\headsep}{0mm}
+\setlength{\unitlength}{1mm}
+%------------------------------Packages langues et encodage
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+%------------------------------Packages mise en page
+\usepackage{fancyhdr}
+\usepackage{wallpaper}
+\usepackage{comment}
+\usepackage{perpage}
+\usepackage{color}
+\pagestyle{empty}
+%------------------------------ Packages mathsf
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage[g]{esvect}
+\usepackage[mathscr]{eucal}
+\usepackage{stmaryrd}
+\usepackage[all]{xy} % diagramme avec fleches, etc.
+\usepackage{amscd} % idem
+\usepackage{enumitem} % enumeration et item
+%------------------------------Packages graphiques/tableaux
+\usepackage{graphicx}
+\usepackage{epsfig} 
+\usepackage{pict2e}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{array,multirow,multicol,makecell}
+%------------------------------Autres packages
+\usepackage{xspace} % gestion des espaces apres les macros
+\usepackage{dsfont}
+%------------------------------
+%------------------------------ EXERCICES
+%------------------------------
+\theoremstyle{definition}
+\newcounter{numeroexo}
+\newcommand{\exo}{\vspace{8mm}\par\noindent\stepcounter{numeroexo}
+\hspace{-0.15cm}\hbox{\bf{\scshape{Exercice \arabic{numeroexo}} }}}
+%------------------------------
+%------------------------------DEFINITION DES COMMANDES
+%------------------------------
+%------------------------------Ensembles mathematiques
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+%------------------------------Operateurs
+\DeclareMathOperator{\card}{Card}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\e}{e} % exponentielle
+\newcommand{\indic}{\mathds{1}} % fonction indicatrice
+%------------------------------Probabilites
+\renewcommand{\P}{\mathbb{P}} % proba
+\newcommand{\E}{\mathbb{E}} % esperance
+\DeclareMathOperator{\var}{Var} % variance
+\DeclareMathOperator{\cov}{Cov} % covariance
+\DeclareMathOperator{\corr}{corr} % corrélation
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\nor}{\mathcal{N}}
+%------------------------------Raccourcis clavier
+% xspace permet de gerer automatiquement les espaces post macros
+\newcommand{\va}{variable aléatoire\xspace} 
+\newcommand{\vas}{variables aléatoires\xspace}
+\newcommand{\evs}{événements\xspace}
+\newcommand{\ev}{événement\xspace}
+\newcommand{\fdr}{fonction de répartition\xspace} 
+%------------------------------Multiversioning
+\usepackage{ifthen}
+\newcommand{\eno}[1]{%
+	\ifthenelse{\equal{\version}{eno}}{#1}{}%
+}
+\newcommand{\cor}[1]{%
+	\ifthenelse{\equal{\version}{cor}}{
+		{\color{blue} #1} 
+	}{}
+}
+%------------------------------
+%------------------------------
+\def\version{cor}
+%\def\version{eno}
+%------------------------------
+%------------------------------
+
+%-------------------------------DEBUT DU DOCUMENT
+\begin{document}
+%-------------------------------En-tete
+\begin{center}
+	\textbf{Université de Montpellier - Faculté des Sciences}\\
+	\vspace{3mm}
+	Année Universitaire 2022-2023\\
+	\vspace{3mm}
+	\large
+	\textbf{HAX506X - Théorie des probabilités}\\
+	\vspace{3mm}
+	\normalsize
+	Nicolas Meyer\\
+	\smallskip
+	\texttt{nicolas.meyer@umontpellier.fr}
+\end{center}
+\smallskip
+\hrule
+\smallskip
+%-------------------------------
+\begin{center}
+	\Large
+	\eno{\textbf{\textsf{TD 1 - Espaces probabilisés}} \\}
+	\cor{\textbf{\textsf{\textcolor{black}{Solutions du TD 1 - Espaces probabilisés}}} \\}
+\end{center}
+\eno{
+\bigskip
+Les exercices étoilés sont à préparer à l'avance.}
+
+\begin{exo}\eno{($\star$)}
+	\begin{enumerate}
+		\item Soit $\Omega$ un ensemble muni d'une tribu $\mathcal{F}$ et $x \in \Omega$. Montrer que $\delta_x : A \mapsto \delta_x(A) = \indic_{A}(x)$ définit une probabilité sur $(\Omega, \mathcal{F})$.
+		
+		\cor{Vérifions tout d'abord que $\delta_x$ est bien une mesure. Tout d'abord, $\delta_x(\emptyset) = \indic_{\emptyset}(x) = 0$. De plus, si $(A_n)_{n \in \N}$ est une suite d'éléments deux à deux disjoints de $\mathcal{F}$, alors
+			\[
+			\delta_x \Big(\bigcup_{n=0}^\infty A_n\Big)
+			= \indic_{\cup_{n=0}^\infty A_n}(x)
+			= \sum_{n=0}^\infty \indic_{A_n}(x)
+			= \sum_{n=0}^\infty \delta_x(A_n)\,,
+			\]
+			où on a utilisé l'égalité $\indic_{A \cup B} = \indic_{A} + \indic_{B}$, valable pour deux ensembles $A$ et $B$ disjoints. Ainsi, $\delta_x$ est une mesure et comme $\delta_x(\Omega) = \indic_{\Omega}(x) = 1$, c'est bien une mesure de probabilité.
+		}
+		
+		\item Soit $(\P_n)_{n \geq 1}$ une suite de mesures de probabilité sur un espace mesurable $(\Omega, \mathcal{F})$ et $(a_n)_{n \geq 1}$ une suite de réels dans $[0,1]$ tel que $\sum_{n=1}^\infty a_n = 1$. Montrer que $\sum_{n=1}^\infty a_n \P_n$ est une probabilité sur $(\Omega, \mathcal{F})$.
+		
+		\cor{On sait d'après le cours d'intégration qu'une combinaison linéaire de mesures avec des scalaires positifs est encore une mesure. Il reste donc à vérifier que la masse totale de $\sum_{n=1}^\infty a_n \P_n$ vaut $1$, ce qui résulté de l'égalité
+		\[
+		\sum_{n=1}^\infty a_n \P_n(\Omega) = \sum_{n=1}^\infty a_n = 1\,.
+		\]
+		En particulier, la combinaison convexe de deux probabilités est une probabilité.}
+		
+		\item Soit $I$ un intervalle de $\R$ de mesure de Lebesgue $\lambda(I)$ finie et strictement positive. Montrer que $\P : A \mapsto \frac{\lambda(A)}{\lambda(I)}$ définit une probabilité sur $(I, \mathcal{B}(I))$.
+		
+		\cor{On sait que la mesure de Lebesgue sur $I$ est une mesure. En la multipliant par $\frac{1}{\lambda(I)} > 0$ on obtient encore une mesure. Enfin, la masse totale de $\P$ vaut
+			\[
+			\P(I) = \dfrac{\lambda(I)}{\lambda(I)} = 1\,,
+			\]
+			donc $\P$ est bien une mesure de probabilité.}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}\eno{($\star$)}
+	On considère la mesure $\P$ sur $(\R, \mathcal{B}(\R))$ définie par
+	\[
+	\P = \dfrac{1}{3} \delta_{\{0\}} - \dfrac{4}{3} x \indic_{]-2,0[}(x) \lambda\,,
+	\]
+	où $\lambda$ désigne la mesure de Lebesgue sur $\R$.
+	
+	\begin{enumerate}
+		\item Montrer que $\P$ est une probabilité sur $\R$.
+		
+		\cor{La mesure $\P$ s'écrit $\P = \alpha \P_1 + (1-\alpha) \P_2$ avec
+		\[
+		\alpha = \dfrac{1}{3}\,, \quad
+		\P_1 = \delta_{\{0\}}\,, \quad
+		\P_2 = -2 x \indic_{]-2,0[}(x) \lambda\,.
+		\]
+		La masse de Dirac $\P_1$ est une probabilité. Concernant $\P_2$, la fonction $f : x \mapsto -\frac{x}{2} \indic_{]-2,0[}(x)$ est une fonction mesurable positive d'intégrale
+		\[
+		\int_{\R} f(x) \, \mathrm dx
+		= \int_{-2}^0 -\dfrac{x}{2} \, \mathrm dx
+		= \Big[ -\dfrac{x^2}{4} \Big]_{-2}^0
+		= 1\,.
+		\]
+		donc une densité. Ainsi, $\P_2$ est une mesure absolument continue par rapport à la mesure de Lebesgue de densité $f$. La question 2. de l'exercice précédent assure alors que $\P$ est une mesure de probabilité.
+		}
+		
+		\item Calculer $\P([a,b])$ pour tout $-2 \leq a < b \leq 0$.
+		
+		\cor{Calculons séparément l'image du segment $[a,b]$ par les deux mesures qui composent $\P$. D'une part,
+			\[
+			\P_1([a,b]) = \delta_{\{0\}}[a,b] = \indic_{\{0\}}(b)\,.
+			\]
+			D'autre part,
+			\[
+			\P_2([a,b])
+			= \int_{\R} \indic_{[a,b]}(x) f(x) \mathrm d x
+			= \int_a^b \dfrac{-x}{2} \mathrm d x
+			= \dfrac{a^2}{4} - \dfrac{b^2}{4}\,.
+			\]
+		Ainsi,
+		\[
+		\P([a,b]) = \dfrac{1}{3} \indic_{\{0\}}(b) + \dfrac{a^2-b^2}{3}\,.
+		\]
+		Notons que $a^2-b^2 > 0$ car $a < b \leq 0$.}
+		
+		\item Déterminer $\int_{\R} h(x) \, \mathrm d \P(x)$ pour toute fonction $h : \R \to \R$ mesurable positive.
+		
+		\cor{Si $h : \R \to \R$ est une fonction mesurable positive, alors
+		\[
+		\int_{\R} h(x) \, \mathrm d \P(x)
+		= \dfrac{1}{3} \int_{\R} h(x) \, \mathrm d \delta_{\{0\}}(x) + \dfrac{2}{3} \int_{\R} h(x) f(x) \, \mathrm d x
+		= \dfrac{1}{3} h(0) + \dfrac{2}{3} \int_{-2}^0 -h(x) \frac{x}{2} \, \mathrm d x\,.
+		\]}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}\eno{($\star$)}
+	Au bridge, un joueur reçoit 13 cartes tirées au hasard dans un jeu de 52 cartes. 
+	\begin{enumerate}
+		\item Décrire l'espace probabilisé associé à cette expérience aléatoire.
+		
+		\cor{On considère l'univers $\Omega$ qui correspond au choix de 13 cartes parmi 52 ; son cardinal est $\binom{52}{13}$. On munit cet univers fini de la tribu pleine et de la probabilité uniforme.}
+		
+		\item Quelle est la probabilité qu'un joueur reçoive
+		\begin{enumerate}
+			\item un as exactement ?
+			
+			\cor{
+			\[
+			\P(\text{exactement un as}) = \frac{4 \times \binom{48}{12}}{\binom{52}{13}} \approx 0.4\,,
+			\]}
+			\item au moins un as ?
+			
+			\cor{
+			\[
+			\P(\text{au moins un as}) = 1 - \P(\text{pas d'as}) = 1 - \frac{\binom{48}{13}}{\binom{52}{13}} \approx 0.70\,,
+			\]}
+			\item une carte de chaque valeur ?
+			
+			\cor{Choisir une carte de chaque valeur signifie choisir un 2 parmi les 4 possibles (4 choix), puis un 3 parmi les 4 possibles (4 choix), etc. Ainsi,}
+			
+			\cor{
+			\[
+			\P(\text{une carte de chaque valeur}) = \frac{4 \times 4 \times \cdots \times 4}{\binom{52}{13}} = \frac{4^{13}}{\binom{52}{13}} \approx 10^{-4}\,.
+			\]}
+		\end{enumerate}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}
+	On tire au hasard un entier strictement positif suivant la probabilité $\P$ définie par $p_n = \P(\{n\}) = 1/2^n$, $n \geq 1$.
+	\begin{enumerate}
+		\item Montrer que cela définit bien une probabilité sur $\N^*$.
+		
+		\cor{La probabilité $\P$ est définie sur les singletons $\{n\}$, ce qui suffit car alors pour tout $A \subset \N$,
+			\[
+			\P(A) = \sum_{n \in A} p_n\,,
+			\]
+			et la somme est bien dénombrable (ou finie).
+			
+			Il suffit alors de vérifier que les $p_n$ sont des quantités positives, ce qui est le cas, et qu'elles somment à 1, ce qui résulte de l'égalité
+			\[
+			\sum_{n=1}^{+\infty} \dfrac{1}{2^n}
+			= \dfrac{1}{2} \sum_{n=0}^{+\infty} \Big(\dfrac{1}{2}\Big)^n
+			= \dfrac{1}{2} \times \dfrac{1}{1- \frac{1}{2}}
+			= 1\,,
+			\]
+			où on a reconnu la somme d'une série géométrique de raison $1/2$.}
+		\item Pour $k \in \N^*$, on note $A_k$ l'\ev "l'entier tiré est un multiple de $k$". Déterminer la probabilité de $A_k$.
+		
+		\cor{La probabilité de $A_k$ correspond à la somme des $p_j$ où $j$ est un multiple de $k$. Ainsi,
+			\[
+			\P( A_k ) = \sum_{l=1}^{+\infty} p_{lk}
+			= \sum_{l=1}^{+\infty} \dfrac{1}{2^{lk}}
+			= \dfrac{1}{2^k} \sum_{l=0}^{+\infty} \Big(\dfrac{1}{2^k}\Big)^l
+			= \dfrac{1}{2^k} \dfrac{1}{1- \frac{1}{2^k}}
+			= \dfrac{1}{2^k-1}\,.
+			\]
+		}
+		\item On considère deux nombres premiers $p, q \in \N^*$. Déterminer la probabilité $\P(A_p \cap A_q)$. Généraliser au cas où $p$ et $q$ sont quelconques dans $\N^*$.
+		
+		\cor{L'intersection $A_p \cap A_q$ correspond à tous les entiers de $\N^*$ multiples de $p$ et de $q$, donc aux multiples de $pq$ puisque $p$ et $q$ sont premiers entre eux. Ainsi $A_p \cap A_q = A_{pq}$ et on en déduit que 
+			\[
+			\P(A_{pq}) = \dfrac{1}{2^{pq}-1}\,.
+			\]
+		}
+		
+		\cor{Par suite, pour $p$ et $q$ quelconques dans $\N^*$, un entier $n$ est dans $A_p \cap A_q$ si et seulement s'il est multiple de $p$ et de $q$, c'est-à-dire de $m = \text{PPCM}(p,q)$. Ainsi $A_p \cap A_q = A_m$ et on en déduit que
+			\[
+			\P(A_{pq}) = \dfrac{1}{2^{m}-1}\,.
+			\]
+		}
+	\end{enumerate}
+\end{exo}
+
+
+%\begin{exo}
+%	On lance une infinité de fois une pièce équilibrée.
+%	\begin{enumerate}
+%		\item Donner l'espace probabilisé associé à cette expérience aléatoire.
+%		\item Montrer que l'\ev "obtenir au moins un Pile" est presque sûr. 
+%	\end{enumerate}
+%\end{exo}
+
+
+\begin{exo}
+	Soit $(\Omega, {\cal F}, \P)$ un espace probabilisé.
+	\begin{enumerate}
+		\item Soit $A$ et $B$ deux \evs.
+		\begin{enumerate}
+			\item Montrer que
+			\[
+			\P(A) + \P(B) - 1 \leq \P(A\cap B) \leq \min(\P(A), \P(B))\,.
+			\]
+			
+			\cor{On part de la relation $\P(A \cup B) = \P(A) + \P(B) - \P(A \cap B)$. Puisque $\P(A \cup B) \leq 1$, on obtient bien $\P(A) + \P(B) - 1 \leq \P(A\cap B)$.
+				
+				Concernant l'inégalité de droite, il suffit de remarquer que $A\cap B \subset A$, donc par croissance de la probabilité, on en déduit $\P(A\cap B) \leq \P(A)$. Le même raisonnement avec $B$ donne $\P(A\cap B) \leq \P(B)$, d'où le résultat.}
+			\item On considère le lancer d'un dé équilibré. Proposer un exemple d'\evs $A$ et $B$ (d'intersection non vide) pour lequel l'inégalité de gauche est une égalité. Même question pour l'inégalité de droite.
+			
+			\cor{Pour l'inégalité de gauche, il suffit de considérer deux \evs d'union l'univers entier. Par exemple, $A$ : "obtenir 5 ou moins" et $B$ : "obtenir 2 ou plus". Dans ce cas, $\P(A) = \P(B) = 5/6$ et $\P(A\cap B) = 4/6$, ce qui donne bien
+				\[
+				\P(A) + \P(B) - 1 = \dfrac{5}{6} + \dfrac{5}{6}  - 1 = \dfrac{4}{6} = \P(A\cap B)\,.
+				\]
+				Concernant l'autre inégalité, il suffit de considérer $A \subset B$. Prenons par exemple $A$ : "obtenir un 2" et $B$: "obtenir un chiffre pair". Dans ce cas,
+				\[
+				\P(A \cap B) = \P(A) = \dfrac{1}{6} = \min(\P(A), \P(B))\,.
+				\]
+			}
+		\end{enumerate}
+		\item Montrer que si $A_1, \ldots, A_n$ sont $n$ \evs, alors
+		\[
+		\P(A_1) + \cdots + \P(A_n) - (n-1) \leq \P(A_1 \cap \cdots \cap A_n) \leq \min_{i= 1, \ldots, n} \P(A_i)\,.
+		\]
+		
+		\cor{Comme il est plus aisé d'obtenir des inégalités avec des unions, on considère l'\ev complémentaire
+			\[
+			\overline{A_1 \cap \cdots \cap A_n} = \bar A_1 \cup \cdots \cup \bar A_n\,.
+			\]
+			La sous-$\sigma$-additivité donne alors
+			\begin{align*}
+			\P(\bar A_1 \cup \cdots \cup \bar A_n)
+			&\leq \P(\bar A_1) + \cdots +\P(\bar A_n)\\
+			&= (1 - \P(A_1)) + \cdots + (1 - \P(A_n))
+			= n - (\P(A_1) + \cdots + \P(A_n))\,.
+			\end{align*}
+			Ceci permet d'en déduire la première inégalité de l'énoncé :
+			\[
+			\P(A_1 \cap \cdots \cap A_n)
+			= 1 - \P(\overline{A_1 \cap \cdots \cap A_n})
+			\geq  1 - n + \P(A_1) + \cdots + \P(A_n)\,.
+			\]
+			
+			Concernant l'inégalité de droite, il suffit de remarquer que pour tout $i = 1, \ldots, n$, on a l'inclusion $A_1 \cap \cdots \cap A_n \subset A_i$, ce qui donne, par croissance de la probabilité :
+			\[
+			\P(A_1 \cap \cdots \cap A_n) \leq \P(A_i)\,.
+			\]
+			Ceci étant vrai pour tout $i$, on en déduit l'inégalité voulue :
+			\[
+			\P(A_1 \cap \cdots \cap A_n) \leq \min_{i= 1, \ldots, n} \P(A_i)\,.
+			\]
+			Notons qu'on aurait également pu montrer le résultat par récurrence sur $n$.
+		}
+	\end{enumerate}	
+\end{exo}
+
+\bigskip
+\hrule
+\begin{center}
+	\textbf{Pour aller plus loin}
+\end{center}
+
+Soit $(\Omega, \mathcal{F})$ un espace mesurable. Pour $x \in \Omega$ on définit l'atome de $x$ par
+\[
+A_x = \bigcap_{A \in \mathcal{F}\, : \,x \in A} A\,.
+\]
+\begin{enumerate}
+	\item Montrer que les $A_x$ sont soit égaux soit disjoints.
+	\item Supposons que $\mathcal{F}$ est au plus dénombrable. Montrer que $\mathcal{F}$ contient ses atomes puis que chaque élément de $\mathcal{F}$ est une réunion au plus dénombrable d’atomes. En déduire que $\mathcal{F}$ n'est pas infini dénombrable.
+\end{enumerate}
+
+\end{document}
