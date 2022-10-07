@@ -1,0 +1,306 @@
+% !TEX encoding = UTF-8 Unicode
+\documentclass[11pt]{article}
+%------------------------------Dimensions
+\setlength{\textheight}{220mm}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{0mm}
+\setlength{\evensidemargin}{0mm}
+\setlength{\topmargin}{5mm}
+\setlength{\headheight}{0mm}
+\setlength{\voffset}{-5mm}
+\setlength{\headsep}{0mm}
+\setlength{\unitlength}{1mm}
+%------------------------------Packages langues et encodage
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+%------------------------------Packages mise en page
+\usepackage{fancyhdr}
+\usepackage{wallpaper}
+\usepackage{comment}
+\usepackage{perpage}
+\usepackage{color}
+\pagestyle{empty}
+%------------------------------ Packages mathsf
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage[g]{esvect}
+\usepackage[mathscr]{eucal}
+\usepackage{stmaryrd}
+\usepackage[all]{xy} % diagramme avec fleches, etc.
+\usepackage{amscd} % idem
+\usepackage{enumitem} % enumeration et item
+%------------------------------Packages graphiques/tableaux
+\usepackage{graphicx}
+\usepackage{epsfig} 
+\usepackage{pict2e}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{array,multirow,multicol,makecell}
+%------------------------------Autres packages
+\usepackage{xspace} % gestion des espaces apres les macros
+\usepackage{dsfont}
+%------------------------------
+%------------------------------ EXERCICES
+%------------------------------
+\theoremstyle{definition}
+\newcounter{numeroexo}
+\newcommand{\exo}{\vspace{8mm}\par\noindent\stepcounter{numeroexo}
+	\hspace{-0.15cm}\hbox{\bf{\scshape{Exercice \arabic{numeroexo}} }}}
+%------------------------------
+%------------------------------DEFINITION DES COMMANDES
+%------------------------------
+%------------------------------Ensembles mathematiques
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+%------------------------------Operateurs
+\DeclareMathOperator{\card}{Card}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\e}{e} % exponentielle
+\newcommand{\indic}{\mathds{1}} % fonction indicatrice
+%------------------------------Probabilites
+\renewcommand{\P}{\mathbb{P}} % proba
+\newcommand{\E}{\mathbb{E}} % esperance
+\DeclareMathOperator{\var}{Var} % variance
+\DeclareMathOperator{\cov}{Cov} % covariance
+\DeclareMathOperator{\corr}{corr} % corrélation
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\nor}{\mathcal{N}}
+%------------------------------Raccourcis clavier
+% xspace permet de gerer automatiquement les espaces post macros
+\newcommand{\va}{variable aléatoire\xspace} 
+\newcommand{\vas}{variables aléatoires\xspace}
+\newcommand{\evs}{événements\xspace}
+\newcommand{\ev}{événement\xspace}
+\newcommand{\fdr}{fonction de répartition\xspace} 
+%------------------------------Multiversioning
+\usepackage{ifthen}
+\newcommand{\eno}[1]{%
+	\ifthenelse{\equal{\version}{eno}}{#1}{}%
+}
+\newcommand{\cor}[1]{%
+	\ifthenelse{\equal{\version}{cor}}{
+		{\color{blue} #1} 
+	}{}
+}
+%------------------------------
+%------------------------------
+\def\version{cor}
+%\def\version{eno}
+%------------------------------
+%------------------------------
+
+%-------------------------------DEBUT DU DOCUMENT
+\begin{document}
+%-------------------------------En-tete
+\begin{center}
+	\textbf{Université de Montpellier - Faculté des Sciences}\\
+	\vspace{3mm}
+	Année Universitaire 2022-2023\\
+	\vspace{3mm}
+	\large
+	\textbf{HAX506X - Théorie des probabilités}\\
+	\vspace{3mm}
+	\normalsize
+	Nicolas Meyer\\
+	\smallskip
+	\texttt{nicolas.meyer@umontpellier.fr}
+\end{center}
+\smallskip
+\hrule
+\smallskip
+%-------------------------------
+\begin{center}
+	\Large
+	\eno{\textbf{\textsf{TD 2 - Variables aléatoires}} \\}
+	\cor{\textbf{\textsf{\textcolor{black}{Solutions du TD 2 - Variables aléatoires}}} \\}
+\end{center}
+\eno{
+\bigskip
+Les exercices étoilés sont à préparer à l'avance.}
+	
+
+\begin{exo}\eno{($\star$)}
+	On tire deux fois avec remise dans une urne contenant trois boules numérotées $1, 2, 3$. On désigne par $X$ la somme des résultats obtenus. Montrer que $X$ est une \va discrète entre un espace probabilisé et un espace mesurable à déterminer. Donner la loi de $X$.
+	
+	\cor{On considère l'univers fini $\Omega = \{1,2,3\}^2$ de cardinal $9$ muni de la tribu pleine $\mathcal{F} = \mathcal{P}(\Omega)$ et de la probabilité uniforme $\P$, chaque tirage étant équiprobable. On définit également l'ensemble $\Omega' = \{2,3,4,5,6\}$ que l'on munit de la tribu pleine $\mathcal{F}' = \mathcal{P}(\Omega')$ et on considère l'application $X : \Omega \to \Omega'$ définie par
+	\[
+	X(\omega_1, \omega_2) = \omega_1 +\omega_2\,.
+	\]
+	Alors pour tout $\omega' \in \Omega'$,
+	\[
+	\{X = \omega'\} = \{ (\omega_1, \omega_2) \in \Omega : \omega_1 + \omega_2 = \omega'\} \in \mathcal{F}\,,
+	\]
+	donc $X$ est une \va. (En fait, si on choisit la tribu pleine sur l'espace de départ alors tous les \evs $\{X = \omega'\} $ sont dans $\mathcal{F}$, donc $X$ est nécessairement mesurable.) Comme $X$ prend ses valeurs dans l'univers fini $\Omega'$, c'est une \va discrète.
+	
+	Sa loi de $X$ est entièrement caractérisée par les quantités
+	\[
+	\P_X(\{\omega'\}) = \P(X = \omega') = \P(\{ (\omega_1, \omega_2) \in \Omega : X(\omega_1, \omega_2) = \omega'\})\,,
+	\]
+	pour tout $\omega' \in \Omega'$. On trouve alors
+	\begin{align*}
+	&\P(X=2) = \P(\{(1,1)\}) = \dfrac{1}{9}\,,\\
+	&\P(X=3) = \P(\{(2,1), (1,2)\}) = \dfrac{2}{9}\,,\\
+	&\P(X=4) = \P(\{(1,3), (3,1), (2,2)\}) = \dfrac{3}{9}\,,\\
+	&\P(X=5) = \P(\{(2,3), (3,2)\}) = \dfrac{2}{9}\,,\\
+	&\P(X=6) = \P(\{(3,3)\}) = \dfrac{1}{9}\,.
+	\end{align*}
+	}
+\end{exo}
+
+
+\begin{exo}\eno{($\star$)}
+	On suppose que la basketteuse française Marine Johannès a une probabilité $0.8$ de marquer un lancer franc.
+	\begin{enumerate}
+		\item Lors d'un entraînement, elle tente une série de $10$ lancers francs. On désigne par $X$ la \va donnant le nombre de paniers marqués.
+		\begin{enumerate}
+			\item Donner la loi de $X$.
+			
+			\cor{L'expérience consiste à répéter $n=10$ fois une épreuve de Bernoulli dont la probabilité de succès est $p=0.8$. Ainsi, $X$ suit une loi binomiale de paramètres $n=10$ et $p=0.8$. Rappelons que cela signifie que $X$ est une \va discrète à valeurs dans $\{0, \ldots, 10\}$ avec
+			\[
+			p_k = \P(X=k) = \dbinom{10}{k} 0.8^k 0.2^{10-k}\,, \quad k = 0, \ldots, 10\,.
+			\]}
+			\item Déterminer la probabilité que Marine Johannès marque huit paniers ou plus.
+			
+			\cor{La probabilité recherchée est
+			\[
+			\P(X \geq 8) = \P(X \in \{8,9,10\}) = p_8 + p_9 + p_{10} \approx 0.68\,.
+			\]}
+			\item Donner l'espérance et la variance de $X$.
+			
+			\cor{L'espérance d'une loi binomiale est donnée par $\E[X] = np = 8$, tandis que la variance vaut $\var(X) = np(1-p) = 1.6$.}
+			\item Déterminer la fonction de répartition de $X$.
+			
+			\cor{La fonction de répartition de $X$ est donnée par $F_X(x) = \P(X\leq x)$. On en déduit que
+			\[
+			F_X(x)
+			= \P(X \leq x) 
+			= \P(X \leq \lfloor x \rfloor) 
+			= \sum_{k=0}^{\lfloor x \rfloor} \dbinom{10}{k} 0.8^k 0.2^{10-k}\,,
+			\]
+			où la somme est considérée comme nulle si $\lfloor x \rfloor < 0$. On obtient bien une fonction en escalier qui présente des sauts aux points du support de $X$, ici $0, \ldots, 10$, la hauteur du saut au point $k$ valant $p_k$.}
+		\end{enumerate}
+		\item Lors d'un autre entraînement, Marine Johannès décide de tirer jusqu'à ce qu'elle inscrive un panier. On désigne par $Y$ la \va donnant le nombre d'essais nécessaires.
+		\begin{enumerate}
+			\item Donner la loi de $Y$.
+			
+			\cor{L'expérience consiste désormais à répéter une épreuve de Bernoulli de paramètre $p=0.8$ jusqu'au premier succès. Ainsi, $Y$ suit une loi géométrique de paramètre $p=0.8$ : $Y$ prend ses valeurs dans $\N^*$ avec
+			\[
+			q_k = \P(Y=k) = 0.8 \times 0.2^{k-1}\,, \quad k \in \N^*\,.
+			\]}
+			\item Déterminer la probabilité que Marine Johannès ait besoin de strictement plus de 3 essais pour marquer son premier panier.
+			
+			\cor{Cela revient à calculer
+			\[
+			\P(Y > 3)
+			= \P(Y \in \{4, 5, \ldots\})
+			= \sum_{k=4}^\infty q_k
+			= \sum_{k=4}^\infty 0.8 \times 0.2^{k-1}
+			= 0.8 \times 0.2^3 \sum_{k=0}^\infty 0.2^{k}\,.
+			\]
+			On reconnaît une série géométrique de raison $0.2$ et on obtient
+			\[
+			\P(Y > 3) = \dfrac{0.8 \times 0.2^{3}}{1 - 0.2} = 0.2^3 = 0.008\,.
+			\]}
+			\item Donner l'espérance et la variance de $Y$.
+			
+			\cor{L'espérance d'une loi géométrique est donnée par $\E[Y] = 1/p = 1.25$ et sa variance par $(1-p)/p^2 \approx 0.31$.}
+			\item Déterminer la fonction de répartition de $Y$.
+			
+			\cor{La fonction de répartition $F_Y$ de $Y$ est donnée, pour tout $x \in \R$, par
+			\[
+			F_Y(x)
+			= \P(Y\leq x) 
+			= \P(Y\leq \lfloor x \rfloor) 
+			= \sum_{k=1}^{\lfloor x \rfloor} 0.8 \times 0.2^{k-1}
+			= 0.8 \times \dfrac{1-0.2^{\lfloor x \rfloor}}{1-0.2}
+			= 1-0.2^{\lfloor x \rfloor}\,.
+			\]
+			}
+		\end{enumerate}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}
+	On tire deux cartes dans un jeu de 52 cartes. On considère le vecteur $X = (X_1, X_2)$ où $X_1$ donne le nombre de cartes rouges tirées et $X_2$ le nombre de cartes noires.
+	\begin{enumerate}
+		\item Quelles valeurs peut prendre le vecteur $X$ ?
+		
+		\cor{Lors du tirage, on peut obtenir deux cartes rouges, deux cartes noires ou bien une carte rouge et une carte noire. Ainsi, le vecteur $X$ prend les valeurs $(2,0), (0,2), (1,1)$. Sa loi est donc discrète.}
+		
+		\item Déterminer la loi de $X$.
+		
+		\cor{Il suffit de déterminer les probabilités $p_{2,0}$, $p_{0,2}$, $p_{1,1}$ avec
+		\[
+		p_{i,j} = \P(X = (i,j)) = \P(X_1 = i, X_2 = j)\,.
+		\]
+		Il y a $\binom{52}{2} = 1326$ choix de cartes possibles. Obtenir deux cartes rouges revient à choisir deux cartes parmi les 26 cartes rouges, donc
+		\[
+		p_{2,0} = \P(X_1 = 2, X_2 = 0) = \dfrac{\binom{26}{2}}{1326} = \dfrac{25}{102} \approx 0.245\,.
+		\]
+		De même, $p_{0,2} = \P(X_1 = 0, X_2 = 2) = \frac{25}{102} \approx 0.245$.
+		
+		Enfin, pour obtenir une carte rouge et une carte noire, il suffit de choisir une carte parmi les 26 rouges et une carte parmi les 26 noires, soit
+		\[
+		p_{1,1} = \P(X_1 = 1, X_2 = 1) = \dfrac{\binom{26}{1} \binom{26}{1}}{1326} = \dfrac{26}{51} \approx 0.51\,.
+		\]
+		On vérifie que $p_{2,0} + p_{0,2} + p_{1,1} = 1$.
+		}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}
+	La distance en train entre Montpellier et Toulouse est d'environ 200km. On suppose que si un train tombe en panne, celle-ci se produit de façon uniforme sur la ligne. Pour assurer le service en cas de panne, la SNCF dispose de deux trains de secours. En cas de panne, c'est le train le plus proche qui se rend alors sur le lieu de la panne.
+	
+	\begin{enumerate}
+		\item Si les deux trains de secours sont placés respectivement en gare de Montpellier et Toulouse, quelle est la distance moyenne parcourue par le train de secours ?
+		
+		\cor{La \va $X$ donnant le lieu de la panne suit une loi uniforme sur $[0,200]$ et sa densité est donc $f(x) = \frac{1}{200} \indic_{[0,200]}(x)$. La distance parcourue par le train de secours vaut alors $X$ si $0 \leq X \leq 100$ et $200-X$ si $100 \leq X \leq 200$. Notons $g$ cette fonction. La formule de transfert donne alors
+		\[
+		\E[g(X)]
+		= \int_0^{200} g(x) f(x) \, \mathrm dx
+		= \frac{1}{200} \int_0^{100} x \, \mathrm dx + \frac{1}{200} \int_0^{100} (200-x) \, \mathrm dx
+		= 50\,.
+		\]}
+		\item Reprendre la question précédente avec des trains placés respectivement au $1/3$ et $2/3$ de la ligne.
+		
+		\cor{On raisonne comme précédemment avec cette fois-ci quatre cas à considérer :
+		\begin{itemize}
+			\item si $X \in [0, \frac{200}{3}]$, alors le premier train intervient et parcourt une distance $\frac{200}{3}-X$,
+			\item si $X \in [\frac{200}{3}, 100]$, alors le premier train intervient et parcourt une distance $X - \frac{200}{3}$,
+			\item si $X \in [100, \frac{400}{3}]$, alors le deuxième train intervient et parcourt une distance $\frac{400}{3}-X$,
+			\item si $X \in [\frac{400}{3}, 200]$, alors le deuxième train intervient et parcourt une distance $X - \frac{400}{3}$.
+	\end{itemize}
+		En moyenne cette distance vaut alors
+		\[
+		\frac{1}{200}
+		\bigg[
+		\int_0^{\frac{200}{3}} \frac{200}{3}-x \, \mathrm dx
+		+  \int_{\frac{200}{3}}^{100} x-\frac{200}{3} \, \mathrm dx
+		+  \int_{100}^{\frac{400}{3}} \frac{400}{3} - x \, \mathrm dx
+		+ \int_{\frac{400}{3}}^{200} x-\frac{400}{3} \, \mathrm dx
+		\bigg]\,.
+		\]
+		On trouve alors une distance moyenne de $\frac{250}{9} \approx 28$km. Cette disposition permet de diminuer le trajet moyen parcouru par le train de secours.}
+	\end{enumerate}
+\end{exo}
+
+\bigskip
+\hrule
+\begin{center}
+	\textbf{Pour aller plus loin}
+\end{center}
+
+On dit qu’une \va réelle positive $X$ est sans mémoire si pour tout $s, t \geq 0$,
+\[
+\P(X > t+s \mid X > t) = \P(X > s)\,.
+\]
+Montrer que les seules \vas sans mémoire sont les \vas exponentielles.
+
+\end{document}
