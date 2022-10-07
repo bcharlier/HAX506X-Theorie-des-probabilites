@@ -1,0 +1,3610 @@
+% !TEX encoding = UTF-8 Unicode
+\documentclass[twoside,11pt]{book}
+
+% Definition des marges
+\topmargin0cm
+\headheight0.5cm
+\headsep0.5cm
+\topskip1cm
+\footskip1.5cm
+\textheight20.5cm
+\textwidth16cm
+\oddsidemargin0cm
+\evensidemargin0cm
+
+% Packages langues et encodage
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% Packages mise en page
+\usepackage{fancyhdr}
+\usepackage{wallpaper}
+\usepackage{comment}
+\usepackage{perpage}
+\MakePerPage{footnote} % recommence la numerotation des
+% pieds de pages a chaque page
+\usepackage{color}
+\usepackage{pdfpages} % pour inclure des pages pdf
+\usepackage{makeidx}
+\makeindex % gestion de l'index
+
+
+\usepackage{tikz}
+\usetikzlibrary{3d,calc,fadings,decorations.pathreplacing,matrix,arrows,decorations.text}
+\usetikzlibrary{patterns}
+\usetikzlibrary{positioning}
+\usetikzlibrary{babel}
+\usetikzlibrary{shapes}
+\usetikzlibrary{shadings}
+\usetikzlibrary{graphs}
+\usetikzlibrary{cd}
+\usepackage{tikz-3dplot}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\pgfplotsset{compat=newest}
+\usepgfplotslibrary{external} 
+%\tikzexternalize[prefix=output_latex/]
+\usepgfplotslibrary{fillbetween}
+%\graphicspath{{./output-latex/}}
+
+%\usepackage{gnuplot-lua-tikz}
+
+
+% Packages mathsf
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage[g]{esvect}
+\usepackage[mathscr]{eucal}
+\usepackage{stmaryrd}
+\usepackage[all]{xy} % diagramme avec fleches, etc.
+\usepackage{amscd} % idem
+\usepackage{enumitem} % enumeration et item
+
+
+%Packages graphiques/tableaux
+\usepackage{graphicx}
+\usepackage{epsfig} 
+\usepackage{pict2e}
+
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{array,multirow,makecell}
+
+% Autres packages
+\usepackage{xspace} % gestion des espaces apres les macros
+\usepackage{dsfont}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks,
+	citecolor=black,
+	filecolor=black,
+	linkcolor=red,
+	urlcolor=black
+}
+
+
+% Style de page et en-tete / pied de page
+\pagestyle{fancy}
+
+\fancyfoot[RO]{Nicolas MEYER}
+\fancyfoot[LO]{ \textbf{Théorie des probabilités} }
+\fancyfoot[LE]{Nicolas MEYER}
+\fancyfoot[RE]{ \textbf{Théorie des probabilités} }
+
+\fancyhead[RO]{\thepage}
+\fancyhead[LE]{\thepage}
+\fancyhead[LO]{\rightmark}
+\fancyhead[RE]{\leftmark}
+
+\fancyfoot[C]{}
+\renewcommand{\footrulewidth}{0.5pt}
+
+
+% Environnement theorem
+\theoremstyle{plain}
+\newtheorem{Def}{Définition}[chapter]
+\newtheorem{Theo}[Def]{Théorème}
+\newtheorem{Lemme}[Def]{Lemme}
+\newtheorem{Cor}[Def]{Corollaire}
+\newtheorem{Prop}[Def]{Proposition}
+\newtheorem{Pté}[Def]{Propriété}
+\newtheorem{Ptés}[Def]{Propriétés}
+
+% Environnement definition
+\theoremstyle{definition}
+
+\newtheorem{Voc}[Def]{Vocabulaire}
+\newtheorem{Exo}[Def]{Exercice}
+\newtheorem{Exos}[Def]{Exercices}
+\newtheorem{Ex}[Def]{Exemple}
+\newtheorem{Exs}[Def]{Exemples}
+\newtheorem{Cex}[Def]{Contre-exemple}
+\newtheorem{Cexs}[Def]{Contre-exemples}
+\newtheorem{Rq}[Def]{Remarque}
+\newtheorem{Rqs}[Def]{Remarques}
+\newtheorem{App}[Def]{Application}
+
+\newtheorem*{Csq}{Conséquence}
+\newtheorem*{Csqs}{Conséquences}
+\newtheorem*{Att}{Attention}
+\newtheorem*{Inter}{Interprétation}
+\newtheorem*{Motiv}{Motivation}
+\newtheorem*{Note}{Note}
+\newtheorem*{Nota}{Notation}
+\newtheorem*{Notas}{Notations}
+
+\newtheorem{ex}{Exercice}
+\newenvironment{exercice}[1]{\begin{ex}[#1]\em\mbox{~} \\ }{\end{ex}}
+\newcommand{\exo}{\begin{exercice}}
+\newcommand{\fin}{\end{exercice}}
+
+
+% Definition des commandes
+
+% Ensembles mathematiques
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\K}{\mathbb{K}} % corps K quelconque
+\newcommand{\F}{\mathbb{F}} % corps finis
+
+
+% Definition des operateurs
+\DeclareMathOperator{\card}{Card}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\tr}{Tr}
+\DeclareMathOperator{\vect}{Vect}
+\DeclareMathOperator{\e}{e} % exponentielle
+
+
+% Autres notations mathematiques
+\newcommand{\indic}{\mathds{1}} % fonction indicatrice
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\dx}{\dmesure\!}
+\newcommand{\deron}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\derond}[2]{\frac{\partial^2 #1}{\partial #2 ^2}}
+\newcommand{\deronc}[3]{\frac{\partial^2 #1}{\partial #2 \partial #3}}
+\newcommand{\grad}{\vv{\gradient}}
+\newcommand{\lint}{\llbracket}
+\newcommand{\rint}{\rrbracket}
+\newcommand{\leclosed}{\trianglelefteqslant}
+\newcommand{\mvert}{\mathrel{}\middle|\mathrel{}}
+\newcommand{\norm}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\Norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\prsc}[2]{\left\langle #1\,, #2 \right\rangle}
+\newcommand{\Log}{\mathop{\rm Log}\nolimits}
+\newcommand{\diam}{\mathop{\rm diam}\nolimits}
+\renewcommand{\div}{\mathop{\rm div}\nolimits}
+\renewcommand{\ge}{\geqslant} % superieur ou egal joli
+\renewcommand{\le}{\leqslant} % inférieur ou egal joli
+
+
+% Probabilites
+\renewcommand{\P}{\mathbb{P}} % proba
+\newcommand{\E}{\mathbb{E}} % esperance
+\DeclareMathOperator{\var}{Var} % variance
+\DeclareMathOperator{\cov}{Cov} % covariance
+\DeclareMathOperator{\corr}{corr} % corrélation
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\nor}{\mathcal{N}}
+
+
+% Raccourcis clavier
+% xspace permet de gerer automatiquement les espaces post macros
+\newcommand{\va}{variable aléatoire\xspace} 
+\newcommand{\vas}{variables aléatoires\xspace}
+\newcommand{\evs}{événements\xspace}
+\newcommand{\ev}{événement\xspace}
+\newcommand{\fdr}{fonction de répartition\xspace} 
+
+
+
+% Numerotation d'equations
+\renewcommand{\thesection}{\arabic{section}}
+\setcounter{secnumdepth}{3} % compter a partir des chapitres
+
+
+
+% Définition : "cadre". Pour encadrer une formule mathématique X :
+% Dans le texte, tapez $\cadre{ X }$ ; Hors texte, tapez $$ idem $$ ;
+% Pour encadrer du texte, tapez $\cadre{\hbox{ texte }}$ ou $$ idem $$.
+\def\cadre#1{\vcenter
+{\hrule\hbox{\vrule
+\kern3pt\vbox{\vskip3pt\hbox{$\displaystyle #1$}\vskip3pt}\kern3pt
+\vrule}\hrule}}
+
+
+
+\begin{document}
+
+\begin{titlepage} % Suppresses headers and footers on the title page
+
+	\centering % Centre everything on the title page
+	
+	\vspace*{\baselineskip} % White space at the top of the page
+	
+	\vspace{5cm}
+	
+	%------------------------------------------------
+	%	Title
+	%------------------------------------------------
+	
+	\rule{\textwidth}{1.6pt}\vspace*{-\baselineskip}\vspace*{2pt} % Thick horizontal rule
+	\rule{\textwidth}{0.4pt} % Thin horizontal rule
+	
+	\vspace{0.75\baselineskip} % Whitespace above the title
+	
+	{\LARGE \textbf{\scshape Théorie des probabilités}\\} % Title
+	
+	\vspace{0.75\baselineskip} % Whitespace below the title
+	
+	\rule{\textwidth}{0.4pt}\vspace*{-\baselineskip}\vspace{3.2pt} % Thin horizontal rule
+	\rule{\textwidth}{1.6pt} % Thick horizontal rule
+	
+	\vspace{2\baselineskip} % Whitespace after the title block
+	
+	%------------------------------------------------
+	%	Subtitle
+	%------------------------------------------------
+	
+	%Notes de cours % Subtitle or further description
+	
+	\vspace*{3\baselineskip} % Whitespace under the subtitle
+	
+	%------------------------------------------------
+	%	Editor(s)
+	%------------------------------------------------
+	
+	\vspace{0.5\baselineskip} % Whitespace before the editors
+	
+	{\scshape\Large Nicolas MEYER \\} % Editor list
+	
+	\vspace{0.5\baselineskip} % Whitespace below the editor list
+	
+	\textit{Université de Montpellier\\Licence 3} % Editor affiliation
+
+	\vspace{0.5\baselineskip} % Whitespace below the editor list
+	
+	d'après Benjamin Charlier et Benoîte de Saporta
+	
+	\vfill % Whitespace between editor names and publisher logo
+	
+	%------------------------------------------------
+	%	Publisher
+	%------------------------------------------------
+	
+	\vspace{0.3\baselineskip} % Whitespace under the publisher logo
+	
+	2022 - 2023 % Publication year
+
+\end{titlepage}
+%----------------------------------------------------------------------------------------
+
+\tableofcontents
+
+%=========================
+%=========================
+% CHAPITRE 1
+\chapter{Bases de la théorie des probabilités}
+%=========================
+%=========================
+
+%=========================
+% CHAPITRE 1 - SECTION 1
+\section{Espace probabilisé}
+%=========================
+
+On considère une expérience aléatoire dont on note $\Omega$ l'ensemble des résultats possibles. L'objectif de ce chapitre est de construire un cadre rigoureux pour calculer des probabilités. Des cas particuliers d'expériences aléatoires ont été vus en L2, essentiellement pour des ensembles $\Omega$ finis ou infini dénombrables. Cependant, des phénomènes aléatoires naturels ne peuvent pas être modélisés par un espace dénombrable. C'est en s'intéressant au phénomène de turbulence que le scientifique Kolmogorov a proposé, au milieu du XXe siècle, d'étendre les outils probabilistes de base à un univers $\Omega$ quelconque. Ce formalisme s'appuie sur la théorie de la mesure.
+
+%=========================
+\subsection{Quelques rappels de théorie de la mesure}
+%=========================
+
+\begin{Def}[Tribu]
+Soit $\Omega$ un ensemble que l'on appelle univers et $\mathcal{F}$ un sous-ensemble de $\mathcal{P}(\Omega)$. On dit que $\mathcal{F}$ est une \emph{tribu} (ou \emph{$\sigma$-algèbre}) sur $\Omega$ si les trois conditions suivantes sont vérifiées.
+\begin{enumerate}
+\item $\Omega \in \mathcal{F}$.
+\item $\mathcal{F}$ est stable par complémentaire : si $A \in \mathcal{F}$.
+\item $\mathcal{F}$ est stable par union dénombrable : si $(A_n)_{n \in \N}$ est une suite de $\mathcal{F}$, alors la réunion $\bigcup_{n =0}^{+\infty} A_n$ appartient à $\mathcal{F}$.
+\end{enumerate}
+\end{Def}
+
+Dans un contexte probabiliste, l'espace mesurable $(\Omega, \mathcal{F})$ est parfois appelé \emph{espace probabilisable} puisqu'on va y définir une mesure de probabilité. Les éléments de $\mathcal{F}$ sont appelés les \emph{\evs}.
+
+%On rappelle au passage que l'ensemble $\cup_{n =0}^{+\infty} A_n$ correspond aux $\omega$ qui appartiennent à au moins un $A_n$ :
+%\[
+%\omega \in \bigcup_{n =0}^{+\infty} A_n \iff \exists n \in \N : \omega \in A_n\,.
+%\]
+
+\begin{Exs}
+Voici trois exemples classiques de tribus.
+\begin{enumerate}
+	\item La tribu grossière ou triviale : ${\mathcal{F}} = \{\emptyset, \Omega\}$.
+	\item La tribu pleine : ${\mathcal{F}} = \mathcal{P}(\Omega)$.
+	\item La tribu engendrée par une partie $A$ de $\Omega$ : ${\mathcal{F}} = \{A, A^c, \emptyset, \Omega\}$, où $A \subset \Omega$ est un sous-ensemble fixé.
+\end{enumerate}
+\end{Exs}
+
+On déduit immédiatement de la définition qu'une tribu contient l'ensemble vide, est stable par union finie, et par intersection dénombrable ou finie. Bref, une tribu est stable par toutes les opérations ensemblistes souhaitées, du moment que cela concerne un nombre \emph{dénombrable} d'opérations.
+
+%=========================
+\begin{Prop}
+	Une intersection quelconque de tribus est une tribu.
+\end{Prop}
+%=========================
+%
+%=========================
+\begin{proof} 
+	Soit $(\mathcal{F}_i)_{i\in I}$ une famille quelconque de tribus. 
+	\begin{enumerate}[itemsep=0pt,parsep=0pt]
+		\item Pour tout $i$, $\Omega \in \mathcal{F}_i$, donc $\Omega \in \bigcap_{i \in I} \mathcal{F}_i$;
+		\item Si $A\in \bigcap_{i\in I} \mathcal{F}_i$, alors pour tout $i\in I$, $A\in \mathcal{F}_i$ et donc $A^c\in \mathcal{F}_i$ car les $\mathcal{F}_i$ sont des tribus. Ainsi, $A^c\in \bigcap_{i\in I} \mathcal{F}_i$;
+		\item Si pour tout $n \in \N$, $A_n \in \bigcap_{i\in I} \mathcal{F}_i$, alors pour tout $i\in I$ et tout $n \in \N$, $A_n \in \mathcal{F}_i$ donc $\cup_{n\in \N} A_n\in \mathcal{F}_i$ car les $\mathcal{F}_i$ sont des tribus. Par suite, $\cup_{n \in \N} A_n\in \bigcap_{i\in I} \mathcal{F}_i$.
+	\end{enumerate}
+\end{proof}
+%=========================
+
+Notons qu'en général l'union de deux tribus n'est pas une tribu. Il suffit de considérer l'ensemble $\Omega = \{a,b,c\}$ muni des tribus $\mathcal{F}_1 = \{\emptyset, \Omega, \{a\}, \{b,c\}\}$ et $\mathcal{F}_2 = \{\emptyset, \Omega, \{b\}, \{a,c\}\}$. L'union $\mathcal{F}_1 \cup \mathcal{F}_2$ n'est alors pas une tribu car elle contient $\{a\}$ et $\{b\}$ mais pas $\{a,b\}$.
+
+En général, il est difficile d'expliciter tous les éléments d'une tribu. On la décrit souvent par des éléments générateurs.
+
+%=========================
+\begin{Def}[Tribu engendrée par une partie]
+	Soit $\mathcal{E}$ un sous-ensemble  de $\mathcal{P}(\Omega)$. La \emph{tribu $\sigma(\mathcal{E})$ engendrée par $\mathcal{E}$} est l'intersection de toutes les tribus contenant $\mathcal{E}$ : 
+	\[
+	\sigma(\mathcal{E}) = \bigcap\limits_{\tau \text{ tribu } :\, \mathcal{E} \subset \tau} \tau
+	\]
+	C'est la plus petite tribu contenant $\mathcal{E}$. La partie $\mathcal{E}$ est alors appelée \emph{système générateur de la tribu $\sigma(\mathcal{E})$}.
+\end{Def}
+%=========================
+
+On remarque que c'est bien une tribu, comme intersection de tribus.
+
+%=========================
+\begin{Exs}$ $
+	\begin{enumerate}
+		\item Si $A \subset \Omega$, alors la tribu engendrée par $A$ est $\sigma(A) = \{\emptyset, \Omega, A, A^c\}$.
+		\item Si $\Omega$ est un espace métrique (même topologique), on appelle tribu borélienne de $\Omega$ la tribu engendrée par les ouverts de $\Omega$. Un borélien est un ensemble appartenant à la tribu mesurable. Sur $\R$, on note $\mathcal{B}(\R)$ la tribu des boréliens. On rappelle que c'est aussi la tribu engendrée par les intervalles de la forme $]-\infty, x]$, $x \in \R$\footnote{C'est une conséquence du fait qu'on peut toujours écrire un ouvert de $\R$ comme union dénombrable d'intervalles (même disjoints), et que tout intervalle peut s'écrire comme union et intersection dénombrable d'ensembles de la forme $]-\infty, x]$.}.
+	\end{enumerate}
+\end{Exs}
+%=========================
+
+\subsection{Espace probabilisé}
+
+\begin{Def}[Probabilité]
+	Soit $(\Omega, \mathcal{F})$ un espace mesurable. Une \emph{mesure sur la tribu $\mathcal{F}$} est une application $\mu : \mathcal{F} \rightarrow [0,+\infty]$ qui vérifie :
+	\begin{enumerate}
+		\item $\mu(\emptyset) = 0$ ;
+		\item pour toute suite $(A_n)_{n \in \N}$ d'éléments 2 à 2 disjoints de $\mathcal{F}$,
+		\[
+		\mu \bigg( \bigcup_{n = 0}^{+ \infty} A_n \bigg) = \sum_{n = 0}^{+ \infty} \mu (A_n)\,.
+		\]
+	\end{enumerate}
+	On dit alors que $(\Omega, \mathcal{F}, \mu)$ est un \emph{espace mesuré}.
+	
+	Si de plus la mesure $\mu$ vérifie $\mu(\Omega) = 1$, alors on dit alors que $\mu$ est une \emph{mesure de probabilité} ou \emph{loi de probabilité} (ou plus simplement une \emph{probabilité}). On parle alors d'\emph{espace probabilisé} (ou d'\emph{espace de probabilité}). Le plus souvent on notera $\P$ la mesure de probabilité : $(\Omega, \mathcal{F}, \P)$ est un espace probabilisé.
+\end{Def}
+
+Remarquons que puisque $\P(\Omega) = 1$, une mesure de probabilité est à valeurs dans $[0,1]$. Un \ev $A \in \mathcal{A}$ est dit \emph{presque sûr} (p.s. en abrégé) si $\P(A) = 1$.
+
+Une probabilité n'étant rien d'autre qu'une mesure de masse totale $1$, le cours de théorie de la mesure regorge d'exemples de probabilités. En voici quelques unes usuelles.
+
+%=========================
+\begin{Exs}$ $
+	\begin{enumerate}
+		\item Soit $(\Omega, \mathcal{F})$ un espace mesurable et $\omega \in \Omega$. La mesure (ou masse) de Dirac en $\omega$ est la mesure définie par
+		\[
+		\delta_\omega (A) = \indic_A(\omega)\,.
+		\]
+		On vérifie facilement que c'est bien une probabilité.
+		\item Plus généralement, si $\omega_1, \ldots \omega_n$ sont $n$ éléments de $\Omega$, alors la mesure $	\frac{1}{n} \sum_{i=1}^n \delta_{\omega_i}$ est une probabilité, appelée \emph{probabilité uniforme}.
+		
+		\item Sur l'espace $[0,1]$ muni de sa tribu des boréliens, la mesure de Lebesgue est une probabilité.
+		
+		\item Si $(\Omega, \mathcal{F}, \mu)$ est un espace mesuré avec $0 < \mu(\Omega) < \infty$, alors on peut toujours obtenir une probabilité en considérant la mesure $\P = \frac{\mu(\cdot)}{\mu(\Omega)}$.
+	\end{enumerate}
+\end{Exs}
+%=========================
+
+Un espace de probabilité est donc un cas particulier d’espace mesuré pour lequel la masse totale de la mesure est  égale à $1$. En fait, le point de vue diffère de la théorie de l’intégration : dans le cadre de la théorie des probabilités, on cherche à fournir un modèle mathématique pour une "expérience aléatoire".
+\begin{itemize}[label=$\bullet$]
+	\item $\Omega$ représente l’ensemble de toutes les  éventualités possibles, toutes les déterminations du hasard dans l’expérience considérée. Les éléments $\omega$ de $\Omega$, parfois appelés "événements élémentaires", correspondent donc aux issues possibles de l'expérience aléatoire.
+	\item $\mathcal{F}$ est l’ensemble des "événements", c'est-à-dire les parties de $\Omega$ dont on peut évaluer la probabilité. Il faut voir un événement $A$ de $\mathcal{F}$ comme un sous-ensemble de $\Omega$ contenant toutes les éventualités $\omega$ pour lesquelles une certaine propriété est vérifiée.
+	\item Pour $A \in \mathcal{F}$, la quantité $\P(A)$ représente la probabilité d’occurrence de l'événement $A$. On dit que l’événement $A$ est \emph{presque sûr} (p.s. en abrégé) si $\P(A) = 1$ et \emph{impossible} si $\P(A) = 0$.
+\end{itemize}
+
+\begin{Rq}
+Dans les premiers traités de théorie des probabilités, longtemps avant l’introduction de la théorie de la mesure, la probabilité $\P(A)$  était définie de la manière suivante : on imagine qu’on répète l’expérience aléatoire un nombre $N$ de fois, et on note $N_A$ le nombre de répétitions pour lesquelles l'événement $A$ est réalisé ; alors, la proportion $N_A/N$ converge quand $N \to \infty$ vers la probabilité $\P(A)$. Nous verrons plus loin le lien entre cette définition "historique" et l’approche moderne.
+\end{Rq}
+
+
+\subsection{Exemples d'espaces probabilisés}
+
+\subsubsection{Des exemples sur $\N$}
+
+Donnons tout d'abord deux exemples qui modélisent des expériences aléatoires standards.
+
+\begin{Exs}$ $
+	\begin{enumerate}
+		\item On considère l'univers $\Omega = \{1, \ldots, 6\}$ muni de la tribu pleine $\mathcal{F} = \mathcal{P}(\Omega)$. La mesure
+		\[
+		\P = \frac{1}{6} \sum_{k=1}^6 \delta_{\{k\}}
+		\]
+		est alors une mesure de probabilité sur l'espace mesurable $(\Omega, \mathcal{F})$ : c'est la probabilité (ou loi) uniforme sur $\{1, \ldots, 6\}$. Elle modélise le lancer d'un dé équilibré.
+	
+		Si $A \in \mathcal{F}$, alors $\P(A)$ correspond à la probabilité que le dé donne un chiffre dans $A$ :
+		\[
+		\P(A)
+		= \dfrac{1}{6} \sum_{k=1}^6 \delta_{\{k\}}(A)
+		= \dfrac{\#\{k : k \in A\}}{6}\,.
+		\]
+		Par exemple, $\P(\{1,3,5\}) = 1/2$.
+		\item Sur l'espace mesurable $(\{0,1\}, \mathcal{P}(\{0,1\})$, on définit la probabilité
+		\[
+		\P = (1-p) \delta_{\{0\}} + p \delta_{\{1\}}\,.
+		\]
+		Elle modélise le résultat d'une expérience aléatoire pour laquelle le succès est noté $1$ et l'échec $0$, et avec une probabilité du succès égale à $p$. Le cas $p=1/2$ correspond par exemple au lancer d'une pièce équilibrée. On a alors par exemple
+		\[
+		\P(\{0\}) = (1-p) \delta_{\{0\}}(\{0\}) + p \delta_{\{1\}}(\{0\}) = 1-p\,.
+		\]
+	\end{enumerate}
+\end{Exs}
+
+Ces deux exemples sont en fait des cas particuliers du cadre plus général suivant. Soit $(\N, \mathcal{P}(\N))$ l'ensemble mesurable des entiers naturels et $(p_n)_{n \in \N}$ une suite de réels positifs telle que $\sum_{n=0}^\infty p_n =1$. La mesure
+\begin{equation}\label{eq:proba_N_generique}
+\P = \sum_{n=0}^\infty p_n \delta_{\{n\}}
+\end{equation}
+est une probabilité sur $(\N, \mathcal{P}(\N))$. Cette mesure est absolument continue par rapport à la mesure de comptage sur $\N$ qui à tout ensemble associe son cardinal. La relation
+\[
+\P(A) = \P\Big(\bigcup_{k \in A} \{k\}\Big) = \sum_{k \in A} \P(\{k\}) = \sum_{k \in A} p_k
+\]
+implique que toute mesure de probabilité sur $(\N, \mathcal{P}(\N))$ est de la forme \eqref{eq:proba_N_generique}. On insiste sur le fait que la décomposition sous forme de somme est valable uniquement car $A$ est un ensemble au plus dénombrable, puisqu'il est inclus dans $\N$.
+
+Avec $p_n = \e^{-\lambda} \frac{\lambda^n}{n!}$, où $\lambda > 0$ est un paramètre fixé, on obtient la probabilité
+\[
+\P = \sum_{n=0}^\infty \e^{-\lambda} \frac{\lambda^n}{n!} \delta_{\{n\}}\,,
+\]
+qu'on appelle loi de Poisson.
+% On remarque que la masse que met cette mesure sur les entiers décroît avec $1/n!$, donc très rapidement. Les entiers les plus chargés sont donc les premiers (cela dépend bien sûr du paramètre $\lambda$) : la loi de Poisson modélise les \evs rares.
+
+\subsubsection{Généralisation}
+
+Soit $(E, \mathcal{E}, \mu)$ un espace mesuré, avec $\mu$ une mesure pas nécessairement de probabilité ni même finie. Soit $f : E \to \R_+$ une fonction mesurable positive telle que $\int_E f(x) \, \mathrm d\mu(x) = 1$. Alors l'application
+\[
+\begin{array}{cccc}
+\P : & \mathcal{E} & \to & [0, 1]\\
+& A & \mapsto & \P(A) = \int_A f(x)\, \mathrm d \mu(x)
+\end{array}
+\]
+est une mesure de probabilité sur $\mathcal{E}$. C'est une conséquence des propriétés de l'intégrale de Lebesgue pour laquelle on rappelle que
+\[
+\int_A f(x)\, \mathrm d \mu(x) = \int_E f(x) \indic_A(x)\, \mathrm d \mu(x)\,.
+\]
+On obtient donc un espace probabilisé $(E, \mathcal{E}, \P)$.
+
+\begin{Exs}$ $
+	\begin{enumerate}
+		\item On retrouve l'exemple précédent avec $(\Omega, \mathcal{F}, \mu) = (\N, \mathcal{P}(\N), \text{Compt})$, où $\text{Compt}$ désigne la mesure de comptage sur $\N$, et $f(n) = p_n$. En effet, dans ce cas, on a l'égalité, pour $A \subset \N$,
+		\[
+		\int_A f(x)\, \mathrm d \mu(x)
+		= \int_A f(n)\, \mathrm d \text{Compt}(n)
+		= \sum_{k \in A} p_k\,.
+		\]
+		\item Sur $(\R^d, \mathcal{B}(\R^d))$ muni de la mesure de Lebesgue, on obtient une mesure de probabilité
+		\[
+		\P(A) = \int_{\R^d} f(x) \indic_A(x) \, \mathrm d x\,, \quad \text{pour tout } A \in \mathcal{B}(\R^d)\,.
+		\]
+		Par exemple, dans le cas $d=1$ avec $f(x) = \e^{-x} \indic_{\R_+}(x)$, on obtient la mesure de probabilité $\P$ définie par
+		\[
+		\P(A) = \int_\R \e^{-x} \indic_{\R_+}(x) \indic_A(x)\, \mathrm d x\,, \quad \text{pour tout } A \in \mathcal{B}(\R)\,.
+		\]
+		Cette probabilité est appelée loi exponentielle.
+	\end{enumerate}
+\end{Exs}
+
+
+\subsubsection{Pourquoi un tel cadre ?}
+
+On termine cette section par trois exemples de difficulté conceptuelle croissante. L'objectif est d'illustrer en quoi le cadre dénombrable n'est pas suffisant pour modéliser des phénomènes aléatoires. Ces exemples seront repris dans la section suivante qui concerne les \vas.
+
+\begin{Exs}\label{ex:espace_proba_diff_croissante}$ $
+	\begin{enumerate}
+		\item On lance un dé deux fois. Un espace probabilisé naturel est $(\Omega, \mathcal{F}, \P)$ avec
+		\[
+		\Omega = \{1,2,3,4,5,6\}^2\,, \quad
+		\mathcal{F} = \mathcal{P}(\Omega)\,, \quad
+		\P(A) = \dfrac{\# A}{36}\,.
+		\]
+		La probabilité choisie est la probabilité uniforme sur $\Omega$ que l'on peut aussi définir via l'égalité $\P = \frac{1}{36} \sum_{\omega \in \Omega} \delta_{\{\omega\}}$.
+		
+		\item On considère une infinité de lancers de dé. Le choix de l'espace probabilisé est déjà moins évident. On prend pour univers $\Omega$ l'ensemble des suites à valeurs dans $\{1,2,3,4,5,6\}$ :
+		\[
+		\Omega = \{1, \ldots, 6\}^{\N^*} = \{(\omega_n)_{n \geq 1} : \omega_n \in \{1, \ldots, 6\} \}\,,
+		\]
+		de sorte qu'un élément $(\omega_n)$ de l'univers est une suite qui donne les résultats successifs des différents lancers. La tribu de toutes les parties de $\Omega$ est ici trop grande, on se restreint à une sous-tribu $\mathcal{F}$ que l'on définit de la manière suivante. Pour $k \geq 1$ et $x_1, \ldots, x_k$ des entiers dans $\{1, \ldots, 6\}$, on pose
+		\[
+		A_{x_1, \ldots, x_k}
+		= \{\omega = (\omega_n)_{n \geq 1} \in \Omega : \omega_1 = x_1, \ldots, \omega_k = x_k\}\,.
+		\]
+		On définit alors la tribu $\mathcal{F}$ comme la plus petite tribu rendant mesurables les ensembles $A_{x_1, \ldots, x_k}$ pour tout choix de $x_1, \ldots, x_k$ et pour tout $k \geq 1$. Enfin, on souhaite munir l'espace $(\Omega, \mathcal{F})$ d'une probabilité $\P$ vérifiant
+		\[
+		\P(A_{x_1, \ldots, x_k})
+		= \P(\{\omega = (\omega_n)_{n \geq 1} \in \Omega : \omega_1 = x_1, \ldots, \omega_k = x_k\})
+		= \Big(\dfrac{1}{6}\Big)^k\,,
+		\]
+		pour tout $x_1, \ldots, x_k$ et tout $k \geq 1$. L'unicité de cette probabilité $\P$ résulte du lemme de classe monotone. Son existence est délicate à prouver, elle peut se construire à partir de la mesure de Lebesgue.
+		%On revoit aux notes de cours de Grégory Miermont ou Jean-François Le Gall pour (un peu) plus de détails.
+		
+		\item On s'intéresse au déplacement d'une bouteille à la surface de l'océan pendant un intervalle de temps de longueur $1$ (avec une unité de temps quelconque fixée). L'univers naturel est alors $\Omega = \mathcal{C}([0,1], \R^2)$, ensemble des fonctions continues de $[0,1]$ dans $\R^2$. Un élément de $\Omega$ est donc une fonction continue de $[0,1]$  dans $\R^2$. Là encore, il n'est pas évident de proposer une tribu et une probabilité qui modélisent cette expérience aléatoire. Si on s'intéresse aux positions de la bouteille à un instant $t$ donné, on souhaite que les applications coordonnées $\omega \mapsto \omega(t)$ pour $t \in [0,1]$ soient mesurables. On considère alors la plus petite tribu qui rende mesurables ces applications. Il reste alors à proposer une probabilité $\P$ qui modélise correctement le caractère erratique de la bouteille. Un choix classique est de prendre pour $\P$ la mesure de Wiener qui est la loi du mouvement brownien (vu bien plus tard, sûrement en M2).
+	\end{enumerate}
+\end{Exs}
+
+
+
+\subsection{Quelques propriétés d'une probabilité}
+
+Une probabilité étant une mesure, elle vérifie toutes les propriétés des mesures étudiées en cours d'intégration. On liste ci-dessous les principales.
+
+\begin{Prop}\label{prop:proprietes_proba} Soit $(\Omega, {\mathcal{F}}, \mathbb{P})$ un espace probabilisé.
+	\begin{enumerate}
+		\item (Monotonie). Si $A, B \in \mathcal{F}$ sont tels que $A \subset B$, alors
+		\[
+		\P(B) = \P(A) + \P(B \setminus A)\,,
+		\]
+		où $B \setminus A = \{\omega \in B : \omega \notin A\}$ désigne la soustraction ensembliste. On en déduit en particulier que $\P(A) \leq \P(B)$ et, avec $B = \Omega$, que $\P(A^c) = 1 - \P(A)$. La propriété de monotonie est illustrée en Figure \ref{fig:monotonie}.
+		
+		\item(Additivité forte). Si $A, B \in \mathcal{F}$, alors
+		\[
+		\P(A \cup B)= \P(A) + \P(B) - \P(A \cap B)\,.
+		\]
+		
+		\item(Sous-$\sigma$-additivité). Si $(A_n)_{n \in \N}$ est une suite d'\evs, alors
+		\[
+		\P\bigg( \bigcup_{n = 0}^{+ \infty} A_n \bigg) \leq \sum_{n = 0}^{+ \infty} \P (A_n)\,.
+		\]
+		
+		\item(Croissance monotone). Si $(A_n)_{n \in \N}$ est une suite d'\evs croissante pour l'inclusion ($A_n \subset A_{n+1}$), alors
+		\[
+		\P\bigg( \bigcup_{n = 0}^{+ \infty} A_n \bigg) = \lim_{n \rightarrow + \infty} \P (A_n)\,.
+		\]
+		Une illustration de cette propriété est donnée Figure \ref{fig:croissance_monotone}.
+		
+		\item(Décroissance monotone). Si $(A_n)_{n \in \N}$ est une suite d'\evs décroissante pour l'inclusion ($A_{n+1} \subset A_n$), alors
+		\[
+		\P\bigg( \bigcap_{n = 0}^{+ \infty} A_n \bigg) = \lim_{n \rightarrow + \infty} \P (A_n)\,.
+		\]
+		Une illustration de cette propriété est donnée Figure \ref{fig:decroissance_monotone}.
+	\end{enumerate}
+\end{Prop}
+
+\begin{figure}[!h]
+	\begin{center}
+		\begin{tikzpicture}
+			\tikzstyle{group}=[ellipse]
+			
+			\draw[rounded corners = 30pt] (-5,-0.5) rectangle (3.5,4);
+			\draw (2.8,3.5) node{$\Omega$} ;
+			
+			\draw[rotate = 30] (1.5,0.5) ++(135:2) ellipse (2.7 and 1.7); % B
+			\fill[pattern = north east lines, rotate = 30] (1.5,0.5) ++(135:2) ellipse (2.7 and 1.7); % B
+			\fill[rotate = -10, white, draw] (-2.1,1) ++(45:2)  ellipse (1.4 and 1); % A
+			\draw (-1.1,2.6) node{$A$} ;
+			\draw (2.5,0.5) node[right]{$B$} ;
+			\draw[-] (2.5,0.5) -- (0.65,0.7);
+			\draw[-] (-3.5, 2.5) -- (-1.5, 1.5);
+			\draw (-3.5, 2.5) node[above left]{$B \setminus A$} ;
+			
+			\draw[-] (-2.4,-0.23) -- (-2.7,-1.3);
+			\draw (-2.7,-1.3) node[below] {$\P(B) =$} ;
+			\draw[-] (-1.1,0.5) -- (-1.2,-1.3);
+			\draw (-1,-1.3) node[below] {$\P(B \setminus A) \,+$} ;
+			\draw[-] (0,2) -- (0.45,-1.3);
+			\draw (0.45,-1.3) node[below] {$\P(A)$} ;
+		\end{tikzpicture}
+	\end{center}
+	\caption{Illustration de la monotonie : $\P(A) \leq \P(B)$.}\label{fig:monotonie}
+\end{figure}
+
+\begin{figure}[!h]
+	\begin{center}
+		\begin{tikzpicture}
+			\tikzstyle{group}=[ellipse]
+			
+			\draw[rounded corners = 60pt] (0,0) rectangle (10,5);
+			\draw (1.5,4.5) node{$\Omega$} ;
+			
+			\draw[dashed, rotate = 30] (5,0) circle (3 and 2);
+			\draw (1.5,3.5) node{$\bigcup_{n=0}^{+\infty} A_n$} ;
+			
+			\draw[rotate = 10] (5,1) circle (0.8 and 0.5);
+			\draw (4.5,2) node{$A_0$} ;
+			
+			\draw[rotate = 80] (3.2,-4.2) circle (1.9 and 1.3);
+			\draw (4.3,3.5) node{$A_2$} ;
+			
+			\draw[rotate = -30] (2.97,4.1) circle (1.2 and 1);
+			\draw (4.1,2.5) node{$A_1$} ;
+			
+			\draw (3,3.3) node{$\ddots$} ;
+		\end{tikzpicture}
+	\end{center}
+	\caption{Une suite d'ensembles croissante pour l'inclusion.}\label{fig:croissance_monotone}
+\end{figure}
+
+\begin{figure}[!h]
+	\begin{center}
+		\begin{tikzpicture}
+			\tikzstyle{group}=[ellipse]
+			
+			\draw[rounded corners = 60pt] (0,0) rectangle (10,5);
+			\draw (1.5,4.5) node{$\Omega$} ;
+			
+			\draw[rotate = -30] (3,4.5) circle (3 and 2);
+			\draw (2.4,3.5) node{$A_0$} ;
+			
+			\draw[rotate = 100] (1.7,-4.8) circle (2 and 1.5);
+			\draw (4.3,4) node{$A_1$} ;
+			
+			\draw (4.4,2.5) circle (1.3 and 1);
+			\draw (3.8,3) node{$A_2$} ;
+			
+			\draw[dashed, rotate = 20] (5,0.5) circle (0.6 and 0.4);
+			\draw (3.7,2.6) node{$\ddots$} ;
+			
+			\draw (8,4) node{$\bigcap_{n=0}^{+\infty} A_n$} ;
+			\draw[->, >=latex] (7.5, 3.7)  to (5,2.5);
+		\end{tikzpicture}
+	\end{center}
+	\caption{Une suite d'ensembles décroissante pour l'inclusion.} \label{fig:decroissance_monotone}
+\end{figure}
+
+\paragraph{Formule de Poincaré} On peut étendre la propriété d'additivité forte à plus de deux \evs. Dans le cas de trois \evs $A$, $B$, et $C$, on obtient par exemple
+\[
+\P(A\cup B \cup C) = \P(A) + \P(B) + \P(C) - \P(A\cap B) - \P(A \cap C) -\P(B \cap C) + \P(A \cap B \cap C)\,.
+\]
+
+Plus généralement, la probabilité de l'union de $n$ \evs $A_1, \ldots, A_n$ est donnée par la formule de Poincaré (ou encore formule du crible ou formule d'inclusion-exclusion) :
+\[
+\P(A_1 \cup \cdots \cup A_n )
+=\sum _{k=1}^n (-1)^{k-1} \bigg( \sum_{1\leq i_1 < \ldots < i_k \leq n} \P (A_{i_1} \cap \cdots \cap A_{i_k}) \bigg)\,.
+\]
+Cette formule se montre par récurrence sur $n$.
+Il faut retenir que la probabilité d'une union peut se retrouver à l'aide des probabilités de toutes les intersections possibles des \evs considérés : on ajoutera les probabilités quand elles concernent un nombre impair d'intersections, on les retranchera quand elles concernent un nombre pair.
+
+\begin{Ex}
+	Reprenons le deuxième exemple en \ref {ex:espace_proba_diff_croissante} sur les lancers de dés. On considère les \evs
+	\[
+	B_n = \{\text{on obtient un 6 lors des $n$ premiers lancers}\}
+	\quad
+	\text{et}
+	\quad
+	B = \{\text{on obtient un 6}\}\,.
+	\]
+	Les ensembles $B_n$ forment une suite croissante dont l'union est $B$. La propriété de croissance monotone implique alors que
+	\[
+	\P(B)
+	= \P\Big(\bigcup_{n \geq 1} B_n \Big)
+	= \lim_{n \to \infty} \P(B_n)
+	\]
+	Notons qu'on peut réécrire les \evs $B_n$ en fonction des ensembles $A_{x_1,\ldots, x_k}$ définis plus haut via
+	\[
+	B_n^c = \bigcup_{x_1,\ldots, x_n \in \{1, \ldots, 5\}} A_{x_1,\ldots, x_n}\,,
+	\]
+	ce qui justifie en particulier que les $B_n$ appartiennent bien à la tribu $\mathcal{F}$ et que
+	\[
+	\P(B_n)
+	= 1-\P(B_n^c)
+	= 1- \P(\bigcup_{x_1,\ldots, x_n \in \{1, \ldots, 5\}} A_{x_1,\ldots, x_n})
+	= 1- \sum_{x_1,\ldots, x_n \in \{1, \ldots, 5\}} \P(A_{x_1,\ldots, x_n})
+	= 1 - \Big(\dfrac{5}{6}\Big)^n\,,
+	\]
+	où on a utilisé le fait que l'union est formée d'ensembles $A_{x_1,\ldots, x_n}$ disjoints. On en déduit alors que $\P(B) = 1$. L'\ev $B$ est presque sûr. Remarquons cependant que $B$ ne coïncide pas avec $\Omega$ : il manque toute les suites ne comportant pas de $6$.
+\end{Ex}
+
+
+%=========================
+\section{Variables aléatoires}
+%=========================
+
+\subsection{Motivations et définition}
+
+Il arrive souvent que lors d'une expérience aléatoire, ce n'est pas le résultat en tant que tel qui nous intéresse mais une fonction de ce résultat.
+
+\begin{Def}[Variable aléatoire]
+	Soit $(E, \mathcal{E})$ un espace mesurable. Une application mesurable $X : \Omega \to E$ est appelée \emph{\va} à valeurs dans $E$.
+\end{Def}
+
+Si l'espace d'arrivée est $(\R, \mathcal{B}(\R))$ on parle de \va réelle, si c'est $(\R^d, \mathcal{B}(\R^d))$ on parle de vecteur aléatoire. Ce sera le cas de la majorité des exemples de ce cours.
+
+\begin{Exs}$ $
+	\begin{enumerate}
+		\item Lors du lancer de deux dés, on s'intéresse à la somme des résultats. Cela incite à regarder l'application
+		\[
+		\begin{array}{ccccc}
+		X & : & \Omega & \to & \{2, 3, \ldots, 12\} \\
+		& & (i,j) & \mapsto & i+j\,.
+		\end{array}
+		\]
+		C'est application est mesurable puisque l'ensemble de départ est muni de la tribu pleine.
+		
+		\item Lors du lancer d'une infinité de dés, on s'intéresse au nombre de lancers nécessaires pour obtenir le premier $6$. On définit alors
+		\[
+		\begin{array}{ccccc}
+		Y & : & \Omega & \to & \N^*\cup \{\infty\} \\
+		& & \omega = (\omega)_{n \geq 1} & \mapsto & \inf \{n \geq 1 : \omega_n = 6\}\,,
+		\end{array}
+		\]
+		avec la convention $\inf \emptyset = \infty$. En munissant l'ensemble d'arrivée de la tribu pleine, on obtient, pour tout $k \geq 1$,
+		\[
+		Y^{-1}(\{k\})
+		= \{\omega \in \Omega : \omega_1 \neq 6, \ldots, \omega_{k-1} \neq 6, \omega_k = 6\}
+		= \bigcup_{x_1, \ldots, x_{k-1} \in \{1, \ldots, 5\}} A_{x_1, \ldots, x_{k-1}, 6}\,,
+		\]
+		qui est dans la tribu $\mathcal{F}$ par définition. Ainsi,  $Y$ est une application mesurable donc une \va.
+		\item On s'intéresse à la position de la bouteille à l'instant $t=1$. L'application
+		\[
+		\begin{array}{ccccc}
+		Z & : & \Omega & \to & \R^2 \\
+		& & \omega = (\omega(t))_{t \in [0,1]} & \mapsto & \omega(1)\,.
+		\end{array}
+		\]
+		est alors un vecteur aléatoire dans $\R^2$. 
+	\end{enumerate}
+\end{Exs}
+
+%Commençons cette section par un exemple. On considère un paquet de cartes contenant une proportion $p$ de cartes noires et $1-p$ de cartes rouges. On tire une carte du paquet et note sa couleur. L'univers naturel pour modéliser cette expérience est $\Omega_1 = \{N, R\}$, muni de la tribu pleine $\mathcal{F}_1 = \mathcal{P}(\Omega_1)$ et de la probabilité
+%\[
+%\P_1 = p \delta_N + (1-p)\delta_R\,.
+%\]
+%Supposons que l'on gagne un euro si la carte tirée est noire. Cela incite à  définir l'application
+%\[
+%\begin{array}{ccccc}
+%	X_1 & : & (\Omega_1, \mathcal{F}_1, \P_1) & \to & (\{0,1\}, \mathcal{P}\{0,1\}) \\
+%	& & N & \mapsto & 1\,, \\
+%	& & R & \mapsto & 0\,.
+%\end{array}
+%\]
+%Cette application est mesurable puisque les tribus pleines ont été considérées. Par ailleurs la mesure image de $\P_1$ par $X_1$ est la mesure $\P$ définie sur $(\{0,1\}, \mathcal{P}\{0,1\})$ par
+%\[
+%\P(\{0\}) = \P_1(X_1^{-1}(\{R\})) = 1-p \quad \text{et} \quad \P(\{1\}) = \P_1(X_1^{-1}(\{N\})) = p\,.
+%\]
+%L'application $X_1$ appelée une \va sur l'espace probabilisé $(\Omega_1, \mathcal{F}_1, \P_1)$ et la probabilité $\P$ est sa loi : c'est une mesure sur l'espace d'arrivée $(\{0,1\}, \mathcal{P}\{0,1\})$ qui à chaque élément $A$ de la tribu d'arrivée $\mathcal{P}\{0,1\}$ associe sa probabilité d'occurrence.
+%
+%Donnons à présent un deuxième exemple. On choisit au hasard un réel dans l'intervalle $[0,1]$. Ici, un choix naturel pour modéliser cette expérience consiste à considérer l'espace $\Omega_2= [0,1]$, muni de sa tribu des boréliens $\mathcal{F}_2 = \mathcal{B}([0,1])$ et de la mesure de probabilité $\P_2$ définie par $\P_2(A) = \lambda(A)$ pour tout $A \in \mathcal{F}_2$, où $\lambda$ désigne la mesure de Lebesgue sur $\R$. Soit $p \in [0,1]$ un paramètre fixé et supposons que l'on gagne un euro si le réel choisi est supérieur ou égal à $1-p$. On définit la \va $X_2$ par
+%\[
+%\begin{array}{ccccc}
+%	X_2 & : & (\Omega_2, \mathcal{F}_2, \P_2) & \to & (\{0,1\}, \mathcal{P}\{0,1\}) \\
+%	& & \omega & \mapsto & \indic_{[1-p, 1]}(\omega)\,.
+%\end{array}
+%\]
+%La mesure image de $\P_2$ par $X_2$ est la mesure $\P'$ définie sur $(\{0,1\}, \mathcal{P}\{0,1\})$ par
+%\[
+%\P'(\{0\}) = \P_2(X_2^{-1}([0,1-p[)) = 1-p \quad \text{et} \quad \P'(\{1\}) = \P_2(X_2^{-1}([1-p,1])) = p\,.
+%\]
+%
+%On remarque que les deux mesures images $\P$ et $\P'$ sont identiques. En d'autres termes, les deux expériences aléatoires proposées présentent les mêmes propriétés d'un point de vue théorique. Seul l'espace de départ, c'est-à-dire le contexte de l'expérience, change. En particulier, une même expérience aléatoire peut être modélisée par des espaces probabilisés différents : cet espace n'est qu'une représentation théorique du hasard. Ce qui nous intéresse réside davantage dans l'espace d'arrivée et plus précisément dans la mesure image. Ceci motive la notion de \va et de loi.
+
+
+\begin{Ex}\label{ex:vecteur_aleatoire}
+	On considère le lancer de deux pièces et on s'intéresse au nombre de pile pour chacun des lancers. L'espace probabilisé naturel est alors $\Omega = \{P, F\}^2$ que l'on munit de la tribu pleine et de la probabilité uniforme $\P$. Le vecteur aléatoire
+	\[
+	X = (X_1, X_2) = (\indic_P(\omega_1), \indic_P(\omega_2))
+	\]
+	à valeurs dans $\{0,1\}^2$ donne le nombre de pile ($0$ ou $1$) lors des premier et deuxième lancers.
+\end{Ex}
+
+Puisqu'une \va n'est rien d'autre qu'une application mesurable, la notion de \va est stable par toutes les opérations algébriques envisageables.
+
+\begin{Def}[Loi d'une \va]
+	La loi de la \va $X$ est la mesure image de $\P$ par $X$. C'est donc une mesure de probabilité sur $(E, \mathcal{E})$, notée $\P_X$, définie par
+	\[
+	\forall A \in \mathcal{E}\,, \quad \P_X(A) = \P(X^{-1}(A))\,.
+	\]
+\end{Def}
+
+En pratique, on écrit plutôt
+\[
+\P_X(A) = \P(X \in A) \quad (= \P(\{\omega \in \Omega : X(\omega) \in A\}))\,,
+\]
+ce qui permet d'oublier en quelque sorte le rôle de $\Omega$.
+
+La loi $\P_X$ permet de calculer la probabilité d'\evs qui "dépendent" de la \va $X$. À chaque "point aléatoire" $\omega \in \Omega$ on associe un "point aléatoire" $X(\omega) \in E$, et $\P_X(A)$ correspond à la probabilité que ce point aléatoire $X(\omega)$ tombe dans $A$.
+
+\begin{Rq}
+	En pratique, l’espace de probabilité $(\Omega, \mathcal{F}, \P)$ est un peu mystérieux. Si l’on se donne une loi, on peut toujours l’écrire comme une loi image par une application mesurable : il suffit de prendre l'identité. Ainsi, toute mesure de probabilité est la loi d'une \va. Dans les exemples, on se concentrera quasi exclusivement sur la loi d'une \va et non pas sur l'espace probabilisé de départ, celui-ci n'était qu'une représentation théorique du hasard.	En particulier, on confondra parfois de manière abusive une \va et sa loi. Il faut garder en tête que la première est une application tandis que la seconde est une mesure de probabilité.
+\end{Rq}
+
+\begin{Ex}
+	Reprenons l'exemple de la succession de lancers de dés. La \va $Y = \inf \{j \geq 1 : \omega_j = 6\}$ est à valeurs dans $\N^*$ donc sa loi est une mesure de probabilité sur $\N^*$. Elle est définie par
+	\[
+	\P_X(\{k\})
+	= \P(X^{-1}(\{k\}))
+	= \P(\omega = (\omega_n)_{n \geq 1} : \omega_1 \neq 6, \ldots, \omega_{k-1} \neq 6, \omega_k=6)
+	= \Big(\dfrac{5}{6} \Big)^{k-1} \times \dfrac{1}{6}\,.
+	\]
+	Ainsi, la loi de $X$ est la mesure
+	\[
+	\P_X = \sum_{k \geq 1} \Big(\dfrac{5}{6} \Big)^{k-1} \times \dfrac{1}{6}\, \delta_{\{k\}}\,.
+	\]
+	On verra plus loin que c'est la loi géométrique de paramètre $1/6$.
+\end{Ex}
+
+\begin{Ex}
+	On reprend l'exemple \eqref{ex:vecteur_aleatoire}. Le vecteur $X = (X_1, X_2)$ est à valeurs dans $\{0,1\}^2$ et sa loi est donnée par
+	\[
+	\P_X(\{(0,0)\})
+	= \P(\{\omega=(\omega_1, \omega_2) \in \{P,F\}^2 : (\omega_1, \omega_2)  = (F,F) \})
+	= \dfrac{1}{4}\,,
+	\]
+	puisque l'espace de départ est muni de la probabilité uniforme. Un calcul similaire donne
+	\[
+	\P_X(\{(1,0)\}) = \P_X(\{(0,1)\}) = \P_X(\{(1,1)\}) = \dfrac{1}{4}\,.
+	\]
+	Ainsi,
+	\[
+	\P_X = \dfrac{ \delta_{\{(0,0)\}} + \delta_{\{(1,0)\}} + \delta_{\{(0,1)\}} + \delta_{\{(1,1)\}} }{4}\,.
+	\]
+	On dira plus loin que $X$ suit une loi uniforme sur $\{0,1\}^2$.
+\end{Ex}
+
+\paragraph{Variable aléatoire discrète} On parle de \va discrète si $X$ est à valeurs dans un ensemble $E$ dénombrable, et on prend alors pour $\mathcal{E}$ l'ensemble des parties de $E$. Pour $A \subset E$, on a alors
+\[
+\P_X(A)
+= \P(X \in A)
+= \P\Big(X \in \bigcup_{x \in A} \{x\}\Big)
+= \sum_{x \in A} \P(X=x)\,.
+\]
+La loi de $X$ est donc entièrement déterminée par les quantités $p_x = \P(X=x)$. La mesure $\P_X$ est donc donnée par
+\[
+\P_X = \sum_{x \in E} p_x \delta_x\,.
+\]
+
+\paragraph{Variable aléatoire à densité} Une variable aléatoire $X$ à valeurs dans $(\R^d, \mathcal{B}(\R^d))$ est dite à densité si $\P_X$ est absolument continue par rapport à la mesure de Lebesgue $\lambda$. Dans ce cas, le théorème de Radon-Nikodym assure qu’il existe une fonction mesurable $f_X : \R^d \to \R_+$ d'intégrale $1$ par rapport à la mesure de Lebesgue $\lambda_d$ telle que
+\[
+\mathrm d \P_X = f_X(x) \mathrm d \lambda_d(x) = f_X(x) \mathrm d x\,,
+\]
+c'est-à-dire que pour tout $A \in \mathcal{B}(\R^d)$,
+\[
+\P_X(A) = \int_A f_X(x)\, \mathrm d x\,.
+\]
+La fonction $f_X$ est appelée la \emph{densité de (la loi de) $X$}. Notons cependant qu'elle n’est définie que $\lambda_d$-presque partout. Si $d=1$, on a en particulier pour tous réels $a \leq b$,
+\[
+\P_X([a,b]) = \int_a^b f_X(x)\, \mathrm d x\,.
+\]
+
+On insiste cependant sur le fait que certaines \vas ne sont ni discrète ni à densité.
+
+
+\subsection{Lois usuelles}
+
+On liste ci-dessous les lois les plus utilisées en probabilité. Des illustrations graphiques de ces lois sont proposées en fin de chapitre.
+
+\subsubsection{Lois discrètes}
+
+\paragraph{Loi uniforme sur un ensemble fini} Soit $E$ est un ensemble fini. On dit que $X : \Omega \to E$ suit une \emph{loi uniforme sur $E$}, et on note $X \sim \mathcal{U}(E)$, si
+\[
+\P(X = x) = \dfrac{1}{\card(E)}\,, \quad x \in E\,.
+\]
+En particulier, pour tout $A \subset E$,
+\[
+\P(A) = \dfrac{\card(A)}{\card(E)}\,.
+\]
+
+\begin{Exo}
+	Montrer que si $E$ est infini dénombrable, alors il n'existe pas de loi uniforme sur $E$, c'est-à-dire telle que $\P(X=x) = p$, pour tout $x \in E$.
+\end{Exo}
+
+\paragraph{Loi de Bernoulli} Soit $p \in [0,1]$. On dit que $X : \Omega \to \{0,1\}$ suit une loi de Bernoulli de paramètre $p$, et on note $X \sim \mathcal{B}(p)$, si
+\[
+\P(X=1) = p = 1- \P(X=0)\,.
+\]
+Pour $p=1/2$ on retrouve la loi uniforme sur $\{0,1\}$. La loi de Bernoulli modélise une expérience aléatoire binaire avec deux issues possibles, succès (= 1) ou échec (= 0). Une telle expérience est parfois appelée expérience de Bernoulli. Le paramètre $p$ représente donc la probabilité de réussite de l'expérience.
+
+\paragraph{Loi binomiale} Soit $p \in [0,1]$ et $n \in \N^*$. On dit que $X : \Omega \to \{0, 1, \ldots, n\}$ suit une loi binomiale de paramètres $(n,p)$, et on note $X \sim \mathcal{B}(n,p)$, si
+\[
+\P(X = k)  = \dbinom{n}{k} p^k (1-p)^{n-k}\,, \quad k = 0, 1, \ldots, n\,.
+\]
+Cela correspond à la répétition de $n$ expériences de Bernoulli dont la probabilité du succès est $p$ (par exemple le lancer d'une pièce biaisée avec probabilité $p$ d'obtenir pile).
+
+\paragraph{Loi géométrique} Soit $p \in ]0,1]$. On dit que $X : \Omega \to \N^*$ suit une loi géométrique de paramètre $p$, et on note $X \sim \mathcal{G}(p)$, si
+\[
+\P(X=k) = p (1-p)^{k-1}\,, \quad k \geq 1\,.
+\]
+Cette loi modélise le premier succès lors d'une succession d'expériences de Bernoulli de paramètre $p$. Dans la probabilité $\P(X=k)$, le facteur $(1-p)^{k-1}$ correspond aux $k-1$ échecs et le facteur $p$ au succès lors de la $k$-ème expérience.
+
+\paragraph{Loi de Poisson} Soit $\lambda > 0$. On dit que $X : \Omega \to \N$ suit une loi de Poisson de paramètre $\lambda$, et on note $X \sim \mathcal{P}(\lambda)$, si
+\[
+\P(X=k) = \e^{-\lambda} \dfrac{\lambda^k}{k!}\,, \quad k \in \N\,.
+\]
+On montrera dans un chapitre ultérieur qu'une loi de Poisson peut être vu comme une loi de Bernoulli de paramètres $(n, \lambda/n)$ pour $n$ très grand. Cela signifie qu'une loi de Poisson correspond au nombre d'occurrences d'une phénomène rare (de probabilité inversement proportionnelle au nombre d'expériences réalisées). En effet, on peut montrer que pour tout entier $k$,
+\[
+\dbinom{n}{k} \Big(\dfrac{\lambda}{n}\Big)^k \Big(1-\dfrac{\lambda}{n}\Big)^{n-k}
+\xrightarrow[n \to \infty]{} \e^{-\lambda} \dfrac{\lambda^k}{k!}\,.
+\]
+On appelle la loi de Poisson la \emph{loi des \evs rares}.
+
+\begin{Rq}
+	Les lois de probabilités définies ci-dessus ont été introduites via une \va $X$. Il est équivalent de les définir en tant que mesure. Par exemple, la loi uniforme sur un ensemble fini $\Omega = \{\omega_1, \ldots, \omega_n\}$ est donnée par
+	\[
+	\P_X = \dfrac{1}{n} \sum_{k=1}^n \delta_{\{\omega_k\}}\,.
+	\]
+\end{Rq}
+
+\begin{Exo}
+	Faire de même avec les autres lois discrètes.
+\end{Exo}
+
+\subsubsection{Loi à densité}
+
+\paragraph{Loi uniforme sur un sous-ensemble mesurable de $\R^d$}
+Soit $A \in \mathcal{B}(\R^d)$ un borélien de mesure de Lebesgue finie non nulle : $0 < \lambda_d(A) < \infty$. On dit que la \va $X : \Omega \to \R^d$ suit une loi uniforme sur $A$, et on note $X \sim \mathcal{U}(A)$, si
+\[
+\mathrm d \P_X = \dfrac{\indic_A(x)}{\lambda_d(A)} \, \mathrm dx\,.
+\]
+Dans le cas $d=1$ et $A=[a,b]$, avec $a < b$, la loi uniforme correspond à $(b-a)^{-1} \indic_{[a,b]}(x) \, \mathrm dx$.
+
+\paragraph{Loi exponentielle}
+Soit $\theta > 0$. La \va $X : \Omega \to \R$ suit une loi exponentielle de paramètre $\theta$, et on note $X \sim \mathcal{E}(\lambda)$, si
+\[
+\mathrm d \P_X = \theta \e^{-\theta x} \indic_{\R_+}(x) \, \mathrm dx\,.
+\]
+La loi exponentielle possède une propriété fondamentale qui est l'absence de mémoire ou de non-vieillissement : pour tout $x, y \geq 0$,
+\[
+\P(X > x+y \mid X > x) = \P(X > y)\,.
+\]
+C'est d'ailleurs une propriété caractéristique de la loi exponentielle (si on inclut la masse de Dirac en $0$ comme une loi exponentielle dégénérée de paramètre $+\infty$).
+
+
+\paragraph{Loi normale} Soit $\mu \in \R$ et $\sigma > 0$. Une \va $X : \Omega \to \R$ suit une loi normale (ou gaussienne) de moyenne $\mu$ et de variance $\sigma^2$ si sa loi est donnée par
+\[
+\mathrm d \P_X(x) = \dfrac{1}{\sqrt{2 \pi} \sigma} \e^{-\frac{(x-\mu)^2}{2 \sigma^2}} \mathrm dx\,.
+\]
+On peut vérifier que la densité associée est bien d'intégrale $1$ : le changement de variable $y = (x-\mu)/\sigma$ nous ramène en effet à l'intégrale de Gauss :
+\[
+\int_\R \dfrac{1}{\sqrt{2 \pi} \sigma} \e^{-\frac{(x-\mu)^2}{2 \sigma^2}}  \, \mathrm dx
+= \int_\R \dfrac{1}{\sqrt{2 \pi}} \e^{-\frac{y^2}{2}} \, \mathrm dy
+= 1\,.
+\]
+
+%====================
+\subsection{Moments d'une \va}
+%====================
+\subsubsection{Espérance}
+%====================
+\begin{Def}[Espérance]
+	Soit $(\Omega, \mathcal{F}, \P)$ un espace probabilisé et $X : \Omega \to \R$ une \va réelle. On appelle \emph{espérance de $X$} l'intégrale
+	\[
+	\E[X] = \int_\Omega X(\omega) \, \mathrm d\P(\omega)\,,
+	\]
+	qui est bien définie si $X$ est positive ou si $X \in L^1(\Omega, \mathcal{F}, \P)$. On définit de même l'espérance d'une \va intégrable à valeurs dans $\C$.
+	
+	Plus généralement, si $X : \Omega \to \C^d$ est à valeurs vectorielles, alors $X = (X_1, \ldots, X_d)$ où les $X_i$ les coordonnées de $X$, qui sont des \vas. On pose alors $\E[X] = (\E[X_1], \ldots, \E[X_d])$, à condition que les espérances $\E[X_i]$ soient bien définies.
+\end{Def}
+
+En particulier, si $X=\indic_A$, avec $A \in \mathcal{F}$, alors
+\[
+\E[\indic_A] = \P(A)\,.
+\]
+Une \va d'espérance nulle est dite centrée.
+
+\begin{Rqs}$ $
+	\begin{enumerate}
+	\item En général, $\E[X]$ s’interprète comme la moyenne de $X$. Si $\Omega$ est fini et si $\P$ attribue la même valeur à chaque élément de $\Omega$, alors $\E[X]$ est bien la moyenne au sens usuel.
+	\item Un cas un peu pathologique est celui des \vas positives d'espérance infinie. L'espérance est alors bien définie puisque c'est l'intégrale d'une fonction positive. Cependant on évitera de considérer ces \vas.
+	\end{enumerate}
+\end{Rqs}
+
+L'espérance étant définie via une intégrale, elle jouit des mêmes propriétés. La proposition suivante en donne deux fondamentales.
+
+\begin{Prop}
+	L'espérance est une application linéaire : si $X$ et $Y$ sont des \vas intégrables ou positives, et si $\lambda, \mu \in \R$, alors
+	\[
+	\E[\lambda X = \mu Y] = \lambda \E[X] + \mu \E[Y]\,,
+	\]
+	De plus, si $X \geq 0$, alors $\E[X] \geq 0$, avec égalité si et seulement si $X = 0$ $\P$-presque partout.
+\end{Prop}
+
+La définition de l'espérance n'est pas toujours utilisable en pratique pour les calculs. La proposition ci-dessous permet de passer de l'espace $(\Omega, \mathcal{F}, \P)$ à l'espace $(E, \mathcal{E}, \P_X)$.
+
+\begin{Prop}[Formule de transfert]
+	Soit $ X: \Omega \to E$ une \va à valeurs dans un espace mesurable $(E, \mathcal{E})$. Si $f : E \to \R_+$ est une application mesurable positive, alors $f(X) = f \circ X$ est une \va et
+	\[
+	\E[f(X)]
+	= \int_\Omega f(X(\omega)) \, \mathrm d\P(\omega)
+	= \int_E f(x) \, \mathrm d\P_X(x)\,.
+	\]
+	Si maintenant $f : E \to E$ est mesurable, alors $f(X) \in L^1(\Omega, \mathcal{F}, \P)$ si et seulement si $f \in L^1(E, \mathcal{E}, \P_X)$, et dans ce cas cette même formule reste valable.
+\end{Prop}
+
+\begin{proof}
+	C'est une propriété générale des mesures images qui a été abordée en cours d'intégration. La preuve se fait par étapes : d'abord pour une fonction indicatrice $f=\indic_A$ pour laquelle le résultat est évident, puis on étend le résultat à toute fonction étagée par linéarité, puis à toute fonction mesurable positive avec le théorème de convergence monotone, et enfin à toute fonction intégrable avec le théorème de convergence dominée.
+\end{proof}
+
+On remarque que le dernier membre de la formule de transfert ne fait plus intervenir l'espace $\Omega$ : la \va $X$ n'apparaît plus qu'à travers sa loi $\P_X$.
+
+\begin{Prop}[Caractérisation de la loi à l'aide de l'espérance]
+	Soit $X : \Omega \to E$ une \va. La loi de $X$ est caractérisée par les quantités $\E[f(X)]$, où $f : E \to \R$ décrit l'ensemble des fonctions mesurables bornées (ou mesurables positives).
+	
+	Autrement dit, si $X$ et $X'$ sont deux \vas telles que pour toute fonction $f$ mesurable bornée (ou mesurable positive) $\E[f(X)] = \E[f(X')]$, alors $X$ et $X'$ ont la même loi.
+\end{Prop}
+
+\begin{proof}
+	Soit $X$ et $X'$ comme dans l'énoncé. En prenant $f = \indic_A$ pour $A \in \mathcal{E}$, on obtient
+	\[
+	\P_X(A) = \E[f(X)] = \E[f(X')] = \P_{X'}(A)\,,
+	\]
+	et ceci étant vrai pour tout $A \in \mathcal{E}$ on en déduit que $\P_X = \P_{X'}$.
+\end{proof}
+
+\begin{Ex}
+	Soit $X$ une \va de loi uniforme sur $[0,1]$ et $Y = -\log(X)$. Déterminons la loi de $Y$. Soit $f : \R \to \R$ une fonction mesurable bornée. La formule de transfert donne
+	\[
+	\E[f(Y)]
+	= \E[f(-\log(X))]
+	= \int_\R f(-\log(x)) \indic_{[0,1]}(x) \, \mathrm dx
+	= \int_0^1 f(-\log(x)) \, \mathrm dx\,.
+	\]
+	Le changement de variable $t = -\log(x)$ donne alors
+	\[
+	\E[f(Y)]
+	= -\int_{\infty}^0 f(t) \e^{-t} \, \mathrm dt
+	= \int_0^\infty f(t) \e^{-t} \, \mathrm dt
+	= \int_\R f(t) \e^{-t} \indic_{[0, \infty[} \, \mathrm dt\,.
+	\]
+	Cette dernière intégrale correspond à l'espérance de $f(Y')$ pour $Y'$ une \va de loi exponentielle de paramètre $1$. D'après la proposition, la \va $Y$ a la même loi que $Y'$ et suit donc une loi exponentielle de paramètre $1$.
+\end{Ex}
+
+Cette technique est fondamentale pour déterminer une loi. Elle est parfois appelée technique de la fonction muette puisque la fonction $f$ qui apparaît dans l'espérance ne joue en fait aucun rôle.
+
+%====================
+\subsubsection{Moments d'ordre $p$}
+%====================
+\begin{Def}[Moment]
+	Soit $X$ une \va réelle et $p \in \N$ tel que $X \in L^p(\Omega, \mathcal{F}, \P)$. Le \emph{moment d’ordre p de $X$} est
+	\[
+	\E[X^p]
+	= \int_\Omega (X(\omega))^p \, \mathrm d \P(\omega)
+	= \int_\R x^p\, \mathrm d \P_X(x)\,.
+	\]
+\end{Def}
+
+L'égalité de la définition résulte de la formule de transfert. On remarque que le moment d'ordre $p$ ne dépend donc de $X$ qu'à travers sa loi.
+
+Le moment d'ordre $1$ n'est rien d'autre que l'espérance de $X$, si celle-ci est bien définie. La mesure de probabilité $\P$ étant finie, les espaces $L^p(\Omega, \mathcal{F}, \P)$ sont décroissants en $p \in [0, \infty]$ (où on note $L^0(\Omega, \mathcal{F}, \P)$ l'ensemble des fonctions mesurables définies $\P$-presque partout). En particulier, si $X$ admet un moment d'ordre $p$ alors elle admet un moment d'ordre $p'$ pour tout $p' \leq p$.
+
+Les moments d'une \va $X$ permettent de contrôler le comportement de $X$ à l'infini, comme l'énonce le résultat suivant.
+
+\begin{Prop}[Inégalité de Markov]
+	Soit $X$ une \va réelle positive et $p > 0$. Alors pour tout $x > 0$,
+	\[
+	\P(X \geq x) \leq \dfrac{\E[X^p]}{x^p}\,.
+	\]
+\end{Prop}
+
+\begin{proof}
+	Il suffit de partir de l'inégalité $x^p \indic_{\{X \geq x\}} \leq X^p$ (si l'indicatrice est nulle c'est évident, sinon cela signifie que $X \geq x$ donc que $X^p \geq x^p$). La linéarité de l'espérance donne alors
+	\[
+	x^p \E[\indic_{\{X \geq x\}}] \leq \E[X^p]\,,
+	\]
+	d'où le résultat puisque $\E[\indic_{\{X \geq x\}}] = \P(X \geq x)$.
+\end{proof}
+
+Rappelons que l'espace $L^2(\Omega, \mathcal{F}, \P)$ a de bonnes propriétés puisque c'est un espace de Hilbert pour le produit scalaire
+\[
+\langle X, Y \rangle = \int_\Omega X(\omega) Y(\omega) \, \mathrm d \P(\omega) = \E[X Y]\,,
+\]
+pour toutes \vas $X$ et $Y$ à valeurs réelles. En particulier,
+\[
+\|X\|_2 = \sqrt{\int_\Omega X(\omega)^2 \, \mathrm d \P(\omega)} = \sqrt{\E[X^2]}
+\]
+est une norme sur $L^2(\Omega, \mathcal{F}, \P)$. Précisons cependant que cet espace contient les fonctions mesurables définies à un ensemble de mesure nulle près pour $\P$. Donc si $\|X\|_2 = 0$, on en déduit alors seulement que $X$ est nulle $\P$-presque partout.
+
+\begin{Def}[Variance]
+	La \emph{variance} d'une \va $X$, notée $\var(X)$, est le moment d'ordre $2$ de la \va $X - \E[X]$ :
+	\[
+	\var(X) = \E[(X-\E[X])^2] = \|X - \E[X]\|_2^2\,,
+	\]
+	qui est bien définie dès lors que $X \in L^2(\Omega, \mathcal{F}, \P)$.
+	
+	On définit également l'\emph{écart-type} $\sigma(X)$ comme la racine carrée de la variance :
+	\[
+	\sigma(X) = \sqrt{\var(X)} = \|X - \E[X]\|_2
+	\]
+	Une \va de variance $1$ est dite \emph{réduite}.
+\end{Def}
+La variance est bien définie puisque si $X \in L^2(\Omega, \mathcal{F}, \P)$, alors $X$ est intégrable car les espaces $L^p$ sont décroissants pour l'inclusion. Par suite, l'espérance de $X$ existe et la \va $X^2 - \E[X] X + \E[X^2]$ est intégrable. On en déduit également la formule bien utile
+\[
+\var(X) = \E[X^2] - \E[X]^2\,,
+\]
+parfois appelée formule de Koenig-Huygens.
+
+L'écart-type (resp. la variance) correspond donc à la distance (resp. la distance au carré) au sens $L^2(\Omega, \mathcal{F}, \P)$ de $X$ à son espérance : c'est une mesure de dispersion. Notons que la variance d'une \va $X$ est nulle si et seulement si $X$ est constant presque sûrement.
+
+\begin{Rq}
+	Par linéarité de l'espérance, $\E[(X-\E[X]) \cdot 1] = 0$, donc $X-\E[X]$ est orthogonal au sens du produit scalaire dans $L^2(\Omega, \mathcal{F}, \P)$ à l'espace des fonctions constantes. Ainsi, l'écart-type correspond à la distance (au sens $L^2$) de $X$ à ce sous-espace et 
+	\[
+	\var(X) = \inf_{c \in \R} \E[(X - c)^2] = \inf_{c \in \R} \|X - c\|^2_2\,.
+	\]
+\end{Rq}
+
+L'interprétation de la variance en tant que mesure de la dispersion est formalisée par le résultat suivant, qui est une conséquence de l'inégalité de Markov avec $p=2$ et la \va $X- \E[X]$.
+
+\begin{Prop}[Inégalité de Bienaymé-Tchebychev]
+	Soit $X$ une \va dans $L^2(\Omega, \mathcal{F}, \P)$. Alors, pour tout $x >0$,
+	\[
+	\P(|X-\E[X]| \geq x) \leq \dfrac{\var(X)}{x^2}\,.
+	\]
+\end{Prop}
+La variance permet donc d'estimer la probabilité que $X$ s'écarte de sa moyenne.
+
+\begin{Def}[Covariance]
+	Soit $X, Y \in L^2(\Omega, \mathcal{F}, \P)$ des \vas de carré intégrable. La covariance de $X$ et $Y$ est la quantité
+	\[
+	\cov(X,Y)
+	= \langle X - \E[X], Y - \E[Y] \rangle
+	= \E[(X - \E[X])(Y - \E[Y])]
+	= \E[XY]- \E[X]\E[Y]\,.
+	\]
+\end{Def}
+La covariance vérifie donc les propriétés d'un produit scalaire : elle est bilinéaire et on a les formules $\cov(X,Y) = \cov(Y,X)$ et $\cov(X,X) = \|X- \E[X]\|_2 = \var(X)$. On définit alors le produit scalaire normalisé
+\[
+\rho(X,Y) = \dfrac{\cov(X,Y)}{\sqrt{\var(X)} \sqrt{\var(Y)}} = \dfrac{\langle X - \E[X], Y - \E[Y] \rangle}{\|X-\E[X]\|_2 \|Y-\E[Y]\|_2}\,,
+\]
+qui correspond au cosinus de l'angle entre les vecteurs (au sens de l'algèbre linéaire) $X-\E[X]$ et $Y-\E[Y]$. L'inégalité de Cauchy-Schwarz se reformule dans ce cas particulier
+\[
+\cov(X,Y) \leq \sqrt{\var(X)} \sqrt{\var(Y)}\,,
+\]
+ce qui assure que $\rho(X,Y)$ est dans $[-1,1]$.
+
+Plus généralement, si $X = (X_1, \ldots, X_d)$ est un vecteur aléatoire de $\R^d$, on définit alors sa matrice de variance-covariance $\Sigma_X$ par
+\[
+\Sigma_X = (\cov(X_i, X_j))_{1 \leq i,j \leq d} \in \mathcal{M}_d(\R)\,,
+\]
+qui est une matrice symétrique positive (mais pas forcément définie positive). La symétrie résulte de la symétrie de la covariance tandis que la positivité est une conséquence de l'égalité
+\[
+\langle x, \Sigma_X x \rangle = \var(\langle x, X \rangle) \geq 0\,, \quad x \in \R^d\,.
+\]
+Cette matrice sera très utile pour étudier les vecteurs gaussiens, que vous verrez ultérieurement.
+
+%====================
+\subsubsection{Calcul de moments sur les lois usuelles}
+%====================
+On donne ci-dessous les valeurs de l'espérance et de la variance pour les lois usuelles. Les résultats s'obtiennent via la formule de transfert et la formule de Koenig-Huygens.
+
+\paragraph{Loi uniforme sur $\{1, \ldots, n\}$} Si $ X \sim \mathcal{U}(\{1, \ldots, n\})$, alors
+\[
+\E[X] = \dfrac{n+1}{2}
+\quad \text{et} \quad
+\var(X) = \dfrac{n^2-1}{12}\,.
+\]
+
+\paragraph{Loi de Bernoulli de paramètre $p$} Si $ X \sim \mathcal{B}(p)$, alors
+\[
+\E[X] = p
+\quad \text{et} \quad
+\var(X) = p (1-p)\,.
+\]
+
+\paragraph{Loi binomiale de paramètres $n, p$} Si $ X \sim \mathcal{B}(n,p)$, alors
+\[
+\E[X] = np
+\quad \text{et} \quad
+\var(X) = np (1-p)\,.
+\]
+
+\paragraph{Loi géométrique de paramètres $p$} Si $ X \sim \mathcal{G}(p)$, alors
+\[
+\E[X] = \dfrac{1}{p}
+\quad \text{et} \quad
+\var(X) = \dfrac{1-p}{p^2}\,.
+\]
+
+\paragraph{Loi de Poisson de paramètre $\lambda$} Si $ X \sim \mathcal{P}(\lambda)$, alors
+\[
+\E[X] = \lambda
+\quad \text{et} \quad
+\var(X) = \lambda\,.
+\]
+
+\paragraph{Loi uniforme sur $[a,b]$} Si $ X \sim \mathcal{U}([a,b])$, alors
+\[
+\E[X] = \dfrac{b-a}{2}
+\quad \text{et} \quad
+\var(X) = \dfrac{(b-a)^2}{12}\,.
+\]
+
+\paragraph{Loi exponentielle de paramètre $\lambda$} Si $ X \sim \mathcal{E}(\lambda)$, alors
+\[
+\E[X] = \dfrac{1}{\lambda}
+\quad \text{et} \quad
+\var(X) = \dfrac{1}{\lambda^2}\,.
+\]
+
+\paragraph{Loi normale de paramètre $\mu$ et $\sigma > 0$} Si $ X \sim \mathcal{N}(\mu, \sigma)$, alors
+\[
+\E[X] = \mu
+\quad \text{et} \quad
+\var(X) = \sigma^2\,.
+\]
+En particulier, la loi normale $\mathcal{N}(0,1)$ est centrée réduite.
+
+\begin{Exo}
+	Montrer ces résultats.
+\end{Exo}
+
+\subsection{Fonction associée à une \va}\label{subsec:fonction_asssociee_va}
+
+La loi d'une \va $X$ étant une mesure, ce n'est pas un objet facile à manipuler. Dans cette section on montre qu'on peut caractériser une loi via des fonctions à valeurs réelles.
+
+\subsubsection{Fonction de répartition}
+\begin{Def}[Fonction de répartition]
+	Soit $X : \Omega \to \R$ une \va réelle. On appelle \emph{\fdr} la fonction $F_X$ donnée par
+	\[
+	F_X(x) = \P(X \leq x)\,, \quad x \in \R\,.
+	\]
+\end{Def}
+
+On liste ci-dessous quelques propriétés des fonctions de répartition.
+
+\begin{Ptés}
+	Soit $X$ une \va réelle de fonction de répartition $F_X$.
+	\begin{enumerate}
+		\item $F_X$ est une fonction à valeurs dans $[0,1]$, croissante, et continue à droite.
+		\item $\lim_{x \to \infty} F_X(x) = 1$ et $\lim_{x \to -\infty} F_X(x) = 0$.
+		\item Notons $F_X(x-)$ la limite à gauche de $F_X$ en $x$. Alors
+		\[
+		F_X(x-) = \P(X < x)\,.
+		\]
+		En particulier, on en déduit que
+		\[
+		\P(X = x) = F_X(x) - F_X(x-)\,.
+		\]
+	\end{enumerate}
+\end{Ptés}
+
+\begin{proof}
+	\begin{enumerate}
+		\item Il est clair que $F_X(x) = \P(X \leq x) \in [0,1]$. Par ailleurs, si $x \leq y$, alors $]-\infty, x] \subset ]-\infty, y]$, et donc par croissance de la probabilité $\P$, on en déduit que $F_X(x) \leq F_X(y)$. Enfin, soit $(x_n)$ une suite décroissant vers un réel $x$. Les ensembles $]-\infty, x_n]$ étant décroissants pour l'inclusion, on obtient
+		\[
+		\lim_{n \to \infty} \P(X \leq x_n) = \P \Big( \bigcap_{n \geq 1} \{X \leq x_n\} \Big)\,.
+		\]
+		et cette dernière probabilité correspond bien à $\P(X \leq x)$. Ainsi, $F_X(x_n) \to F_X(x)$ quand $x_n \downarrow x$, ce qui prouve la continuité à droite de $F_X$.
+		\item On montre seulement la première égalité. Soit $(x_n)$ une suite croissante qui tend vers $\infty$. Les ensembles $]-\infty, x_n]$ étant croissants, la propriété de limite monotone de la mesure $\P$ assure que
+		\[
+		\lim_{n \to \infty} \P(X \leq x_n)
+		= \P \Big( \bigcup_{n \geq 1} \{X \leq x_n\} \Big)
+		= \P( X \in \R)
+		= 1\,.
+		\]
+		\item Notons déjà que $F_X(x-)$ est bien définie car $F_X$ est une fonction croissante donc admet des limites à gauche et à droite en tout point. Soit maintenant $(x_n)_n$ une suite qui croît vers un réel $x$. Les ensembles $]-\infty, x_n]$ sont croissants et vérifient $\bigcup_{n \geq 1} \{X \leq x_n\} = \{X < x\}$. Par propriété de limite monotone de $\P$, on obtient
+		\[
+		\lim_{n \to \infty} \P(X \leq x_n)
+		= \P \Big( \bigcup_{n \geq 1} \{X \leq x_n\} \Big)
+		= \P(X < x)\,.
+		\]
+	\end{enumerate}
+\end{proof}
+
+Le dernier point montre que la fonction $F_X$ est continue en $x$ si et seulement si $\P(X=x) = 0$. Une fonction croissante n'admettant qu'un nombre dénombrable de points de discontinuité, on en déduit qu'une \va $X$ ne peut charger au plus qu'un nombre dénombrable de points.
+
+\begin{Ex}
+	Si $X$ est une \va discrète de loi
+	\[
+	\P_X = \sum_{k=1}^\infty p_k \delta_{\{x_k\}}\,,
+	\]
+	avec $p_1, p_2, \ldots$ une suite de réels positifs qui somment à $1$ et les $x_k$ supposés ordonnés, alors
+	\[
+	F_X(x)
+	= \int_{-\infty}^x \sum_{k=1}^\infty p_k \, \mathrm d \delta_{\{k_k\}}(u)
+	= \sum_{k=1}^\infty p_k \int_{-\infty}^x  \, \mathrm d \delta_{\{k_k\}}(u)
+	= \sum_{k=1}^\infty p_k \indic_{[x_k, \infty[}(x)\,.
+	\]
+\end{Ex}
+
+\begin{Ex}
+	Si $X$ est une \va absolument continue par rapport à la mesure de Lebesgue de densité $f$, alors sa fonction de répartition est
+	\[
+	F_X(x) = \int_{-\infty}^x f(t) \, \mathrm dt\,.
+	\]
+	
+	Par exemple, la loi exponentielle de paramètre $1$ est caractérisée par la densité $f(x) = \e^{-x} \indic_{[0, \infty[}(x)$. La fonction de répartition d'une \va $X$ suivant cette loi est donnée par
+	\[
+	F_X(x) = (1-\e^{-x}) \indic_{[0, \infty[}(x)\,.
+	\]
+\end{Ex}
+
+Remarquons qu'il est parfois impossible de donner une expression explicite de la fonction de répartition d'une \va. C'est le cas de la loi normale pour laquelle on a seulement la relation
+\[
+F_X(x) = \P(X \leq x) = \int_{-\infty}^x \dfrac{1}{\sqrt{2\pi}} \e^{-\frac{x^2}{2}}\, \mathrm dx\,,
+\]
+si $X \sim \mathcal{N}(0,1)$. La \fdr de la loi normale est parfois notée $\Phi$. Les valeurs numériques de $\Phi(x)$ pour différentes valeurs de $x$ sont données dans une table.
+
+\begin{Rq}
+Dans certains cas, il est plus utile de travailler avec la fonction de survie $\bar F_X$ (parfois aussi notée $S_X$), définie par
+\[
+\bar F_X(x) = 1-F_X(x) = \P(X > x)\,, \quad x \in \R\,,
+\]
+et qui a des propriétés similaires à la fonction de répartition.
+\end{Rq}
+
+L'intérêt de la \fdr est qu'elle caractérise la loi.
+
+\begin{Prop}
+	Soit $X$ et $Y$ deux \vas réelles de \fdr respective $F_X$ et $F_Y$. Si $F_X = F_Y$, alors $X$ et $Y$ ont même loi.
+\end{Prop}
+
+\begin{proof}
+	Dire que $F_X = F_Y$ revient à dire que les mesures $\P_X$ et $\P_Y$ coïncident sur les ensembles de la forme $]-\infty, x]$ qui engendrent la tribu borélienne $\mathcal{B}(\R)$ et sont stables par intersection finie. Le lemme de classe monotone assure alors que $\P_X = \P_Y$ partout.
+\end{proof}
+
+Notons qu'on peut comparer les lois $\P_X$ et $\P_Y$ même si les \vas $X$ et $Y$ ne sont pas définies sur le même espace probabilisé.
+
+
+\subsubsection{Fonction caractéristique}
+
+On considère dans cette section des \vas à valeurs dans $\R^d$ que l'on munit du produit scalaire standard $\langle x , y \rangle = x_1 y_1 + \cdots + x_ny_n$.
+
+\begin{Def}[Fonction caractéristique]
+	Soit $X$ une \va à valeurs dans $\R^d$. La \emph{fonction caractéristique} de $X$ est définie par
+	\[
+	\varphi_X(t)
+	= \E[\e^{i \langle t, X \rangle}]
+	= \int_{\R^d} \e^{i \langle t, x \rangle} \, \mathrm d \P_X(x)\,,
+	\quad t \in \R^d\,.
+	\]
+\end{Def}
+La fonction caractéristique correspond donc à la transformée de Fourier de la \va $X$ (ou plutôt de sa loi), vue comme une fonction mesurable de $\omega$ dans $\R^d$.
+
+\begin{Exs}$ $
+	\begin{enumerate}
+		\item Si $X$ est une \va discrète de loi
+		\[
+		\P_X = \sum_{k=1}^\infty p_k \delta_{\{x_k\}}\,,
+		\] 
+		alors
+		\[
+		\varphi_X(t)
+		= \sum_{k=1}^\infty \e^{i t x_k} p_k\,, \quad t \in \R\,.
+		\]
+		On obtient ainsi les fonctions caractéristiques des lois discrètes usuelles. Par exemple, la fonction caractéristique d'une \va $X$ de loi de Bernoulli de paramètre $p$ vaut
+		\[
+		\varphi_X(t) = (1-p) + p \e^{i t}\,, \quad t \in \R\,.
+		\]
+		\item Si $X$ suit une loi uniforme sur $[a,b]$, alors
+		\[
+		\varphi_X(t)
+		= \dfrac{1}{b-a} \int_{\R} \indic_{[a,b]}(x) \e^{i x t} \, \mathrm d x
+		= \dfrac{1}{b-a} \Big[ \dfrac{\e^{i x t}}{it} \Big]_{a}^b
+		= \dfrac{\e^{i b t} - \e^{i a t}}{b-a}\,.
+		\]
+		\item Si $X$ suit une loi normale $\mathcal{N}(0,1)$, alors
+		\[
+		\varphi_X(\xi)
+		= \exp\Big(- \frac{t^2}{2}\Big)\,, \quad \xi \in \R\,.
+		\]
+		Donnons la preuve de ce résultat. On part de l'égalité
+		\[
+		\varphi_X(t) = \int_\R \dfrac{1}{\sqrt{2 \pi}} \e^{- \frac{x^2}{2}} \e^{itx} \, \mathrm dx\,.
+		\]
+		La fonction $(t,x) \mapsto \e^{- \frac{x^2}{2}} \e^{itx}$ est intégrable par rapport à $x$, dérivable par rapport à $t$ de dérivée vérifiant $|\e^{- \frac{x^2}{2}} \e^{itx} ix| \leq |\e^{- \frac{x^2}{2}} |x|$ qui est intégrable par rapport à $x$. Ainsi, le théorème de dérivation sous le signe intégrale donne
+		\[
+		\varphi'_X(t)
+		= \dfrac{1}{\sqrt{2 \pi}} \int_\R ix \e^{- \frac{x^2}{2}} \e^{itx} \, \mathrm dx\,.
+		\]
+		On effectue alors une intégration par parties :
+		\[
+		\varphi'_X(t)
+		= \dfrac{1}{\sqrt{2 \pi}} \Big[ -i \e^{- \frac{x^2}{2}} \e^{itx} \, \mathrm dx \Big]_{-\infty}^\infty
+		- \dfrac{1}{\sqrt{2 \pi}} \int_\R (-i) \e^{- \frac{x^2}{2}} i t\e^{itx} \, \mathrm dx
+		= - \dfrac{1}{\sqrt{2 \pi}} \int_\R \e^{- \frac{x^2}{2}} t\e^{itx} \, \mathrm dx\,.
+		\]
+		Ainsi, $\varphi_X$ est solution de l'équation différentielle $y'(t) = -t y(t)$ avec condition initiale $y(0) = 1$. On en déduit alors que $\varphi_X(t) = \e^{- \frac{t^2}{2}}$.
+		
+		Par suite, si $Y \sim \mathcal{N}(\mu, \sigma^2)$, alors $X = (Y-\mu)/\sigma \sim \mathcal{N}(0,1)$ et donc
+		\[
+		\varphi_Y(t)
+		= \E[\e^{itY}]
+		= \E[\e^{it(\mu + \sigma X)}]
+		= \e^{it \mu} \varphi_X(\sigma t)
+		= \exp\Big(i t \mu- \frac{\sigma^2 t^2}{2}\Big)\,.
+		\]
+	\end{enumerate}
+\end{Exs}
+
+\begin{Theo}
+	Soit $X$ et $Y$ deux \vas à valeurs dans $\R^d$ telles que $\varphi_X = \varphi_Y$. Alors $X$ et $Y$ ont même loi.
+\end{Theo}
+
+\begin{proof}
+	Admise. Elle s'appuie sur les propriétés des transformées de Fourier des mesures.
+\end{proof}
+
+La transformée de Fourier permet de calculer les moments d'une \va via le résultat suivant.
+
+\begin{Prop}
+	Soit $X$ une \va réelle. Si $X$ admet un moment d'ordre $p$, alors $\varphi_X$ est de classe $\mathcal{C}^p(\R,\C)$ et on a la relation
+	\[
+	\E[X^p] = i^p \varphi_X^{(p)}(0)\,.
+	\]
+\end{Prop}
+
+
+\begin{proof}
+	La fonction $(\omega, t) \mapsto \e^{i t X(\omega)}$ est mesurable par rapport à $\omega$, dérivable par rapport à $t$ et vérifie $|\e^{i t X(\omega)}| \leq 1$ qui est dans $L^1(\Omega, \mathcal{F}, \P)$. Le théorème de dérivation sous l'intégrale implique alors que
+	\[
+	\varphi_X'(t)
+	= \E[i X \e^{i t X }]\,.
+	\]
+	En évaluant cette égalité en $\xi = 0$ on obtient le résultat pour $p=1$. Une récurrence donne le résultat pour $p$ quelconque.
+\end{proof}
+
+\subsubsection{Fonction génératrice pour des \vas à valeurs dans $\N$}
+
+Dans le cas de \vas à valeurs dans $\N$ on utilise la fonction génératrice plutôt que la fonction caractéristique.
+
+\begin{Def}[Fonction génératrice]
+	Soit $X$ une \va à valeurs dans $\N$. La fonction génératrice de $X$ est la série entière
+	\[
+	G_X(z) = \E[z^X] = \sum_{n = 0}^\infty \P(X=n) z^n\,,
+	\]
+\end{Def}
+Comme la somme des coefficients $\P(X=n)$ vaut $1$, la fonction génératrice a un rayon de convergence supérieur ou égal à $1$. Par ailleurs, pour tout nombre complexe $z$ tel que $|z| \leq 1$, on a la relation
+\[
+\P(X=n) = \dfrac{G_X^{(n)}(0)}{n!}\,, \quad n \in \N\,.
+\]
+En particulier, la fonction génératrice d'une \va $X$ caractérise sa loi : la donnée de $G_X$ permet de retrouver les valeurs de $\P(X=n)$ à partir desquelles on obtient toutes les probabilités $\P(X \in A)$, $A \subset \N$.
+
+L'intérêt de la fonction génératrice réside dans son lien avec les moments de $X$. En effet, la fonction génératrice étant une série entière, on peut la dériver terme à terme : 
+\[
+G_X'(z) = \E[X z^{X-1}] = \sum_{n=1}^\infty n \P(X=n) z^{n-1}\,, \quad z \in [0, 1[\,.
+\]
+Soit alors $(z_k)$ une suite dans $[0,1[$ qui croît vers $1$. Les fonctions $f_k(\omega) = X(\omega) z_k^{X(\omega)-1}$ forment une suite croissante (de fonctions) donc le théorème de convergence monotone donne
+\[
+\lim_{k \to \infty} \E[X z_k^{X-1}] = \E[X]\,,
+\]
+ce qui se signifie que
+\[
+\lim_{z \uparrow 1} G'_X(z) = G'_X(1-) = \E[X]\,.
+\]
+où la limite vaut éventuellement $\infty$.
+
+Plus généralement, on peut montrer par récurrence la formule
+\[
+G_X^{(k)}(1-) = \E[X(X-1)\cdots(X-k+1)]\,.
+\]
+
+\begin{Exs}$ $
+	\begin{enumerate}
+		\item Si $X$ suit une loi de Bernoulli de paramètre $p$, alors
+		\[
+		G_X(t) = (1-p) + pt\,.
+		\]
+		\item Si $X$ suit une loi binomiale de paramètres $n$ et $p$, alors
+		\[
+		G_X(t) = [(1-p) + pt]^n\,.
+		\]
+		\item Si $X$ suit une loi géométrique de paramètre $p$, alors
+		\[
+		G_X(t) = \dfrac{pt}{1- (1-p)t}\,.
+		\]
+		\item Si $X$ suit une loi de Poisson de paramètre $\lambda$, alors
+		\[
+		G_X(t) = \e^{\lambda(t-1)}\,.
+		\]
+	\end{enumerate}
+\end{Exs}
+
+\begin{Exo}
+	Retrouver la valeur de $\E[X]$ dans les quatre cas précédents en utilisant la fonction génératrice.
+\end{Exo}
+
+
+\section*{Illustrations graphiques des lois usuelles}
+
+\subsubsection*{Loi uniforme sur un ensemble fini}
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[]
+		\def\dinf{0};
+		\def\dsup{60};
+		\begin{axis}[
+			height=0.3\textwidth,
+			axis y line=left,
+			axis x line=middle,
+			xlabel={},
+			ylabel={},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			enlargelimits, %needed to avoid a bug in fillbetween pkg
+			xmax=10,ymin=-1,
+			ymax=0.6,ymin=0,
+			]
+			\tikzset{declare function={unif(\k,\a,\b)=1/(\b-\a);}} 
+			\addplot [ycomb,ultra thick,samples at={0,1,...,3},blue] {unif(x,0,3)};
+			\addplot [ycomb,ultra thick,samples at={-1,0,...,1},blue] {0};
+			%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+		\end{axis}
+	\end{tikzpicture}
+	\begin{tikzpicture}[]
+		\def\dinf{0};
+		\def\dsup{60};
+		\begin{axis}[
+			height=0.3\textwidth,
+			axis y line=left,
+			axis x line=middle,
+			xlabel={},
+			ylabel={},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			enlargelimits, %needed to avoid a bug in fillbetween pkg
+			xmax=10,ymin=-1,
+			ymax=0.6,ymin=0,
+			]
+			\tikzset{declare function={unif(\k,\a,\b)=1/(\b-\a);}} 
+			\addplot [ycomb,ultra thick,samples at={2,4,...,8},blue] {unif(x,2,5)};
+			\addplot [ycomb,ultra thick,samples at={-1,0,...,1},blue] {0};
+			%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+		\end{axis}
+	\end{tikzpicture}
+	\begin{tikzpicture}[]
+		\def\dinf{0};
+		\def\dsup{60};
+		\begin{axis}[
+			height=0.3\textwidth,
+			axis y line=left,
+			axis x line=middle,
+			xlabel={},
+			ylabel={},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			enlargelimits, %needed to avoid a bug in fillbetween pkg
+			xmax=10,ymin=-1,
+			ymax=0.6,ymin=0,
+			]
+			\tikzset{declare function={unif(\k,\a,\b)=1/(\b-\a);}} 
+			\addplot [ycomb,ultra thick,samples at={-1,0,...,10},blue] {unif(x,-1,10)};
+			%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Loi uniforme $\mathcal{U}(\{0,1,2,3\})$, $\mathcal{U}(\{2,4,6,8\})$ et $\mathcal{U}(\{-1,0,1,\cdots, 10\})$}
+\end{figure}
+
+\subsubsection*{Loi de Bernoulli}
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[]
+		\def\dinf{0};
+		\def\dsup{60};
+		\begin{axis}[
+			height=0.3\textwidth,
+			axis y line=left,
+			axis x line=middle,
+			xlabel={},
+			ylabel={},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			enlargelimits, %needed to avoid a bug in fillbetween pkg
+			ymax=1,ymin=0,
+			]
+			\tikzset{declare function={bern(\k,\p)=\p^\k * (1-\p)^(1-\k) ;}} 
+			\addplot [ycomb,ultra thick,samples at={0,1},blue] {bern(x,0.5)};
+			\addplot [ycomb,ultra thick,samples at={-1,0,...,3},blue] {0};
+			%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+		\end{axis}
+	\end{tikzpicture}
+	\begin{tikzpicture}[]
+		\begin{axis}[
+			height=0.3\textwidth,
+			axis y line=left,
+			axis x line=middle,
+			xlabel={},
+			ylabel={},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			enlargelimits, %needed to avoid a bug in fillbetween pkg
+			ymax=1,ymin=0,
+			]
+			\tikzset{declare function={bern(\k,\p)=\p^\k * (1-\p)^(1-\k) ;}} 
+			\addplot [ycomb,ultra thick,samples at={0,1},blue] {bern(x,0.1)};
+			\addplot [ycomb,ultra thick,samples at={-1,0,...,3},blue] {0};
+			%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+		\end{axis}
+	\end{tikzpicture}
+	\begin{tikzpicture}[]
+		\begin{axis}[
+			height=0.3\textwidth,
+			axis y line=left,
+			axis x line=middle,
+			xlabel={},
+			ylabel={},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			enlargelimits, %needed to avoid a bug in fillbetween pkg
+			ymax=1,ymin=0,
+			]
+			\tikzset{declare function={bern(\k,\p)=\p^\k * (1-\p)^(1-\k) ;}} 
+			\addplot [ycomb,ultra thick,samples at={0,1},blue] {bern(x,0.7)};
+			\addplot [ycomb,ultra thick,samples at={-1,0,...,3},blue] {0};
+			%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Loi de Bernoulli de paramètre $\mathcal{B}(0.5)$, $\mathcal{B}(0.1)$ et $\mathcal{B}(0.7)$}
+\end{figure}
+
+
+\subsubsection*{Loi binomiale}
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[]
+		\def\dinf{0};
+		\def\dsup{60};
+		\begin{axis}[
+			height=0.3\textwidth,
+			axis y line=left,
+			axis x line=middle,
+			xlabel={},
+			ylabel={},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			enlargelimits, %needed to avoid a bug in fillbetween pkg
+			ymax=0.4,ymin=0,
+			]
+			\tikzset{declare function={binomi(\k,\n,\p)=\n!/(\k!*(\n-\k)!)*(\p^\k)*(1-\p)^(\n-\k);}} 
+			\addplot [ycomb,ultra thick,samples at={0,1,...,15},blue] {binomi(x,15,0.1)};
+			%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+		\end{axis}
+	\end{tikzpicture}
+	\begin{tikzpicture}[]
+		\begin{axis}[
+			height=0.3\textwidth,
+			axis y line=left,
+			axis x line=middle,
+			xlabel={},
+			ylabel={},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			enlargelimits, %needed to avoid a bug in fillbetween pkg
+			ymax=0.4,ymin=0,
+			]
+			\tikzset{declare function={binomi(\k,\n,\p)=\n!/(\k!*(\n-\k)!)*(\p^\k)*(1-\p)^(\n-\k);}} 
+			\addplot [ycomb,ultra thick,samples at={0,1,...,15},blue] {binomi(x,15,0.5)};
+			%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+		\end{axis}
+	\end{tikzpicture}
+	\begin{tikzpicture}[]
+		\begin{axis}[
+			height=0.3\textwidth,
+			axis y line=left,
+			axis x line=middle,
+			xlabel={},
+			ylabel={},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			enlargelimits, %needed to avoid a bug in fillbetween pkg
+			ymax=0.4,ymin=0,
+			]
+			\tikzset{declare function={binomi(\k,\n,\p)=\n!/(\k!*(\n-\k)!)*(\p^\k)*(1-\p)^(\n-\k);}} 
+			\addplot [ycomb,ultra thick,samples at={0,1,...,15},blue] {binomi(x,15,0.7)};
+			%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Loi Binomiale de paramètre $\mathcal{B}(5,0.1)$, $\mathcal{B}(5,0.5)$ et $\mathcal{B}(5,0.7)$}
+\end{figure}
+
+
+\subsubsection*{Loi géométrique}
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[]
+		\def\dinf{0};
+		\def\dsup{60};
+		\begin{axis}[
+			height=0.3\textwidth,
+			axis y line=left,
+			axis x line=middle,
+			xlabel={},
+			ylabel={},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			enlargelimits, %needed to avoid a bug in fillbetween pkg
+			ymax=0.6,ymin=0,
+			]
+			\tikzset{declare function={geom(\k,\p)=\p*(1-\p)^(\k-1);}} 
+			\addplot [ycomb,ultra thick,samples at={1,2,...,15},blue] {geom(x,0.1)};
+			%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+		\end{axis}
+	\end{tikzpicture}
+	\begin{tikzpicture}[]
+		\begin{axis}[
+			height=0.3\textwidth,
+			axis y line=left,
+			axis x line=middle,
+			xlabel={},
+			ylabel={},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			enlargelimits, %needed to avoid a bug in fillbetween pkg
+			ymax=0.6,ymin=0,
+			]
+			\tikzset{declare function={geom(\k,\p)=\p*(1-\p)^(\k-1);}} 
+			\addplot [ycomb,ultra thick,samples at={1,2,...,15},blue] {geom(x,0.3)};
+			%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+		\end{axis}
+	\end{tikzpicture}
+	\begin{tikzpicture}[]
+		\begin{axis}[
+			height=0.3\textwidth,
+			axis y line=left,
+			axis x line=middle,
+			xlabel={},
+			ylabel={},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			enlargelimits, %needed to avoid a bug in fillbetween pkg
+			ymax=0.6,ymin=0,
+			]
+			\tikzset{declare function={geom(\k,\p)=\p*(1-\p)^(\k-1);}} 
+			\addplot [ycomb,ultra thick,samples at={1,2,...,15},blue] {geom(x,0.5)};
+			%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Loi géométrique de paramètre $\mathcal{G}(0.1)$, $\mathcal{G}(0.3)$ et $\mathcal{G}(0.5)$}
+\end{figure}
+
+
+\subsubsection*{Loi de Poisson}
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[]
+		\def\dinf{0};
+		\def\dsup{60};
+		\begin{axis}[
+			height=0.3\textwidth,
+			axis y line=left,
+			axis x line=middle,
+			xlabel={},
+			ylabel={},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			enlargelimits, %needed to avoid a bug in fillbetween pkg
+			ymax=0.4,ymin=0,
+			]
+			\tikzset{declare function={poiss(\k,\la)=exp(-\la)*\la^\k/(\k!);}} 
+			\addplot [ycomb,ultra thick,samples at={1,2,...,20},blue] {poiss(x,0.5)};
+			%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+		\end{axis}
+	\end{tikzpicture}
+	\begin{tikzpicture}[]
+		\begin{axis}[
+			height=0.3\textwidth,
+			axis y line=left,
+			axis x line=middle,
+			xlabel={},
+			ylabel={},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			enlargelimits, %needed to avoid a bug in fillbetween pkg
+			ymax=0.4,ymin=0,
+			]
+			\tikzset{declare function={poiss(\k,\la)=exp(-\la)*\la^\k/(\k!);}} 
+			\addplot [ycomb,ultra thick,samples at={1,2,...,20},blue] {poiss(x,4)};
+			%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+		\end{axis}
+	\end{tikzpicture}
+	\begin{tikzpicture}[]
+		\begin{axis}[
+			height=0.3\textwidth,
+			axis y line=left,
+			axis x line=middle,
+			xlabel={},
+			ylabel={},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+			enlargelimits, %needed to avoid a bug in fillbetween pkg
+			ymax=0.4,ymin=0,
+			]
+			\tikzset{declare function={poiss(\k,\la)=exp(-\la)*\la^\k/(\k!);}} 
+			\addplot [ycomb,ultra thick,samples at={1,2,...,20},blue] {poiss(x,10)};
+			%	\addplot gnuplot [smooth,gray!50,dashed,mark=none,domain=\dinf:\dsup,samples=60] {\gauss{3}{1.095445}}; 
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Loi de Poisson de paramètre $\mathcal{P}(0.5)$, $\mathcal{P}(4)$ et $\mathcal{P}(10)$}
+\end{figure}
+
+\subsubsection*{Loi uniforme continue}
+
+%\begin{figure}[h]
+%	\centering
+%	\begin{tikzpicture}[]
+%		\def\dinf{0};
+%		\def\dsup{1};
+%		\begin{axis}[
+%			height=0.3\textwidth,
+%			axis y line=left,
+%			axis x line=middle,
+%			xlabel={},
+%			ylabel={},
+%			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+%			enlargelimits, %needed to avoid a bug in fillbetween pkg
+%			ymax=1,ymin=0,
+%			xmax=10,xmin=-1,
+%			]
+%			\addplot gnuplot [name path =f, smooth, very thick,mark=none,domain=\dinf:\dsup,samples=60] {1}; 
+%			\path[name path=axiis1] (axis cs:\dinf,0) -- (axis cs:\dsup,0);
+%			\addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinf+.001:\dsup}];
+%		\end{axis}
+%	\end{tikzpicture}
+%	\begin{tikzpicture}[]
+%		\def\dinf{2};
+%		\def\dsup{7};
+%		\begin{axis}[
+%			height=0.3\textwidth,
+%			axis y line=left,
+%			axis x line=middle,
+%			xlabel={},
+%			ylabel={},
+%			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+%			enlargelimits, %needed to avoid a bug in fillbetween pkg
+%			ymax=1,ymin=0,
+%			xmax=10,xmin=-1,
+%			]
+%			\addplot gnuplot [name path =f, smooth, very thick,mark=none,domain=\dinf:\dsup,samples=60] {.2}; 
+%			\path[name path=axiis1] (axis cs:\dinf,0) -- (axis cs:\dsup,0);
+%			\addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinf+.001:\dsup}];
+%		\end{axis}
+%	\end{tikzpicture}
+%	\begin{tikzpicture}[]
+%		\def\dinf{1};
+%		\def\dsup{2};
+%		\def\dinfs{3};
+%		\def\dsups{4};
+%		\begin{axis}[
+%			height=0.3\textwidth,
+%			axis y line=left,
+%			axis x line=middle,
+%			xlabel={},
+%			ylabel={},
+%			every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+%			enlargelimits, %needed to avoid a bug in fillbetween pkg
+%			ymax=1,ymin=0,
+%			xmax=10,xmin=-1,
+%			]
+%			\addplot gnuplot [name path =f, smooth, very thick,mark=none,domain=\dinf:\dsup,samples=60] {.5}; 
+%			\path[name path=axiis1] (axis cs:\dinf,0) -- (axis cs:\dsup,0);
+%			\addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinf+.001:\dsup}];
+%			
+%			\addplot gnuplot [blue,name path =f, smooth, very thick,mark=none,domain=\dinfs:\dsups,samples=60] {.5}; 
+%			\path[name path=axiis1] (axis cs:\dinfs,0) -- (axis cs:\dsups,0);
+%			\addplot[color=blue,opacity=.2] fill between[ of=f and axiis1, soft clip={domain=\dinfs+.001:\dsups}];
+%		\end{axis}
+%	\end{tikzpicture}
+%	\caption{Loi uniforme $\mathcal{U}([0,1])$, $\mathcal{U}([2,7])$ et $\mathcal{U}([1,2]\cup [3,4])$}
+%\end{figure}
+
+
+%=========================
+%=========================
+% CHAPITRE 2 : INDEPENDANCE
+\chapter{Indépendance}
+%=========================
+%=========================
+
+
+L'indépendance est la première notion fondamentale qui diffère grandement de la théorie de la mesure. Intuitivement, l'indépendance d'\evs ou de \vas est assez aisée à appréhender. En pratique, c'est l'indépendance de sous-tribus qui sera intéressante à étudier. Le résultat clé de cette section concerne la caractérisation de l'indépendance en termes de mesure produit : dire que deux \vas sont indépendantes équivaut à dire que leur loi correspond au produit de leurs marginales.
+
+Dans tout le chapitre on fixe un espace de probabilité $(\Omega, \mathcal{F}, \P)$.
+
+%=========================
+\section{Indépendance d'\evs}
+%=========================
+
+%=========================
+\subsection{Conditionnement}
+%=========================
+
+Si $A \in \mathcal{F}$ est un \ev tel que $\P(A) > 0$, on définit alors, pour tout $B \in \mathcal{F}$,
+\[
+\P(B \mid A)
+= \dfrac{\P(B \cap A)}{\P(A)}\,,
+\]
+que l'on appelle \emph{probabilité de $B$ sachant $A$}. La distribution de l'union sur l'intersection et l'égalité $\P(\Omega \mid A) = \P(\Omega \cap A) / \P(A) = 1$ impliquent que l'application
+\[
+\begin{array}{ccccc}
+	\P_A & : & \mathcal{F}& \to & [0,1] \\
+	& & B & \mapsto & \P(B \mid A)\,, \\
+\end{array}
+\]
+est une mesure de probabilité sur $(\Omega, \mathcal{F})$. Intuitivement, l’espace de probabilité $(\Omega, \mathcal{F}, \P(\cdot \mid A))$ est l'espace correspondant à une expérience aléatoire pour laquelle on sait a priori que l’événement $A$ est réalisé.
+
+Si $A$ et $B$ sont deux \evs de probabilité strictement positive, alors
+\[
+\P(B \mid A)
+= \dfrac{\P(A \mid B) \P(B)}{\P(A)}\,,
+\]
+égalité parfois appelée \emph{formule de Bayes}. Cette formule permet d'inverser le conditionnement.
+
+%=========================
+\subsection{Quelques formules}
+%=========================
+
+L'idée du conditionnement est de pouvoir calculer la probabilité d'un \ev $B$ si on connaît la probabilité de $B$ sachant $A_i$ pour une famille assez riche de $A_i$.
+
+Si $I$ est un ensemble d'indices fini ou dénombrable, alors la famille d'\evs $(A_i)_{i \in I}$ forme une partition si les $A_i$ sont deux à deux disjoints et de réunion $\Omega$. Dans ce cas, on a la \emph{formule des probabilités totales} : si les $A_i$ sont de probabilité strictement positive, alors
+\[
+\P(B)
+= \sum_{i \in I} \P( B \mid A_i) \P(A_i)\,, \quad B \in \mathcal{F}\,.
+\]
+Un cas particulier intéressant de cette formule concerne le cas d'une partition formée par deux \evs $A$ et $\bar A$. La formule devient alors
+\[
+\P(B)= \P(B \mid A) \P(A) + \P(B \mid \bar A) \P( \bar A)\,.
+\]
+
+\begin{Ex}
+	On considère deux urnes : la première contient 2 boules noires et 4 boules rouges, tandis que la seconde contient 6 boules noires, 2 boules rouges, et 4 boules bleues. Une personne choisit au hasard une urne et y pioche une boule. On souhaite calculer la probabilité que la boule tirée soit rouge.
+	On note $U_i$ l'\ev "la boule tirée provient de l'urne $i$", avec $i=1,2$, et $R$ l'\ev "la boule tirée est rouge". Si on connaît l'urne dans laquelle la boule a été tirée, la probabilité que cette boule soit rouge est alors facile à déterminer. Comme les \evs $U_1$ et $U_2$ forment une partition de l'univers, on peut appliquer la formule des probabilités totales :
+	\[
+	\P(R)
+	= \P( R \mid U_1) \P(U_1) + \P( R \mid U_2) \P(U_2)
+	= \dfrac{4}{6} \times \dfrac{1}{2} + \dfrac{2}{12} \times \dfrac{1}{2}
+	= \dfrac{5}{12}\,.
+	\]
+	La probabilité de tirer une boule rouge vaut donc $5/12$.
+\end{Ex}
+
+À partir de cette relation on peut réécrire la \emph{formule de Bayes} :
+	\[
+	\P(A_j \mid B) = \dfrac{\P(B \mid A_j) \P(A_j)}{\sum_{i \in I} \P(B \mid A_i) \P(A_i)}\,,
+	\]
+pour tout $B$ tel que $\P(B) > 0$ et pour $j \in I$ fixé. Ici aussi le cas particulier de la partition $(A, \bar A)$ est d'usage courant :
+\[
+\P(A \mid B) = \dfrac{\P(B \mid A) \P(A)}{\P(B \mid A) \P(A) + \P(B \mid \bar A) \P(\bar A) }\,.
+\]
+
+
+\begin{Ex}
+	Une maladie touche une personne sur $100$. Un test de dépistage est proposé. Si une personne est malade, le test est positif à $99 \%$. Si une personne n'est pas malade, le test est positif dans $1 \%$ des cas. On souhaite savoir si ce test est efficace, c'est-à-dire si une personne testée positive est effectivement malade. Pour cela, on note  $M$ l'événement "la personne est malade" et $P$ l'événement "le test est positif". Les données se traduisent alors par
+	\[
+	\P(M) = \dfrac{1}{100} = 1 - \P(M^c)\,, \quad \P(P \mid M) = \dfrac{99}{100}\,, \quad \P(P \mid M^c) = \dfrac{99}{100}\,.
+	\]
+	La formule de Bayes donne alors
+	\[
+	\P(M \mid T)
+	= \dfrac{\P(T \mid M) \P(M)}{\P(T \mid M) \P(M) + \P(T \mid \bar{M}) \P(\bar{M})}
+	= \dfrac{ \frac{99}{100} \cdot \frac{1}{100}}{\frac{99}{100} \cdot  \frac{1}{100} +  \frac{1}{100} \cdot  \frac{99}{100}} 
+	= \dfrac{1}{100}\,.
+	\]
+	Il y a une chance sur deux que la personne testée positive soit effectivement malade : autant effectuer le dépistage à pile ou face !
+\end{Ex}
+
+
+%=========================
+\subsection{Indépendance d'événements}
+%=========================
+
+
+\begin{Def}[Indépendance de deux \evs]
+	Deux \evs $A$ et $B$ sont dits \emph{indépendants} si $\P(A \cap B)=\P(A) \P(B)$.
+\end{Def}
+
+Autrement dit, si $\P(A) > 0$, cela signifie que $\P(B \mid A) = \P(B)$, c'est-à-dire que la réalisation de $A$ n'influence pas celle de $B$.
+
+\begin{Ex}
+	On lance deux dés. L'univers est alors $\Omega = \{1, \ldots 6\}^2$ que l'on munit de la tribu pleine et de la probabilité uniforme : $\P(\{\omega\}) = 1/36$ pour tout $\omega \in \Omega$. Les \evs $A = \{6\} \times \{1, \ldots, 6\}$ et $B =  \{1, \ldots, 6\} \times \{6\}$ vérifient
+	\[
+	\P(A) = \dfrac{6}{36} = \P(B)
+	\quad \text{et} \quad
+	\P(A \cap B) = \P(\{(6,6)\}) = \dfrac{1}{36}\,,
+	\]
+	ce qui prouve l'indépendance de $A$ et $B$.
+\end{Ex}
+
+\begin{Def}[Indépendance de plusieurs \evs]
+Plus généralement, des \evs $A_1, \ldots, A_n$ sont dits indépendantes si pour tout $J \subset \{1, \ldots, n\}$, on a
+\begin{equation}\label{eq:indep_evs}
+\P\Big( \bigcap_{j \in J} A_j \Big)
+= \prod_{j \in J} \P(A_j)
+\end{equation}
+\end{Def}
+Attention, il convient bien de vérifier la propriété pour toute partie $J \subset \{1, \ldots, n\}$. En particulier, il ne suffit pas de vérifier que pour chaque paire $(i,j) \subset \{1, \ldots, n\}$, les \evs $A_i$ et $A_j$ sont indépendants.
+
+\begin{Ex}
+	On lance deux dés et on considère les \evs $A$ : "le premier dé donne un résultat impair" ; $B$ : "le deuxième dé donne un résultat pair" ; $C$ : "la somme des deux dés est un nombre pair".
+	
+	On modélise cette expérience par l'univers $\Omega = \{1, \ldots, 6\}^2$ muni de la tribu pleine et de la probabilité uniforme (chaque tirage a la même probabilité d'apparaître). On obtient rapidement les probabilités suivantes
+	\[
+	\P(A) = \dfrac{1}{2}\,, \quad \P(B) = \dfrac{1}{2}\,, \quad \P(C) = \dfrac{1}{2}\,.
+	\]
+	\[
+	\P(A \cap B) = \dfrac{1}{4}\,, \quad \P(A \cap C) = \dfrac{1}{4}\,, \quad \P(B \cap 4) = \dfrac{1}{2}\,.
+	\]
+	Ainsi les \evs $A$, $B$, et $C$ sont deux à deux indépendants, mais comme $\P(A \cap B \cap C) = \P(\emptyset) = 0 \neq \P(A) \P(B) \P(C)$, ils ne sont pas indépendants.
+\end{Ex}
+
+\begin{Rq}
+	Vérifier l'indépendance de $n$ \evs revient donc à vérifier $2^n -n - 1$ conditions (toutes les parties $I$ de $\{1, \ldots, n\}$ de cardinal supérieur ou égal à $2$). Cela peut donc s'avérer fastidieux à vérifier en pratique. Souvent, c'est le contexte qui assure l'indépendance d'\evs, par exemple dans le cas de plusieurs lancers de dés, chaque lancer n'influençant pas le résultat des autres.
+\end{Rq}
+
+La définition précédente s'étend à une famille quelconque $(A_i)_{i \in I}$. On dit que ces \evs sont indépendants si l'égalité \eqref{eq:indep_evs} est vraie pour tout sous-ensemble $J \subset I$ fini.
+
+\begin{Prop}
+	On peut vérifier l'indépendance en passant au complémentaire. Autrement dit, si $A_1, A_2 \ldots, A_n$ sont des \evs indépendants, alors $A_1^c, A_2, \ldots, A_n$ sont également indépendants.
+\end{Prop}
+
+\begin{proof}
+	Il suffit d'écrire, pour tout $1 < i_2 < \cdots < i_k \leq n$,
+	\begin{align*}
+		\P(A_1^c \cap A_{i_2} \cap \cdots \cap A_{i_k})
+		&= \P(A_{i_2} \cap \cdots A_{i_k}) - P(A_1 \cap A_{i_2} \cap \cdots \cap A_{i_k})\\
+		&= (1-\P(A_1)) \prod_{j=2}^k \P(A_{i_j})\\
+		&= \P(A_1^c) \P(A_{i_2}) \cdots \P(A_{i_k})\,,
+	\end{align*}
+ce qui permet de conclure.
+\end{proof}
+
+
+%=========================
+\section{Indépendance de variables aléatoires}
+%=========================
+
+\subsection{Indépendance de tribus}
+
+\begin{Def}[Indépendance de tribus]
+	Soit $\mathcal{F}_1, \ldots, \mathcal{F}_n$ des sous-tribus de $\mathcal{F}$. On dit que $\mathcal{F}_1, \ldots, \mathcal{F}_n$ sont \emph{indépendantes} si
+	\begin{equation}\label{eq:indep_tribus}
+	\forall A_1 \in \mathcal{F}_1, \ldots, \forall A_n \in \mathcal{F}_n,
+	\quad
+	\P(A_1 \cap \cdots \cap A_n) = \prod_{i=1}^n \P(A_i)\,.
+	\end{equation}
+\end{Def}
+
+Cela signifie que pour tout $A_1 \in \mathcal{F}_1, \ldots, A_n \in \mathcal{F}_1$, les \evs $A_1, \ldots, A_n$ sont indépendants (attention, un sens de l'équivalence nécessite un peu de travail).
+
+Plus généralement, si $(\mathcal{F}_i)_{i \in I}$ est une famille quelconques de tribus, on dit qu'elles sont indépendantes si les tribus $(\mathcal{F}_j)_{j \in J}$ le sont pour tout sous-ensemble $J \subset I$ fini.
+
+En pratique, il n'est pas nécessaire de vérifier la formule \eqref{eq:indep_tribus} pour tous les \evs. On peut se limiter à une sous-classe suffisamment riche d'\evs comme le montre le lemme suivant.
+
+\begin{Lemme}\label{lem:critere_indep_classe_monotone}
+	Soit $\mathcal{C}_1, \ldots, \mathcal{C}_n$ des sous-ensembles des sous-tribus $\mathcal{F}_1, \ldots, \mathcal{F}_n$ tels que
+	\begin{enumerate}
+		\item les $\mathcal{C}_1, \ldots, \mathcal{C}_n$ sont stables par intersection finie,
+		\item pour tout $i \in \{1, \ldots, n\}$, $\Omega \in \mathcal{C}_i$,
+		\item pour tout $i \in \{1, \ldots, n\}$, $\sigma(\mathcal{C}_i) = \mathcal{F}_i$,
+		\item pour tout $C_1 \in \mathcal{C}_1, \ldots, C_n \in \mathcal{C}_n$, on a
+		\[
+		\P\Big(\bigcap_{i=1}^n C_i\Big) = \prod_{i=1}^n \P(C_i)\,.
+		\]
+	\end{enumerate}
+Alors les tribus $\mathcal{F}_1, \ldots, \mathcal{F}_n$ sont indépendantes.
+\end{Lemme}
+
+\begin{proof}
+	On fixe $C_2 \in \mathcal{C}_2, \ldots, C_n \in \mathcal{C}_n$ et on considère
+	\[
+	\mathcal{M}_1 = \{A \in \mathcal{F}_1 : \P(A \cap C_2 \cap \cdots \cap C_n) = \P(A) \P(C_2) \cdots \P(C_n)\}\,.
+	\]
+	Alors $\mathcal{M}_1$ contient $\mathcal{C}_1$ par hypothèse et donc en particulier $\Omega \in \mathcal{M}_1$. On vérifie alors que $\mathcal{M}_1$ est une classe monotone. Le lemme de classe monotone entraîne alors que $\mathcal{M}_1$ contient $\sigma(\mathcal{C}_1) = \mathcal{F}_1$ et on a montré que pour tout $A \in \mathcal{F}_1$ et $C_2 \in \mathcal{C}_2, \ldots, C_n \in \mathcal{C}_n$,
+	\[
+	\P(A \cap C_2 \cap \cdots \cap C_n) = \P(A) \P(C_2) \cdots \P(C_n)\,.
+	\]
+	On pose alors, pour $A_1 \in \mathcal{F}_1, C_3 \in \mathcal{C}_3, \ldots, C_n \in \mathcal{C}_n$,
+	\[
+	\mathcal{M}_2 = \{A \in \mathcal{F}_2 : \P(A_1 \cap A \cap C_3 \cap \cdots \cap C_n) = \P(A_1) \P(A) \P(C_3) \cdots \P(C_n)\}\,.
+	\]
+	Les mêmes arguments que précédemment entraînent que $\mathcal{M}_2$ contient $\sigma(\mathcal{C}_2) = \mathcal{F}_2$. On continue ainsi de suite par récurrence. 
+\end{proof}
+
+Si $(\mathcal{F}_i)_{i \in I}$ est une famille quelconque de sous-tribus d'une tribu $\mathcal{F}$, alors
+\[
+\bigvee_{i \in I} \mathcal{F}_i = \sigma \Big(\bigcup_{i \in I} \mathcal{F}_i \Big)
+\]
+désigne la plus petite sous-tribu contenant toutes les sous-tribus $\mathcal{F}_i$.
+
+\begin{Cor}[Lemme de regroupement par paquets]
+	Soit $(\mathcal{F}_i)_{i \geq 1}$ une famille de tribu indépendantes et $(I_j)_{j \in J}$ une partition de $I$. Alors les tribus $\Big( \bigvee_{i \in I_j} \mathcal{F}_i\Big)_{j \in J}$ sont indépendantes.
+\end{Cor}
+
+Par exemple, si $\mathcal{F}_1, \mathcal{F}_2, \mathcal{F}_3, \mathcal{F}_4$ sont des sous-tribus indépendantes d'une tribu $\mathcal{F}$, alors 
+$\sigma(\mathcal{F}_1 \cup \mathcal{F}_2)$ et $\sigma(\mathcal{F}_3 \cup \mathcal{F}_4)$ sont indépendantes.
+
+\begin{proof}
+	On fixe un sous-ensemble fini $K \subset J$. On va montrer que les tribus $\bigvee_{i \in I_j} \mathcal{F}_i$, $j \in K$ sont indépendantes.
+	
+	On définit $\mathcal{C}_j$ comme l'ensemble des intersections finies d'éléments de $\bigcup_{i \in I_j} \mathcal{F}_i$, pour tout $j \in K$. Par définition les $\mathcal{C}_j$ sont stables par intersection finie. De plus, elles contiennent $\Omega$. Enfin, par définition, $\mathcal{C}_j$ contient $\bigcup_{i \in I_j} \mathcal{F}_i$, donc $\sigma(\mathcal{C}_j) = \bigvee_{i \in I_j} \mathcal{F}_i$. L'indépendance des sous-tribus $\mathcal{F}_i$ assure alors que la dernière hypothèse du lemme \ref{lem:critere_indep_classe_monotone} est vérifiée, ce qui permet de conclure.
+\end{proof}
+
+
+\subsection{Indépendance de \vas}
+
+Soit $X$ une \va à valeurs dans un espace mesurable $(E, \mathcal{E})$. On peut lui associer la tribu
+\[
+\sigma(X) = \{X^{-1}(A),\, A \in \mathcal{E}\}\,,
+\]
+qui est une sous-tribu de $\mathcal{F}$, appelée \emph{tribu engendrée par la \va $X$}. On interprète $\sigma(X)$ comme l'information contenue dans la \va $X$, ou encore les \evs mesurables par rapport à $X$. En pratique, un \ev $B$ est dans $ \sigma(X)$ s'il peut s'écrire sous la forme $B = X^{-1}(A)$, avec $A \in \mathcal{E}$.
+
+Plus généralement, si $(X_i)_{i \in I}$ est une famille de \vas, la tribu engendrée par cette famille est définie par
+\[
+\sigma(X_i, i \in I) = \bigvee _{i \in I} \sigma(X_i)\,.
+\]
+
+On dispose de tous les éléments pour définir l'indépendance de \vas.
+
+\begin{Def}[Indépendance de \vas]
+	Soit $X_1, \ldots, X_n$ des \vas à valeurs dans $(E_1, \mathcal{E}_1), \ldots, (E_n, \mathcal{E}_n)$ On dit que ces \vas sont indépendantes si les tribus $\sigma(X_1), \ldots, \sigma(X_n)$ le sont. Cela signifie que
+	\[
+	\forall i \in \{1, \ldots,n\}\,, \quad
+	\forall A_i \in \mathcal{E}_i\,, \quad
+	\P\Big( \bigcap_{i =1}^n \{X_i \in A_i\} \Big) = \prod_{i=1}^n \P(X_i \in A_i)\,.
+	\]
+\end{Def}
+
+Plus généralement, les $(X_i)_{i \in I}$ forme une famille de \vas indépendantes si pour tout sous-ensemble fini $J \subset I$, $(X_j)_{j \in J}$ est une famille de \vas indépendantes.
+
+\begin{Rq}
+	Si les $\mathcal{F}_1, \ldots, \mathcal{F}_n$ sont indépendantes et pour tout tout $i \in \{1, \ldots, n\}$, $X_i$ est $\mathcal{F}_i$-mesurable, alors les \vas $X_1, \ldots, X_n$ sont indépendantes.
+\end{Rq}
+
+La définition précédente dit que les \vas $X_1, \ldots, X_n$ sont indépendantes si et seulement si
+\[
+\P((X_1, \ldots, X_n) \in A_1 \times \cdots A_n) = \P(X_1 \in A_1) \cdots \P(X_n \in A_n)\,.
+\]
+pour tout $A_1 \in \mathcal{E}_1, \ldots, A_n \in \mathcal{E}_n$. En termes de mesure, cela signifie que
+\[
+\P_{(X_1, \ldots, X_n)} = \P_{X_1} \otimes \cdots \otimes \P_{X_n}\,,
+\]
+où le membre de droite correspond à une mesure produit. (Notons qu'en toute rigueur il faudrait invoquer le lemme de classe monotone pour justifier le passage de l'égalité avec les $A_i$ à l'égalité des mesures.)
+
+\begin{Prop}\label{prop:indep_fonctions}
+	Soit $X_1, \ldots, X_n$ des \vas à valeurs dans $(E_1, \mathcal{E}_1), \ldots, (E_n, \mathcal{E}_n)$. Pour tout $i = 1, \ldots, n$, soit $f_i : E_i \to \R$ une fonction mesurable, soit positive, soit dans $L^1(E_i, \mathcal{E}_i, \P_{X_i})$. Si $X_1, \ldots, X_n$ sont indépendantes, alors
+	\[
+	\E[f_1(X_1) \cdots f_n(X_n)]
+	= \E[f_1(X_1)] \cdots \E[f_n(X_n)]\,.
+	\]
+\end{Prop}
+
+\begin{proof}
+	On part de l'égalité
+	\begin{align*}
+	\E[f_1(X_1) \cdots f_n(X_n)]
+	&= \int_{E_1 \times \cdots \times E_n} f_1(x_1) \cdots f_n(x_n) \, \mathrm d\P_{(X_1, \ldots, X_n)}(x_1, \ldots, x_n)\\
+	&= \int_{E_1 \times \cdots \times E_n} f_1(x_1) \cdots f_n(x_n) \, \mathrm \P_{X_1}(x_1) \otimes \cdots \otimes \mathrm d\P_{X_n}(x_n)\,.
+	\end{align*}
+	Le théorème de Fubini (Tonnelli ou Lebesgue en fonction de l'hypothèse sur les $f_i$) implique alors que
+	\[
+	\E[f_1(X_1) \cdots f_n(X_n)]
+	=  \int_{E_1} f_1(x_1)\, \mathrm \P_{X_1}(x_1) \cdots \int_{E_n} f_n(x_n) \mathrm d\P_{X_n}(x_n)\,.
+	\]
+	et cette dernière quantité n'est rien d'autre que $\E[f_1(X_1)] \cdots \E[f_n(X_n)]$.
+\end{proof}
+
+Par exemple si $X_1, \ldots, X_n$ sont des \vas réelles intégrables et indépendantes, alors $\E[X_1 \cdots X_n] = \E[X_1] \cdots \E[X_n]$.
+
+Un autre exemple concerne les fonctions caractéristiques. Si $X$ et $Y$ sont deux \vas indépendantes à valeurs dans $\R^d$, alors la proposition précédente implique que
+\[
+\E[\e^{i \langle t, X\rangle } \e^{i \langle t, Y \rangle}]
+= \E[\e^{i \langle t, X \rangle}] \E[\e^{i \langle t, Y \rangle}]\,,
+\]
+pour tout $t \in \R^d$, ce qui signifie que $\varphi_{X+Y} = \varphi_X \varphi_Y$.
+
+\begin{Ex}
+	Si $X$ et $Y$ sont dans $L^2(\Omega, \mathcal{F}, \P)$, on rappelle que
+	\[
+	\cov(X,Y) = \E[XY] - \E[X] \E[Y]\,.
+	\]
+	Si $X$ et $Y$ sont indépendantes, la proposition précédente implique alors que $\cov(X,Y) = 0$. La réciproque de ce résultat est fausse (cf votre cours de L2). En particulier, sous l'hypothèse d'indépendance la variance est additive : $\var(X+Y) = \var(X) + \var(Y)$. Ce résultat se généralise à $n$ \vas $X_1, \ldots, X_n$ indépendantes : $\var(X_1 + \cdots + X_n) = \var(X_1) + \cdots + \var(X_n)$.
+\end{Ex}
+
+\subsection{Critères d'indépendance}
+
+On donne ici des critères d'indépendance utiles en pratique. Il faut retenir que si des \vas $X_1, \ldots, X_n$ sont indépendantes alors des quantités liées à ces variables se factorisent.
+
+\paragraph{Cas discret} Soit $X_1, \ldots, X_n$ des \vas à valeurs dans des ensembles discrets $E_1, \ldots, E_n$. Elles sont indépendantes si et seulement si pour tout $(x_1, \ldots, x_n) \in E_1 \times \cdots \times E_n$,
+\[
+\P(X_1 = x_1, \ldots, X_n=x_n)
+= \prod_{i=1}^n \P(X_1 = x_1) \cdots \P(X_n = x_n)\,.
+\]
+Pour le sens direct, il suffit de prendre $A_i = \{x_i\}$. Pour la réciproque, il suffit d'écrire $A_i = \bigcup_{x \in A_i} \{x\}$, et, cette union étant dénombrable et disjointe, on en déduit que
+\begin{align*}
+\P\Big( \bigcap_{i =1}^n \{X_i \in A_i\} \Big)
+&= \sum_{x_1 \in A_1} \cdots \sum_{x_n \in A_n} \P(X_1 = x_1, \ldots, X_n=x_n)\\
+&= \sum_{x_1 \in A_1} \cdots \sum_{x_n \in A_n} \P(X_1 = x_1) \cdots \P(X_n=x_n)\\
+&= \P(X_1 \in A_1) \cdots \P(X_n \in A_n)\,.
+\end{align*}
+
+
+\paragraph{Cas de \vas à valeurs dans $\R$} Soit $X_1, \ldots, X_n$ des \vas à valeurs réelles. Elles sont indépendantes si et seulement si $x_1, \ldots, x_n \in \R$,
+\[
+\P(X_1 \leq x_1, \ldots, X_n \leq x_n)
+= \P(X_1 \leq x_1) \cdots \P(X_n \leq x_n)
+\]
+Autrement dit, la \fdr du vecteur aléatoire $(X_1, \ldots, X_n)$ est égale au produit des fonctions de répartition des marginales. Ce résultat est une conséquence du lemme \ref{lem:critere_indep_classe_monotone} avec comme classe $\mathcal{C}_i$ les intervalles de la forme $]-\infty, x]$ et $\R$ tout entier. 
+
+
+\paragraph{Cas de \vas à valeurs dans $\R^d$} Soit $X_1, \ldots, X_n$ des \vas à valeurs dans $\R^d$. Elles sont indépendantes si et seulement si pour tout $t_1, \ldots, t_n \in \R$,
+\[
+\varphi_{(X_1, \ldots, X_n)}(t_1, \ldots, t_n)
+= \varphi_{X_1}(t_1) \cdots \varphi_{X_n}(t_n)\,,
+\]
+c'est-à-dire que
+\[
+\E[\e^{i \langle t, X \rangle}] = \E[\e^{i t_1 X_1}] \cdots \E[\e^{i t_n X_n}]\,,
+\]
+où $t = (t_1, \ldots, t_n)$ et $X = (X_1, \ldots, X_n)$. Le sens direct est une conséquence de la proposition \ref{prop:indep_fonctions}. La réciproque est plus délicate à montrer, elle résulte de l'injectivité de la transformée de Fourier.
+
+
+\paragraph{Cas de \vas à densité}
+Soit $X = (X_1, \ldots, X_d)$ est une variable aléatoire à valeurs dans $\R^d$ (vecteur aléatoire). On suppose que $X$ admet une densité $f_X : \R^d \to \R_+$ qui se factorise sous la forme
+\[
+f_X(x) = \prod_{i=1}^d f_i(x_i)\,, \quad x=(x_1, \ldots, x_d)\,,
+\]
+où les $f_i = \R \to \R_+$ sont des fonctions mesurables. Alors les \vas $X_1, \ldots, X_d$ sont indépendantes et il existe des réels $c_1 > 0, \ldots, c_d > 0$ tels que $f_{X_i} = c_i f_i$, où $f_{X_i}$ est la densité de $X_i$.
+
+\begin{proof}
+	Si $h_1, \ldots, h_d : \R \to \R$ sont des fonctions mesurables bornées, alors le théorème de Fubini-Lebesgue implique que
+	\[
+	\E\Big[\prod_{i=1}^d h_i(X_i)\Big]
+	= \int_{\R^d} \prod_{i=1}^d h_i(x_i) f_i(x_i)\, \mathrm d x_i
+	= \prod_{i=1}^d \Big(\int_{\R} h_i(t) f_i(t)\, \mathrm d t\Big)\,.
+	\]
+	Posons alors $c_i = (\int_{\R} h_i(t) f_i(t)\, \mathrm d t)^{-1}$. Avec $h_i = 1$ on en déduit que $c_1 \cdots c_d = 1$, ce qui implique que les $c_i$ sont strictement positifs et finis. Par suite, l'égalité précédente se réécrit
+	\[
+	\E\Big[\prod_{i=1}^d h_i(X_i)\Big]
+	= \prod_{i=1}^d \Big(\int_{\R} h_i(t) c_i f_i(t)\, \mathrm d t\Big)\,.
+	\]
+	Maintenant, en prenant $h_i = 1$ sauf une (disons $h_j$), on obtient
+	\[
+	\E[h_j(X_j)] = \int_{\R} h_j(t) c_j f_j(t)\, \mathrm d t\,,
+	\]
+	ce qui prouve que $X_j$ est une \va de densité $c_j f_j$. En reprenant des $h_i$ quelconques, on a donc montré que
+	\[
+	\E\Big[\prod_{i=1}^d h_i(X_i)\Big]
+	= \prod_{i=1}^d \E[h_i(X_i)]
+	\]
+	La proposition \ref{prop:indep_fonctions} donne alors l'indépendance des $X_i$.
+\end{proof}
+
+	
+%=========================
+\section{Résultats asymptotiques}
+%=========================
+
+%=========================
+\subsection{Lemme de Borel-Cantelli}
+%=========================
+
+Si $(A_n)$ est une suite d'\evs de $\Omega$, on pose
+\[
+\limsup_{n \to \infty} A_n
+= \bigcap_{n=0}^\infty \bigcup_{k=n}^\infty A_k
+= \{ \omega \in \Omega : \omega \text{ appartient à une infinité de } A_n\}\,,
+\]
+et
+\[
+\liminf_{n \to \infty} A_n
+= \bigcup_{n=0}^\infty \bigcap_{k=n}^\infty A_k
+= \{ \omega \in \Omega : \omega \text{ appartient tous les } A_n \text{ à partir d'un certain rang}\}\,.
+\]
+Ce sont clairement des éléments de la tribu $\mathcal{F}$ comme union et intersection d'éléments de $\mathcal{F}$. On a les relations
+\[
+\limsup_{n \to \infty} A_n^c
+=
+(\liminf_{n \to \infty} A_n)^c
+\quad \text{et} \quad
+\liminf_{n \to \infty} A_n^c
+=
+(\limsup_{n \to \infty} A_n)^c\,.
+\]
+
+\begin{Prop}[Lemme de Borel-Cantelli]
+	Soit $(A_n)$ une suite d'\evs.
+	\begin{enumerate}
+		\item Si $\sum_{n=0}^\infty \P(A_n) < \infty$, alors $\P(\limsup_{n \to \infty} A_n) = 0$, ou de manière équivalente, $\{n \in \N : \omega \in A_n\}$ est fini p.s.
+		\item Si $\sum_{n=0}^\infty \P(A_n) = \infty$ et que les $A_n$ sont indépendants, alors $\P(\limsup_{n \to \infty} A_n) = 1$, ou de manière équivalente, $\{n \in \N : \omega \in A_n\}$ est infini p.s.
+	\end{enumerate}
+\end{Prop}
+
+L'hypothèse d'indépendance est nécessaire comme le montre le contre-exemple $A_n = A$ avec $0< \P(A) < 1$.
+
+\begin{proof}$ $
+	\begin{enumerate}
+		\item Les ensembles $B_n = \bigcup_{k=n}^\infty A_k$ sont décroissants pour l'inclusion, donc
+		\[
+		\P\Big( \bigcap_{n=0}^\infty B_n \Big) = \lim_{n \to \infty} \P(B_n)\,.
+		\]
+		Or, par sous-additivité, on a
+		\[
+		\P(B_n) = \P \Big( \bigcup_{k=n}^\infty A_k \Big) \leq \sum_{k=n}^\infty \P(A_k)\,,
+		\]
+		et ce dernier terme tend vers $0$ car c'est le reste d'une série qui est convergente par hypothèse. Ainsi,
+		\[
+		\P(\limsup_{n \to \infty} A_n) 
+		= \P\Big( \bigcap_{n=0}^\infty B_n \Big)
+		= \lim_{n \to \infty} \P(B_n)
+		=0\,.
+		\]
+		\item Pour $k \in \N$, le théorème de convergence dominée assure que
+		\[
+		\P \Big( \bigcap_{n=k}^\infty A_n^c \Big)
+		= \E \Big[ \prod_{n=k}^\infty \indic_{A_n^c} \Big]
+		= \lim_{N \to \infty} \E \Big[ \prod_{n=k}^N \indic_{A_n^c} \Big]
+		= \lim_{N \to \infty} \prod_{n=k}^N \E[\indic_{A_n^c}]\,,
+		\]
+		où on a utilisé l'hypothèse d'indépendance à la dernière égalité. La limite précédente est égale à
+		\[
+		\prod_{n=k}^\infty (1- \P(A_n)) \leq \exp \Big( - \P(A_n) \Big) = 0\,,
+		\]
+		par l'inégalité de convexité $1-x \leq \e^x$ et l'hypothèse de divergence des $A_n$. Ainsi,
+		\[
+		\P(\limsup_{n \to \infty} A_n^c)
+		\leq \sum_{k=1}^\infty \P \Big( \bigcap_{n=k}^\infty A_n^c \Big)
+		= 0\,,
+		\]
+		et un passage au complémentaire permet de conclure.
+	\end{enumerate}
+\end{proof}
+
+Il faut retenir en particulier que sous l'hypothèse d'indépendance des $A_n$, seuls deux cas peuvent arriver, suivant la nature de la série $\sum \P(A_n)$ :
+\[
+\P(\limsup_{n \to \infty} A_n) = 0
+\quad \text{ou} \quad
+\P(\limsup_{n \to \infty} A_n) = 1\,.
+\]
+On parle parfois de \emph{loi du 0-1 de Borel}.
+
+\paragraph{Mesure uniforme sur $\N$} Le lemme de Borel-Cantelli permet de montrer qu'il n'existe pas de mesure uniforme sur $\N$, au sens où $\P(n \N) = 1/n$ pour tout $n \geq 1$. Supposons qu'une telle mesure existe. On considère les \evs $A_p = p \N$, pour $p$ un nombre premier. Ces \evs sont indépendants puisque pour tous $p_1, \ldots, p_k$, nombres premiers distincts, on a
+\[
+\P(A_{p_1} \cap \cdots \cap A_{p_k})
+= \P(p_1 \cdots p_k \N)
+= \dfrac{1}{p_1 \cdots p_k}
+= \prod_{i=1}^k \P(A_{p_i})\,.
+\]
+Comme $\sum_{p \text{ premiers}} \frac{1}{p} = \infty$, on en déduit alors par le deuxième point du lemme de Borel-Cantelli que $\P$-presque tout entier $n$ est dans une infinité d'ensemble $p\N$ avec $p$ premier, et donc est multiple d'une infinité de nombres premiers distincts. C'est clairement absurde.
+
+\paragraph{Motifs dans une suite iid} Soit $X_i$ des \vas de loi de Bernoulli de paramètres respectifs $p_i$. On considère les \evs $A_i = \{X_i=1\}$ de sorte que $p_1 = \P(A_i)$. Le lemme de Borel-Cantelli donne alors
+\begin{enumerate}
+	\item Si $\sum_{i=1}^\infty p_i < \infty$, alors seul un nombre fini des $X_i$ est non nul presque sûrement.
+	\item Si $\sum_{i=1}^\infty p_i = \infty$ et si les \vas $X_i$ sont indépendantes, alors seul une infinité des $X_i$ vaut $1$ presque sûrement.
+\end{enumerate}
+Rappelons que si $u \in [0,1[$, alors son développement dyadique est donné par
+\[
+u = \sum_{k=1}^\infty \dfrac{x_i}{2^i}\,,
+\]
+avec $x_i = \lfloor 2^n u \rfloor - 2 \lfloor 2^{n-1} u \rfloor \in \{0,1\}$. Soit maintenant une \va $U$ uniforme sur $[0,1]$. On peut montrer que les \vas $X_i$ qui forment son développement dyadique
+\[
+U = \sum_{k=1}^\infty \dfrac{X_i}{2^i}
+\]
+sont indépendantes et de loi de Bernoulli de paramètre $1/2$. Soit $\epsilon = (\epsilon_1, \ldots, \epsilon_n) \in \{0,1\}^n$ une suite déterministe de longueur $n$. Pour $k \in \N$, on pose
+\[
+A_\epsilon(k) = \{\omega \in \{0,1\}^{N^*} : (\omega_{k+1}, \ldots, \omega_{k+n}) = \epsilon\}\,.
+\]
+On considère également $B_\epsilon = \limsup_{k \to \infty} \{X \in A_\epsilon(k)\}$ qui correspond à l'\ev "la suite $\epsilon$ apparaît une infinité de fois dans le développement dyadique de $X$".
+
+Les \evs $\{X \in A_\epsilon(k)\} = \{X_{k+1} = \epsilon_1, \ldots, X_{k+n} = \epsilon_n\}$, $k \in \N$, ne sont pas indépendants mais les \evs $\{X \in A_\epsilon(kn)\}$, $k \in \N$, sont mesurables respectivement par rapport aux tribus $\sigma(X_{kn+1}, \ldots, X_{(k+1)n})$, qui sont indépendantes par le regroupement par paquets. Par ailleurs,
+\[
+\P(X \in A_\epsilon(kn))
+= \P(X_{kn+1} = \epsilon_1, \ldots, X_{(k+1)n} = \epsilon_n)
+= \P(X_{kn+1} = \epsilon_1) \cdots \P(X_{(k+1)n} = \epsilon_n)
+= \dfrac{1}{2^n}\,,
+\]
+par indépendance des $X_i$. Ceci étant vrai pour tout $k \in \N$, on en déduit, par le lemme de Borel-Cantelli, que
+\[
+\P(B_\epsilon)
+\geq \P(\limsup_{k \to \infty} \{X \in A_\epsilon(kn)\}) = 1\,.
+\]
+Comme il y a un nombre dénombrable de suite finie de $0$ et de $1$, l'intersection de $B_\epsilon$ sur toutes les suites finies est encore de probabilité $1$. Autrement dit, avec probabilité $1$, toute suite finie apparaît une infinité de fois dans le développement dyadique d'une \va $U$.
+	
+
+%=========================
+\subsection{Loi du 0-1 de Kolmogorov}
+%=========================
+
+Soit $(\mathcal{F}_1, \mathcal{F}_2, \ldots)$ une suite de sous-tribus de $\mathcal{F}$. On pose
+\[
+\overline{\mathcal{F}}_n = \sigma(\mathcal{F}_n, \mathcal{F}_{n+1}, \ldots)\,,
+\]
+la sous-tribu engendrée par les sous-tribus $\mathcal{F}_k$ pour $k \geq n$, et
+\[
+\mathcal{F}_\infty
+= \bigcap_{n \geq 1} \overline{\mathcal{F}}_n
+= \bigcap_{n \geq 1}  \sigma(\mathcal{F}_n, \mathcal{F}_{n+1}, \ldots)\,.
+\]
+C'est une sous-tribu de $\mathcal{F}$ que l'on appelle \emph{tribu terminale (ou asymptotique)} associée à la suite $(\mathcal{F}_1, \mathcal{F}_2, \ldots)$. Un \ev $A \in \mathcal{F}_\infty$ est appelé \emph{\ev de queue}. On remarque que cette tribu ne dépend pas des premières tribus, d'où son nom. Par exemple, si $\mathcal{F}_n = \sigma(X_n)$ pour une suite $(X_n)_{n \geq 1}$ de \vas, alors la tribu asymptotique $\mathcal{F}_\infty$ ne dépend pas des premiers termes de la suite $(X_n)$. Donnons un exemple.
+
+\begin{Ex}
+Montrons que $\limsup_{n \to \infty} X_n$ est dans la tribu asymptotique de $\mathcal{F}_n = \sigma(X_n)$. On remarque que pour tout $k \geq 1$,
+\[
+\limsup_{n \to \infty} X_n = \lim_{n \to \infty} Y_n(k)\,,
+\]
+où $(Y_n(k))_{n \geq 0}$ est la suite définie par $Y_n(k) = X_{n+k}$ pour tout $n \geq 1$. La suite $(Y_n(k))$ ne fait intervenir que les \vas $X_j$ pour $j \geq k$, donc appartient à la tribu $\overline{\mathcal{F}}_k$. Par suite, $\limsup_{n \to \infty} X_n = \lim_{n \to \infty} Y_n(k) \in \overline{\mathcal{F}}_k$. Comme c'est vrai pour tout $k \geq 1$, on en déduit que
+\[
+\limsup_{n \to \infty} X_n \in \mathcal{F}_\infty\,.
+\]
+\end{Ex}
+
+\begin{Prop}[Loi du 0-1 de Kolmogorov]
+	Si les tribus $\mathcal{F}_1, \mathcal{F}_2, \ldots$ sont indépendantes, alors la tribu asymptotique est triviale : pour tout $A \in \mathcal{F}_\infty$, $\P(A) = 0$ ou $\P(A) = 1$.
+\end{Prop}
+
+\begin{proof}
+	Posons $\underline{\mathcal{F}}_n = \sigma(\mathcal{F}_1, \ldots, \mathcal{F}_n)$. Pour tout $n \geq 1$ et tout $i \in \{1, \ldots, n\}$, le lemme de regroupement par paquets assure que les tribus $\underline{\mathcal{F}}_i$ et $\overline{\mathcal{F}}_{n+1}$ sont indépendantes. L'inclusion $\mathcal{F}_\infty \subset \overline{\mathcal{F}}_{n+1}$ implique alors que $\mathcal{F}_\infty$ est indépendante de $\underline{\mathcal{F}}_i$ pour tout $i \geq 1$. En utilisant encore une fois le lemme de regroupement par paquets, on obtient que la tribu $\mathcal{F}_\infty$ est indépendante de $\sigma(\underline{\mathcal{F}}_i, i \geq 1) = \overline{\mathcal{F}}_1$. Mais comme $\mathcal{F}_\infty \subset \overline{\mathcal{F}}_1$, on en déduit que $\mathcal{F}_\infty$ est indépendante d'elle même, ce qui signifie que pour tout $A \in \mathcal{F}_\infty$, $\P(A) = \P(A \cap A) = \P(A)^2$. On obtient alors $\P(A) \in \{0,1\}$, ce qui conclut la preuve.
+\end{proof}
+
+\begin{Ex}
+	Lors d'une succession de lancers de pièce, on note $A_n$ l'\ev "le $n$-ème lancer donne Pile". Alors $\limsup_{n \to \infty} A_n$ correspond à l'\ev "on obtient une infinité de Pile". La loi du 0-1 de Kolmogorov assure que cet \ev est de probabilité $0$ ou $1$.
+	
+	En fait, ici le lemme de Borel-Cantelli donne directement que $\P(\limsup_{n \to \infty} A_n) = 1$.
+\end{Ex}
+
+On applique souvent la loi du 0-1 au contexte suivant. On a une suite de \vas indépendantes $X_1, X_2, \ldots$ et on pose $\mathcal{F}_n = \sigma(X_n)$ qui sont alors des sous-tribus indépendantes de $\mathcal{F}$.
+
+\begin{Ex}
+	Soit $(X_n)_{n \geq 1}$ une suite de \vas réelles indépendantes. On pose $S_n = X_1 + \cdots + X_n$ pour tout $n \geq 1$. Montrons alors que les \evs
+	\[
+	\Big\{ \limsup_{n \to \infty} S_n = \infty\Big\}
+	\quad \text{et} \quad
+	\Big\{ \limsup_{n \to \infty} S_n = -\infty\Big\}
+	\]
+	sont de probabilité $0$ ou $1$.
+	
+	On montre ce résultat pour $\Big\{ \limsup_{n \to \infty} S_n = \infty\Big\}$ et en changeant les $X_n$ en leur opposée on obtient alors le résultat pour l'autre \ev. Pour $k \geq 1$ fixé, dire que $\limsup_{n \to \infty} S_n = \infty$ revient à dire que $\limsup_{n \to \infty} (S_n - S_k) = \infty$ et donc que $\limsup_{n \to \infty} S_n(k) = \infty$, avec $S_n(k) = X_{n+k}$ pour tout $n \geq 1$. La quantité $\limsup_{n \to \infty} S_n(k)$ est mesurable par rapport à $\overline{\mathcal{F}}_k$, donc
+	\[
+	\Big\{ \limsup_{n \to \infty} S_n = \infty\Big\}
+	= \Big\{ \limsup_{n \to \infty} S_n(k) = \infty\Big\}
+	\]
+	est mesurable par rapport à $\overline{\mathcal{F}}_k$ pour tout $k \geq 1$, donc par rapport à la tribu asymptotique $\mathcal{F}_\infty$. Les tribus $\sigma(X_n)$, $n \geq 1$, étant indépendantes par hypothèse, la loi du 0-1 de Kolmogorov donne le résultat.
+\end{Ex}
+
+
+%=========================
+%=========================
+% CHAPITRE 3 : LOI DES GRANDS NOMBRES
+\chapter{Loi des grands nombres}
+%=========================
+%=========================
+
+
+Dans tout le chapitre, on considère une suite $(X_n)_{n \geq 1}$ de \vas et $X$ une \va aléatoire à valeurs dans $\R$ ou $\C$. On va définir différentes notions de convergence en regardant ces \vas comme des fonctions de $\Omega$ dans $\R$ ou $\C$. En particulier, on suppose que toutes les \vas considérées sont définies sur un même espace de probabilité $(\Omega, \mathcal{F}, \P)$.
+
+%=========================
+\section{Différentes notions de convergence}
+%=========================
+
+
+%=========================
+\subsection{Convergence p.s. et convergence en probabilité}
+%=========================
+
+\begin{Def}[Convergence presque sûre]
+	On dit que $(X_n)$ converge presque sûrement (p.s. en abrégé) vers $X$, et on note $X_n \xrightarrow[n \to \infty]{p.s.} X$, si l'\ev $\{X_n \to X\}$ est presque sûr, c'est-à-dire
+	\[
+	\P\Big( \Big\{\omega \in \Omega : X_n(\omega) \xrightarrow[n \to \infty]{} X(\omega) \Big\}\Big) =1\,.
+	\]
+\end{Def}
+
+Notons que cela revient à dire que l'\ev $\limsup_{n \to \infty} |X_n - X| = 0$ est presque sûr. Le lemme de Borel-Cantelli sera donc utile pour établir une convergence presque sûre.
+
+Ce mode de convergence correspond à la convergence ponctuelle des fonctions mesurables $X_n$ vers $X$ (à un ensemble de mesure nulle près). Il est donc assez intuitif même si on verra qu'il n'est pas forcément facile à manipuler en pratique. On introduit alors un autre mode de convergence qui s'avère plus souple.
+
+\begin{Def}[Convergence en probabilité]
+	On dit que $(X_n)$ converge en probabilité vers $X$, et on note $X_n \xrightarrow[n \to \infty]{\P} X$, si pour tout $\epsilon > 0$,
+	\[
+	\P(|X_n - X| \geq \epsilon) \xrightarrow[n \to \infty]{} 0\,.
+	\]
+\end{Def}
+
+Cela signifie que quand $n$ augmente, l'\ev $\{|X_n - X| \geq \epsilon\}$ est de probabilité de plus en plus faible.
+
+\begin{Prop}
+	Si la suite $(X_n)$ converge presque sûrement vers $X$, alors la convergence a lieu en probabilité.
+\end{Prop}
+
+\begin{proof}
+	Supposons que $(X_n)$ converge presque sûrement vers $X$ et fixons $\epsilon > 0$. On écrit alors
+	\[
+	\P(|X_n - X| \geq \epsilon) = \E[\indic_{\{|X_n - X| \geq \epsilon\}}]\,,
+	\]
+	et l'indicatrice tend vers zéro presque sûrement par hypothèse. Le théorème de convergence dominée (l'indicatrice est bornée par $1$ qui est intégrable pour $\P$) assure alors que
+	\[
+	\E[\indic_{\{|X_n - X| \geq \epsilon\}}] \xrightarrow[n \to \infty]{} 0\,.
+	\]
+\end{proof}
+
+\begin{Ex}
+	Soit $(X_n)$ la suite des \vas dont la loi est donnée par
+	\[
+	\P(X_n = n) = \dfrac{1}{n} = 1- \P(X_n=0)\,.
+	\]
+	Alors pour tout $\epsilon > 0$, $\P(|X_n| \geq \epsilon) = \P(X_n = n) = \frac{1}{n} \to 0$, donc $(X_n)$ converge vers $0$ en probabilité.
+	
+	Or, la série de terme général $\P(X_n = n)$ diverge donc par indépendance des $X_n$ le lemme de Borel-Cantelli implique que $\P(\limsup_{n \to \infty} \{X_n = n\}) = 1$. Ainsi, presque sûrement $X_n = n$ infiniment souvent, donc presque sûrement $\limsup_{n \to \infty} X_n = \infty$. Donc $(X_n)$ ne converge pas presque sûrement.
+\end{Ex}
+
+En pratique, la convergence en probabilité peut être établie via l'inégalité de Markov. On écrit
+\[
+\P(|X_n - X| \geq \epsilon)
+\leq \dfrac{\E[|X_n - X|]}{\epsilon}\,,
+\]
+et on essaye de montrer que cette espérance converge vers zéro.
+
+\begin{Prop}[Loi faible des grands nombres]
+	Soit $(X_n)$ une suite de \vas dans $L^2(\Omega, \mathcal{F}, \P)$ indépendantes et de même loi. On note $\mu$ leur espérance. On pose $S_n = X_1 + \cdots + X_n$ et on définit la moyenne empirique $\bar X_n$ par
+	\[
+	\bar X_n = \dfrac{S_n}{n} = \dfrac{X_1 + \cdots +X_n}{n}\,.
+	\]
+	Alors $\bar X_n \xrightarrow[n \to \infty]{\P} \mu$.
+\end{Prop}
+
+\begin{proof}
+	Soit $\epsilon > 0$. Les \vas $X_k$ étant dans $L^2(\Omega, \mathcal{F}, \P)$, leur moyenne empirique l'est aussi et on peut donc appliquer l'inégalité de Bienaymé-Tchebychev qui donne
+	\[
+	\P(|S_n/n - \mu| \geq \epsilon)
+	\leq
+	\dfrac{\var(S_n/n)}{\epsilon^2}\,.
+	\]
+	Or,
+	\[
+	\var(S_n/n) = \dfrac{1}{n^2} \var(X_1 + \cdots + X_n) = \dfrac{1}{n} \var(X_1)\,,
+	\]
+	par linéarité de la variance pour des \vas indépendantes. Ainsi,
+	\[
+	\P(|S_n/n - \mu| \geq \epsilon)
+	\leq
+	\dfrac{\var(X_1)}{n \epsilon^2}
+	\xrightarrow[n \to \infty]{} 0\,.
+	\]
+\end{proof}
+
+Ce résultat est assez intuitif : si on répète une expérience aléatoire de manière indépendante et dans les mêmes conditions (même loi pour les $X_i$), alors la moyenne empirique se rapproche de la moyenne théorique. Par exemple, si vous lancez un grand nombre de fois une pièce équilibrée, vous vous attendez à ce que la fréquence de Pile obtenu soit proche de $1/2$.
+
+\begin{Ex}
+	Si les $X_n$ sont indépendantes de loi de Bernoulli de paramètre $p$, alors la loi faible des grands nombres implique que
+	\[
+	\dfrac{X_1 + \cdots + X_n}{n} \xrightarrow[n \to \infty]{\P} p\,.
+	\]
+\end{Ex}
+
+L'objectif de la fin du chapitre consiste à montrer que cette convergence a en fait lieu presque sûrement et sous l'hypothèse plus faible d'intégrabilité de $X_i$. La preuve nécessite un peu d'efforts. On va d'abord introduire une troisième notion de convergence liée aux espaces $L^p$.
+
+
+%=========================
+\subsection{Convergence $L^p$}
+%=========================
+
+\begin{Def}[Convergence dans $L^p$]
+	Soit $p \in [1, \infty]$. On dit que $(X_n)$ converge vers $X$ dans $L^p$, et on note $X_n \xrightarrow[n \to \infty]{L^p} X$, si
+	\[
+	\E[|X_n - X|^p]
+	\xrightarrow[n \to \infty]{} 0\,.
+	\]
+\end{Def}
+Il s'agit donc de la convergence usuelle dans l'espace de Banach $L^p(\Omega, \mathcal{F}, \P)$ muni de la norme $\|\cdot\|_p$.
+
+On rappelle que dans le cas d'une mesure finie, les espaces $L^p$ sont décroissants : si $p \leq q$, alors $L^q \subset L^p$. Dans le cas d'une mesure de probabilité, on a l'inégalité $\|\cdot\|_p \leq \|\cdot \|_q$, donc la convergence $L^q$ implique la convergence $L^p$.
+	
+\begin{Prop}
+	Si $(X_n)$ converge vers $X$ dans $L^p$, alors la convergence a lieu en probabilité.
+\end{Prop}
+
+\begin{proof}
+	C'est une conséquence de l'inégalité de Markov : pour $\epsilon > 0$,
+	\[
+	\P(|X_n - X| \geq \epsilon)
+	\leq \dfrac{\E[|X_n - X|^p]}{\epsilon^p}\,,
+	\]
+	et cette quantité tend vers $0$ sous l'hypothèse de convergence dans $L^p$.
+\end{proof}
+
+\begin{Ex}
+	On reprend l'exemple précédent en le modifiant légèrement. Pour $p \in [1, \infty[$, on considère la suite de \vas $(X_n)$ de loi
+	\[
+	\P(X_n = n^{1/p}) = \dfrac{1}{n} = 1- \P(X_n=0)\,.
+	\]
+	Alors
+	\[
+	\E[|X_n|^p] = \dfrac{1}{n}  \times (n^{1/p})^p = 1\,,
+	\]
+	donc la suite $(X_n)$ ne converge pas dans $L^p$. On remarque cependant qu'elle converge dans $L^q$ pour tout $q<p$.
+\end{Ex}
+
+
+Si $(X_n)$ converge dans $L^p$, alors il n'y a pas forcément convergence presque sûre (sauf si $p=\infty$). On a cependant le résultat suivant, conséquence du théorème de Riesz-Fisher.
+
+\begin{Prop}
+	Si $(X_n)$ converge dans $L^p$, alors il existe une suite extraite $(n_k)$ telle que $X_{n_k} \xrightarrow[n \to \infty]{p.s.} X$.
+\end{Prop}
+
+De même, si $(X_n)$ converge presque sûrement vers $X$, alors la convergence n'a pas forcément lieu dans $L^p$. Toutefois, si $|X_n| \leq Y$ avec $Y \in L^p$, alors le théorème de convergence dominée donne la convergence dans $L^p$.
+
+\begin{Rq}
+	Si $(X_n)$ converge en probabilité vers $X$, on peut remonter aux deux autres notions de convergence de la manière suivante.
+	\begin{enumerate}
+		\item Il existe une suite extraite $(n_k)$ telle que $X_{n_k}$ converge presque sûrement.
+		\item Si la suite est bornée dans $L^q$, c'est-à-dire s'il existe $M > 0$ tel que pour tout $n \in \N$, $\E[|X_n|^q] \leq M$, alors $(X_n)$ converge dans $L^p$ pour tout $p \in [1, q[$.
+	\end{enumerate}
+Ces résultats ne sont pas forcément évidents à démontrer mais font appel à des techniques standard d'intégration. En résumé, on a le diagramme d'implication suivant.
+\end{Rq}
+
+\begin{figure}[!h]
+	\begin{center}
+		\begin{tikzpicture}
+		\draw (0,5) circle (1.4) ;
+		\draw (5,5) circle (1.4) ;
+		\draw (2.5,0) circle (1.4) ;
+		
+		\draw (0, 5.5) node{Convergence} ;
+		\draw (0, 4.5) node{presque sûre} ;
+		
+		\draw (5, 5.5) node{Convergence} ;
+		\draw (5, 4.5) node{$L^p$} ;
+		
+		\draw (2.5, 0.5) node{Convergence} ;
+		\draw (2.5, -0.5) node{en probabilité} ;
+				
+		\node (A) at (0, 3.5) {};
+		\node (B) at (1.5,1) {};
+		\draw[->, thick] (A) to (B);
+		
+		\node (C) at (5, 3.5) {};
+		\node (D) at (3.5,1) {};
+		\draw[->, thick] (C) to (D);
+		
+		\node (E) at (0, 6.5) {};
+		\node (F) at (5, 6.5) {};
+		\draw[dotted, thick] (E) to[bend right=-20] (F);
+		\draw (2.5, 6.5) node{hypothèse de} ;
+		\draw (2.5, 6) node{domination} ;
+		
+		\node (E1) at (-0.5, 6.5) {};
+		\node (F1) at (5.5, 6.5) {};
+		\draw[dotted, thick] (E1) to[bend right=-70] (F1);
+		\draw (2.5, 8) node{extraction} ;
+		
+		\node (G) at (1, 0) {};
+		\node (H) at (-0.5, 3.5) {};
+		\draw[dotted, thick] (G) to[bend right=-40] (H);
+		\draw (-2, 2) node{extraction} ;
+		
+		\node (I) at (4, 0) {};
+		\node (J) at (5.5, 3.5) {};
+		\draw[dotted, thick] (I) to[bend right=40] (J);
+		\draw (7, 2) node{hypothèse de} ;
+		\draw (7, 1.5) node{moments} ;
+		
+		\draw (-0.45, 6.5) node{$\blacktriangledown$} ;
+		\draw (4.8, 6.5) node{$\blacktriangleright$} ;
+		\draw (-0.5, 3.5) node{$\blacktriangle$} ;
+		\draw (5.55, 3.5) node{$\blacktriangle$} ;
+		\end{tikzpicture}
+	\end{center}
+	\caption{Diagramme d'implication.}\label{fig:implication_convergence}
+\end{figure}
+
+
+%=========================
+\section{Loi forte des grands nombres}
+%=========================
+
+On a déjà établi plus haut la loi faible des grands nombres qui donne la convergence en probabilité de la moyenne empirique $\bar X_n$ vers l'espérance $\E[X_1]$ sous pour des \vas $X_k$ indépendantes, de même loi et dans $L^2$. La loi forte des grands nombres donne la convergence presque sûre sous l'hypothèse d'intégrabilité des $X_k$.
+
+\subsection{Le résultat}
+
+\begin{Theo}[Loi forte des grands nombres]
+	Soit $X_1, X_2, \ldots$ une suite de \vas réelles indépendantes et de même loi dans $L^1(\Omega, \mathcal{F}, \P)$. Alors
+	\[
+	\bar X_n = \dfrac{X_1 + \cdots + X_n}{n} \xrightarrow[n \to \infty]{p.s.} \E[X_1]\,.
+	\]
+\end{Theo}
+
+Remarquons que ce théorème est également vrai pour des vecteurs aléatoires (c'est-à-dire des \vas à valeurs dans $\R^d$) : il suffit d'appliquer le théorème précédent coordonnée par coordonnée.
+
+L'hypothèse d'intégrabilité est nécessaire puisqu'elle assure que la limite $\E[X_1]$ existe bien et est finie. Pour des \vas positives d'espérance infinie, le théorème reste vrai au sens où
+\[
+\dfrac{X_1 + \cdots + X_n}{n} \xrightarrow[n \to \infty]{p.s.} \infty\,,
+\]
+Il suffit d'appliquer la loi forte des grands nombres aux \vas bornées $X_n \wedge K$, pour $K > 0$, puis en d'utiliser le théorème de convergence dominée.
+
+Une conséquence de ce théorème est la convergence de la moyenne empirique dans $L^1$. Pour se faire, il suffit de tronquer les $X_i$ en définissant
+\[
+Y_i = X_i \indic_{\{|X_i| \leq K\}} \quad \text{et} \quad Z_i = X_i \indic_{\{|X_i|> K\}}\,,
+\]
+pour un réel $K > 0$ fixé, de sorte que $X_i = Y_i + Z_i$. Les \vas $Y_i$ sont alors indépendantes, de même loi, et bornées, tandis que les \vas $Z_i$ sont dans $L^1$. Il s'ensuit
+\begin{align*}
+\E \Big[ \Big| \dfrac{X_1 + \cdots + X_n}{n} - \E[X_1] \Big| \Big]
+&\leq \E \Big[ \Big| \dfrac{Y_1 + \cdots + Y_n}{n} - \E[Y_1] \Big| \Big]
++ \E \Big[ \Big| \dfrac{Z_1 + \cdots + Z_n}{n} - \E[Z_1] \Big| \Big]\\
+&\leq \E \Big[ \Big| \dfrac{Y_1 + \cdots + Y_n}{n} - \E[Y_1] \Big| \Big] + 2 \E[|Z_1|]\,.
+\end{align*}
+Pour le premier terme, on écrit
+\begin{align*}
+\E \Big[ \Big| \dfrac{Y_1 + \cdots + Y_n}{n} - \E[Y_1] \Big|^2 \Big]
+&= \E \Big[ \Big| \dfrac{Y_1 - \E[Y_1] + \cdots + Y_n - \E[Y_n]}{n} \Big|^2 \Big]\\
+&= \var\Big(\dfrac{Y_1 + \cdots+ Y_n}{n}\Big)
+= \dfrac{\var(Y_1)}{n}\,
+\end{align*}
+et ce dernier terme tend vers $0$ quand $n \to \infty$. Ainsi, $((Y_1 + \cdots + Y_n)/n)$ converge vers $\E[Y_1]$ dans $L^2$ donc dans $L^1$ et donc
+\[
+\limsup_{n \to \infty} \E \Big[ \Big| \dfrac{X_1 + \cdots + X_n}{n} - \E[X_1] \Big| \Big]
+\leq 2 \E[|Z_1|]\,,
+\]
+ceci étant vrai pour tout $K > 0$. Par convergence dominée, le majorant tend vers $0$ quand $K \to \infty$.
+
+Notons cependant que du point de vue probabiliste, c'est la convergence p.s. qui a le plus de signification.
+
+
+\begin{proof}
+	Il existe plusieurs preuves de la loi des grands nombres, toutes nécessitent un peu de travail.
+	
+	On pose $S_n = X_1 + \cdots + X_n$ et $S_0 = 0$, et on fixe $a > \E[X_1]$. La suite $(M_n)$ définie par
+	\[
+	M_n = \max_{0 \leq k \leq n} (S_k - ka)
+	\]
+	est positive et croissante donc converge presque sûrement vers $M = \sup_{n \geq 0} (S_n - na) \in [0, \infty]$. La première étape consiste à montrer que $M$ est fini presque sûrement.
+	
+	\paragraph{Étape 1} Montrons que $\P(M = \infty) \in \{0,1\}$.
+	
+	Pour tout $k \geq 0$, on part de l'égalité
+	\[
+	\{M = \infty\}
+	= \{\sup_{n \geq 0} (S_n - na) = \infty\}
+	= \{\sup_{n \geq k} (X_{k+1} + \cdots + X_n - na) = \infty\}\,,
+	\]
+	qui implique que cet \ev est dans la tribu $\overline{\mathcal{F}}_k$, avec $\mathcal{F}_k = \sigma(X_k)$. Ceci étant vrai pour tout $k \geq 0$, on en déduit que $\{M = \infty\}$ est dans la tribu  asymptotique $\mathcal{F}_\infty$, et comme les tribus $\mathcal{F}_k = \sigma(X_k)$ sont indépendantes, la loi du 0-1 de Kolmogorov implique que $\P(M = \infty) \in \{0,1\}$.
+	
+	\paragraph{Étape 2} Montrons que $\P(M = \infty) = 0$.
+	
+	On pose
+	\[
+	S'_n = X_2 + X_3 + \cdots + X_{n+1}\,, \quad n \geq 1\,,
+	\]
+	et $S'_0 = 0$, et de même
+	\[
+	M'_n = \max_{0 \leq k \leq n} (S'_k - ka)
+	\quad \text{et} \quad
+	M' = \sup_{n \geq 0} (S'_n - na) \in [0, \infty]\,.	
+	\]
+	La suite $(S_n)_{n \geq 0}$ est alors de même loi que $(S_n)_{n \geq 0}$ et est indépendante de $X_1$ par le lemme de regroupement par paquets. Par suite, $M_n$ et $M'_n$ ont également la même loi. Donc pour tout $x \in \R$,
+	\[
+	\P(M \leq x) = \lim_{n \to \infty} \P(M_n \leq x) = \lim_{n \to \infty} \P(M'_n \leq x) = \P(M' \leq x)\,,
+	\]
+	par la propriété de décroissance monotone appliquée aux \evs $\{M_n \leq x\}$. Ainsi, $M$ et $M'$ ont la même loi.
+	
+	Enfin, un calcul direct donne
+	\[
+	M_{n+1} = \max(0, \max_{1 \leq k \leq n+1} (S_k - ka)) = \max(0, M'_n +  X_1 - a) = M'_n - \min(a-X_1, M'_n)\,.
+	\]
+	Comme les \vas $M_n$ et $M'_n$ sont intégrables et de même loi, on obtient
+	\[
+	\E[\min(a-X_1, M'_n)]
+	= \E[M'_n] - \E[M_{n+1}]
+	= \E[M_n] - \E[M_{n+1}]
+	\leq 0\,,
+	\]
+	par croissance de la suite $(M_n)_{n \geq 0}$. Le terme $\min(a-X_1, M'_n)$ étant majoré par $|a-X_1|$ (on rappelle que $M'_n \geq 0$), le théorème de convergence dominée donne alors $\E[\min(a-X_1, M'_n)] \leq 0$.
+	
+	Supposons maintenant que $\P(M = \infty) = 1$. Alors $\P(M' = \infty) = 1$ et donc $\min(a-X_1, M'_n) = a-X_1$ presque sûrement. L'inégalité précédente devient alors $\E[a-X_1] \leq 0$, ce qui est absurde par définition de $a$. Ainsi $\P(M = \infty) = 0$.
+	
+	\paragraph{Étape 3} Conclusion.
+	
+	Par définition de $M$, on a l'inégalité $S_n \leq na + M$ pour tout $n \geq 0$, donc comme $M$ est fini presque sûrement on en déduit que
+	\[
+	\P\Big( \limsup_{n \to \infty} \dfrac{S_n}{n} \leq a \Big) = 1\,.
+	\]
+	On choisit alors $a$ rationnel qui décroît vers $\E[X_1]$. Par décroissance monotone, on obtient
+	\[
+	\P\Big( \limsup_{n \to \infty} \dfrac{S_n}{n} \leq \E[X_1] \Big) = 1\,.
+	\]
+	En remplaçant les $X_n$ par $-X_n$, on obtient l'inégalité inverse
+	\[
+	\P\Big( \liminf_{n \to \infty} \dfrac{S_n}{n} \geq \E[X_1] \Big) = 1\,,
+	\]
+	et la combinaison de ces deux inégalités achève la preuve du théorème.
+\end{proof}
+
+\subsection{Quelques applications}
+
+\paragraph{Marche aléatoire non centrée}
+
+Soit $X_1, X_2, \ldots$ une suite de \vas iid intégrables. Posons $S_n = X_1 + \cdots + X_n$. Supposons que $\E[X_1] \neq 0$. La loi forte des grands nombres donne alors que
+\[
+\P(S_n/n \to \E[X_1]) = 1\,,
+\]
+ce qui implique que
+\[
+1 = \P(S_n/n \to \E[X_1]) \leq \P( |S_n| \to \infty) \,.
+\]
+Ainsi, $|S_n| \to \infty$ presque sûrement.
+
+\paragraph{Approximation d'intégrales par la méthode de Monte-Carlo}
+
+Soit $f : \R^d \to \R$ une fonction intégrable. Supposons que l'on veuille calculer une intégrale de la forme
+\[
+I(f) = \int_{[0,1]^d} f(t)\, \mathrm dt\,.
+\]
+On considère des \vas $U_1, U_2, \ldots$ indépendantes de loi uniforme sur le cube $[0,1]^d$. Alors les \vas $f(X_1), f(X_2), \ldots$ sont iid, intégrables et d'espérance $I(f)$. La loi forte des grands nombres implique alors que
+\[
+\dfrac{f(U_1) + \cdots + f(U_n)}{n} \xrightarrow[n \to \infty]{p.s.} I(f)\,.
+\]
+Ceci donne donc une méthode pour approcher une intégrale sur $[0,1]^d$, à condition de savoir simuler facilement la suite $U_1, U_2, \ldots$
+
+
+%=========================
+%=========================
+% CHAPITRE 4 : CONVERGENCE EN LOI ET THÉORÈME CENTRAL LIMITE
+\chapter{Convergence en loi et théorème central limite}
+%=========================
+%=========================
+
+La loi des grands nombres introduite au chapitre précédent donnait un comportement asymptotique au premier ordre d'une somme de \vas indépendantes $(X_n)$ d'espérance finie $\mu$ :
+\[
+\dfrac{X_1 + \cdots + X_n}{n} = \mu + o(1)\,.
+\]
+La limite est une constante déterministe, ce qui peut surprendre de prime abord : l'agrégation des résultats aléatoires donne asymptotiquement un résultat non aléatoire.
+
+On peut naturellement se demander quel est l'ordre suivant du développement asymptotique précédent. C'est le théorème central-limite, énoncé dans ce chapitre, qui donne la réponse : pour $n$ grand,
+\[
+\dfrac{X_1 + \cdots + X_n}{n} \stackrel{\text{(loi)}}{\simeq} \mu + \dfrac{\sigma N}{\sqrt n}\,,
+\]
+où $N$ désigne une \va de loi normale centrée réduite et $\sigma$ l'écart-type des $X_i$. Le caractère aléatoire réapparaît dans cette expression. Il reste à préciser la nature de l'approximation ci-dessus.
+
+
+%=========================
+\section{Convergence en loi}
+%=========================
+
+On note $\mathcal{C}_b(\R^d)$ l'espace des fonctions continues bornées sur $\R^d$ et à valeurs réelles que l'on munit de la norme uniforme :
+\[
+\| \varphi \|_\infty = \sup_{x \in \R^d} |\varphi(x)|\,.
+\]
+
+\subsection{Définition et premiers exemples}
+
+\begin{Def}[Convergence étroite, convergence en loi]
+	Une suite $(\mu_n)$ de mesures de probabilités sur $\R^d$ converge étroitement vers une mesure de probabilité $\mu$ sur $\R^d$ si pour tout $\varphi \in \mathcal{C}(\R^d)$,
+	\[
+	\int_{\R^d} \varphi(x) \, \mathrm d \mu_n(x)
+	\xrightarrow[n \to \infty]{}
+	\int_{\R^d} \varphi(x) \, \mathrm d \mu(x)
+	\]
+	Une suite $(X_n)$ de \vas à valeurs dans $\R^d$ converge en loi vers une \va $X$ à valeurs dans $\R^d$ si la suite $(\P_{X_n})$ converge étroitement vers $P_X$. 
+\end{Def}
+Autrement dit, la suite $(X_n)$ converge en loi vers $X$ si pour tout $\forall \in \mathcal{C}(\R^d)$,
+\[
+\E[\varphi(X_n)]
+\xrightarrow[n \to \infty]{}
+\E[\varphi(X)]
+\]
+
+On notera alors respectivement
+\[
+\mu_n \xrightarrow[]{(e)} \mu
+\quad \text{et} \quad
+X_n \xrightarrow[]{\mathcal{L}} X
+\]
+pour dire qu’une suite de mesures de probabilités converge étroitement vers $\mu$ (respectivement, qu’une suite de variables aléatoires converge en loi vers $X$). Pour la deuxième convergence, on verra aussi parfois les notations $X_n \xrightarrow[]{\text{loi}} X$ ou $X_n \xrightarrow[]{(d)} X$ (pour convergence en distribution).
+
+\begin{Rqs}$ $
+	\begin{enumerate}
+		\item On insiste sur un point essentiel. La convergence en loi ne fait pas intervenir les \vas en tant que fonctions mesurables, mais concerne uniquement leur loi. En particulier, si $(X_n)$ converge en loi vers $X$, alors $(X_n)$ converge également en loi vers n'importe quelle \va $X'$ de même loi que $X$.
+		\item Cependant, on fera parfois des abus de langage du type "$(X_n)$ converge en loi vers $\mu$, mesure de probabilité sur $\R^d$", ce qui signifiera que la suite $\P_{X_n}$ converge étroitement vers $\mu$.
+		\item On peut considérer la convergence en loi de vas définies sur des espaces de probabilité différents, ce qui n'était pas le cas des autres modes de convergence. Ici, on supposera implicitement pour simplifier que les \vas considérées sont toutes définies sur un même espace de probabilité.
+	\end{enumerate}
+\end{Rqs}
+
+
+\begin{Ex}
+	Étudions la convergence étroite la suite de mesures de probabilité $(\mu_n)$ définies par
+	\[
+	\mathrm \mu_n = \dfrac{1}{n+1} \sum_{k=0}^n \delta_{\frac{k}{n}}\,.
+	\]
+	Si $\varphi \in \mathcal{C}(\R^d)$, alors
+	\[
+	\int_{\R^d} \varphi(x) \, \mathrm d \mu_n(x)
+	= \dfrac{1}{n+1} \sum_{k=0}^n \varphi(x) \, \mathrm d \delta_{\frac{k}{n}}(x)
+	=  \dfrac{1}{n+1} \sum_{k=0}^n \varphi(k/n)\,.
+	\]
+	On reconnaît une somme de Riemann qui converge vers $\int_0^1 \varphi(x) \, \mathrm d x$. Soit $\mu$ la mesure uniforme sur $[0,1]$. On vient de montrer que
+	\[
+	\int_{\R^d} \varphi(x) \, \mathrm d \mu_n(x)
+	\xrightarrow[n \to \infty]{}
+	\int_{\R^d} \varphi(x) \, \mathrm d \mu(x)\,,
+	\]
+	ce qui prouve la convergence étroite $\mu_n \xrightarrow{(e)} \mu$.
+	
+	Reformulons cet exemple en terme de \vas. On considère une suite de \vas $(X_n)$ de loi discrète donnée par
+	\[
+	\forall n \geq 1\,, \quad \P(X_n = k/n) = \dfrac{1}{n+1}\,.
+	\]
+	La loi de $X_n$ est donc la mesure de probabilité $\mu_n$. Étudions la convergence en loi de la suite $(X_n)$. Si $\varphi \in \mathcal{C}(\R^d)$, alors on obtient par le théorème de transfert :
+	\[
+	\E[\varphi(X_n)]
+	= \dfrac{1}{n+1} \sum_{k=0}^n \varphi(k/n)\,.
+	\]
+	On retrouve la somme de Riemann précédente. Soit alors $X$ une \va de loi uniforme sur $[0,1]$. La convergence des sommes de Riemann donne
+	\[
+	\E[\varphi(X_n)]
+	= \dfrac{1}{n+1} \sum_{k=0}^n \varphi(k/n)
+	\xrightarrow[n \to \infty]{} \int_0^1 \varphi(x) \, \mathrm dx
+	= \E[\varphi(X)]\,,
+	\]
+	ce qui prouve la convergence en loi de la suite $(X_n)$ vers $X$.
+	
+	Les convergences étroite et en loi sont donc équivalentes, seule la terminologie (mesure de probabilité vs loi de \va) diffère.
+\end{Ex}
+
+L'exemple précédent montre en particulier qu'une suite de loi discrète peut converger vers une loi à densité. L'inverse peut aussi arriver.
+
+\begin{Ex}
+	Soit $(X_n)$ une suite de \vas de loi normale $\mathcal{N}(0, \sigma_n^2)$ avec $\sigma_n > 0$ tel que $\sigma_n \to 0$. Étudions la convergence en loi de la suite $(X_n)$. Soit $\varphi \in \mathcal{C}_b(\R^d)$. Le théorème de transfert et le changement de variable $y = x / \sigma_n$ donnent
+	\[
+	\E[\varphi(X_n)]
+	= \int_\R \varphi(x) \dfrac{1}{\sigma_n \sqrt{2 \pi}} \e^{-\frac{x^2}{2 \sigma_n^2}}\, \mathrm d x
+	= \int_\R \varphi(\sigma_n y) \dfrac{1}{\sqrt{2 \pi}} \e^{-\frac{y^2}{2}}\, \mathrm d y
+	\]
+	Posons $h_n(y) = \varphi(\sigma_n y) \dfrac{1}{\sqrt{2 \pi}} \e^{-\frac{y^2}{2}}$. La fonction $h_n$ est intégrable sur $\R$ et vérifie
+	\[
+	 h_n(y) \xrightarrow[n \to \infty]{} \varphi(0) \dfrac{1}{\sqrt{2 \pi}} \e^{-\frac{y^2}{2}}\,,
+	\]
+	et
+	\[
+	h_n(y) \leq \|\varphi\|_\infty \dfrac{1}{\sqrt{2 \pi}} \e^{-\frac{y^2}{2}}\,.
+	\]
+	Le théorème de convergence dominée assure alors que
+	\[
+	\int_\R h_n(y) \, \mathrm d y
+	\xrightarrow[n \to \infty]{}
+	\int_\R \varphi(0) \dfrac{1}{\sqrt{2 \pi}} \e^{-\frac{y^2}{2}} \, \mathrm d y
+	= \varphi(0)\,.
+	\]
+	En notant $X$ une \va de loi de Dirac en $0$, on vient de montrer que
+	\[
+	\E[\varphi(X_n)]
+	= \int_\R h_n(y) \, \mathrm d y
+	\xrightarrow[n \to \infty]{}
+	\varphi(0)
+	= \E[\varphi(X)]\,.
+	\]
+	Ainsi $X_n \xrightarrow{\mathcal{L}} \delta_0$.
+\end{Ex}
+
+
+\subsection{Deux cas particuliers}
+
+\subsubsection{Loi sur $\N$}
+
+\begin{Prop}
+	Une suite $(\mu_n)$ de mesures de probabilité sur $\N$ converge étroitement vers la mesure de probabilité $\mu$ sur $\N$ si et seulement si
+	\[
+	\forall k \in \N\,, \quad \mu_n(\{k\}) \xrightarrow[n \to \infty]{} \mu(\{k\})\,.
+	\]
+	De manière équivalente, une suite de \vas $(X_n)$ à valeurs dans $\N$ converge vers la \va $X$ à valeurs dans $\N$ si et seulement si
+	\[
+	\forall k \in \N\,, \quad 
+	\P(X_n = k)
+	\xrightarrow[n \to \infty]{}
+	\P(X = k)\,.
+	\]
+\end{Prop}
+
+\begin{proof}
+	Démontrons l'équivalence sur la convergence en loi.
+	
+	Supposons que $(X_n)$ converge en loi vers $X$. Pour $k \in \N$ fixé, on considère la fonction $\varphi(x) = (1-|x-k|)_+$ qui vaut $1$ en $k$ et est nulle en tout autre entier. La convergence $\E[\varphi(X_n)] \to \E[\varphi(X)]$ se réécrit alors
+	\[
+	\P(X_n=k) \xrightarrow[n \to \infty]{} \P(X = k)\,.
+	\]
+	
+	Réciproquement, supposons que pour tout entier $k$, $\P(X_n=k) \to \P(X = k)$. Soit $\varphi \in \mathcal{C}_b(\R)$ et $\epsilon > 0$. Remarquons tout d'abord que comme $\P(X > K) \to 0$ quand $K \to \infty$, il existe $k_0$ tel que $\P(X > k_0) \leq \epsilon/2$. Or par hypothèse sur les $X_n$, 
+	\[
+	\P(X_n > k_0)
+	= 1 - \sum_{k=0}^{k_0} \P(X_n = k)
+	\xrightarrow[n \to \infty]{} 1 - \sum_{k=0}^{k_0} \P(X = k)
+	= \P(X >k_0)\,,
+	\]
+	ce qui implique qu'il existe $n_0$ tel que $\P(X >k_0) \leq \epsilon$. On part de la décomposition
+	\[
+	|\E[\varphi(X_n)] - \E[\varphi(X)]|
+	=\Big|  \sum_{k=0}^K \varphi(k) |\P(X_n= k) - \P(X=k) \Big|
+	+ \Big| \sum_{k=K+1}^\infty \varphi(k) \P(X_n= k) - \P(X=k) \Big|\,.
+	\]
+	Pour $n \geq n_0$, le premier terme de la décomposition précédente est alors majoré par
+	\[
+	\sum_{k=0}^K \|\varphi\|_\infty |\P(X_n= k) - \P(X=k)|
+	\leq \|\varphi\|_\infty K \epsilon\,.
+	\]
+	Le deuxième terme est majoré par
+	\[
+	\|\varphi\|_\infty \Big(\sum_{k=K+1}^\infty \P(X_n = k) + \sum_{k=K+1}^\infty \P(X =k) \Big)
+	= \|\varphi\|_\infty \big( \P(X_n > K) + \P(X_n > K) \big)
+	\]
+\end{proof}
+
+\begin{Ex}
+	Une loi de Poisson $\mu_n$ de paramètre $\lambda_n$ qui vérifie $\lambda_n \to \lambda$ converge vers une loi de Poisson $\mu$ de paramètre $\lambda$. En effet, la proposition précédente s'applique puisque
+	\[
+	\mu_n(\{k\})
+	= \dfrac{\e^{-\lambda_n} \lambda_n^k}{k!}
+	\xrightarrow[n \to \infty]{}
+	\dfrac{\e^{-\lambda} \lambda^k}{k!}
+	= \mu(\{k\})\,,
+	\]
+	pour tout $k \in \N$.
+	
+	Encore une fois, on peut reformuler cette convergence en termes de \vas : si $(X_n)$ est une suite de \vas de loi de Poisson de paramètre $\lambda_n$ tel que $\lambda_n \to \lambda$, alors $X_n \xrightarrow[]{(\mathcal{L})} X$, avec $X$ une \va de loi de Poisson de paramètre $\lambda$. En effet, on applique la proposition précédente :
+	\[
+	\forall k \in \N\,, \quad
+	\P(X_n = k)
+	= \dfrac{\e^{-\lambda_n} \lambda_n^k}{k!}
+	\xrightarrow[n \to \infty]{}
+	\dfrac{\e^{-\lambda} \lambda^k}{k!}
+	\P(X=k)\,.
+	\]
+\end{Ex}
+
+
+\subsubsection{Loi à densité sur $\R^d$}
+
+Le résultat suivant, appelé lemme de Scheffé, est une version continue de la proposition précédente.
+
+\begin{Prop}[Lemme de Scheffé]
+	Soit $(f_n)$ une suite de densités de probabilité sur $\R^d$. On suppose que $f_n(x) \xrightarrow[n \to \infty]{} f(x)$ pour presque tout $x \in \R^d$. Alors, on a la convergence étroite
+	\[
+	f_n(x) \, \mathrm dx
+	\xrightarrow[n \to \infty]{(e)}
+	f(x) \, \mathrm dx\,.
+	\]
+	De manière équivalente, si $(X_n)$ est une suite de \vas de densité respective $(f_n)$ et si $f_n(x) \xrightarrow[n \to \infty]{} f(x)$ pour presque tout $x \in \R^d$, alors $X_n \xrightarrow[n \to \infty]{\mathcal{L}} X$, où $X$ est une \va de densité $f$.
+\end{Prop}
+
+\begin{proof}
+	En appliquant le lemme de Fatou à la suite de fonctions positives $h_n = f_n + f - |f_n-f|$, on obtient
+	\[
+	\int_{\R^d} 2 f(x)\, \mathrm dx
+	\leq \liminf_{n \to \infty} \int_{\R^d} \big(f_n(x) + f(x) - |f_n(x) - f(x)|\big)\, \mathrm dx\,.
+	\]
+	Comme $f_n$ et $f$ sont des densités, on en déduit que
+	\[
+	2 = 2 - \limsup_{n \to \infty} \int_{\R^d} |f_n(x) - f(x)| \, \mathrm dx\,,
+	\]
+	et donc $\int_{\R^d} |f_n(x) - f(x)| = 0$. Ainsi, $(f_n)$ converge vers $f$ dans $L^1(\R^d)$.
+	
+	Par suite, si $\varphi \in \mathcal{C}_b(\R^d)$, on a
+	\[
+	\Big| \int_{\R^d} \varphi(x) f_n(x)\, \mathrm dx
+	- \int_{\R^d} \varphi(x) f(x)\, \mathrm dx \Big|
+	\leq \|g\|_\infty \|f_n-f\|_1
+	\xrightarrow[n \to \infty]{}
+	0\,,
+	\]
+	ce qui prouve que $f_n(x) \, \mathrm dx \xrightarrow[n \to \infty]{(e)} f(x) \, \mathrm dx$.
+\end{proof}
+
+
+\begin{Ex}
+	Soit $(X_n)$ une suite de \vas de loi exponentielle de paramètre $\theta_n$ et $X$ une \va de loi exponentielle de paramètre $\theta$. On suppose que $\theta_n \to \theta$ quand $n \to \infty$. Les densités de ces \vas vérifient
+	\[
+	\theta_n \e^{-\theta_n x}\, \mathrm d x
+	\xrightarrow[n \to \infty]{}
+	\theta \e^{-\theta x}\, \mathrm d x\,,
+	\]
+	et la proposition précédente assure alors que $X_n \xrightarrow[n \to \infty]{\mathcal{L}} X$.
+\end{Ex}
+
+
+
+\subsection{Lien avec les autres modes de convergence}
+
+Rappelons que la convergence en loi fait uniquement intervenir les lois des \vas et pas les \vas elles-même. À l'inverse, les autres modes de convergence définies dans le chapitre précédent s'appuient sur la définition d'une \vas en tant que fonction mesurable. La comparaison de la convergence en loi avec d'autres modes de convergence nécessitent donc de considérer les \vas définies sur un même espace de probabilité (ce que l'on a fait jusqu'à présent).
+
+Le résultat suivant donne le lien entre convergence en loi et convergence en probabilité.
+
+\begin{Prop}
+	Soit $(X_n)$ une suite de \vas convergeant en probabilité vers $X$. Alors $(X_n)$ converge en loi vers $X$.
+\end{Prop}
+
+\begin{proof}
+	Supposons que $(X_n)$ converge en probabilité vers $X$.	Soit $\varphi$ une fonction continue bornée de $\R^d$ et $\epsilon > 0$. On a
+	\begin{align*}
+	|\E[\varphi(X_n)] - \E[\varphi(X)]|
+	& \leq \E[ |\varphi(X_n) - \varphi(X)| \indic_{|\varphi(X_n) - \varphi(X)|  \leq \epsilon}]
+	+ \E[ |\varphi(X_n) - \varphi(X)| \indic_{|\varphi(X_n) - \varphi(X)|  > \epsilon}]\\
+	& \leq \epsilon + 2 \|\varphi\|_\infty \P( |\varphi(X_n) - \varphi(X)|  > \epsilon)\,.
+	\end{align*}
+	Or, si $(X_n)$ converge en probabilité vers $X$, alors $(\varphi(X_n))$ converge en probabilité vers $\varphi(X)$, donc il existe $n_0$ tel que pour tout $n \geq n_0$, $\P( |\varphi(X_n) - \varphi(X)|  > \epsilon) \leq \epsilon$. Ainsi,
+	\[
+	|\E[\varphi(X_n)] - \E[\varphi(X)]|
+	\leq \epsilon + 2 \|\varphi\|_\infty \epsilon\,.
+	\]
+	ce qui permet de conclure que $X_n \xrightarrow[n \to \infty]{\mathcal{L}} X$.
+\end{proof}
+
+\begin{Cex}
+	Soit $X$ une \va de loi de Bernoulli de paramètre $1/2$ et $(X_n)$ une suite constante de \vas telle que $X_n = X$ pour tout $n$. Alors $(X_n)$ converge en loi vers $X$. Par ailleurs, on peut remarquer que la \va $Y = 1-X$ suit aussi une loi de Bernoulli de paramètre $1/2$, donc $(X_n)$ converge en loi vers $Y = 1-X$. Cela peut surprendre mais c'est cohérent si on se souvient que la convergence en loi ne fait intervenir que les lois des \vas. Cependant, comme $X_n - Y = 1$ pour tout $n$, il s'ensuit que pour $\epsilon > 0$ assez petit $\P(| X_n - Y| \geq \epsilon) = 1$, donc $(X_n)$ ne converge pas en loi vers $Y$.
+\end{Cex}
+
+Il existe cependant un cas où la réciproque de la proposition précédente est vraie.
+
+\begin{Prop}
+	Soit $(X_n)$ une suite de \vas convergeant en loi vers une loi de Dirac. Alors la convergence a lieu en probabilité.
+\end{Prop}
+
+\begin{proof}
+	On suppose que $X_n \xrightarrow[n \to \infty]{\mathcal{L}} c$, où $c \in \R^d$ est une constante. Soit $\epsilon > 0$. On pose $f(x) = \min(|x-c|/ \epsilon, 1)$ de sorte que $f$ est continue, bornée, nulle en $c$ et vérifie $\indic_{\{|x-c| \geq \epsilon\}} \leq f(x)$. Ainsi,
+	\[
+	\P(|X_n - c | \geq \epsilon)
+	= \E[\indic_{\{|x-c| \geq \epsilon\}}]
+	\leq \E[f(X_n)]
+	\xrightarrow[n \to \infty]{}
+	\E[f(c)] = 0\,.
+	\]
+\end{proof}
+
+Ce résultat peut sembler surprenant à première vue : on arrive à passer de la convergence en loi, qui ne dépend pas de l'espace de probabilité, à la convergence en probabilité, qui en dépend. L'astuce se cache dans la probabilité $\P(|X_n - X| \leq \epsilon)$ qui ne dépend en fait que de l'aléa contenu dans $X_n$, puisque $X$ est constant.
+
+On en déduit les implications suivantes pour les différents modes de convergence d'une suite de \vas.
+
+
+%=========================
+\section{Caractérisation de la convergence en loi}
+%=========================
+
+%\subsection{Théorème de Portemanteau}
+%
+%Si $(\mu_n)$ (resp. $\mu$) est une suite de mesures (resp. une mesure) de probabilité sur $\R^d$, alors on aurait pu naïvement définir la convergence de $(\mu_n)$ vers $\mu$ par
+%\begin{equation} \label{eq:cv_loi_partout}
+%\forall A \in \mathcal{B}(\R^d)\,, \quad \mu_n(A) \xrightarrow[n \to \infty]{} \mu(A)\,.
+%\end{equation}
+%Il s'avère que cette convergence est trop rigide. Par exemple, soit ($(X_n)$ une suite de \vas telle que $X_n$ suit une loi uniforme sur $[-\frac{1}{n}, \frac{1}{n}]$. On peut vérifier que $(X_n)$ converge vers une \va constante égale à $0$ pour tous les modes de convergence vus dans le chapitre précédent (presque sûrement, dans $L^p$, et en probabilité). En particulier, elle converge en loi vers une loi de Dirac en $0$ (ce qu'on peut revérifier à la main).
+%
+%Cependant $(X_n)$ ne converge pas vers une loi de Dirac $\delta_0$ au sens de \eqref{eq:cv_loi_partout}. Il suffit de prendre $A=[0,1]$ qui donne
+%\[
+%\P(X_n \in A) = \dfrac{1}{2} \quad \mbox{et} \quad \delta_0(A) = 1\,.
+%\]
+%Un problème identique apparaît avec $B = ]0,1]$ qui donne cette fois-ci
+%\[
+%\P(X_n \in B) = \dfrac{1}{2} \quad \mbox{et} \quad \delta_0(B) = 0\,.
+%\]
+%Il semble que le problème vienne du fait que la limite $\mu$ charge la frontière de $A$ ou de $B$.
+%
+%Le théorème suivant, notamment le point 4., formalise cette idée.
+%
+%\begin{Theo}\label{theo:portemanteau}
+%	Soit $(X_n)$ et $X$ des vas à valeurs dans $\R^d$. Les assertions suivantes sont équivalentes.
+%	\begin{enumerate}
+%		\item La suite $(X_n)$ converge en loi vers $X$.
+%		\item Pour tout fermé $F$ de $\R^d$, on a
+%		\[
+%		\limsup_{n \to \infty} \P(X_n \in F) \leq \P(X \in F)\,.
+%		\]
+%		\item Pour tout ouvert $O$ de $\R^d$, on a
+%		\[
+%		\liminf_{n \to \infty} \P(X_n \in O) \geq \P(X \in O)\,.
+%		\]
+%		\item Pour tout borélien $A$ de $\R^d$ tel que $\P(X \in \partial A) = 0$, on a
+%		\[
+%		\lim_{n \to \infty} \P(X_n \in A) = \P(X \in A)\,.
+%		\]
+%	\end{enumerate}
+%\end{Theo}
+%
+%Un bon exercice consiste à réécrire ce théorème en remplaçant les convergences en loi par des convergences étroites de mesures de probabilité.
+%
+%\begin{proof}
+%	Commençons par montrer que 1. $\implies$ 2. On considère un fermé $F$ de $\R^d$ et on pose pour tout $K > 0$,
+%	\[
+%	f_{F,K} (x) = (1- K d(x,F))_+\,.
+%	\]
+%	Cette fonction est continue et vérifie $\indic_F \leq f_{F,K} \leq 1$, ce qui implique que $\P(X_n \in F) \leq \E[f_{F,K}(X_n)]$. L'hypothèse de convergence en loi entraine alors que
+%	\[
+%	\limsup_{n \to \infty} \P(X_n \in F)
+%	\leq \lim_{n \to \infty} \E[f_{F,K}(X_n)]
+%	= \E[f_{F,K}(X)]\,.
+%	\]
+%	Par ailleurs, comme $f_{F,K}$ converge ponctuellement vers $\indic_F$ quand $K \to \infty$ et est bornée par $1$ le théorème de convergence dominée assure que $\limsup_{n \to \infty} \P(X_n \in F) \leq \P(X \in F)$.
+%	
+%	L'équivalence 2. $\iff$ 3. s'établit par passage au complémentaire.
+%	
+%	Montrons que 2. et 3. impliquent 4. On considère $A \in \mathcal{B}(\R^d)$ et on applique les points 3. et 4. aux ensembles $\mathring A$ (intérieur) et $\bar A$ (adhérence). On obtient alors
+%	\[
+%	\P(X \in \mathring A)
+%	\leq \liminf_{n \to \infty} \P(X_n \in \mathring A)
+%	\leq \limsup_{n \to \infty} \P(X_n \in \bar A)
+%	\leq P(X \in \bar A)
+%	\]
+%	L'hypothèse $\P(X \in \partial A)$ assure alors que $\P(X \in \mathring A) = \P(X \in \bar A) = \P(X \in A)$, d'où le résultat.
+%	
+%	Il reste à montrer 4. $\implies$ 1. Soit $\varphi \in \mathcal{C}_b(\R^d)$. Quitte à décomposer en $\varphi = \varphi_+ - \varphi_-$, on peut supposer $\varphi \geq 0$. Soit $K > 0$ tel que $\varphi \leq K$. L'astuce consiste à appliquer le théorème de Fubini en écrivant
+%	\[
+%	\E[\varphi(X)]
+%	= \E \Big[ \int_0^K \indic_{\{\varphi(X) \geq t\}} \, \mathrm d t\Big]
+%	= \int_0^K \P(\varphi(X) \geq t) \, \mathrm d t\,,
+%	\]
+%	et $\E[\varphi(X_n)]$ satisfait une propriété analogue. Pour $t \in \R$, on considère le borélien $E_{\varphi, t} = \{x \in \R^d : \varphi(x) \geq t\}$ qui vérifie
+%	\begin{equation}\label{eq:inclusion_proof_portemanteau}
+%	\partial E_{\varphi, t}
+%	\subset
+%	\{x \in \R^d : \varphi(x) = t\}\,.
+%	\end{equation}
+%	Pour $k \in \N^*$, notons $T_k$ l'ensemble des réels $t$ tels que $\P(\varphi(X)=t) \geq 1/k$. L'ensemble $T_k$ est de cardinal inférieur ou égal à $k$ et pour tout $t \in \R \setminus \cup_{k \geq 1} T_k$, on a $\P(\varphi(X) = t) = 0$. Par suite, l'inclusion \eqref{eq:inclusion_proof_portemanteau} implique que
+%	\[
+%	\P(X \in \partial E_{\varphi, t}) \leq \P(\varphi(X) = t) = 0\,, \quad \mathrm d t \text{ p.p.}
+%	\]
+%	Le point 4. du théorème assure alors que
+%	\[
+%	\P(\varphi(X_n) \geq t) \xrightarrow[n \to \infty]{} \P(\varphi(X) \geq t)\,, \quad \mathrm d t \text{ p.p.}\,,
+%	\]
+%	et donc par convergence dominée :
+%	\[
+%	\E[\varphi(X_n)]
+%	= \int_0^K \P(\varphi(X_n) \geq t) \, \mathrm d t
+%	\xrightarrow[n \to \infty]{}
+%	\int_0^K \P(\varphi(X) \geq t) \, \mathrm d t
+%	= \E[\varphi(X)]
+%	\]
+%\end{proof}
+
+\subsection{Restriction des fonction tests}
+
+On note $\mathcal{C}_c(\R^d)$ l'ensemble des fonctions continues à support compact définies sur $\R^d$ et à valeurs réelles.
+
+\begin{Prop}[Restriction des fonctions tests]\label{prop:cv_en_loi_restriction_fonctions_tests}
+	Soit $H$ un ensemble de fonctions mesurables bornées définies sur $\R^d$ et dont l'adhérence pour la norme uniforme $\|\cdot\|_\infty$ contient $\mathcal{C}_c(\R^d)$\footnote{Rappelons que l'adhérence d'un tel ensemble $H$ correspond à toutes les fonctions qui sont limites pour la norme uniforme de suites de fonctions de $H$.}. Soit $(X_n)$ et $X$ des \vas à valeurs dans $\R^d$. Les assertions suivantes sont équivalentes.
+	\begin{enumerate}
+		\item La suite $(X_n)$ converge en loi vers $X$.
+		\item Pour tout $\varphi \in \mathcal{C}_c(\R^d)$,
+		\[
+		\E[\varphi(X_n)] \xrightarrow[n \to \infty]{} \E[\varphi(X)]\,.
+		\]
+		\item Pour tout $\varphi \in H$,
+		\[
+		\E[\varphi(X_n)] \xrightarrow[n \to \infty]{} \E[\varphi(X)]\,.
+		\]
+	\end{enumerate} 
+\end{Prop}
+
+Autrement dit, il suffit de vérifier la convergence sur un ensemble de fonctions "assez grand". Ce résultat permet de relier la convergence en loi aux fonctions de répartition et aux fonctions caractéristiques.
+
+\begin{proof}
+	On a clairement 1.$\implies$2. et 1.$\implies$3.
+	
+	Montrons que 2.$\implies$1. Soit $\varphi \in \mathcal{C}_b(\R^d)$ et $(f_k)$ une suite de fonctions dans $\mathcal{C}_c(\R^d)$ telle que $0 \leq f_k \leq 1$ et $f_k \uparrow 1$ quand $k \to \infty$. Alors pour tout $k$, $\varphi f_k \in \mathcal{C}_b(\R^d)$ et donc par hypothèse
+	\[
+	\E[\varphi f_k(X_n)] \xrightarrow[n \to \infty]{} \E[\varphi f_k(X)]\,.
+	\]
+	On part alors de la décomposition
+	\begin{align*}
+		 \big| \E[\varphi (X_n)] &- \E[\varphi (X)] \big|\\
+		 &\leq
+		 \big| \E[\varphi (X_n)] - \E[\varphi f_k(X_n)] \big|
+		 + \big| \E[\varphi f_k(X_n)] - \E[\varphi f_k(X)] \big|
+		 + \big| \E[\varphi f_k(X)] - \E[\varphi (X)] \big|\\
+		 & \leq
+		 \|\varphi\|_\infty \E[ (1-f_k)(X_n)]
+		 + \E[\varphi f_k(X_n)] - \E[\varphi f_k(X)]
+		 + \|\varphi\|_\infty \E[ (1-f_k)(X)]\,,
+	\end{align*}
+	et on en déduit que
+	\begin{align*}
+		\limsup_{n \to \infty} \big| \E[\varphi (X_n)] - \E[\varphi (X)] \big|
+		&\leq
+		\|\varphi\|_\infty  \limsup_{n \to \infty}  \Big( (1 - \E[f_k(X_n)]) + (1 - \E[ f_k(X)]) \Big)\\
+		&= 2 \|\varphi\|_\infty (1-\E[f_k(X)]) \,.
+	\end{align*}
+	Il suffit alors de faire tendre $k$ vers l'infini pour obtenir
+	\[
+	\E[\varphi (X_n)] \xrightarrow[n \to \infty]{} \E[\varphi (X)]\,.
+	\]
+	
+	Montrons maintenant que 3.$\implies$2. Soit $\varphi \in \mathcal{C}_c(\R^d)$. Comme $\mathcal{C}_c(\R^d) \subset \bar H$, il existe une suite $(\varphi_k)$ dans $H$ telle que $\varphi_k \xrightarrow[k \to \infty]{} \varphi$ pour la norme uniforme. Par suite, on écrit
+	\begin{align*}
+		\big| \E[\varphi (X_n)] &- \E[\varphi (X)] \big|\\
+		&\leq
+		\big| \E[\varphi (X_n)] - \E[\varphi_k (X_n)] \big|
+		+ \big| \E[\varphi_k (X_n)] - \E[\varphi_k (X)] \big|
+		+ \big| \E[\varphi_k (X)] - \E[\varphi (X)] \big|\\
+		&\leq
+		\|\varphi - \varphi_k\|_\infty + \big| \E[\varphi_k (X_n)] - \E[\varphi_k (X)] \big| + \|\varphi - \varphi_k\|_\infty\,,
+	\end{align*}
+	ce qui donne
+	\[
+	\limsup_{n \to \infty} \big| \E[\varphi (X_n)] - \E[\varphi (X)] \big|
+	\leq 2 \|\varphi - \varphi_k\|_\infty\,.
+	\]
+	Comme $\|\varphi - \varphi_k\|_\infty \to 0$ quand $k \to \infty$, on obtient le résultat souhaité. 
+\end{proof}
+
+\begin{Rq}
+	La convergence du point 2. est appelée convergence vague. On vient de montrer qu'elle équivaut à la convergence en loi. Ceci est vrai car les mesures considérées (ici les lois de $(X_n)$ et $X$) sont toutes de même masse totale finie. La preuve s'appuie en effet sur le fait que la fonction constante égale à $1$ est intégrable. Dans d'autres espaces mesurés, on sait juste que la convergence en loi implique la convergence vague.
+\end{Rq}
+
+\begin{Exo}
+	Reformuler la proposition précédente en termes de convergence étroite de mesures de probabilité.
+\end{Exo}
+
+
+\subsection{Caractérisation en termes de fonction de répartition et de fonction caractéristique}
+
+
+\begin{Prop}[Convergence en loi et \fdr]
+	La suite de \vas réelles $(X_n)_n$ converge en loi vers la \va réelle $X$ si et seulement $F_{X_n}(x) \to F_x(x)$ pour tout réel $x$ point de continuité de $F_X$.
+\end{Prop}
+
+Rappelons que la fonction $F_X$ est croissante et continue à droite, et que pour tout $x \in \R$,
+\[
+\P(X=x) = F_X(x) - \lim_{\substack{\epsilon \to 0 \\ \epsilon > 0}}  F_X(x - \epsilon)\,.
+\]
+Ainsi, $F_X$ est continue en $x$ si et seulement si $\P(X=x) = 0$.
+
+\begin{proof}
+	Supposons $X_n \xrightarrow[]{(\mathcal{L})} X$.
+	
+	On va s'appuyer sur le lemme suivant (qui est une partie d'un résultat plus général appelé \emph{Théorème de Portemanteau}).
+	\begin{Lemme}\label{lem:portemanteau}
+		Si la suite $(X_n)$ à valeurs dans $\R^d$ converge en loi vers $X \in \R^d$, alors pour tout borélien $A$ de $\R^d$ tel que $\P(X \in \partial A) = 0$, on a
+		\[
+		\lim_{n \to \infty} \P(X_n \in A) = \P(X \in A)\,.
+		\]
+	\end{Lemme}
+	
+	\begin{proof}
+		On commence par prouver que si $F$ est un fermé de $\R^d$, alors
+		\[
+		\limsup_{n \to \infty} \P(X_n \in F) \leq \P(X \in F)\,.
+		\]
+		Pour cela, on pose, pour tout $K > 0$, $f_{F,K} (x) = (1- K d(x,F))_+$.	La fonction $f_{F,K}$ est continue et vérifie $\indic_F \leq f_{F,K} \leq 1$, ce qui implique que $\P(X_n \in F) \leq \E[f_{F,K}(X_n)]$. L'hypothèse de convergence en loi entraine alors que
+		\[
+		\limsup_{n \to \infty} \P(X_n \in F)
+		\leq \lim_{n \to \infty} \E[f_{F,K}(X_n)]
+		= \E[f_{F,K}(X)]\,.
+		\]
+		Par ailleurs, comme $f_{F,K}$ converge ponctuellement vers $\indic_F$ quand $K \to \infty$ et est bornée par $1$ le théorème de convergence dominée entraîne que $\limsup_{n \to \infty} \P(X_n \in F) \leq \P(X \in F)$.
+		
+		Par passage au complémentaire, on en déduit que pour tout ouvert $O$ de $\R^d$,
+		\[
+		\liminf_{n \to \infty} \P(X_n \in O) \geq \P(X \in O)\,.
+		\]
+		
+		Soit maintenant $A \in \mathcal{B}(\R^d)$. On applique les résultats précédents aux ensembles $\mathring A$ (intérieur) et $\bar A$ (adhérence) :
+		\begin{align*}
+		\P(X \in \mathring A)
+		\leq \liminf_{n \to \infty} \P(X_n \in \mathring A)
+		&\leq \liminf_{n \to \infty} \P(X_n \in A)\\
+		&\leq \limsup_{n \to \infty} \P(X_n \in A)
+		\leq \limsup_{n \to \infty} \P(X_n \in \bar A)
+		\leq \P(X \in \bar A)\,.
+		\end{align*}
+		L'hypothèse $\P(X \in \partial A) = 0$ implique alors que $\P(X \in \mathring A) = \P(X \in \bar A) = \P(X \in A)$ et donc
+		\[
+		\P(X \in A)
+		= \liminf_{n \to \infty} \P(X_n \in A)
+		= \limsup_{n \to \infty} \P(X_n \in A)\,.
+		\]
+		D'où le résultat.
+	\end{proof}
+	
+	Soit maintenant $x \in \R$ un point de continuité de $F_X$ et $A = ]-\infty, x]$. La frontière de $A$ est $\partial A = \{x\}$ donc par hypothèse de continuité $\P(X \in \partial A) = \P(X = x) = 0$. Le lemme \ref{lem:portemanteau} implique alors que
+	\[
+	\P(X_n \in A) \xrightarrow[n \to \infty]{} \P(X \in A)\,,
+	\]
+	ce qui prouve la première implication.
+	
+	Réciproquement, supposons que $F_{X_n}(x) \to F_X(x)$ en tout point de continuité $x$ de $F_X$. On considère l'ensemble $D$ des points de discontinuité de $F_X$. Comme $F_X$ est croissante, $D$ est au plus dénombrable. De plus, si $a,b \notin D$ avec $a<b$, alors
+	\[
+	\P(X_n \in ]a,b]) = F_{X_n}(b) - F_{X_n}(a) \xrightarrow[n \to \infty]{}  F_X(b) - F_X(a) = \P(X \in ]a,b])\,.
+	\]
+	Soit alors $H$ l'espace vectoriel engendré par les fonctions $\indic_{]a,b]}$, pour tout $a,b \in \R \setminus D$. La convergence ci-dessus s'étend par linéarité à $\E[f(X_n)] \to \E[f(X)]$ pour tout $f \in H$. Comme $H$ est dense dans $\mathcal{C}_c(\R)$ pour la norme uniforme, on conclut par la proposition \ref{prop:cv_en_loi_restriction_fonctions_tests}.
+\end{proof}
+
+
+\begin{Theo}[Théorème de Lévy]
+	Une suite $(X_n)$ de \vas à valeurs dans $\R^d$ converge en loi vers une \va $X$ à valeurs dans $\R^d$ si et seulement si pour tout $\xi \in \R^d$, on a
+	\[
+	\varphi_{X_n}(\xi) \xrightarrow[n \to \infty]{} \varphi_{X}(\xi)\,.
+	\]
+	
+	En termes de mesures de probabilité, on peut reformuler ce théorème ainsi. Une suite $(\mu_n)$ de mesures de probabilité sur $\R^d$ converge étroitement vers une une mesure de probabilité $\mu$ sur $\R^d$ si et seulement si pour tout $\xi \in \R^d$, on a
+	\[
+	\hat{\mu}_n(\xi) \xrightarrow[n \to \infty]{} \hat{\mu}(\xi)\,.
+	\]
+\end{Theo}
+
+%On peut montrer qu'alors $\hat f$ est continue et tend vers $0$ quand $\|\xi\| \to \infty$, donc en particulier elle est bornée sur $\R^d$. Par suite, si $f,g \in L^1(\R^d)$, alors on a la formule de réciprocité
+%\[
+%\int_{\R^d} f(x) \hat g(x) \, \mathrm dx = \int_{\R^d} \hat f(\xi) g(\xi) \, \mathrm d\xi\,.
+%\]
+%Notons que les intégrales sont bien définies puisque $f \hat g \in L^1(\R^d)$ à partir du moment où $f$ et $g$ sont toutes les deux dans $L^1(\R^d)$. Cette formule est une conséquence directe du théorème de Fubini puisque la fonction $(x, \xi) \mapsto \e^{\xi x} f(x) g(\xi)$ est intégrable par rapport à la mesure $\mathrm dx \mathrm d \xi$.
+
+\begin{proof}
+	La preuve s'appuie sur la transformée de Fourier d'une fonction $f \in L^1(\R^d)$ définie par
+	\[
+	\forall \xi \in \R^d\,, \quad  \hat f(\xi) = \int_{\R^d} f(x) \e^{-i x \xi}\, \mathrm dx\,.
+	\]
+	dont on rappelle ci-dessous quelques propriétés.
+	\begin{enumerate}
+		\item\label{prop:inj_Fourier}\emph{Injectivité de la transformée de Fourier.} Si $f \in L^1(\R^d)$ est telle que $\hat f \in L^1(\R^d)$, alors $\hat{\hat f}(x) = f(-x)$ pour presque tout $x \in \R^d$.
+		\item\emph{Transformée de Fourier et espérance.} Pour tout $f \in L^1(\R^d)$ telle que $\hat f \in L^1(\R^d)$, et pour toute \va $X$ à valeurs dans $\R^d$, on a la relation
+		\begin{equation}\label{eq:fourier_esperance}
+		\E[\hat f (X)]
+		= \E \Big[ \int_{\R^d} h(t) \e^{itX} \, \mathrm dt \Big]
+		= \int_{\R^d} h(t) \E[\e^{itX}] \, \mathrm dt
+		\end{equation}
+		\item \emph{Transformée de Fourier d'une gaussienne.} Pour $\sigma > 0$, on désigne par $g_\sigma$ la densité gaussienne :
+		\[
+		g_\sigma(x) = \dfrac{1}{\sqrt{2\pi \sigma}} \e^{-\frac{x^2}{2 \sigma^2}}\,, \quad x \in \R\,.
+		\]
+		Alors :
+		\begin{enumerate}
+			\item\label{prop:fourier_gaussienne} La transformée de Fourier de $g_\sigma$ est donnée par
+			\[
+			\hat g_\sigma (\xi) = \dfrac{\sqrt{2 \pi}}{\sigma} g_{1/\sigma}(\xi)\,, \quad \xi \in \R\,.
+			\]
+			Ce résultat peut se montrer à l'aide d'une dérivation sous la signe intégrale puis d'une intégration par parties.
+			\item \label{prop:fourier_convol} Pour tout $f, g \in L^1(\R)$, $\widehat{f*g} = \hat f
+			 \hat g$.
+			\item\label{prop:fourier_approx_cont_compact} Pour tout $f \in \mathcal{C}_c(\R)$, $g_\sigma * f \to f$ pour la norme uniforme.
+		\end{enumerate}
+	\end{enumerate}
+	On pose $H = \{g_\sigma * f : f \in \mathcal{C}_c(\R), \sigma > 0\}$. Le point \ref{prop:fourier_approx_cont_compact} implique que l'adhérence de $H$ pour la norme uniforme contient $\mathcal{C}_c(\R)$. D'après la proposition \ref{prop:cv_en_loi_restriction_fonctions_tests}, il suffit donc de montrer que pour tout $\sigma > 0$ et tout $f \in \mathcal{C}_c(\R)$,
+	\[
+		\E[g_\sigma * f(X_n)]
+		\xrightarrow[n \to \infty]{}
+		\E[g_\sigma * f(X)]\,.
+	\]
+	Soit donc $\sigma > 0$ et $f \in \mathcal{C}_c(\R)$. En combinant \ref{prop:fourier_gaussienne} et \ref{prop:fourier_convol}, on obtient
+	\[
+	\widehat{g_\sigma * f} = \dfrac{\sqrt{2\pi}}{\sigma} g_{1 /\sigma} \hat f\,,
+	\]
+	et cette fonction est intégrable puisque $\hat f$ est bornée car $f$ est à support compact. On utilise alors la propriété \ref{prop:inj_Fourier} qui donne pour presque tout $x \in \R$,
+	\[
+	g_\sigma * f (x)
+	= \widehat{\frac{\sqrt{2 \pi}}{\sigma} g_{1/\sigma} \hat f}(-x)\,.
+	\]
+	On applique alors la relation \eqref{eq:fourier_esperance} qui donne
+	\[
+	\E[g_\sigma * f(X_n)]
+	= \int_{\R} \dfrac{\sqrt{2 \pi}}{\sigma} g_{1/\sigma} \hat f(-t) \E[\e^{it X_n}] \, \mathrm dt\,.
+	\]
+	La fonction à intégrer est bornée par $\dfrac{\sqrt{2 \pi}}{\sigma} g_{1/\sigma} \hat f(-t)$ qui est intégrable (voir plus haut). Le théorème de convergence dominée donne alors
+	\[
+	\int_{\R} \dfrac{\sqrt{2 \pi}}{\sigma} g_{1/\sigma} \hat f(-t) \E[\e^{it X_n}] \, \mathrm dt
+	\xrightarrow[n \to \infty]{}
+	\int_{\R} \dfrac{\sqrt{2 \pi}}{\sigma} g_{1/\sigma} \hat f(-t) \E[\e^{it X}] \, \mathrm dt\,.
+	\]
+	En utilisant encore une fois la relation \eqref{eq:fourier_esperance}, on obtient alors que
+	\[
+	\E[g_\sigma * f(X_n)]
+	\xrightarrow[n \to \infty]{}
+	\E[g_\sigma * f(X)]\,.
+	\]
+	ce qui conclut la preuve.
+\end{proof}
+
+
+%=========================
+\section{Théorème central limite}
+%=========================
+
+\subsection{Énoncé}
+
+Si $X_1, \ldots, X_n$ sont des \vas iid intégrables, alors la loi des grands nombres assure que la moyenne $(X_1+ \cdots + X_n)/n$ converge presque sûrement vers $\E[X_1]$. L'idée est de d'étudier la vitesse de convergence vers zéro de la différence
+\[
+\dfrac{X_1 + \cdots + X_n}{n} - \E[X_1]\,.
+\]
+Sous l'hypothèse supplémentaire que les \vas $X_i$ sont dans $L^2$, on peut intuiter la réponse en calculant, comme dans la preuve de la loi faible des grands nombres,
+\[
+\E[(X_1 + \cdots + X_n - n \E[X_1])^2] = \var(X_1 + \ldots + X_n) = n \var(X_1)\,.
+\]
+ce qui indique que la valeur moyenne de $(X_1 + \cdots + X_n - n \E[X_1])^2$ croît linéairement avec $n$. Il semble donc que la vitesse de convergence soit de l'ordre que $\sqrt n$. Le théorème central-limite formalise ceci.
+
+\begin{Theo}[Théorème central limite]
+	Soit $(X_n)_{n \geq 1}$ une suite de \vas indépendantes et de même loi dans $L^2$. On pose $S_n = X_1 + \cdots + X_n$ et $\sigma^2 = \var(X_1)$. Alors
+	\[
+	\dfrac{S_n - n \E[X_1]}{\sigma \sqrt n}
+	\xrightarrow[n \to \infty]{\mathcal{L}}
+	\mathcal{N}(0,1)\,.
+	\]
+\end{Theo}
+
+On en déduit le caractère fondamental de la loi normale en probabilités : elle intervient comme limite en loi d'une somme de \vas correctement normalisées. Il faut se rendre compte des hypothèses très faibles de ce théorèmes. Il suffit en effet de supposer que les \vas iid considérées admettent une variance pour que la convergence en loi ait lieu. En particulier, leur loi peut être quelconque (par exemple discrète), la somme normalisée converge vers une loi normale.
+
+\begin{Rqs}$ $
+	\begin{enumerate}
+		\item Pour se souvenir de la normalisation, il suffit de déterminer l'espérance et la variance de $S_n$ :
+		\[
+		\E[S_n] = \E[X_1 + \cdots + X_n] = n \E[X_1]\,,
+		\]
+		et
+		\[
+		\var(X_1) =  \var(X_1 + \cdots + X_n) = n \var(X_1)\,.
+		\]
+		Ainsi, la \va $\frac{S_n - n \E[X_1]}{\sigma \sqrt n}$ est centrée réduite, comme la loi normale qui intervient dans la limite.
+		\item On peut en particulier réécrire la convergence du TCL en plaçant la variance dans la limite :
+		\[
+		\dfrac{S_n - n \E[X_1]}{\sqrt n}
+		\xrightarrow[n \to \infty]{\mathcal{L}}
+		\mathcal{N}(0,\sigma^2)\,.
+		\]
+		On remarque encore une fois que les membres de gauche et de droite ont la même espérance et la même variance.
+		
+		\item En divisant le numérateur et le dénominateur du membre de gauche par $n$, on en déduit une version pour la moyenne $S_n/n$ :
+		\[
+		\sqrt{n} \dfrac{S_n/n -\E[X_1]}{\sigma}
+		\xrightarrow[n \to \infty]{\mathcal{L}}
+		\mathcal{N}(0,1)\,.
+		\]
+		
+		\item Par la caractérisation de la convergence en loi par les fonctions caractéristiques, et comme la loi normale admet une fonction caractéristique continue en tout point, le théorème équivaut à dire que pour tout $x \in \R$,
+		\[
+		\P\Big(a \leq \dfrac{S_n - n \E[X_1]}{\sigma \sqrt n} \leq b \Big)
+		\xrightarrow[n \to \infty]{}
+		\P \Big(a \leq \mathcal{N}(0,1) \leq b \Big)
+		= \int_{-\infty}^x \dfrac{\e^{-\frac{t^2}{2}}}{\sqrt{2 \pi}} \, \mathrm d t\,.
+		\]
+		ou encore que pour tout $a, b \in \R$, avec $a< b$,
+		\[
+		\P\Big(a \leq \dfrac{S_n - n \E[X_1]}{\sigma \sqrt n} \leq b \Big)
+		\xrightarrow[n \to \infty]{}
+		\P \Big(a \leq \mathcal{N}(0,1) \leq b \Big)
+		= \int_a^b \dfrac{\e^{-\frac{t^2}{2}}}{\sqrt{2 \pi}} \, \mathrm d t\,.
+		\]
+	\end{enumerate}
+\end{Rqs}
+
+\begin{Ex}
+	Soit $X_1, \ldots, X_n$ une suite de \vas indépendantes de loi de Bernoulli de paramètre $1/2$. Posons $S_n = X_1 + \cdots + X_n$. On rappelle que $\E[X_1] = 1/2$ et que $\var(X_1) = 1/4$. Le théorème central limite donne alors la convergence en loi
+	\[
+	2 \sqrt{n} \Big( \dfrac{S_n}{n} - \dfrac{1}{2} \Big)
+	\xrightarrow[n \to \infty]{\mathcal{L}}
+	\mathcal{N}(0,1)\,.
+	\]
+	Une illustration graphique de ce résultat en donnée en Figure \ref{fig:tcl_bernoulli}.
+\end{Ex}
+
+\begin{figure}[!th]
+	\centering
+	\includegraphics[scale=0.4]{illustration_tcl}
+	\caption{Approximation de la loi $S_n \sim \mathcal{B}(100,1/6)$ (en rouge) par une loi normale $\mathcal{N}(100/6, 500/6)$ (courbe en pointillé).}
+	\label{fig:tcl_bernoulli}
+\end{figure}
+
+Démontrons à présent le théorème central limite. La preuve s'appuie sur le théorème de Lévy.
+
+\begin{proof}
+	Quitte à remplacer $X_n$ par $X_n - \E[X_n]$ on peut supposer que les \vas sont centrées. On souhaite donc établir la convergence en loi de $\frac{S_n}{\sigma \sqrt{n}}$ vers $\mathcal{N}(0,1)$. D'après le théorème de Lévy, il suffit de montrer que
+	\[
+	\phi_{\frac{S_n}{\sigma \sqrt{n}}}(t)
+	\xrightarrow[t \to \infty]{}
+	\e^{-\frac{-t^2}{2}}\,.
+	\]
+	Or, les $X_i$ étant iid, on a
+	\[
+	\phi_{\frac{S_n}{\sigma \sqrt{n}}}(t)
+	= \E\Big[ \e^{it \frac{X_1+\cdots+X_n}{\sigma \sqrt{n}}} \Big]
+	= \prod_{j=1}^n \E\Big[ \e^{it \frac{X_j}{\sigma \sqrt{n}}} \Big]
+	= \phi_{X_1}\Big(\frac{t}{\sigma \sqrt{n}}\Big)^n\,.
+	\]
+	Par suite, comme $X_1 \in L^2$, sa fonction caractéristique $\phi_{X_1}$ est de classe $\mathcal{C}^2(\R,\C)$, donc un développement limité donne
+	\[
+	\phi_{X_1}(t) = 1 - \dfrac{\sigma^2}{2} t^2 + o(t^2)\,.
+	\]
+	Ainsi, on obtient
+	\[
+	\phi_{\frac{S_n}{\sigma \sqrt{n}}}(t)
+	= \Big( 1 - \dfrac{t^2}{2n} + \Big(\frac{1}{n}\Big)\Big)^n
+	\xrightarrow[t \to \infty]{}
+	\e^{-\frac{-t^2}{2}}\,.
+	\]
+	Le théorème de Lévy permet alors de conclure.
+\end{proof}
+
+
+\subsection{Application à la statistique}
+
+
+%%=========================
+%\section{Le cas multi-dimensionnel}
+%%=========================
+%
+%\subsection{Vecteurs gaussiens}
+%
+%\subsection{TCL multi-dimensionnel}
+
+
+\end{document}
