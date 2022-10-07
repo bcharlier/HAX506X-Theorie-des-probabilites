@@ -1,0 +1,419 @@
+% !TEX encoding = UTF-8 Unicode
+\documentclass[11pt]{article}
+%------------------------------Dimensions
+\setlength{\textheight}{220mm}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{0mm}
+\setlength{\evensidemargin}{0mm}
+\setlength{\topmargin}{5mm}
+\setlength{\headheight}{0mm}
+\setlength{\voffset}{-5mm}
+\setlength{\headsep}{0mm}
+\setlength{\unitlength}{1mm}
+%------------------------------Packages langues et encodage
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+%------------------------------Packages mise en page
+\usepackage{fancyhdr}
+\usepackage{wallpaper}
+\usepackage{comment}
+\usepackage{perpage}
+\usepackage{color}
+\pagestyle{empty}
+%------------------------------ Packages mathsf
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage[g]{esvect}
+\usepackage[mathscr]{eucal}
+\usepackage{stmaryrd}
+\usepackage[all]{xy} % diagramme avec fleches, etc.
+\usepackage{amscd} % idem
+\usepackage{enumitem} % enumeration et item
+%------------------------------Packages graphiques/tableaux
+\usepackage{graphicx}
+\usepackage{epsfig} 
+\usepackage{pict2e}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{array,multirow,multicol,makecell}
+%------------------------------Autres packages
+\usepackage{xspace} % gestion des espaces apres les macros
+\usepackage{dsfont}
+%------------------------------
+%------------------------------ EXERCICES
+%------------------------------
+\theoremstyle{definition}
+\newcounter{numeroexo}
+\newcommand{\exo}{\vspace{8mm}\par\noindent\stepcounter{numeroexo}
+	\hspace{-0.15cm}\hbox{\bf{\scshape{Exercice \arabic{numeroexo}} }}}
+%------------------------------
+%------------------------------DEFINITION DES COMMANDES
+%------------------------------
+%------------------------------Ensembles mathematiques
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+%------------------------------Operateurs
+\DeclareMathOperator{\card}{Card}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\e}{e} % exponentielle
+\newcommand{\indic}{\mathds{1}} % fonction indicatrice
+%------------------------------Probabilites
+\renewcommand{\P}{\mathbb{P}} % proba
+\newcommand{\E}{\mathbb{E}} % esperance
+\DeclareMathOperator{\var}{Var} % variance
+\DeclareMathOperator{\cov}{Cov} % covariance
+\DeclareMathOperator{\corr}{corr} % corrélation
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\nor}{\mathcal{N}}
+%------------------------------Raccourcis clavier
+% xspace permet de gerer automatiquement les espaces post macros
+\newcommand{\va}{variable aléatoire\xspace} 
+\newcommand{\vas}{variables aléatoires\xspace}
+\newcommand{\evs}{événements\xspace}
+\newcommand{\ev}{événement\xspace}
+\newcommand{\fdr}{fonction de répartition\xspace} 
+%------------------------------Multiversioning
+\usepackage{ifthen}
+\newcommand{\eno}[1]{%
+	\ifthenelse{\equal{\version}{eno}}{#1}{}%
+}
+\newcommand{\cor}[1]{%
+	\ifthenelse{\equal{\version}{cor}}{
+		{\color{blue} #1} 
+	}{}
+}
+%------------------------------
+%------------------------------
+%\def\version{cor}
+\def\version{eno}
+%------------------------------
+%------------------------------
+
+%-------------------------------DEBUT DU DOCUMENT
+\begin{document}
+%-------------------------------En-tete
+\begin{center}
+	\textbf{Université de Montpellier - Faculté des Sciences}\\
+	\vspace{3mm}
+	Année Universitaire 2022-2023\\
+	\vspace{3mm}
+	\large
+	\textbf{HAX506X - Théorie des probabilités}\\
+	\vspace{3mm}
+	\normalsize
+	Nicolas Meyer\\
+	\smallskip
+	\texttt{nicolas.meyer@umontpellier.fr}
+\end{center}
+\smallskip
+\hrule
+\smallskip
+%-------------------------------
+\begin{center}
+	\Large
+	\eno{\textbf{\textsf{TD 4 - Fonctions associées à une \va}} \\}
+	\cor{\textbf{\textsf{\textcolor{black}{Solutions du TD 4 - Fonctions associées à une \va}}} \\}
+\end{center}
+\eno{
+\bigskip
+Les exercices étoilés sont à préparer à l'avance.}
+
+
+\begin{exo}\eno{($\star$)}
+	Rappeler la définition de la fonction caractéristique $\varphi_X$ d'une \va $X$ et calculer $\phi_X$ dans les cas suivants.
+	
+	\cor{La fonction caractéristique $\varphi_X$ d'une \va $X$ est définie par
+	\[
+	\varphi_X(t) = \E[\e^{itX}]\,.
+	\]}
+	\begin{enumerate}
+		\item $X$ suit une loi uniforme sur $[a,b]$.
+		
+		\cor{La densité de $X$ est donnée par $\dfrac{1}{b-a} \indic_{[a,b]}(x)$, d'où
+		\[
+		\varphi_X(t)
+		= \int_\R \e^{itx} \dfrac{1}{b-a} \indic_{[a,b]}(x)\, \mathrm dx
+		= \dfrac{1}{b-a} \int_a^b \e^{itx}\, \mathrm dx
+		= \dfrac{1}{b-a} \Big[\dfrac{\e^{itx}}{it} \Big]_a^b
+		= \dfrac{\e^{itb} - \e^{ita}}{b-a}\,.
+		\]}
+		\item $X$ suit une loi exponentielle de paramètre $\lambda$.
+		
+		\cor{Ici, la densité de $X$ est $\lambda \e^{-\lambda x} \indic_{[0, \infty[}(x)$ ce qui donne
+		\[
+		\varphi_X(t)
+		= \int_\R \e^{itx} \lambda \e^{-\lambda x} \indic_{[0, \infty[}(x)\, \mathrm dx
+		= \lambda \int_0^\infty \e^{(it-\lambda)x}\, \mathrm dx
+		= \lambda \Big[\dfrac{\e^{(it- \lambda)x}}{it-\lambda} \Big]_0^\infty
+		= \dfrac{\lambda}{\lambda -it}\,,
+		\]
+		où la dernière égalité est une conséquence de la limite $\e^{(it-\lambda)x} \xrightarrow[x \to \infty]{} 0$ pour tout réel $t$ et tout $\lambda > 0$.}
+	
+		\item $X$ suit une loi géométrique de paramètre $p \in ]0,1[$.
+		
+		\cor{Dans ce cas, la fonction caractéristique $\varphi_X$ de $X$ est
+		\[
+		\varphi_X(t)
+		= \sum_{k=1}^\infty \e^{itk} p (1-p)^{k-1}
+		= \e^{it} p \sum_{k=0}^\infty [\e^{it} (1-p)]^k
+		= \dfrac{\e^{it} p}{1- \e^{it} (1-p)}\,,
+		\]
+		où on a reconnu une série géométrique de raison $\e^{it} (1-p)$ qui vérifie $|\e^{it} (1-p)| = 1-p < 1$.}
+	
+		\item $X$ suit une loi normale centrée réduite.
+		
+		On pourra dériver (en justifiant) la fonction caractéristique $\varphi_X$ puis, après une intégration par parties, en déduire que $\varphi_X$ est solution d'une équation différentielle.
+	
+		\cor{On part de l'égalité
+			\[
+			\varphi_X(t) = \int_\R \dfrac{1}{\sqrt{2 \pi}} \e^{- \frac{x^2}{2}} \e^{itx} \, \mathrm dx\,.
+			\]
+			La fonction $(t,x) \mapsto \e^{- \frac{x^2}{2}} \e^{itx}$ est intégrable par rapport à $x$, dérivable par rapport à $t$ de dérivée vérifiant $|\e^{- \frac{x^2}{2}} \e^{itx} ix| \leq |\e^{- \frac{x^2}{2}} |x|$ qui est intégrable par rapport à $x$. Ainsi, le théorème de dérivation sous le signe intégrale donne
+			\[
+			\varphi'_X(t)
+			= \dfrac{1}{\sqrt{2 \pi}} \int_\R ix \e^{- \frac{x^2}{2}} \e^{itx} \, \mathrm dx\,.
+			\]
+			On effectue alors une intégration par parties :
+			\[
+			\varphi'_X(t)
+			= \dfrac{1}{\sqrt{2 \pi}} \Big[ -i \e^{- \frac{x^2}{2}} \e^{itx} \, \mathrm dx \Big]_{-\infty}^\infty
+			- \dfrac{1}{\sqrt{2 \pi}} \int_\R (-i) \e^{- \frac{x^2}{2}} i t\e^{itx} \, \mathrm dx
+			= - \dfrac{1}{\sqrt{2 \pi}} \int_\R \e^{- \frac{x^2}{2}} t\e^{itx} \, \mathrm dx\,.
+			\]
+			Ainsi, $\varphi_X$ est solution de l'équation différentielle $y'(t) = -t y(t)$ avec condition initiale $y(0) = 1$. On en déduit alors que $\varphi_X(t) = \e^{- \frac{t^2}{2}}$.}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}\eno{($\star$)}
+	\begin{enumerate}
+		\item Soit $a < b$. Calculer la \fdr $F_{a,b}$ de la loi uniforme sur $[a,b]$.
+		
+		\cor{On rappelle que la loi uniforme sur $[a,b]$ est une loi à densité donnée par
+			\[
+			f(x) = \dfrac{1}{b-a} \indic_{[a,b]}(x)\,, \quad x \in \R\,.
+			\]
+			On en déduit la fonction de répartition $F_{a,b}$ d'une telle loi :
+			\[
+			F_{a,b}(x)
+			= \int_{-\infty}^x f(t) \, \mathrm dt
+			= \int_{-\infty}^x \dfrac{1}{b-a} \indic_{[a,b]}(t)\, \mathrm dt
+			= \dfrac{x-a}{b-a} \indic_{[a,b]}(x) + \indic_{]b, \infty[}(x)\,.
+			\]}
+		\item Soit $U$ une \va de loi uniforme sur $[0,1]$. Montrer que la \va $V = a + (b-a)U$ suit une loi uniforme sur $[a,b]$.
+		
+		\cor{On va montrer que $V$ a pour \fdr la fonction $F_{a,b}$ de la question 1. Comme la \fdr d'une \va aléatoire caractérise sa loi, cela permettra de conclure. Calculons donc la \fdr de $V$ :
+		\[
+		\P(V \leq x)
+		= \P(a + (b-a)U \leq x)
+		= \P\Big(U \leq \frac{x-a}{b-a}\Big)\,.
+		\]
+		Comme $U$ suit une loi uniforme sur $[0,1]$, sa \fdr est donnée par
+		\[
+		F_{0,1}(x) = x \indic_{[0,1]}(x) + \indic_{]1, \infty[}(x)\,.
+		\]
+		Ainsi,
+		\[
+		\P(V \leq x)
+		= F_{0,1}\Big(\frac{x-a}{b-a}\Big)
+		= \dfrac{x-a}{b-a} \indic_{[0,1]}\Big(\frac{x-a}{b-a}\Big) + \indic_{]1, \infty[}\Big(\frac{x-a}{b-a}\Big)\,.
+		\]
+		Or,
+		\[
+		\frac{x-a}{b-a} \in [0,1] \iff x \in [a,b]
+		\quad \text{et} \quad
+		\frac{x-a}{b-a} \in ]1, \infty[ \iff x \in ]b, \infty[\,.
+		\]
+		On en déduit donc que
+		\[
+		\P(V \leq x)
+		= F_{0,1}\Big(\frac{x-a}{b-a}\Big)
+		=\dfrac{x-a}{b-a} \indic_{[a,b]}(x) + \indic_{]b, \infty[}(x)
+		= F_{a,b}(x)\,,
+		\]
+		ce qui prouve que $V$ a pour \fdr $F_{a,b}$ donc que $V$ suit une loi uniforme sur $[a,b]$.
+		}
+	\end{enumerate}
+\end{exo}
+
+
+\begin{exo}
+	On considère une \va $X$ à valeurs dans $\N$ de fonction génératrice
+	\[
+	G_X(s) = \alpha (3 + 2s^2)^3\,, \quad s \in [0,1]\,.
+	\]
+	\begin{enumerate}
+		\item Déterminer la valeur de $\alpha$.
+		
+		\cor{On rappelle que la fonction génératrice d'une \va $X$ à valeurs dans $\N$ est donnée par
+		\[
+		G_X(s) = \E[s^X] = \sum_{k=0}^\infty p_k s^k\,,
+		\]
+		où $p_k = \P(X=k)$.	En particulier $G_X(1) = 1$ ce qui donne $\alpha = \frac{1}{125}$.}
+		\item Déterminer la loi de $X$.
+		
+		\cor{La loi d'une \va à valeurs dans $\N$ est entièrement caractérisée par les quantités $p_k = \P(X=k)$ qui apparaissent dans la fonction génératrice. Dans notre cas on obtient
+		\[
+		G_X(s) = \dfrac{1}{125} (27 + 54 s^2 + 36 s^4 + 8s^6) = p_0 + p_2 s^2 + p_4 s^4 + p_6 s^6\,.
+		\]
+		Par unicité du développement en série entière (ici en fait par unicité de l'écriture polynomiale), on obtient
+		\[
+		p_0 = \dfrac{27}{125}\,,
+		\quad
+		p_2 = \dfrac{54}{125}\,,
+		\quad
+		p_4 = \dfrac{36}{125}\,,
+		\quad
+		p_6 = \dfrac{8}{125}\,.
+		\]
+		On peut vérifier que les $p_i$ somment bien à $1$. En se souvenant qu'une loi est une mesure de probabilité, on peut aussi écrire la loi de $X$ sous la forme
+		\[
+		\P_X = p_0 \delta_{\{0\}} + p_2 \delta_{\{2\}} + p_4 \delta_{\{4\}} + p_6 \delta_{\{6\}}\,,
+		\]
+		avec pour $p_i$ les valeurs précédentes.}
+		\item À partir de $G_X$, donner les valeurs de l'espérance et de la variance de $X$.
+		
+		\cor{La fonction $G_X$ est une fonction polynomiale donc est de classe $\mathcal{C}^\infty$ sur $[0,1]$. Sa dérivée est donnée par
+		\[
+		G'_X(s) = \E[Xs^X] = \dfrac{1}{125} 12 s (3+2s^2)^2\,.
+		\]
+		En évaluant en $s=1$ on trouve, $G'_X(1) = \E[X] = \frac{300}{125} \approx 2.4$. En dérivant une seconde fois, on obtient
+		\[
+		G''_X(s) = \E[X(X-1) s^{X-1}] = \dfrac{1}{125} 12 (3+2s^2)^2 + \dfrac{1}{125} 12 \times 4 s (3+2s^2)\,.
+		\]
+		En évaluant en $s=1$ on trouve $\E[X(X-1)] = \frac{540}{125} = 4.32$. La formule de Koenig-Huygens donne alors le résultat
+		\[
+		\var(X)
+		= \E[X^2] - \E[X]^2
+		= \E[X(X-1)] + \E[X] - \E[X]^2
+		= 0.96\,.
+		\]
+		}
+	\end{enumerate}
+\end{exo}
+
+
+
+\begin{exo}
+	Soit $X \sim \mathcal{N}(0,1)$.
+	\begin{enumerate}
+		\item Calculer la \fdr de $-X$ en fonction de celle de $X$. Qu'en déduit-on ?
+		
+		\cor{La \fdr de $-X$ est donnée par
+		\[
+		F_{-X}(x)
+		= \P(-X \leq x)
+		= \P(X \geq -x)
+		= \int_{-x}^\infty \dfrac{1}{\sqrt{2 \pi}} \e^{-\frac{t^2}{2}}\, \mathrm dt\,.
+		\]
+		Le changement de variable $y = -t$ donne alors
+		\[
+		F_{-X}(x)
+		= -\int_{y}^{-\infty} \dfrac{1}{\sqrt{2 \pi}} \e^{-\frac{(-y)^2}{2}}\, \mathrm dy
+		= \int_\infty^x \dfrac{1}{\sqrt{2 \pi}} \e^{-\frac{y^2}{2}}\, \mathrm dy
+		= \P(X \leq x)\,.
+		\]
+		Donc les \vas $X$ et $-X$ on la même \fdr donc la même loi : $-X \sim \mathcal{N}(0,1)$.
+		
+		Attention, dire que ces deux \vas ont la même loi ne veut pas dire qu'elles sont égales : il est clair que $X$ et $-X$ ne sont jamais égales (sauf si $X=0$ mais cet \ev est de probabilité nulle).
+	
+		Remarquons que la preuve de ce résultat utilise uniquement la symétrie de la densité de la loi normale. Toute \va $X$ de densité symétrique vérifie $\P(-X \leq x) = \P(X \leq x)$, et donc $X$ et $-X$ ont même loi.}
+		\item On pose Y$ = X^2$. Déterminer la \fdr de $Y$ en fonction de celle de $X$. En déduire que $Y$ est une \va à densité, puis calculer $\E[Y]$.
+		
+		\cor{Pour $x \geq 0$, la \fdr de $Y$ s'écrit
+		\[
+		F_Y(x)
+		= \P(Y \leq x)
+		= \P(X^2 \leq x)
+		= \P(X \in [-\sqrt x, \sqrt x])
+		= F_X(\sqrt x) - F_X(-\sqrt x)\,.
+		\]
+		Or,
+		\[
+		F_X(-\sqrt x) = \P(X \leq -\sqrt x) = 1 - \P(X > - \sqrt x) = 1 - \P(-X \leq \sqrt x) = 1 - F_{-X}(\sqrt x)\,.
+		\]
+		et par la question 1. on en déduit que alors que $F_X(-\sqrt x) = 1 - F_{-X}(\sqrt x) = 1 - F_X(\sqrt x)$. Bref, la \fdr de $Y$ correspond à
+		\[
+		F_Y(x) = 2 F_X(\sqrt x) - 1\,, \quad x \geq 0\,.
+		\]
+		Enfin, comme $Y=X^2$ est une \va positive, sa \fdr est nulle avant $0$ : $F_Y(x) = 0$ si $x < 0$.
+	
+		On remarque que la fonction $F_Y$ est dérivable sur $]-\infty, 0[$ et sur $]0, \infty[$. Ainsi, $Y$ est une \va à densité dont la densité est définie presque partout par
+		\[
+		f_Y(x)
+		= F'_Y(x)
+		= 2 \dfrac{1}{2 \sqrt x} 2 F'_X(\sqrt x) \indic_{]0, \infty[}(x)
+		= \dfrac{1}{\sqrt{2 \pi x}} \e^{-\frac{x}{2}} \indic_{]0, \infty[}(x) \,,
+		\quad x \in \R^*\,.
+		\]
+		Pour l'espérance, on peut appliquer directement la formule de transfert :
+		\[
+		\E[Y] = \E[X^2]
+		= \int_\R \dfrac{x^2}{\sqrt {2 \pi}} \e^{-\frac{x^2}{2}}\, \mathrm dx\,.
+		\]
+		Une intégration par parties donne alors
+		\[
+		\E[Y]
+		= \Big[ -\dfrac{x}{\sqrt {2 \pi}} \e^{-\frac{x^2}{2}} \Big]_{-\infty}^\infty
+		+ \int_\R  \dfrac{1}{\sqrt {2 \pi}} \e^{-\frac{x^2}{2}}\, \mathrm dx\,.
+		\]
+		Le premier terme est nul tandis que le deuxième terme correspond à l'intégrale de la densité normale centrée réduite. Ainsi $\E[Y]=1$.
+		
+		Remarque : la loi de $Y$ est appelée \emph{loi du chi-deux à un degré de liberté}. Elle correspond à la loi du carré d'une loi normale.}
+	
+		\item Reprendre la question précédente avec cette fois-ci $Z = \exp(X)$.
+
+		\cor{Pour tout $x > 0$, on a
+		\[
+		F_Z(x)
+		= \P(Z \leq x)
+		= \P(\exp(X) \leq x)
+		= \P(X \leq \ln x)
+		= F_X(\ln x)\,.
+		\]
+		Par ailleurs, si $x \leq 0$, alors $F_Z(x) =\P(\exp(X) \leq x) = 0$.
+		
+		La fonction $F_Z$ est dérivable sur $]-\infty, 0[$ et sur $]0, \infty[$, avec $F'_Z(x) = 0$ sur $]-\infty, 0[$ et
+		\[
+		F'_Z(x)
+		= \dfrac{1}{t} F'_X(\ln x)
+		= \dfrac{1}{x} \dfrac{1}{\sqrt{2\pi}}  \e^{-\frac{(\ln x)^2}{2}}
+		= \dfrac{1}{x \sqrt{2\pi}}  \e^{-\frac{(\ln x)^2}{2}}\,.
+		\]
+		La densité de $Z$ est donc la fonction $f_Z : \R \to \R$ définie presque partout par
+		\[
+		f_Z(t) = \dfrac{1}{x \sqrt{2\pi}}  \e^{-\frac{(\ln x)^2}{2}} \indic_{]0, \infty[}(x)\,.
+		\]
+		Ici aussi, on calcule l'espérance via la formule de transfert :
+		\[
+		\E[Z]
+		= \E[\exp(X)]
+		= \int_\R \dfrac{\e^x}{\sqrt {2 \pi}} \e^{-\frac{x^2}{2}}\, \mathrm dx
+		= \int_\R \dfrac{1}{\sqrt {2 \pi}} \e^{-\frac{(x - 1)^2}{2}} \e^{\frac{1}{2}}\, \mathrm dx\,.
+		\]
+		Le changement de variables $t = x-1$ donne alors
+		\[
+		\E[Z]
+		= \sqrt{e} \int_\R \dfrac{1}{\sqrt {2 \pi}} \e^{-\frac{t^2}{2}} \, \mathrm dt
+		= \sqrt{e}\,.
+		\]
+		Remarque : cette loi est appelée \emph{loi log-normale}. Elle correspond à la loi de l'exponentielle d'une loi normale.
+		}		
+	\end{enumerate}
+\end{exo}
+
+\bigskip
+\hrule
+\begin{center}
+	\textbf{Pour aller plus loin}
+\end{center}
+Vous disposez de deux dés et vous souhaitez truquer les dés de sorte que la somme des résultats soit uniformément distribuée sur $\{1, 2, \ldots, 12\}$. Est-ce possible ? On pourra utiliser les fonctions génératrices.
+
+
+
+\end{document}
